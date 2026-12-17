@@ -1,5 +1,4 @@
-/* SLEX Tiled 1.3.2 desktop hub. Play is offline. Only a user action or
- * a confirmed first-run failure starts the pinned update client.
+/* SLEX Tiled 1.4.0 desktop hub. Check for updates on opening. Play remains offline.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -9,7 +8,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.3.2"
+#define TITLE L"SLEX Tiled 1.4.0"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -36,10 +35,12 @@
 #define GOLD RGB(248,201,119)
 #define BAD RGB(255,158,146)
 
-enum { PLAY=101, ONLINE, CHANNEL, ROLLBACK, VIEWLOG, RECOVER };
+enum { PLAY=101, ONLINE, CHANNEL, ROLLBACK, VIEWLOG, RECOVER, STARTCHECK };
 static const char client_hash[]=CLIENT_SHA256;
 typedef char check_hash_len[(sizeof client_hash==65)?1:-1];
 static WCHAR root[ROOT_CAP], application[ROOT_CAP], command[ROOT_CAP], cwd[ROOT_CAP];
+static WCHAR hubdir[ROOT_CAP];
+static int transferred;
 static HWND hub, view;
 static HFONT small, normal, titlefont, mono, keyfont;
 static HBRUSH paper;
@@ -386,9 +387,9 @@ static void running(int kind,HANDLE process)
         status(L"Game running",MINT);ShowWindow(hub,SW_MINIMIZE);
     }else if(kind){
         EnableWindow(GetDlgItem(hub,VIEWLOG),TRUE);
-        status(kind==ONLINE?L"Checking for updates":
+        status((kind==ONLINE||kind==STARTCHECK)?L"Checking for updates":
                kind==ROLLBACK?L"Restoring prior installation":L"Restoring after a failed launch",GOLD);
-        SetWindowTextW(view,kind==ONLINE?L"Checking published SLEX Tiled builds ...":
+        SetWindowTextW(view,(kind==ONLINE||kind==STARTCHECK)?L"Checking published SLEX Tiled builds ...":
                             kind==RECOVER?L"The new build closed with an error. Trying the previous game ...":
                             L"Checking local releases ...");
     }
@@ -422,12 +423,14 @@ static void action(int kind)
     if(kind==ONLINE && (!valid||experimental<0))return;
     if(kind==RECOVER && (!valid || wcscmp(playing,selected) || !pending(playing)))return;
     if(kind==CHANNEL){switch_channel();return;}
-    if(wcslen(root)+COUNT(CLIENT)>COUNT(application)){
+    const WCHAR *bin=hubdir[0]?hubdir:root;
+    if(wcslen(bin)+COUNT(CLIENT)>COUNT(application)){
         failed(L"Use a shorter installation path.",ERROR_BAD_PATHNAME);return;
     }
-    wcscpy(application,root);wcscat(application,CLIENT);
+    wcscpy(application,bin);wcscat(application,CLIENT);
     wcscpy(command,COMMAND);
     switch(kind){
+    case STARTCHECK:wcscat(command,L"Startup");break;
     case ONLINE:wcscat(command,L"Update");break;
     case ROLLBACK:wcscat(command,L"Rollback");break;
     case RECOVER:wcscat(command,L"Recover ");wcscat(command,playing);break;
@@ -474,8 +477,10 @@ static void poll(void)
         CloseHandle(writer);writer=INVALID_HANDLE_VALUE;
         CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         viewlog();refresh();
-        if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
-        else if(prior==ONLINE)status(L"Update check complete",MINT);
+        if(prior==STARTCHECK && code==42)transferred=1;
+        else if(prior==STARTCHECK && code && valid)status(L"Check incomplete. Offline play available",GOLD);
+        else if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
+        else if(prior==ONLINE||prior==STARTCHECK)status(L"Update check complete",MINT);
         else if(prior==RECOVER)status(L"Launch failed. Previous game restored",GOLD);
         else status(L"Previous game restored",MINT);
         if(last_size<1)SetWindowTextW(view,L"The updater returned no output. Check that both launcher files were extracted.");
@@ -532,7 +537,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.3.2   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.4.0   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
@@ -615,7 +620,7 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
             RECT area={26,217,678,249};
             InvalidateRect(win,&area,FALSE);
         }
-        poll();return 0;
+        poll();if(transferred)DestroyWindow(win);return 0;
     case WM_CLOSE:
         if(monitoring_trial()){
             MessageBoxW(win,L"Close the game first so the launcher can check its first run and restore the previous build if needed.",TITLE,MB_OK|MB_ICONINFORMATION);
@@ -640,6 +645,16 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
     (void)previous;(void)args;
     if(!n || n>=COUNT(root) || !(sep=wcsrchr(root,L'\\')))goto start_failed;
     sep[1]=0;
+    wcscpy(hubdir,root);
+    /* A verified side-by-side pair lives under Client\Hub-<build>-<digest>. */
+    sep=wcsrchr(root,L'\\');
+    if(sep && sep>root){
+        *sep=0;
+        WCHAR *leaf=wcsrchr(root,L'\\');
+        if(leaf && !wcsncmp(leaf+1,L"Hub-",4) && leaf-root>=7 &&
+           !wcsncmp(leaf-7,L"\\Client",7)) *(leaf-6)=0;
+        else *sep=L'\\';
+    }
     if(!SetCurrentDirectoryW(root))goto start_failed;
     hero=LoadIconW(app,MAKEINTRESOURCEW(101));
     small=face(L"Segoe UI",15,FW_NORMAL);normal=face(L"Segoe UI",17,FW_SEMIBOLD);
@@ -652,6 +667,8 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
           r.right-r.left,r.bottom-r.top,NULL,NULL,app,NULL);
     if(!hub)goto start_failed;
     ShowWindow(hub,show);UpdateWindow(hub);
+    if(!wcscmp(hubdir,root))action(STARTCHECK);
+    else { viewlog();status(L"Updated launcher ready",MINT); }
     while(GetMessageW(&msg,NULL,0,0)>0){
         if(msg.message==WM_KEYDOWN && msg.wParam==VK_RETURN){
             HWND f=GetFocus();

@@ -21,7 +21,7 @@ using System.Threading;
 
 public static class SlexSmoke {
     const string LauncherClass = "SlexTiledLauncher13";
-    const string LauncherTitle = "SLEX Tiled 1.3.2";
+    const string LauncherTitle = "SLEX Tiled 1.4.0";
     const string GameTitle = "SLEX Tiled 1.3";
     const int Play = 101, Update = 102, Channel = 103, Log = 110;
     const uint Command = 0x0111;
@@ -222,6 +222,7 @@ public static class SlexSmoke {
             var root = Path.GetFullPath("SLEX-Tiled");
             var launcher = Path.Combine(root, "SLEX Tiled.exe");
             var engine = Path.Combine(root, @"Games\original\SLEX\SLEX.exe");
+            if (Environment.GetEnvironmentVariable("SLEX_LIVE_TEST") != "1") Environment.SetEnvironmentVariable("SLEX_OFFLINE","1");
             hub = Process.Start(new ProcessStartInfo(launcher) { UseShellExecute = false });
             assigned = AssignProcessToJobObject(job, hub.Handle);
             Require(assigned, "Could not isolate the test processes.");
@@ -230,6 +231,13 @@ public static class SlexSmoke {
             Require(id == hub.Id, "Unexpected launcher.");
             var channel = File.ReadAllText(Path.Combine(root, @"Games\original\SLEX\Channel.txt")).TrimEnd('\r','\n');
             Require(channel == "stable" || channel == "experimental", "Missing launch channel.");
+            var startup = Stopwatch.StartNew();
+            while (!IsWindowEnabled(GetDlgItem(panel, Update)) && startup.ElapsedMilliseconds < 90000) Thread.Sleep(100);
+            Require(IsWindowEnabled(GetDlgItem(panel, Update)), "Startup check timed out.");
+            var startupLog = File.ReadAllText(Path.Combine(root, "Update.log"));
+            Require(startupLog.Contains("Checking launcher updates") || startupLog.Contains("Offline mode."), "Automatic launcher check missing. " + startupLog);
+            if (Environment.GetEnvironmentVariable("SLEX_LIVE_TEST") == "1")
+                Require(startupLog.Contains("Already up to date on " + channel + "."), "Startup game check failed. " + startupLog);
             ExerciseChannels(hub, panel, root, channel);
             if (Environment.GetEnvironmentVariable("SLEX_LIVE_TEST") == "1") LiveUpdate(panel, root, channel);
             Send(panel, Command, Play);

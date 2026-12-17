@@ -1,5 +1,5 @@
 // Update.exe is the pinned, console-free child of the SLEX desktop launcher.
-// Only the published game can be installed. Never replace the launcher itself.
+// Startup also checks for a verified, side-by-side launcher pair.
 package main
 
 import (
@@ -227,7 +227,7 @@ func (s *install) update() error {
 }
 
 func run(root string, args []string, fetch func(string, string, int64) error) error {
-	if len(args) == 0 || !(len(args) == 1 && (args[0] == "Update" || args[0] == "Rollback") ||
+	if len(args) == 0 || !(len(args) == 1 && (args[0] == "Startup" || args[0] == "Update" || args[0] == "Rollback") ||
 		len(args) == 2 && args[0] == "Recover" && validID(args[1])) {
 		return errors.New("open SLEX Tiled.exe and choose Update or Rollback")
 	}
@@ -263,23 +263,63 @@ func run(root string, args []string, fetch func(string, string, int64) error) er
 	}
 	switch args[0] {
 	case "Rollback":
-		return s.restore()
+		if err := s.restore(); err != nil {
+			return err
+		}
+		return writeState(s.state, "HOLD", "rollback")
 	case "Recover":
 		pending, e := readSmall(filepath.Join(s.state, "PENDING"), 64)
 		if e != nil || pending != args[1] || pending != s.current {
 			return errors.New("no matching failed first launch")
 		}
 		s.blocked = append(s.blocked, s.current)
-		return s.restore()
+		if err := s.restore(); err != nil {
+			return err
+		}
+		return writeState(s.state, "HOLD", "rollback")
+	case "Startup":
+		if os.Getenv("SLEX_OFFLINE") == "1" {
+			fmt.Println("Offline mode. Startup checks skipped.")
+			return nil
+		}
+		next := startupHub(root)
+		hold, e := optional(filepath.Join(s.state, "HOLD"), "", 64)
+		if e == nil && hold == "" {
+			e = s.update()
+		} else {
+			fmt.Println("Rollback retained. Press Update to resume automatic game updates.")
+		}
+		if e != nil {
+			fmt.Println("Game check unavailable. Keeping installed game.", e)
+		}
+		if next != "" && launchHub(root, next) {
+			return handedOff
+		}
+		return e
 	default:
-		return s.update()
+		if err := s.update(); err != nil {
+			return err
+		}
+		if err := os.Remove(filepath.Join(s.state, "HOLD")); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		return nil
 	}
 }
+
+var handedOff = errors.New("new launcher started")
 
 func main() {
 	exe, err := os.Executable()
 	if err == nil {
-		err = run(filepath.Dir(filepath.Dir(exe)), os.Args[1:], download)
+		root := filepath.Dir(filepath.Dir(exe))
+		if strings.HasPrefix(filepath.Base(root), "Hub-") && filepath.Base(filepath.Dir(root)) == "Client" {
+			root = filepath.Dir(filepath.Dir(root))
+		}
+		err = run(root, os.Args[1:], download)
+		if err == handedOff {
+			os.Exit(42)
+		}
 	}
 	if err != nil {
 		fmt.Println("Update stopped.", err)

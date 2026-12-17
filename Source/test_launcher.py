@@ -1,4 +1,4 @@
-"""Test the 1.3.2 hub without running downloaded software or a Windows VM.
+"""Test the 1.4.0 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -293,6 +293,7 @@ int main(void){
  wcscpy(nextcmd,L"Update");action(ONLINE);assert(busy==ONLINE);withdrawals="";poll();
  result=1;action(ONLINE);strcpy(output,"Update failed\r\n");poll();
  assert(!busy&&accent==BAD&&wcsstr(state,L"Action stopped"));
+ wcscpy(nextcmd,L"Startup");action(STARTCHECK);assert(busy==STARTCHECK);result=42;poll();assert(transferred&&!busy);transferred=0;
  /* Only same-ID first-run failures trigger a recovery. */
  pointer=ID;trialfile=ID2;result=77;play();poll();assert(!busy&&trialfile);
  trialfile=NULL;play();assert(!monitoring_trial());poll();assert(!busy);
@@ -324,7 +325,7 @@ def verify(path,client):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.3.2','Update.exe ',
+    for term in ['SLEX Tiled 1.4.0','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
                  'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',

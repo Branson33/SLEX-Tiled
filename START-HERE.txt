@@ -1,9 +1,14 @@
-SLEX Tiled 1.3.2 launcher   /   Windows x64
+SLEX Tiled 1.4.0 launcher   /   Windows x64
 
 Extract the whole ZIP into a new, writable folder. Keep earlier installs.
 Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
 needed. F2 opens controls, F5 fits the map, and F11 toggles fullscreen.
 Use Shift+S at a normal turn and confirm before switching versions.
+
+Opening the launcher checks for launcher and game updates. Wait for the
+check to finish before playing. If offline, play your installed game.
+After Rollback or first-run recovery, press Update to resume automatic
+game updates. Set SLEX_OFFLINE=1 to skip startup checks.
 
 Stable follows approved official releases. Experimental follows tested
 commits from master. The channel button changes your preference. Press
@@ -28,7 +33,7 @@ The launcher checks the publisher's withdrawal list during Update.
 An offline computer only knows about withdrawals it has already received.
 If a newly installed game reports a failure on first launch, the launcher
 tries to recover the previous usable installation. Rollback is also
-available manually. For a new launcher, download the full package.
+available manually. Verified launcher pairs are stored under Client. Keep that folder.
 
 Look in the active game folder for SLEX-Controls.html, SLEX-Monster-Guide.html,
 SLEX-Item-Atlas.html, SLEX-Dungeon-Atlas.html and SLEX-Hazards.html.

@@ -46,13 +46,17 @@ func downloadVia(tr http.RoundTripper, address, destination string, limit int64)
 	if limit < 1 || limit > 256<<20 {
 		return errors.New("Invalid download size limit.")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	timeout := 15 * time.Minute
+	if limit <= maxState {
+		timeout = 6 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
 	if err != nil || !allowedDownload(req.URL) {
 		return errDownloadHost
 	}
-	req.Header.Set("User-Agent", "SLEX-Tiled/1.3.2")
+	req.Header.Set("User-Agent", "SLEX-Tiled/1.4.0")
 	req.Header.Set("Accept-Encoding", "identity")
 	client := http.Client{Transport: tr, CheckRedirect: func(next *http.Request, via []*http.Request) error {
 		if len(via) > 2 {
