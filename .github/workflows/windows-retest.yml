@@ -75,4 +75,13 @@ jobs:
           )
           $s = $s.Replace('watch.ElapsedMilliseconds < 30000','watch.ElapsedMilliseconds < 10000')
           [IO.File]::WriteAllText((Resolve-Path $f),$s)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $file = (Resolve-Path 'dist/SLEX-Tiled-Windows-x64.zip').Path
+          $z = [IO.Compression.ZipFile]::Open($file, 'Update')
+          try {
+              $e = $z.GetEntry('SLEX-Tiled/Games/original/SLEX/defaults.nh')
+              $data = [Text.Encoding]::ASCII.GetBytes("OPTIONS=color,number_pad:1,toptenwin`r`n")
+              $out = $e.Open()
+              try { $out.SetLength(0); $out.Write($data,0,$data.Length) } finally { $out.Dispose() }
+          } finally { $z.Dispose() }
           ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-Windows-x64.zip
