@@ -1,4 +1,4 @@
-"""Test the 1.3.1 hub without running downloaded software or a Windows VM.
+"""Test the 1.3.2 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -295,16 +295,16 @@ int main(void){
  assert(!busy&&accent==BAD&&wcsstr(state,L"Action stopped"));
  /* Only same-ID first-run failures trigger a recovery. */
  pointer=ID;trialfile=ID2;result=77;play();poll();assert(!busy&&trialfile);
- trialfile=NULL;play();poll();assert(!busy);
+ trialfile=NULL;play();assert(!monitoring_trial());poll();assert(!busy);
  trialfile=ID;play();trialfile=ID2;poll();assert(!busy&&trialfile);
  trialfile=ID;play();pointer=ID2;poll();assert(!busy&&trialfile);
  pointer=ID;trialfile=ID;result=1223;play();poll();assert(!busy&&trialfile);
  result=1;invalidquery=1;play();poll();assert(!busy&&trialfile);invalidquery=0;
- result=0;play();poll();assert(!busy&&!trialfile);
+ result=0;play();assert(monitoring_trial());poll();assert(!busy&&!trialfile&&!monitoring_trial());
  result=5;play();poll();assert(!busy);
  trialfile=ID "\n";wcscpy(nextcmd,L"Recover 20261217-080749-b7a8d895-bd1aba");
- play();poll();assert(busy==RECOVER);
- result=0;pointer=NULL;trialfile=NULL;poll();assert(!busy&&valid&&!blocked&&!wcscmp(selected,L"original"));
+ play();poll();assert(busy==RECOVER&&!monitoring_trial());
+ result=0;pointer=NULL;trialfile=NULL;poll();assert(!busy&&valid&&!blocked&&!wcscmp(selected,L"original"));assert(wcsstr(state,L"Launch failed"));
  printf("PASS native launcher mock. 7936 ID byte cases, offline Play, channels, cached withdrawals, rollback, first-launch recovery, pinned native updater, exclusive logs, atomic offline channel changes and error recovery.\n");
 }
 '''
@@ -324,7 +324,7 @@ def verify(path,client):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.3.1','Update.exe ',
+    for term in ['SLEX Tiled 1.3.2','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
                  'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',

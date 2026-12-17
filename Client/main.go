@@ -29,6 +29,28 @@ func (s *install) switchTo(id string, fresh bool) error {
 	if err != nil {
 		return err
 	}
+	// PENDING belongs to the active build. The launcher clears it on a
+	// clean exit. Remember unfinished trials across channel changes and
+	// recovery, including a PENDING left by the previous launcher.
+	trials, err := ids(s.state, "UNTRIED")
+	if err != nil {
+		return err
+	}
+	pending, err := optional(filepath.Join(s.state, "PENDING"), "", 64)
+	if err != nil {
+		return err
+	}
+	if pending == "" {
+		trials = slices.DeleteFunc(trials, func(k string) bool { return k == s.current })
+	} else if validID(pending) && !slices.Contains(trials, pending) {
+		trials = append(trials, pending)
+	}
+	if fresh && !slices.Contains(trials, id) {
+		trials = append(trials, id)
+	}
+	if err = writeState(s.state, "UNTRIED", strings.Join(trials, "\n")); err != nil {
+		return err
+	}
 	var next []string
 	for _, key := range append([]string{s.current}, history...) {
 		if key != id && !slices.Contains(s.blocked, key) && !slices.Contains(next, key) {
@@ -38,7 +60,7 @@ func (s *install) switchTo(id string, fresh bool) error {
 	if err = writeState(s.state, "HISTORY", strings.Join(next, "\n")); err != nil {
 		return err
 	}
-	if fresh {
+	if slices.Contains(trials, id) {
 		if err = writeState(s.state, "PENDING", id); err != nil {
 			return err
 		}

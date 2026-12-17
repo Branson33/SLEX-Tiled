@@ -1,15 +1,17 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## 1.3.1 launcher for Windows x64
+## 1.3.2 launcher for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher saves your channel preference offline. A bundled native helper handles updates, rollback and recovery.
 
 ### Play
 
-**Already running 1.3?** Close the game and launcher. Download the [launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.1/SLEX-Tiled-1.3.1-Launcher-Patch.zip). Extract it into the folder containing the top-level **SLEX Tiled.exe** and the **Games** and **Client** folders. Replace that launcher and merge the Client folder. If you prefer to keep the old launcher as a backup, rename it first. The patch contains no game files or saves. Windows script policies can stay unchanged.
+First-launch recovery now follows an untested build across retries, rollbacks and channel changes until the game exits successfully. The launcher stays open during this check.
 
-**New installation?** Choose the [1.3.1 full Windows download](https://github.com/Branson33/SLEX-Tiled/releases/tag/launcher-1.3.1) for Stable or Experimental. Both contain the original tested 1.3 game data.
+**Already running 1.3 or 1.3.1?** Close the game and launcher. Download the [launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.2/SLEX-Tiled-1.3.2-Launcher-Patch.zip). Extract it into the folder containing the top-level **SLEX Tiled.exe** and the **Games** and **Client** folders. Replace that launcher and merge the Client folder. If you prefer to keep the old launcher as a backup, rename it first. The patch contains no game files or saves. Windows script policies can stay unchanged.
+
+**New installation?** Choose the [1.3.2 full Windows download](https://github.com/Branson33/SLEX-Tiled/releases/tag/launcher-1.3.2) for Stable or Experimental. Both contain the original tested 1.3 game data.
 
 For later game releases, from [Releases](https://github.com/Branson33/SLEX-Tiled/releases), open the desired build and download **SLEX-Tiled-Windows-x64.zip**. Extract everything to a fresh writable folder. Start **SLEX Tiled.exe** in the top folder. See [START-HERE.txt](START-HERE.txt) for saves and recovery. Use a launcher patch or full ZIP to upgrade the launcher itself.
 

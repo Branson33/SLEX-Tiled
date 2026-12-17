@@ -345,3 +345,35 @@ func TestClientInterruptedTransfer(t *testing.T) {
 	f.active("original")
 	f.expectFile(f.file(masterID, "SLEX.exe"), "modified runtime")
 }
+
+func TestRetryFirstLaunch(t *testing.T) {
+	for _, reason := range []string{"crash", "rollback"} {
+		t.Run(reason, func(t *testing.T) {
+			f := newInstall(t)
+			f.channel("experimental")
+			f.action(true, "Update")
+			if reason == "crash" {
+				f.action(true, "Recover", masterID)
+			} else {
+				f.action(true, "Rollback")
+			}
+			f.active("original")
+			f.action(true, "Update")
+			f.active(masterID)
+			f.action(true, "Recover", masterID)
+			f.active("original")
+			f.action(true, "Update")
+			// Simulate the launcher's acknowledgment after a clean exit.
+			if err := os.Remove(filepath.Join(f.state, "PENDING")); err != nil {
+				t.Fatal(err)
+			}
+			f.action(true, "Rollback")
+			f.action(true, "Update")
+			f.action(false, "Recover", masterID)
+			f.active(masterID)
+			if len(f.downloads) != 1 {
+				t.Fatal("re-downloaded existing build")
+			}
+		})
+	}
+}

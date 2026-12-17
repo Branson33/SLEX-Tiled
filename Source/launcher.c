@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.3.1 desktop hub. Play is offline. Only a user action or
+/* SLEX Tiled 1.3.2 desktop hub. Play is offline. Only a user action or
  * a confirmed first-run failure starts the pinned update client.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
@@ -9,7 +9,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.3.1"
+#define TITLE L"SLEX Tiled 1.3.2"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -475,7 +475,9 @@ static void poll(void)
         CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         viewlog();refresh();
         if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
-        else status(prior==ONLINE?L"Update check complete":L"Previous game restored",MINT);
+        else if(prior==ONLINE)status(L"Update check complete",MINT);
+        else if(prior==RECOVER)status(L"Launch failed. Previous game restored",GOLD);
+        else status(L"Previous game restored",MINT);
         if(last_size<1)SetWindowTextW(view,L"The updater returned no output. Check that both launcher files were extracted.");
     }else{
         ShowWindow(hub,SW_RESTORE);
@@ -489,6 +491,11 @@ static void poll(void)
         trial=0;
     }
     running(0,NULL);
+}
+
+static int monitoring_trial(void)
+{
+    return busy==PLAY && trial;
 }
 
 static void show_log(void)
@@ -525,7 +532,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.3.1   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.3.2   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
@@ -610,6 +617,10 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
         }
         poll();return 0;
     case WM_CLOSE:
+        if(monitoring_trial()){
+            MessageBoxW(win,L"Close the game first so the launcher can check its first run and restore the previous build if needed.",TITLE,MB_OK|MB_ICONINFORMATION);
+            return 0;
+        }
         if(busy && busy!=PLAY){
             MessageBoxW(win,L"An update is running. Keep the launcher open until it finishes. You can minimize it.",TITLE,MB_OK|MB_ICONINFORMATION);
             return 0;

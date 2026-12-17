@@ -52,7 +52,7 @@ func downloadVia(tr http.RoundTripper, address, destination string, limit int64)
 	if err != nil || !allowedDownload(req.URL) {
 		return errDownloadHost
 	}
-	req.Header.Set("User-Agent", "SLEX-Tiled/1.3.1")
+	req.Header.Set("User-Agent", "SLEX-Tiled/1.3.2")
 	req.Header.Set("Accept-Encoding", "identity")
 	client := http.Client{Transport: tr, CheckRedirect: func(next *http.Request, via []*http.Request) error {
 		if len(via) > 2 {
