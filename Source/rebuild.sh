@@ -84,7 +84,9 @@ mkdir -p ../SLEX/save
 cp build/*.dll build/SLEX.exe dat/{opthelp,license} ../SLEX/
 cp ../native/dat/nhdat ../SLEX/nhshare
 touch ../SLEX/{record,perm,logfile,xlogfile,livelog}
-printf 'OPTIONS=windowtype:tty,color,number_pad:1,toptenwin\r\n' > ../SLEX/defaults.nh
+# This port selects its window system before reading options. An explicit
+# windowtype makes SLEX stop at a bad-syntax dialog on a clean install.
+printf 'OPTIONS=color,number_pad:1,toptenwin\r\n' > ../SLEX/defaults.nh
 build/cc -std=gnu11 -Wl,--subsystem,windows -Os "$here/desktop.c" build/hero.res -luser32 -o "../SLEX/SLEX Tiled.exe"
 cp "$here"/Play.cmd win/share/tile.doc ../SLEX/
 cp "$here"/PLAYER.txt ../SLEX/README.txt

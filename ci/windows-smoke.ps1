@@ -51,17 +51,38 @@ public static class SlexSmoke {
     static void Require(bool ok, string why) {
         if (!ok) throw new InvalidOperationException(why);
     }
+    [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, Enumerate proc, IntPtr param);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode, EntryPoint="SendMessageTimeoutW")]
+    static extern IntPtr ReadText(IntPtr hwnd, uint msg, IntPtr length, StringBuilder buf, uint flags, uint timeout, out IntPtr result);
+    // Only inspect a dialog in the exact job and executable being tested.
+    static string DialogText(IntPtr window) {
+        var text = new StringBuilder();
+        EnumChildWindows(window, delegate(IntPtr child, IntPtr ignored) {
+            var cls = new StringBuilder(80);
+            GetClassName(child, cls, cls.Capacity);
+            if (cls.ToString() == "Static") {
+                var body = new StringBuilder(512);
+                IntPtr result;
+                ReadText(child, 13, new IntPtr(body.Capacity), body, 2, 500, out result);
+                text.Append(body.ToString()).Append(" ");
+            }
+            return text.Length < 1024;
+        }, IntPtr.Zero);
+        return text.ToString().Trim();
+    }
     static IntPtr WaitFor(IntPtr job, Process hub, string cls, string image, out int owner) {
         var watch = Stopwatch.StartNew();
         while (watch.ElapsedMilliseconds < 30000) {
             Require(!hub.HasExited, "Launcher exited early.");
             IntPtr found = IntPtr.Zero;
             int pid = 0;
+            string dialog = null;
             EnumWindows(delegate(IntPtr w, IntPtr ignored) {
                 if (!IsWindowVisible(w)) return true;
                 var text = new StringBuilder(256);
                 GetClassName(w, text, text.Capacity);
-                if (text.ToString() != cls) return true;
+                bool prompt = text.ToString() == "#32770";
+                if (!prompt && text.ToString() != cls) return true;
                 GetWindowText(w, text, text.Capacity);
                 if (text.ToString() != "SLEX Tiled 1.2") return true;
                 int id; GetWindowThreadProcessId(w, out id);
@@ -70,12 +91,14 @@ public static class SlexSmoke {
                         bool inside;
                         if (IsProcessInJob(p.Handle, job, out inside) && inside &&
                             String.Equals(p.MainModule.FileName, image, StringComparison.OrdinalIgnoreCase)) {
+                            if (prompt) { dialog = DialogText(w); return false; }
                             found = w; pid = id; return false;
                         }
                     }
                 } catch (ArgumentException) {} catch (InvalidOperationException) {} catch (Win32Exception) {}
                 return true;
             }, IntPtr.Zero);
+            if (dialog != null) throw new InvalidOperationException("Unexpected startup dialog in " + cls + " - " + dialog);
             if (found != IntPtr.Zero) { owner = pid; return found; }
             Thread.Sleep(100);
         }

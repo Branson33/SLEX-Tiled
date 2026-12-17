@@ -6,9 +6,6 @@ on:
         description: Actions run ID of a candidate in this private repository
         type: string
         required: true
-  push:
-    paths: ['.github/workflows/windows-retest.yml']
-    branches: [main]
 permissions:
   actions: read
   contents: read
@@ -26,62 +23,9 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: windows-candidate
-          run-id: ${{ inputs.source_run || '50017191276' }}
+          run-id: ${{ inputs.source_run }}
           github-token: ${{ github.token }}
           path: dist
-      - name: Check visible windows and read only the test startup log
+      - name: Recheck the original Windows archive
         shell: powershell
-        run: |
-          $f = 'ci/windows-smoke.ps1'
-          $s = [IO.File]::ReadAllText((Resolve-Path $f))
-          $s = $s.Replace('public static class SlexSmoke {', @'
-          public static class SlexSmoke {
-              [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, Enumerate proc, IntPtr param);
-              [DllImport("user32.dll", CharSet=CharSet.Unicode, EntryPoint="SendMessageTimeoutW")] static extern IntPtr ReadText(IntPtr hwnd, uint message, IntPtr wp, StringBuilder lp, uint flags, uint timeout, out IntPtr result);
-          '@
-          )
-          $s = $s.Replace('throw new TimeoutException("Missing visible window " + cls);', @'
-              StringBuilder diagnostic=new StringBuilder();
-              EnumWindows(delegate(IntPtr w,IntPtr arg) {
-                  int id; GetWindowThreadProcessId(w,out id);
-                  try {
-                      using(var p=Process.GetProcessById(id)) {
-                          bool inside;
-                          if (IsProcessInJob(p.Handle,job,out inside) && inside) {
-                              var title=new StringBuilder(256);
-                              GetWindowText(w,title,256);
-                              var cn=new StringBuilder(256);
-                              GetClassName(w,cn,256);
-                              if(cn.ToString()=="#32770" && IsWindowVisible(w)) {
-                                  EnumChildWindows(w, delegate(IntPtr c,IntPtr ignored) {
-                                      var body=new StringBuilder(2048);IntPtr n;
-                                      ReadText(c,13,new IntPtr(2048),body,2,1000,out n);
-                                      diagnostic.AppendLine("Dialog: "+body.ToString());
-                                      return true;
-                                  },IntPtr.Zero);
-                              }
-                              diagnostic.AppendLine(p.MainModule.FileName+" ["+cn.ToString()+"] "+title.ToString()+" visible="+IsWindowVisible(w));
-                          }
-                      }
-                  } catch (Exception) {} return true;
-              },IntPtr.Zero);
-              throw new TimeoutException("Missing " + cls+" "+image+" "+diagnostic.ToString());
-          '@
-          )
-          $s = $s.Replace('$log = Join-Path $work', @'
-              Get-ChildItem -Path $work -Recurse -Filter SLEX-startup.log | ForEach-Object {Get-Content -LiteralPath $_.FullName | Select-Object -First 35}
-              $log = Join-Path $work
-          '@
-          )
-          $s = $s.Replace('watch.ElapsedMilliseconds < 30000','watch.ElapsedMilliseconds < 10000')
-          [IO.File]::WriteAllText((Resolve-Path $f),$s)
-          Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $file = (Resolve-Path 'dist/SLEX-Tiled-Windows-x64.zip').Path
-          $z = [IO.Compression.ZipFile]::Open($file, 'Update')
-          try {
-              $e = $z.GetEntry('SLEX-Tiled/Games/original/SLEX/defaults.nh')
-              $data = [Text.Encoding]::ASCII.GetBytes("OPTIONS=color,number_pad:1,toptenwin`r`n")
-              $out = $e.Open()
-              try { $out.SetLength(0); $out.Write($data,0,$data.Length) } finally { $out.Dispose() }
-          } finally { $z.Dispose() }
-          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-Windows-x64.zip
+        run: ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-Windows-x64.zip
