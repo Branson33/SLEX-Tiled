@@ -18,30 +18,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Install verified toolchains
+          fetch-depth: 0
+      - name: Verify the promoted Windows package and launcher sources
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          bash ci/go-toolchain.sh
-          python3 -m pip install --target "$RUNNER_TEMP/zig" --no-deps --require-hashes --only-binary=:all: -r Source/compiler.txt
-          echo "ZIG=$RUNNER_TEMP/zig/ziglang/zig" >> "$GITHUB_ENV"
-      - name: Test the helper and build the launcher against the released games
-        run: |
-          python3 -B ci/restore.py
-          python3 -B ci/test_channels.py
-          (cd Client && "$GO" test -count=1 ./... && "$GO" vet ./...)
-          (cd Client && GOOS=windows GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 "$GO" test -c -buildvcs=false -trimpath -o "$RUNNER_TEMP/client-tests.exe" .)
-          python3 -B ci/launcher_patch.py "$RUNNER_TEMP/hotfix"
+          set -euo pipefail
+          key=20261217-223729-38f00bd5-0ff812
+          port=b2eef3a8086dc5b96e9d33df24ff102312a40edf
+          gh api 'repos/{owner}/{repo}/contents/channels.json?ref=channels' --jq .content | base64 -d > catalog.json
+          jq -e --arg k "$key" --arg p "$port" '.stable==$k and (.builds[$k] | .port==$p and .missing==0 and .review==0 and .track=="official")' catalog.json
+          git diff --exit-code launcher-1.3.2 "$port" -- Source/launcher.c ci/build_launcher.py Client
+          mkdir dist
+          gh release download "tiled-$key" -p SLEX-Tiled-Windows-x64.zip
+          echo 'bffbd670c6543bd557f541240ff7a0f694213a7023af549c4f163674c6e8241e  SLEX-Tiled-Windows-x64.zip' | sha256sum -c -
+          python3 -m zipfile -t SLEX-Tiled-Windows-x64.zip
+          test "$(unzip -p SLEX-Tiled-Windows-x64.zip SLEX-Tiled/Games/original/SLEX/BuildId.txt | tr -d '\r\n')" = "$key"
+          mv SLEX-Tiled-Windows-x64.zip dist/SLEX-Tiled-1.3.2-Stable-Windows-x64.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: launcher-132
-          path: ${{ runner.temp }}/hotfix/release/*
+          path: dist/*.zip
           compression-level: 0
           retention-days: 2
-          if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: client-tests
-          path: ${{ runner.temp }}/client-tests.exe
-          retention-days: 1
           if-no-files-found: error
   windows:
     needs: package
@@ -56,13 +55,6 @@ jobs:
         with:
           name: launcher-132
           path: dist
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: client-tests
-          path: tests
-      - name: Run native Windows tests
-        shell: cmd
-        run: tests\client-tests.exe -test.v
       - name: Test both channel switches, the public updater and Play
         shell: powershell
         env:
@@ -70,8 +62,6 @@ jobs:
         run: |
           $env:SLEX_TRACK='official'
           ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.3.2-Stable-Windows-x64.zip
-          $env:SLEX_TRACK='experimental'
-          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.3.2-Experimental-Windows-x64.zip
   publish:
     needs: windows
     runs-on: ubuntu-24.04
@@ -88,16 +78,37 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          sha256sum --check SHA256SUMS.txt
+          set -euo pipefail
+          tag=launcher-1.3.2
+          stable=SLEX-Tiled-1.3.2-Stable-Windows-x64.zip
+          other=SLEX-Tiled-1.3.2-Experimental-Windows-x64.zip
+          patch=SLEX-Tiled-1.3.2-Launcher-Patch.zip
+          hash=bffbd670c6543bd557f541240ff7a0f694213a7023af549c4f163674c6e8241e
+          export GH_REPO="$GITHUB_REPOSITORY"
+          echo "$hash  $stable" | sha256sum -c -
+          gh release download "$tag" -p "$patch" -p SHA256SUMS.txt
+          grep -F "  $patch" SHA256SUMS.txt | sha256sum -c -
+          sha256sum "$stable" "$patch" > SHA256SUMS.txt
+          cp "$stable" verified-stable-0ff812.zip
+          gh release upload "$tag" verified-stable-0ff812.zip --clobber
+          assets=$(gh api "repos/$GH_REPO/releases/tags/$tag")
+          fresh=$(jq -er --arg d "sha256:$hash" '.assets[] | select(.name=="verified-stable-0ff812.zip" and .digest==$d) | .id' <<< "$assets")
+          old=$(jq -er --arg s "$stable" '.assets[] | select(.name==$s) | .id' <<< "$assets")
+          rename_asset() { gh api -X PATCH "repos/$GH_REPO/releases/assets/$1" -f name="$2" --silent; }
+          rename_asset "$old" prior-stable-5eb8f0.zip
+          rename_asset "$fresh" "$stable" || { rename_asset "$old" "$stable"; exit 1; }
+          gh release view "$tag" --json assets | jq -e --arg s "$stable" --arg d "sha256:$hash" 'any(.assets[]; .name==$s and .digest==$d)'
+          gh release upload "$tag" SHA256SUMS.txt --clobber
           cat > ../notes.md <<'NOTES'
-          Restores first-launch crash recovery when retrying a failed build or returning to one you rolled back before playing. The launcher stays open during that first run and reports when it has restored the previous game.
+          **New installation** — Download **SLEX-Tiled-1.3.2-Stable-Windows-x64.zip** and extract to a new writable folder. Includes the 1.3.2 recovery fixes and [Stable 2.99 renderer update](https://github.com/Branson33/SLEX-Tiled/releases/tag/tiled-20261217-223729-38f00bd5-0ff812) with improved high-zoom targeting and shortcut handling.
 
-          **Already have SLEX Tiled 1.3 or 1.3.1?** Close the game and launcher. Extract the Launcher Patch ZIP into the folder containing the top-level SLEX Tiled.exe, Games and Client. Replace the launcher and merge the Client folder. Leave Games and Releases in place. The patch contains no saves or game files.
+          **Already on 1.3.2?** Select Stable and press Update. Opening the launcher alone does not install updates. Choose Experimental, confirm and press Update to try development builds. Each build keeps separate saves. Use Rollback to revisit earlier games.
 
-          **New player?** Choose one full Windows ZIP. Stable includes official 2.99. Experimental includes the tested development snapshot from December 17. Both have the same game files and build IDs as before.
-
-          Click Channel and confirm Experimental if prompted. The channel label changes immediately. Click Update to switch games. Each game keeps its own characters and settings.
-
-          [Stable game source](https://github.com/Branson33/SLEX-Tiled/releases/download/tiled-20261217-183532-38f00bd5-5eb8f0/SLEX-Source.zip) · [Experimental game source](https://github.com/Branson33/SLEX-Tiled/releases/download/tiled-20261217-183536-ac175d59-b4546c/SLEX-Source.zip). Launcher source is included with this tag.
+          **Launcher 1.3 or 1.3.1 only** — Close the launcher and game. Extract the small Launcher Patch into your existing folder, replacing SLEX Tiled.exe and merging Client. Keep Games and Releases intact. Then press Update.
           NOTES
-          gh release create launcher-1.3.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title 'SLEX Tiled 1.3.2 · Windows launcher recovery fix' --notes-file ../notes.md *.zip SHA256SUMS.txt
+          gh release edit "$tag" --title 'SLEX Tiled 1.3.2 · Stable 2.99 for Windows x64' --notes-file ../notes.md
+          gh release delete-asset "$tag" prior-stable-5eb8f0.zip --yes
+          if gh release view "$tag" --json assets | jq -e --arg n "$other" 'any(.assets[]; .name==$n)'; then
+            gh release delete-asset "$tag" "$other" --yes
+          fi
+          gh release view "$tag" --json assets | jq -e --arg s "$stable" '[.assets[].name | select(endswith("Windows-x64.zip"))]==[$s]'
