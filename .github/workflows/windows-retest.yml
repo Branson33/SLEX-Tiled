@@ -1,0 +1,63 @@
+name: Retest Windows candidate
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Actions run ID of a candidate in this private repository
+        type: string
+        required: true
+  push:
+    paths: ['.github/workflows/windows-retest.yml']
+    branches: [main]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  probe:
+    if: github.event.repository.private
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: windows-candidate
+          run-id: ${{ inputs.source_run || '50017191276' }}
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Check visible windows and read only the test startup log
+        shell: powershell
+        run: |
+          $f = 'ci/windows-smoke.ps1'
+          $s = [IO.File]::ReadAllText((Resolve-Path $f))
+          $s = $s.Replace('throw new TimeoutException("Missing visible window " + cls);', @'
+              StringBuilder diagnostic=new StringBuilder();
+              EnumWindows(delegate(IntPtr w,IntPtr arg) {
+                  int id; GetWindowThreadProcessId(w,out id);
+                  try {
+                      using(var p=Process.GetProcessById(id)) {
+                          bool inside;
+                          if (IsProcessInJob(p.Handle,job,out inside) && inside) {
+                              var title=new StringBuilder(256);
+                              GetWindowText(w,title,256);
+                              var cn=new StringBuilder(256);
+                              GetClassName(w,cn,256);
+                              diagnostic.AppendLine(p.MainModule.FileName+" ["+cn.ToString()+"] "+title.ToString()+" visible="+IsWindowVisible(w));
+                          }
+                      }
+                  } catch (Exception) {} return true;
+              },IntPtr.Zero);
+              throw new TimeoutException("Missing " + cls+" "+image+" "+diagnostic.ToString());
+          '@
+          )
+          $s = $s.Replace('$log = Join-Path $work', @'
+              Get-ChildItem -Path $work -Recurse -Filter SLEX-startup.log | ForEach-Object {Get-Content -LiteralPath $_.FullName | Select-Object -First 35}
+              $log = Join-Path $work
+          '@
+          )
+          [IO.File]::WriteAllText((Resolve-Path $f),$s)
+          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-Windows-x64.zip
