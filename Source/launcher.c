@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.3 desktop hub. Play is offline. Only a user action or
+/* SLEX Tiled 1.3.1 desktop hub. Play is offline. Only a user action or
  * a confirmed first-run failure starts the pinned update client.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
@@ -9,7 +9,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.3"
+#define TITLE L"SLEX Tiled 1.3.1"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -21,11 +21,11 @@
 #define BUNDLED_CHANNEL L"Games\\original\\SLEX\\Channel.txt"
 #define WITHDRAWN L"Releases\\WITHDRAWN"
 #define BASE_ID L"Games\\original\\SLEX\\BuildId.txt"
-#define CLIENT L"Client\\Update.ps1"
-#define HOST L"\\WindowsPowerShell\\v1.0\\powershell.exe"
-#define COMMAND L"powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File .\\Client\\Update.ps1 -Action "
+#define CLIENT L"Client\\Update.exe"
+#define UPDATE_LOCK L"Releases\\update.lock"
+#define COMMAND L"Update.exe "
 #ifndef CLIENT_SHA256
-#error Define CLIENT_SHA256 as the 64-character lowercase SHA-256 string of Client/Update.ps1
+#error Define CLIENT_SHA256 as the 64-character lowercase SHA-256 string of Client/Update.exe
 #endif
 #define BG RGB(10,18,22)
 #define SLAB RGB(20,33,38)
@@ -37,14 +37,14 @@
 #define BAD RGB(255,158,146)
 
 enum { PLAY=101, ONLINE, CHANNEL, ROLLBACK, VIEWLOG, RECOVER };
-static const char script_hash[]=CLIENT_SHA256;
-typedef char check_hash_len[(sizeof script_hash==65)?1:-1];
+static const char client_hash[]=CLIENT_SHA256;
+typedef char check_hash_len[(sizeof client_hash==65)?1:-1];
 static WCHAR root[ROOT_CAP], application[ROOT_CAP], command[ROOT_CAP], cwd[ROOT_CAP];
 static HWND hub, view;
 static HFONT small, normal, titlefont, mono, keyfont;
 static HBRUSH paper;
 static HICON hero;
-static HANDLE worker, writer=INVALID_HANDLE_VALUE, script=INVALID_HANDLE_VALUE;
+static HANDLE worker, writer=INVALID_HANDLE_VALUE, pinned=INVALID_HANDLE_VALUE;
 static WCHAR selected[42], build_label[60], state[96]=L"Ready to play";
 static int busy, valid, blocked, trial, experimental=-2;
 static int active_source=-1;
@@ -220,7 +220,8 @@ static void refresh(void)
         wcscpy(selected,next);valid=ok;experimental=ch;blocked=block;release_label();
         SetWindowTextW(GetDlgItem(hub,CHANNEL),ch<0?L"Check channel":
                        ch?L"Channel: Experimental":L"Channel: Stable");
-        controls();InvalidateRect(hub,NULL,FALSE);
+        controls();InvalidateRect(GetDlgItem(hub,CHANNEL),NULL,TRUE);
+        InvalidateRect(hub,NULL,FALSE);
     }
 }
 
@@ -237,13 +238,92 @@ static void failed(const WCHAR *line,DWORD code)
     MessageBoxW(hub,reason,TITLE,MB_ICONERROR|MB_OK);
 }
 
-/* Pin the script to this hub version and hold it read-only until exit.
- * Windows policy and Internet zone checks remain in effect. */
+/* A channel choice is an offline preference. It must never start a game,
+   require the updater, or change CURRENT. Keep the existing value until a
+   complete replacement is durable and use the updater's own exclusion lock. */
+static DWORD save_channel(int to_experimental)
+{
+    const char *value=to_experimental?"experimental\n":"stable\n";
+    DWORD n=(DWORD)strlen(value),written=0,err=ERROR_SUCCESS,attempt,attrs;
+    HANDLE dir,lock=INVALID_HANDLE_VALUE,temp=INVALID_HANDLE_VALUE;
+    WCHAR path[96];
+    BY_HANDLE_FILE_INFORMATION info;
+    if(!CreateDirectoryW(L"Releases",NULL) && GetLastError()!=ERROR_ALREADY_EXISTS)
+        return GetLastError();
+    dir=CreateFileW(L"Releases",FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,NULL,
+                   OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    if(dir==INVALID_HANDLE_VALUE)return GetLastError();
+    if(!GetFileInformationByHandle(dir,&info)){err=GetLastError();goto done;}
+    if(!(info.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY) ||
+       info.dwFileAttributes&FILE_ATTRIBUTE_REPARSE_POINT){err=ERROR_ACCESS_DENIED;goto done;}
+    lock=CreateFileW(UPDATE_LOCK,GENERIC_WRITE,0,NULL,OPEN_ALWAYS,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    if(lock==INVALID_HANDLE_VALUE){err=GetLastError();goto done;}
+    if(!GetFileInformationByHandle(lock,&info)){err=GetLastError();goto done;}
+    if(info.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)){
+        err=ERROR_ACCESS_DENIED;goto done;
+    }
+    attrs=GetFileAttributesW(CHANNELFILE);
+    if(attrs==INVALID_FILE_ATTRIBUTES){
+        err=GetLastError();
+        if(err!=ERROR_FILE_NOT_FOUND)goto done;
+        err=ERROR_SUCCESS;
+    }else if(attrs&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)){
+        err=ERROR_ACCESS_DENIED;goto done;
+    }
+    for(attempt=0;attempt<32;attempt++){
+        swprintf(path,COUNT(path),L"Releases\\.channel-%08lx-%lu.tmp",
+                 (unsigned long)GetCurrentProcessId(),(unsigned long)attempt);
+        temp=CreateFileW(path,GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
+        if(temp!=INVALID_HANDLE_VALUE)break;
+        if(GetLastError()!=ERROR_FILE_EXISTS)break;
+    }
+    if(temp==INVALID_HANDLE_VALUE){err=GetLastError();goto done;}
+    if(!WriteFile(temp,value,n,&written,NULL))err=GetLastError();
+    else if(written!=n)err=ERROR_WRITE_FAULT;
+    else if(!FlushFileBuffers(temp))err=GetLastError();
+    if(!CloseHandle(temp) && !err)err=GetLastError();
+    if(!err && !MoveFileExW(path,CHANNELFILE,MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))
+        err=GetLastError();
+    if(err)DeleteFileW(path);
+done:
+    if(lock!=INVALID_HANDLE_VALUE)CloseHandle(lock);
+    CloseHandle(dir);
+    return err;
+}
+
+static void switch_channel(void)
+{
+    int target=experimental==0;
+    DWORD err;
+    if(target &&
+       MessageBoxW(hub,L"Switch to Experimental?\n\nThis channel follows development commits and may contain bugs. Press Update after switching to install it. Each build keeps separate saves.",
+           TITLE,MB_ICONWARNING|MB_YESNO|MB_DEFBUTTON2)!=IDYES)return;
+    err=save_channel(target);
+    refresh();
+    if(err || experimental!=target){
+        WCHAR note[384];
+        if(!err)err=ERROR_READ_FAULT;
+        status(L"Could not save the channel",BAD);
+        swprintf(note,COUNT(note),
+                 L"Windows code %lu. %ls\r\nYour active game and saves are unchanged.",
+                 (unsigned long)err,err==ERROR_SHARING_VIOLATION?
+                 L"Close any other updater, then try again.":
+                 L"Check that the extracted SLEX Tiled folder is writable and Releases is a regular folder.");
+        SetWindowTextW(view,note);
+        return;
+    }
+    status(target?L"Experimental selected":L"Stable selected",MINT);
+    SetWindowTextW(view,target?
+        L"Experimental selected. Press Update to install the latest development build.\r\nPlay still opens your active build until you update.":
+        L"Stable selected. Press Update to install the latest approved release.\r\nPlay still opens your active build until you update.");
+}
+
+/* Hold the verified native program read-only until the child exits. */
 static HANDLE verified_client(void)
 {
-    static BYTE raw[1024*1024];
+    static BYTE raw[24*1024*1024];
     static const char hex[]="0123456789abcdef";
-    HANDLE file=CreateFileW(CLIENT,GENERIC_READ,FILE_SHARE_READ,NULL,
+    HANDLE file=CreateFileW(application,GENERIC_READ,FILE_SHARE_READ,NULL,
                             OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
     BYTE digest[32];DWORD count=sizeof digest,n=0,i;
     LARGE_INTEGER size;
@@ -253,8 +333,8 @@ static HANDLE verified_client(void)
        ReadFile(file,raw,(DWORD)size.QuadPart,&n,NULL) && n==size.QuadPart &&
        CryptHashCertificate2(L"SHA256",0,NULL,raw,n,digest,&count) && count==32){
         for(i=0;i<count;i++){
-            if(hex[digest[i]>>4]!=script_hash[i*2] ||
-               hex[digest[i]&15]!=script_hash[i*2+1])break;
+            if(hex[digest[i]>>4]!=client_hash[i*2] ||
+               hex[digest[i]&15]!=client_hash[i*2+1])break;
         }
         if(i==count)return file;
     }
@@ -306,7 +386,7 @@ static void running(int kind,HANDLE process)
         status(L"Game running",MINT);ShowWindow(hub,SW_MINIMIZE);
     }else if(kind){
         EnableWindow(GetDlgItem(hub,VIEWLOG),TRUE);
-        status(kind==ONLINE?L"Checking for updates":kind==CHANNEL?L"Changing channel":
+        status(kind==ONLINE?L"Checking for updates":
                kind==ROLLBACK?L"Restoring prior installation":L"Restoring after a failed launch",GOLD);
         SetWindowTextW(view,kind==ONLINE?L"Checking published SLEX Tiled builds ...":
                             kind==RECOVER?L"The new build closed with an error. Trying the previous game ...":
@@ -336,35 +416,31 @@ static void action(int kind)
 {
     STARTUPINFOW si={0};PROCESS_INFORMATION pi={0};
     SECURITY_ATTRIBUTES sa={sizeof(sa),NULL,TRUE};
-    DWORD e;UINT len;
+    DWORD e;
     refresh();
     if(busy)return;
     if(kind==ONLINE && (!valid||experimental<0))return;
     if(kind==RECOVER && (!valid || wcscmp(playing,selected) || !pending(playing)))return;
-    if(kind==CHANNEL && !experimental &&
-       MessageBoxW(hub,L"Switch to Experimental?\n\nThis channel follows development commits and may contain bugs. Press Update after switching to install it. Each build keeps separate saves.",
-           TITLE,MB_ICONWARNING|MB_YESNO|MB_DEFBUTTON2)!=IDYES)return;
-    len=GetSystemDirectoryW(application,COUNT(application));
-    if(!len || len+COUNT(HOST)>COUNT(application)){
-        failed(L"Cannot locate the Windows system folder.",ERROR_BAD_PATHNAME);return;
+    if(kind==CHANNEL){switch_channel();return;}
+    if(wcslen(root)+COUNT(CLIENT)>COUNT(application)){
+        failed(L"Use a shorter installation path.",ERROR_BAD_PATHNAME);return;
     }
-    wcscat(application,HOST);
+    wcscpy(application,root);wcscat(application,CLIENT);
     wcscpy(command,COMMAND);
     switch(kind){
     case ONLINE:wcscat(command,L"Update");break;
-    case CHANNEL:wcscat(command,L"Channel");break;
     case ROLLBACK:wcscat(command,L"Rollback");break;
-    case RECOVER:wcscat(command,L"Recover -FailedId ");wcscat(command,playing);break;
+    case RECOVER:wcscat(command,L"Recover ");wcscat(command,playing);break;
     default:return;
     }
-    script=verified_client();
-    if(script==INVALID_HANDLE_VALUE){
-        MessageBoxW(hub,L"Client\\Update.ps1 is missing, unreadable or differs from this launcher. Extract a fresh copy of the complete release.",TITLE,MB_ICONERROR|MB_OK);
+    pinned=verified_client();
+    if(pinned==INVALID_HANDLE_VALUE){
+        MessageBoxW(hub,L"Client\\Update.exe is missing, unreadable or differs from this launcher. Extract a fresh copy of the complete release.",TITLE,MB_ICONERROR|MB_OK);
         return;
     }
     writer=CreateFileW(LOG,GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if(writer==INVALID_HANDLE_VALUE){
-        e=GetLastError();CloseHandle(script);script=INVALID_HANDLE_VALUE;
+        e=GetLastError();CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         failed(L"Cannot write Update.log. Check for a second update window or extract the game to a writable folder.",e);return;
     }
     last_size=-1;
@@ -376,10 +452,10 @@ static void action(int kind)
         e=GetLastError();
         if(si.hStdInput!=INVALID_HANDLE_VALUE)CloseHandle(si.hStdInput);
         CloseHandle(writer);writer=INVALID_HANDLE_VALUE;
-        CloseHandle(script);script=INVALID_HANDLE_VALUE;
+        CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         status(L"Cannot start update client",BAD);
-        SetWindowTextW(view,L"Update and rollback need Windows PowerShell. You can still play a working local version.");
-        failed(L"Could not start Windows PowerShell.",e);return;
+        SetWindowTextW(view,L"Windows could not start Client\\Update.exe. You can still select a channel and play offline.");
+        failed(L"Could not start the SLEX updater.",e);return;
     }
     CloseHandle(si.hStdInput);CloseHandle(pi.hThread);
     running(kind,pi.hProcess);
@@ -396,18 +472,11 @@ static void poll(void)
     CloseHandle(worker);
     if(prior!=PLAY){
         CloseHandle(writer);writer=INVALID_HANDLE_VALUE;
-        CloseHandle(script);script=INVALID_HANDLE_VALUE;
+        CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         viewlog();refresh();
-        if(code || !valid){
-            WCHAR logtext[2048];
-            GetWindowTextW(view,logtext,COUNT(logtext));
-            if(wcsstr(logtext,L"PSSecurityException") || wcsstr(logtext,L"not digitally signed") ||
-               wcsstr(logtext,L"running scripts is disabled"))
-                status(L"Windows policy blocked the update script.",BAD);
-            else status(L"Action stopped. Check the log below.",BAD);
-        }
-        else status(prior==ONLINE?L"Update check complete":prior==CHANNEL?L"Channel changed. Press Update to switch builds.":L"Previous game restored",MINT);
-        if(last_size<1)SetWindowTextW(view,L"Windows PowerShell returned no output. Check your Windows script policy.");
+        if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
+        else status(prior==ONLINE?L"Update check complete":L"Previous game restored",MINT);
+        if(last_size<1)SetWindowTextW(view,L"The updater returned no output. Check that both launcher files were extracted.");
     }else{
         ShowWindow(hub,SW_RESTORE);
         status(code?L"Game closed with an error":L"Ready to play",code?BAD:MINT);
@@ -456,7 +525,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.3   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.3.1   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);

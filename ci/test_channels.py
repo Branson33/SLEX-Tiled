@@ -102,6 +102,20 @@ class Policy(unittest.TestCase):
             c.plan(self.third,force=True)
             self.assertEqual(emit.call_args.kwargs['build'],'yes')
 
+    def test_launcher_does_not_rotate_saves(self):
+        with patch.dict(os.environ,dict(ENV,GITHUB_SHA='b'*40)),patch.object(c,'official',return_value=(TAG,'1'*40)),patch.object(c.upstream,'_metadata',return_value=master()),patch.object(c,'output') as emit,patch.object(c.subprocess,'run') as git:
+            for track in ('official','experimental'):
+                git.return_value.returncode=0
+                c.plan(self.second,track=track)
+                self.assertEqual(emit.call_args.kwargs,dict(build='no'))
+                git.return_value.returncode=1
+                c.plan(self.second,track=track)
+                self.assertEqual(emit.call_args.kwargs['build'],'yes')
+                git.return_value.returncode=128
+                self.assertRaises(ValueError,c.plan,self.second,track=track)
+                c.plan(self.second,force=True,track=track)
+                self.assertEqual(emit.call_args.kwargs['build'],'yes')
+
     def test_master_lineage(self):
         with patch.object(c.upstream,'_metadata',return_value=master('4')),patch.object(c.upstream,'_compare',return_value=('behind',[],0)) as compare,patch.dict(os.environ,ENV):
             self.assertRaises(ValueError,c.plan,self.third)

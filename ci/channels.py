@@ -143,6 +143,18 @@ def official(tag=''):
         obj=upstream._metadata(upstream.PREFIX+'/git/tags/'+obj['sha'])['object']
     raise ValueError('Too many nested tags')
 
+def same_game(old,port):
+    # A launcher-only correction must not move players into a new save folder.
+    # Compare the committed game inputs against the last build on THIS track.
+    if old==port:return True
+    if not old or not SHA.fullmatch(old) or not SHA.fullmatch(port):return False
+    diff=subprocess.run(['git','diff','--quiet','--no-ext-diff',old,port,'--',
+                         'Source','ci/compile.sh','ci/fetch.py',
+                         ':(exclude)Source/launcher.c',':(exclude)Source/test_launcher.py'],
+                         cwd=ROOT)
+    ensure(diff.returncode in (0,1),'Cannot compare game sources. Check out full history before planning.')
+    return diff.returncode==0
+
 def plan(index,force=False,track='experimental',tag=''):
     ensure(track in TRACKS,'Unknown track')
     port=os.environ['GITHUB_SHA']
@@ -154,8 +166,9 @@ def plan(index,force=False,track='experimental',tag=''):
         check_tag(index,tag,sha)
         # A one-off build of an older release must not cause a subsequent
         # automatic poll to rebuild the current official release.
-        prior=any((v.get('upstream_tag'),v['revision'],v['port'])==(tag,sha,port)
-                  for v in index['builds'].values())
+        previous=max((k for k,v in index['builds'].items()
+                      if (v.get('upstream_tag'),v['revision'])==(tag,sha)),default=None)
+        prior=bool(previous and not force and same_game(index['builds'][previous]['port'],port))
     else:
         ensure(not tag,'A release tag is only valid for the official source')
         ref=upstream._metadata(upstream.HEAD)
@@ -166,7 +179,7 @@ def plan(index,force=False,track='experimental',tag=''):
         if sha!=prev:
             status,_,_=upstream._compare(prev,head,print)
             ensure(status=='ahead','Master history changed. Check the upstream commits before rebasing.')
-        prior=(sha,port)==(prev,last.get('port'))
+        prior=sha==prev and not force and same_game(last.get('port'),port)
     if prior and not force:
         print('Already processed',track,tag,sha)
         output(build='no')

@@ -65,15 +65,8 @@ def package(stage,source,out,key,revision,port,repo):
     (game/'Revision.txt').write_text(revision+'\n')
     (game/'Release.txt').write_text('SLEX Tiled 1.3\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
     out.mkdir(parents=True,exist_ok=True)
-    client=ROOT/'Client'/'Update.ps1'
-    zig=os.environ.get('ZIG','zig')
-    hub=stage/'SLEX Tiled.exe'
-    subprocess.run([zig,'cc','-target','x86_64-windows-gnu','-std=gnu11','-Wl,--subsystem,windows',
-                    '-Wall','-Wextra','-Werror','-DCLIENT_SHA256="'+digest(client)+'"','-Os',
-                    src/'launcher.c',stage/'SLASHEM-Extended-master/build/hero.res',
-                    '-lcrypt32','-lgdi32','-luser32','-lshell32','-o',hub],check=True)
-    subprocess.run([sys.executable,'-B',src/'test_launcher.py',hub],check=True)
-    ensure(digest(client).encode() in hub.read_bytes(),'Client digest missing from hub')
+    from build_launcher import compile_pair
+    hub,client=compile_pair(stage,stage/'SLASHEM-Extended-master/build/hero.res',repo)
     with zipfile.ZipFile(out/'SLEX-Game.zip','w',zipfile.ZIP_DEFLATED) as g, \
          zipfile.ZipFile(out/'SLEX-Tiled-Windows-x64.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(game/'save','SLEX-Tiled/Games/original/SLEX/save/')
@@ -82,8 +75,7 @@ def package(stage,source,out,key,revision,port,repo):
             if p.name=='save':continue
             member(g,p,'SLEX/'+p.name)
             member(z,p,'SLEX-Tiled/Games/original/SLEX/'+p.name)
-        z.writestr('SLEX-Tiled/Client/repository.txt',repo+'\n')
-        for p,name in [(client,'Client/Update.ps1'),(hub,'SLEX Tiled.exe'),(ROOT/'START-HERE.txt','START-HERE.txt'),
+        for p,name in [(client,'Client/Update.exe'),(ROOT/'Client/GO-LICENSE.txt','Client/GO-LICENSE.txt'),(hub,'SLEX Tiled.exe'),(ROOT/'START-HERE.txt','START-HERE.txt'),
                        (ROOT/'LICENSE','LICENSE'),(ROOT/'NOTICE.md','NOTICE.md')]:
             member(z,p,'SLEX-Tiled/'+name)
     with zipfile.ZipFile(out/'SLEX-Source.zip','w',zipfile.ZIP_DEFLATED) as z:

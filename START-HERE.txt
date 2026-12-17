@@ -1,4 +1,4 @@
-SLEX Tiled 1.3   /   Windows x64
+SLEX Tiled 1.3.1 launcher   /   Windows x64
 
 Extract the whole ZIP into a new, writable folder. Keep earlier installs.
 Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
@@ -11,10 +11,12 @@ Update to check and install a published build. Play starts the selected
 installation. A newly downloaded official candidate can be played for
 testing before it becomes available through Stable.
 
-Updates use Windows PowerShell 5.1 and the public GitHub catalog. No
-account or token is needed. If your organization blocks scripts, keep
-its policy in place and download a fresh Windows ZIP from Releases.
-Use View log for details. The full ZIP is required for launcher updates.
+The channel button changes a local preference immediately. Switching
+to Experimental asks you to confirm. The active game stays the same
+until Update completes. Channel selection works offline. Update,
+Rollback and first-launch recovery use Client\Update.exe. The launcher
+checks the helper before starting it. The game needs no PowerShell
+script, execution-policy change, account or administrator access.
 
 Each game keeps its own settings, scores and saves. Games/original/SLEX
 is the bundled copy. Games/<build ID>/SLEX contains each update.

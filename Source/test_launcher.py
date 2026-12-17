@@ -1,6 +1,6 @@
-"""Test the 1.3 hub without running downloaded software or a Windows VM.
+"""Test the 1.3.1 hub without running downloaded software or a Windows VM.
 
-python3 Source/test_launcher.py 'SLEX Tiled.exe' [--sanitize]
+python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
 functions with substitute operating system calls. Optionally inspect a linked PE.
 """
@@ -34,6 +34,13 @@ typedef struct {LONGLONG QuadPart;} LARGE_INTEGER;
 typedef struct {DWORD size;void *unused;int inherit;} SECURITY_ATTRIBUTES;
 typedef struct {DWORD cb,dwFlags;HANDLE hStdInput,hStdOutput,hStdError;} STARTUPINFOW;
 typedef struct {HANDLE hProcess,hThread;int dwProcessId;} PROCESS_INFORMATION;
+typedef struct {DWORD dwFileAttributes;} BY_HANDLE_FILE_INFORMATION;
+#define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
+enum { ERROR_SUCCESS=0,ERROR_READ_FAULT=30,ERROR_WRITE_FAULT=29,ERROR_ALREADY_EXISTS=183,
+ ERROR_FILE_EXISTS=80,ERROR_ACCESS_DENIED=5,ERROR_SHARING_VIOLATION=32,
+ FILE_READ_ATTRIBUTES=128, FILE_ATTRIBUTE_REPARSE_POINT=1024, FILE_ATTRIBUTE_DIRECTORY=16,
+ FILE_FLAG_BACKUP_SEMANTICS=32,FILE_FLAG_OPEN_REPARSE_POINT=64, OPEN_ALWAYS=33,
+ MOVEFILE_REPLACE_EXISTING=1,MOVEFILE_WRITE_THROUGH=8 };
 #define INVALID_HANDLE_VALUE ((int*)-1)
 #define TRUE 1
 #define FALSE 0
@@ -59,15 +66,66 @@ static wchar_t nextcmd[128];
 #define ID2 "20261218-080749-b7a8d895-bd1aba"
 static WCHAR captured[32780],openedpath[32768];
 static const char *content;static size_t indexpos;
-static DWORD GetLastError(void){return deny?5:ERROR_FILE_NOT_FOUND;}
+static int lock_taken,stage_exists,folder_link,channel_link,save_fail,client_reads,stage_flushed;
+static DWORD file_error;
+static char preference[32],new_value[32];
+static WCHAR button_text[100];
+static DWORD GetLastError(void){return deny?5:file_error?file_error:ERROR_FILE_NOT_FOUND;}
+static DWORD GetCurrentProcessId(void){return 1234;}
+static int CreateDirectoryW(const WCHAR* name,void*p){
+ assert(!wcscmp(name,L"Releases"));
+ file_error=save_fail==1?ERROR_ACCESS_DENIED:ERROR_ALREADY_EXISTS;
+ return 0;
+}
+static DWORD GetFileAttributesW(const WCHAR* name){
+ assert(!wcscmp(name,L"Releases\\CHANNEL"));
+ file_error=ERROR_FILE_NOT_FOUND;
+ return channel_link?FILE_ATTRIBUTE_REPARSE_POINT:chan?FILE_ATTRIBUTE_NORMAL:INVALID_FILE_ATTRIBUTES;
+}
+static int GetFileInformationByHandle(HANDLE h,BY_HANDLE_FILE_INFORMATION *out){
+ assert(h==files+8||h==files+9);
+ out->dwFileAttributes=h==files+8?FILE_ATTRIBUTE_DIRECTORY|(folder_link?FILE_ATTRIBUTE_REPARSE_POINT:0):FILE_ATTRIBUTE_NORMAL;
+ return 1;
+}
+static int WriteFile(HANDLE file,const void *data,DWORD n,DWORD *written,void *unused){
+ assert(file==files+10 && stage_exists && lock_taken && n<sizeof new_value);
+ memcpy(new_value,data,n);new_value[n]=0;*written=n-(save_fail==3);
+ file_error=ERROR_WRITE_FAULT;return save_fail!=2;
+}
+static int FlushFileBuffers(HANDLE file){
+ assert(file==files+10 && stage_exists && lock_taken);
+ file_error=ERROR_WRITE_FAULT;stage_flushed=1;return save_fail!=4;
+}
+static int MoveFileExW(const WCHAR*from,const WCHAR*to,DWORD flags){
+ assert(lock_taken && stage_exists && stage_flushed);
+ assert(!wcscmp(to,L"Releases\\CHANNEL") && wcsstr(from,L"Releases\\.channel-"));
+ assert(flags==(MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH));
+ if(save_fail==5){file_error=ERROR_WRITE_FAULT;return 0;}
+ strcpy(preference,new_value);chan=preference;stage_exists=0;return 1;
+}
+static int DeleteFileW(const WCHAR*path){
+ assert(stage_exists && lock_taken && wcsstr(path,L"Releases\\.channel-"));
+ stage_exists=0;return 1;
+}
 static int MessageBoxW(HWND w,const WCHAR *text,const WCHAR *title,int flags){
  if(flags&MB_YESNO){assert(flags&MB_DEFBUTTON2);consents++;return reply;}
  alerts++;return 0;
 }
 static HANDLE CreateFileW(const WCHAR *path,DWORD access,DWORD share,
     SECURITY_ATTRIBUTES *sa,int style,int flags,void *unused){
- indexpos=0;
- if(!wcscmp(path,L"Releases\\CURRENT"))content=deny?NULL:pointer;
+ indexpos=0;file_error=0;
+ if(!wcscmp(path,L"Releases")){
+  assert(access==FILE_READ_ATTRIBUTES && style==OPEN_EXISTING && flags==(FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT));return files+8;
+ }else if(!wcscmp(path,L"Releases\\update.lock")){
+  assert(!share && access==GENERIC_WRITE && style==OPEN_ALWAYS && flags==FILE_FLAG_OPEN_REPARSE_POINT);
+  if(lock_taken){file_error=ERROR_SHARING_VIOLATION;return INVALID_HANDLE_VALUE;}
+  lock_taken=1;return files+9;
+ }else if(wcsstr(path,L"Releases\\.channel-")){
+  assert(lock_taken && !stage_exists && !share && access==GENERIC_WRITE && style==CREATE_NEW);
+  if(save_fail==6){file_error=ERROR_ACCESS_DENIED;return INVALID_HANDLE_VALUE;}
+  if(save_fail==7){file_error=ERROR_FILE_EXISTS;return INVALID_HANDLE_VALUE;}
+  stage_exists=1;stage_flushed=0;return files+10;
+ }else if(!wcscmp(path,L"Releases\\CURRENT"))content=deny?NULL:pointer;
  else if(wcsstr(path,L"\\Revision.txt"))content=sha;
  else if(!wcscmp(path,L"Releases\\PENDING"))content=trialfile;
  else if(!wcscmp(path,L"Releases\\WITHDRAWN"))content=withdrawals;
@@ -75,7 +133,8 @@ static HANDLE CreateFileW(const WCHAR *path,DWORD access,DWORD share,
  else if(!wcscmp(path,L"Releases\\CHANNEL"))content=chan;
  else if(!wcscmp(path,L"Games\\original\\SLEX\\Channel.txt"))content=basechan;
  else if(wcsstr(path,L"\\Channel.txt"))content=instchan;
- else if(!wcscmp(path,L"Client\\Update.ps1")){
+ else if(!wcscmp(path,L"C:\\Game & Ω\\Client\\Update.exe")){
+  client_reads++;
   assert(access==GENERIC_READ&&share==FILE_SHARE_READ&&style==OPEN_EXISTING);
   content="client";
  }else if(!wcscmp(path,L"NUL")){
@@ -108,17 +167,18 @@ static int SetFilePointerEx(HANDLE f,LARGE_INTEGER p,void *o,int which){
 static int GetFileSizeEx(HANDLE f,LARGE_INTEGER *p){
  assert(f==files+1);p->QuadPart=strlen(content);return 1;
 }
-static void CloseHandle(HANDLE h){assert(h>=files&&h<files+20);++*h;}
-static unsigned int GetSystemDirectoryW(WCHAR *buf,DWORD n){
- wcscpy(buf,L"C:\\Windows\\System32");return wcslen(buf);
+static int CloseHandle(HANDLE h){
+ assert(h>=files&&h<files+20);++*h;
+ if(h==files+9){assert(lock_taken);lock_taken=0;}
+ return 1;
 }
 static int CreateProcessW(const WCHAR *exe,WCHAR *cmd,void *a,void *b,
      int inherit,DWORD flags,void *env,const WCHAR *dir,STARTUPINFOW *s,PROCESS_INFORMATION *p){
  assert(s->cb==sizeof *s);
  if(inherit){
   ++online;
-  assert(!wcscmp(exe,L"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"));
-  const WCHAR *stub=L"powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File .\\Client\\Update.ps1 -Action ";
+  assert(!wcscmp(exe,L"C:\\Game & Ω\\Client\\Update.exe"));
+  const WCHAR *stub=L"Update.exe ";
   assert(!wcsncmp(cmd,stub,wcslen(stub)) && !wcscmp(cmd+wcslen(stub),nextcmd));
   assert(!wcscmp(dir,L"C:\\Game & Ω\\"));
   assert(flags==CREATE_NO_WINDOW && s->dwFlags==STARTF_USESTDHANDLES);
@@ -140,7 +200,7 @@ static int ShellExecuteW(HWND w,const WCHAR *action,const WCHAR *f,void *a,const
  wcscpy(openedpath,f);return 33;
 }
 static void GetWindowTextW(HWND w,WCHAR *out,int n){wcsncpy(out,captured,n-1);out[n-1]=0;}
-static void SetWindowTextW(HWND w,const WCHAR *s){if(w==0)wcscpy(captured,s);}
+static void SetWindowTextW(HWND w,const WCHAR *s){if(w==0)wcscpy(captured,s);else if(w==103)wcscpy(button_text,s);}
 static int WaitForSingleObject(HANDLE f,int n){assert(f==files+5&&!n);return wait;}
 static int GetExitCodeProcess(HANDLE f,DWORD *code){assert(f==files+5);*code=result;return !invalidquery;}
 '''
@@ -198,11 +258,27 @@ int main(void){
 
  /* Official package defaults to Stable. Opt in, return, reject malformed. */
  basechan="stable\n";
- wcscpy(nextcmd,L"Channel");action(CHANNEL);assert(consents==1&&!busy&&online==4);
- reply=IDYES;action(CHANNEL);assert(consents==2&&busy==CHANNEL);
- chan="experimental\r\n";poll();assert(experimental==1&&!busy);
- action(CHANNEL);assert(consents==2&&busy==CHANNEL);
- chan="stable\n";poll();assert(experimental==0&&!busy);
+ {
+  int before=client_reads;
+  corrupt=1; /* Choosing a channel must not call or even need a helper. */
+  action(CHANNEL);assert(consents==1&&!busy&&online==4&&experimental==0&&!chan);
+  reply=IDYES;action(CHANNEL);assert(consents==2&&!busy&&experimental==1);
+  assert(!strcmp(chan,"experimental\n")&&!wcscmp(button_text,L"Channel: Experimental"));
+  assert(wcsstr(captured,L"Press Update")&&accent==MINT);
+  assert(!wcscmp(selected,L"20261217-080749-b7a8d895-bd1aba")&&active_source==0);
+  assert(!lock_taken&&!stage_exists);
+  action(CHANNEL);assert(consents==2&&!busy&&experimental==0);
+  assert(!strcmp(chan,"stable\n")&&!wcscmp(button_text,L"Channel: Stable"));
+  lock_taken=1;action(CHANNEL);assert(lock_taken&&accent==BAD&&wcsstr(captured,L"Close any other updater"));
+  assert(!experimental&&!stage_exists);lock_taken=0;
+  folder_link=1;action(CHANNEL);assert(accent==BAD&&!experimental&&!lock_taken);folder_link=0;
+  channel_link=1;action(CHANNEL);assert(accent==BAD&&!experimental&&!lock_taken);channel_link=0;
+  for(save_fail=1;save_fail<=7;save_fail++){
+   action(CHANNEL);assert(accent==BAD&&!lock_taken&&!stage_exists&&!experimental&&!busy);
+   assert(!strcmp(chan,"stable\n")&&!wcscmp(button_text,L"Channel: Stable"));
+  }
+  save_fail=0;corrupt=0;assert(online==4&&before==client_reads);
+ }
  chan="EXPLOIT";action(ONLINE);assert(!busy&&experimental<0);
  chan=NULL;wcscpy(nextcmd,L"Rollback");action(ROLLBACK);assert(busy==ROLLBACK);
  pointer=NULL;poll();assert(!busy);
@@ -215,8 +291,8 @@ int main(void){
  pointer=NULL;withdrawals=ID2 "\n";play();assert(busy==PLAY&&!blocked);poll();
  withdrawals="original";play();assert(!busy&&blocked==1);
  wcscpy(nextcmd,L"Update");action(ONLINE);assert(busy==ONLINE);withdrawals="";poll();
- result=1;action(ONLINE);strcpy(output,"PSSecurityException\r\n");poll();
- assert(!busy&&wcsstr(state,L"policy blocked"));
+ result=1;action(ONLINE);strcpy(output,"Update failed\r\n");poll();
+ assert(!busy&&accent==BAD&&wcsstr(state,L"Action stopped"));
  /* Only same-ID first-run failures trigger a recovery. */
  pointer=ID;trialfile=ID2;result=77;play();poll();assert(!busy&&trialfile);
  trialfile=NULL;play();poll();assert(!busy);
@@ -226,10 +302,10 @@ int main(void){
  result=1;invalidquery=1;play();poll();assert(!busy&&trialfile);invalidquery=0;
  result=0;play();poll();assert(!busy&&!trialfile);
  result=5;play();poll();assert(!busy);
- trialfile=ID "\n";wcscpy(nextcmd,L"Recover -FailedId 20261217-080749-b7a8d895-bd1aba");
+ trialfile=ID "\n";wcscpy(nextcmd,L"Recover 20261217-080749-b7a8d895-bd1aba");
  play();poll();assert(busy==RECOVER);
  result=0;pointer=NULL;trialfile=NULL;poll();assert(!busy&&valid&&!blocked&&!wcscmp(selected,L"original"));
- printf("PASS native launcher mock. 7936 ID byte cases, offline Play, channels, cached withdrawals, rollback, first-launch recovery, script digest gate, exclusive logs and hidden PowerShell process.\n");
+ printf("PASS native launcher mock. 7936 ID byte cases, offline Play, channels, cached withdrawals, rollback, first-launch recovery, pinned native updater, exclusive logs, atomic offline channel changes and error recovery.\n");
 }
 '''
 
@@ -242,21 +318,25 @@ def mock(sanitize):
         subprocess.run(['gcc','-std=c11','-O1',*extra,str(c),'-o',str(exe)],check=True)
         subprocess.run([str(exe)],check=True)
 
-def verify(path):
+def verify(path,client):
     data=path.read_bytes()
     pos=struct.unpack_from('<I',data,60)[0]
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.3','-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned',
+    for term in ['SLEX Tiled 1.3.1','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
-                 'Channel: Experimental','Client\\Update.ps1','SLEX Tiled.exe','Revision.txt',
-                 'Recover -FailedId','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
+                 'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
+                 'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
                  'ACTIVE BUILD   /   EXPERIMENTAL','ACTIVE BUILD   /   OFFICIAL TAG']:
         assert term.encode('utf-16le') in data,term
-    for name in [b'.rsrc',b'CreateProcessW',b'GetSystemDirectoryW',b'ShellExecuteW',b'DrawIconEx',b'CryptHashCertificate2']:
+    for name in [b'.rsrc',b'CreateProcessW',b'MoveFileExW',b'FlushFileBuffers',b'ShellExecuteW',b'DrawIconEx',b'CryptHashCertificate2']:
         assert name in data,name
-    client=HERE.parent/'Client'/'Update.ps1'
+    if client is None:client=path.parent/'Client'/'Update.exe'
+    assert 0<client.stat().st_size<=24*1024**2
+    for script in ['powershell','executionpolicy','update.ps1','cmd.exe']:
+        assert script not in data.decode('utf-16le','ignore').lower(),script
+        assert script.encode('ascii') not in data.lower(),script
     assert hashlib.sha256(client.read_bytes()).hexdigest().encode('ascii') in data,'client digest mismatch'
     assert 'wsl.exe'.encode('utf-16le') not in data
     print('PASS launcher x64 GUI subsystem, icon, update arguments, labels and imports.')
@@ -264,7 +344,8 @@ def verify(path):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('hub',type=Path,nargs='?')
+    parser.add_argument('--client',type=Path)
     parser.add_argument('--sanitize',action='store_true')
     args=parser.parse_args()
     mock(args.sanitize)
-    if args.hub:verify(args.hub)
+    if args.hub:verify(args.hub,args.client)

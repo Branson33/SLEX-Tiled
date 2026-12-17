@@ -1,0 +1,102 @@
+name: SLEX Tiled launcher 1.3.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/launcher.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: launcher-1-3-1
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.repository == 'Branson33/SLEX-Tiled' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install verified toolchains
+        run: |
+          bash ci/go-toolchain.sh
+          python3 -m pip install --target "$RUNNER_TEMP/zig" --no-deps --require-hashes --only-binary=:all: -r Source/compiler.txt
+          echo "ZIG=$RUNNER_TEMP/zig/ziglang/zig" >> "$GITHUB_ENV"
+      - name: Test the helper and build the launcher against the released games
+        run: |
+          python3 -B ci/restore.py
+          python3 -B ci/test_channels.py
+          (cd Client && "$GO" test -count=1 ./... && "$GO" vet ./...)
+          (cd Client && GOOS=windows GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0 "$GO" test -c -buildvcs=false -trimpath -o "$RUNNER_TEMP/client-tests.exe" .)
+          python3 -B ci/launcher_patch.py "$RUNNER_TEMP/hotfix"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: launcher-131
+          path: ${{ runner.temp }}/hotfix/release/*
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: client-tests
+          path: ${{ runner.temp }}/client-tests.exe
+          retention-days: 1
+          if-no-files-found: error
+  windows:
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: launcher-131
+          path: dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: client-tests
+          path: tests
+      - name: Run native Windows tests
+        run: ./tests/client-tests.exe -test.v
+      - name: Test both channel switches, the public updater and Play
+        shell: powershell
+        env:
+          SLEX_LIVE_TEST: '1'
+        run: |
+          $env:SLEX_TRACK='official'
+          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.3.1-Stable-Windows-x64.zip
+          $env:SLEX_TRACK='experimental'
+          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.3.1-Experimental-Windows-x64.zip
+  publish:
+    needs: windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: launcher-131
+          path: dist
+      - name: Publish only the tested downloads, without modifying the game catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+          cat > ../notes.md <<'NOTES'
+          Fixes blocked updates and channel changes on Windows. No PowerShell script or policy change is needed on the player's PC.
+
+          **Already have SLEX Tiled 1.3?** Close the game and launcher. Extract the Launcher Patch ZIP into the folder containing the top-level SLEX Tiled.exe, Games and Client. Replace the launcher and merge the Client folder. Leave Games and Releases in place. The patch contains no saves or game files.
+
+          **New player?** Choose one full Windows ZIP. Stable includes official 2.99. Experimental includes the tested development snapshot from December 17. Both have the same game files and build IDs as before.
+
+          Click Channel and confirm Experimental if prompted. The channel label changes immediately. Click Update to switch games. Each game keeps its own characters and settings.
+
+          [Stable game source](https://github.com/Branson33/SLEX-Tiled/releases/download/tiled-20261217-183532-38f00bd5-5eb8f0/SLEX-Source.zip) · [Experimental game source](https://github.com/Branson33/SLEX-Tiled/releases/download/tiled-20261217-183536-ac175d59-b4546c/SLEX-Source.zip). Launcher source is included with this tag.
+          NOTES
+          gh release create launcher-1.3.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title 'SLEX Tiled 1.3.1 · Windows launcher fix' --notes-file ../notes.md *.zip SHA256SUMS.txt

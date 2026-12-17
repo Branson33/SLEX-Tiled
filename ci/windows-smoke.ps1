@@ -20,9 +20,17 @@ using System.Text;
 using System.Threading;
 
 public static class SlexSmoke {
+    const string LauncherClass = "SlexTiledLauncher13";
+    const string LauncherTitle = "SLEX Tiled 1.3.1";
+    const string GameTitle = "SLEX Tiled 1.3";
+    const int Play = 101, Update = 102, Channel = 103, Log = 110;
+    const uint Command = 0x0111;
     delegate bool Enumerate(IntPtr hwnd, IntPtr param);
     [DllImport("user32.dll")] static extern bool EnumWindows(Enumerate proc, IntPtr param);
     [DllImport("user32.dll")] static extern IntPtr GetDlgItem(IntPtr parent, int child);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr hwnd, uint command);
+    [DllImport("user32.dll")] static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr wp, IntPtr lp);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out int id);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder buffer, int length);
@@ -73,6 +81,7 @@ public static class SlexSmoke {
     }
     static IntPtr WaitFor(IntPtr job, Process hub, string cls, string image, out int owner) {
         var watch = Stopwatch.StartNew();
+        var title = cls == LauncherClass ? LauncherTitle : GameTitle;
         while (watch.ElapsedMilliseconds < 30000) {
             Require(!hub.HasExited, "Launcher exited early.");
             IntPtr found = IntPtr.Zero;
@@ -85,7 +94,7 @@ public static class SlexSmoke {
                 bool prompt = text.ToString() == "#32770";
                 if (!prompt && text.ToString() != cls) return true;
                 GetWindowText(w, text, text.Capacity);
-                if (text.ToString() != "SLEX Tiled 1.3") return true;
+                if (text.ToString() != title) return true;
                 int id; GetWindowThreadProcessId(w, out id);
                 try {
                     using (var p = Process.GetProcessById(id)) {
@@ -107,8 +116,96 @@ public static class SlexSmoke {
     }
     static void Send(IntPtr hwnd, uint message, int command) {
         IntPtr result;
-        Require(SendMessageTimeout(hwnd, message, new IntPtr(command), IntPtr.Zero, 2, 5000, out result) != IntPtr.Zero,
-                "Timed out waiting for the game window.");
+        Require(SendMessageTimeout(hwnd, message, new IntPtr(command), IntPtr.Zero, 2, 10000, out result) != IntPtr.Zero,
+                "Timed out waiting for SLEX command " + command);
+    }
+    static string ReadControl(IntPtr panel, int id) {
+        var text = new StringBuilder(2048);
+        IntPtr result;
+        Require(ReadText(GetDlgItem(panel, id), 13, new IntPtr(text.Capacity), text, 2, 2000, out result) != IntPtr.Zero,
+                "No reply from launcher control " + id);
+        return text.ToString();
+    }
+    static void ExpectChannel(IntPtr panel, string path, string expected, bool saved) {
+        string caption = ReadControl(panel, Channel);
+        Require(caption == (expected == "stable" ? "Channel: Stable" : "Channel: Experimental"),
+                "Expected " + expected + " channel. Got " + caption + ". " + ReadControl(panel, Log));
+        if (saved) {
+            Require(File.Exists(path) && File.ReadAllText(path).TrimEnd('\r','\n') == expected,
+                    "The channel preference was not saved correctly.");
+        } else Require(!File.Exists(path), "An implicit channel was written before confirmation.");
+    }
+    static void ConfirmExperimental(Process hub, IntPtr panel, bool accept) {
+        // Post the initial command because the modal question suspends its caller.
+        Require(PostMessage(panel, Command, new IntPtr(Channel), IntPtr.Zero), "Could not request Experimental.");
+        var watch = Stopwatch.StartNew();
+        IntPtr dialog = IntPtr.Zero;
+        while (dialog == IntPtr.Zero && watch.ElapsedMilliseconds < 10000) {
+            Require(!hub.HasExited, "Launcher closed during a channel change.");
+            EnumWindows(delegate(IntPtr w, IntPtr ignored) {
+                int id;
+                GetWindowThreadProcessId(w, out id);
+                if (id != hub.Id || GetWindow(w, 4) != panel || !IsWindowVisible(w)) return true;
+                var cls = new StringBuilder(80);
+                GetClassName(w, cls, cls.Capacity);
+                if (cls.ToString() != "#32770") return true;
+                dialog = w;
+                return false;
+            }, IntPtr.Zero);
+            if (dialog == IntPtr.Zero) Thread.Sleep(40);
+        }
+        Require(dialog != IntPtr.Zero, "Experimental confirmation did not open.");
+        var question = DialogText(dialog);
+        Require(question.Contains("Switch to Experimental"), "Unexpected dialog: " + question);
+        int answer = accept ? 6 : 7; // IDYES / IDNO
+        var button = GetDlgItem(dialog, answer);
+        Require(button != IntPtr.Zero && PostMessage(dialog, Command, new IntPtr(answer), button),
+                "Could not answer the channel confirmation.");
+        watch.Restart();
+        while ((IsWindowVisible(dialog) || !IsWindowEnabled(panel)) && watch.ElapsedMilliseconds < 10000) Thread.Sleep(40);
+        Require(!IsWindowVisible(dialog) && IsWindowEnabled(panel), "Confirmation did not close.");
+        Send(panel, 0, 0); // Wait for the launcher to finish handling the command.
+    }
+    static void ExerciseChannels(Process hub, IntPtr panel, string root, string initial) {
+        string state = Path.Combine(root, "Releases");
+        string channel = Path.Combine(state, "CHANNEL");
+        string current = Path.Combine(state, "CURRENT");
+        ExpectChannel(panel, channel, initial, false);
+        // Simulate a temporarily unavailable client. Local preferences must
+        // remain usable without launching a helper or making any requests.
+        var helper = Path.Combine(root, @"Client\Update.exe");
+        File.Move(helper, helper + ".test");
+        try {
+            if (initial == "experimental") Send(panel, Command, Channel);
+            ExpectChannel(panel, channel, "stable", initial == "experimental");
+            ConfirmExperimental(hub, panel, false);
+            ExpectChannel(panel, channel, "stable", initial == "experimental");
+            ConfirmExperimental(hub, panel, true);
+            ExpectChannel(panel, channel, "experimental", true);
+            using (var held = File.Open(Path.Combine(state, "update.lock"), FileMode.OpenOrCreate, FileAccess.Write, FileShare.None)) {
+                Send(panel, Command, Channel);
+                ExpectChannel(panel, channel, "experimental", true);
+            }
+            Send(panel, Command, Channel);
+            ExpectChannel(panel, channel, "stable", true);
+            if (initial == "experimental") ConfirmExperimental(hub, panel, true);
+            ExpectChannel(panel, channel, initial, true);
+            Require(!File.Exists(current), "Channel selection alone changed the active build.");
+        } finally { File.Move(helper + ".test", helper); }
+    }
+    static void LiveUpdate(IntPtr panel, string root, string channel) {
+        string path = Path.Combine(root, "Update.log");
+        if (File.Exists(path)) File.Delete(path);
+        Send(panel, Command, Update);
+        var watch = Stopwatch.StartNew();
+        while (!IsWindowEnabled(GetDlgItem(panel, Update)) && watch.ElapsedMilliseconds < 75000) Thread.Sleep(100);
+        Require(IsWindowEnabled(GetDlgItem(panel, Update)), "Update timed out. " + ReadControl(panel, Log));
+        Require(File.Exists(path), "Update did not create a log.");
+        var output = File.ReadAllText(path);
+        string expected = "Already up to date on " + channel + ".";
+        Require(output.Contains(expected) && ReadControl(panel, Log).Contains(expected),
+                "The native client or the launcher log did not confirm the published build. " + output);
+        Require(!File.Exists(Path.Combine(root, @"Releases\CURRENT")), "Same-version update switched the active game.");
     }
     public static int Main() {
         var job = CreateJobObject(IntPtr.Zero, null);
@@ -128,17 +225,13 @@ public static class SlexSmoke {
             assigned = AssignProcessToJobObject(job, hub.Handle);
             Require(assigned, "Could not isolate the test processes.");
             int id;
-            var panel = WaitFor(job, hub, "SlexTiledLauncher13", launcher, out id);
+            var panel = WaitFor(job, hub, LauncherClass, launcher, out id);
             Require(id == hub.Id, "Unexpected launcher.");
             var channel = File.ReadAllText(Path.Combine(root, @"Games\original\SLEX\Channel.txt")).TrimEnd('\r','\n');
             Require(channel == "stable" || channel == "experimental", "Missing launch channel.");
-            var caption = new StringBuilder(64);
-            IntPtr result;
-            Require(ReadText(GetDlgItem(panel,103),13,new IntPtr(caption.Capacity),caption,2,2000,out result) != IntPtr.Zero,
-                    "The launcher channel button did not respond.");
-            Require(caption.ToString() == (channel == "stable" ? "Channel: Stable" : "Channel: Experimental"),
-                    "Incorrect launch channel.");
-            Send(panel, 0x0111, 101); // WM_COMMAND / PLAY, BN_CLICKED
+            ExerciseChannels(hub, panel, root, channel);
+            if (Environment.GetEnvironmentVariable("SLEX_LIVE_TEST") == "1") LiveUpdate(panel, root, channel);
+            Send(panel, Command, Play);
             var map = WaitFor(job, hub, "SlexTiled10", engine, out id);
             using (var game = Process.GetProcessById(id)) {
                 // The GUI probe owns no console. Inspect only this job's engine.
@@ -174,41 +267,49 @@ New-Item -ItemType Directory -Path $work | Out-Null
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $work)
-    # The publishing jobs include both archives. Stage the actual update on
-    # Windows with the trusted checkout's client and compare it to the full ZIP.
-    # A manual startup-only retest may have checked out just ci/.
-    $clientSource = Join-Path (Split-Path $PSScriptRoot -Parent) 'Client\Update.ps1'
-    if ($env:SLEX_TRACK -in @('official','experimental') -and (Test-Path -LiteralPath $clientSource)) {
-        & {
-            . $clientSource
-            $full = Join-Path $work 'SLEX-Tiled'
-            $bundle = Join-Path $full 'Games\original\SLEX'
-            $payload = Join-Path $work 'update-test'
-            $package = Join-Path (Split-Path $zip -Parent) 'SLEX-Game.zip'
-            Confirm-Condition ((Get-Digest $clientSource) -ceq (Get-Digest (Join-Path $full 'Client\Update.ps1'))) 'Bundled client mismatch.'
-            $key = Read-Small (Join-Path $bundle 'BuildId.txt') '' 64
-            Confirm-Condition (Test-Id $key) 'Invalid bundled release ID.'
-            $meta = [pscustomobject]@{
-                track = $env:SLEX_TRACK
-                bytes = [IO.FileInfo]::new($package).Length
-                sha256 = Get-Digest $package
-                revision = Read-Small (Join-Path $bundle 'Revision.txt') '' 64
-            }
-            Expand-Game $package $payload $key $meta
-            $expanded = Join-Path $payload 'SLEX'
-            $files = [IO.Directory]::GetFiles($expanded)
-            Confirm-Condition ($files.Length -eq [IO.Directory]::GetFiles($bundle).Length) 'Update file count mismatch.'
-            foreach ($item in $files) {
-                $other = Join-Path $bundle ([IO.Path]::GetFileName($item))
-                Confirm-Condition ((Get-Digest $item) -ceq (Get-Digest $other)) 'Update files differ from Windows release.'
-            }
-            Write-Output 'PASS real Windows update staging, source channel and parity with the full game.'
+    $full = Join-Path $work 'SLEX-Tiled'
+    $launcher = Join-Path $full 'SLEX Tiled.exe'
+    $client = Join-Path $full 'Client\Update.exe'
+    if ([IO.Directory]::GetFiles($full, '*.ps1', [IO.SearchOption]::AllDirectories).Length) {
+        throw 'The Windows player package must not ship PowerShell scripts.'
+    }
+    $digest = (Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash.ToLowerInvariant()
+    if (![Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($launcher)).Contains($digest)) {
+        throw 'The launcher does not pin the bundled native updater.'
+    }
+    # Simulate the Internet-zone marking on both extracted executables.
+    # The test only writes metadata to this job's disposable NTFS folder.
+    foreach ($file in @($launcher, $client)) {
+        Set-Content -LiteralPath $file -Stream Zone.Identifier -Value @('[ZoneTransfer]', 'ZoneId=3') -Encoding Ascii
+        if ((Get-Content -LiteralPath $file -Stream Zone.Identifier) -notcontains 'ZoneId=3') {
+            throw 'Could not simulate Internet-zone marking.'
         }
+    }
+    $bundle = Join-Path $full 'Games\original\SLEX'
+    $track = [IO.File]::ReadAllText((Join-Path $bundle 'Channel.txt')).Trim()
+    if (($env:SLEX_TRACK -eq 'official' -and $track -cne 'stable') -or
+        ($env:SLEX_TRACK -eq 'experimental' -and $track -cne 'experimental')) {
+        throw 'Wrong initial channel for this job.'
+    }
+    $package = Join-Path (Split-Path $zip -Parent) 'SLEX-Game.zip'
+    if (Test-Path -LiteralPath $package) {
+        $payload = Join-Path $work 'update-test'
+        [IO.Compression.ZipFile]::ExtractToDirectory($package, $payload)
+        $expanded = Join-Path $payload 'SLEX'
+        $files = [IO.Directory]::GetFiles($expanded)
+        if ($files.Length -ne [IO.Directory]::GetFiles($bundle).Length) { throw 'Update file count mismatch.' }
+        foreach ($item in $files) {
+            $other = Join-Path $bundle ([IO.Path]::GetFileName($item))
+            if ((Get-FileHash -LiteralPath $item).Hash -cne (Get-FileHash -LiteralPath $other).Hash) {
+                throw "Update payload differs from the full game at $other."
+            }
+        }
+        Write-Output 'PASS Windows update payload and installed game parity.'
     }
     $exe = Join-Path $work 'SlexSmoke.exe'
     Add-Type -TypeDefinition $probe -OutputAssembly $exe -OutputType WindowsApplication
     $test = Start-Process -FilePath $exe -WorkingDirectory $work -PassThru
-    if (!$test.WaitForExit(100000)) {
+    if (!$test.WaitForExit(185000)) {
         $test.Kill()
         throw 'Windows startup probe exceeded its timeout.'
     }
@@ -217,7 +318,10 @@ try {
         if (Test-Path -LiteralPath $log) { throw [IO.File]::ReadAllText($log) }
         throw "Windows startup probe exited with code $($test.ExitCode)."
     }
-    Write-Output 'PASS native Windows launcher, bundled channel, Play command, responsive tile window and hidden game console.'
+    Write-Output "PASS native launcher ($track), Internet-zone marking, offline channel cancel/accept, lock contention, persisted switch and return, Play, responsive tile window and hidden game console."
+    if ($env:SLEX_LIVE_TEST -eq '1') {
+        Write-Output "PASS real launcher Update button and live catalog check ($track)."
+    }
 } finally {
     for ($n = 0; $n -lt 10; $n++) {
         try { Remove-Item -LiteralPath $work -Recurse -Force; break }
