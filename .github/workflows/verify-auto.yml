@@ -1,0 +1,82 @@
+name: Verify published Windows automatic updates
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-auto.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Branson33/SLEX-Tiled' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: Client
+      - name: Test startup on an older game, rollback protection and launcher handoff
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          gh release download tiled-20261217-183532-38f00bd5-5eb8f0 -p SLEX-Tiled-Windows-x64.zip
+          if ((Get-FileHash SLEX-Tiled-Windows-x64.zip).Hash -ne '4a3086fac7e7c43ee558349ee148caf79e1e5144266608c82291e89892af3a51') { throw 'Base archive mismatch' }
+          Expand-Archive SLEX-Tiled-Windows-x64.zip -DestinationPath old
+          $root=(Resolve-Path old/SLEX-Tiled).Path
+          $feed=Invoke-RestMethod 'https://raw.githubusercontent.com/Branson33/SLEX-Tiled/launcher-feed/launcher.json'
+          if ($feed.Build -ne 10400) {throw 'Expected the published 1.4.0 feed'}
+          gh release download launcher-1.4.0 -p '*-Launcher-Patch.zip'
+          $patch=Get-Item *-Launcher-Patch.zip
+          if ((Get-FileHash $patch).Hash -ne $feed.Patch) {throw 'Patch hash mismatch'}
+          Expand-Archive $patch -DestinationPath $root -Force
+          $hub=Join-Path $root 'SLEX Tiled.exe'
+          $helper=Join-Path $root 'Client/Update.exe'
+          $log=Join-Path $root 'Update.log'
+          $current=Join-Path $root 'Releases/CURRENT'
+          $marker=Join-Path $root 'Games/original/SLEX/save/check.txt'
+          'retained' | Set-Content $marker
+          function Test-Startup([string]$expected) {
+            Remove-Item $log -ErrorAction SilentlyContinue
+            $p=Start-Process $hub -WorkingDirectory $root -PassThru
+            try {
+              for ($i=0;$i -lt 240;$i++) {
+                Start-Sleep -Milliseconds 500
+                if ($p.HasExited) {throw 'Unexpected early exit'}
+                if ((Test-Path $log) -and ((Get-Content $log -Raw) -match $expected)) {break}
+              }
+              Start-Sleep -Seconds 2
+              $text=Get-Content $log -Raw
+              Write-Host $text
+              if (!$text -or $text -notmatch $expected -or $text -match 'unavailable|Update stopped') {throw 'Automatic check failed'}
+            } finally {if (!$p.HasExited) { $null=$p.CloseMainWindow(); if (!$p.WaitForExit(4000)) {$p.Kill()} }}
+          }
+          Test-Startup 'Selected 20261217-223729-38f00bd5-0ff812'
+          if ((Get-Content $current) -ne '20261217-223729-38f00bd5-0ff812') {throw 'Game selection failed'}
+          & $helper Rollback
+          if ($LASTEXITCODE) {throw 'Rollback failed'}
+          Test-Startup 'Rollback retained'
+          if ((Get-Content $current) -ne 'original' -or (Get-Content $marker) -ne 'retained') {throw 'Rollback or save failed'}
+          & $helper Update
+          if ($LASTEXITCODE) {throw 'Resume failed'}
+          Write-Host 'PASS startup game update, rollback, restart, save retention and resume'
+          # Simulate an earlier generation of the startup client in this disposable copy.
+          Push-Location Client
+          (Get-Content hub.go -Raw).Replace('const generation = 10400','const generation = 10399') | Set-Content hub.go
+          go build -o $helper .
+          if ($LASTEXITCODE) {throw 'Test build failed'}
+          Pop-Location
+          & $helper Startup
+          if ($LASTEXITCODE -ne 42) {throw 'No verified handoff'}
+          $global:LASTEXITCODE=0
+          Start-Sleep -Seconds 3
+          $running=Get-Process -Name 'SLEX Tiled' | Where-Object {$_.Path -like "$root\Client\Hub-10400-*\SLEX Tiled.exe"}
+          if (!$running -or !$running.MainWindowHandle -or (Get-FileHash $running.Path).Hash -ne $feed.Hub) {throw 'Updated window missing'}
+          $newHelper=Join-Path (Split-Path $running.Path) 'Client/Update.exe'
+          if ((Get-FileHash $newHelper).Hash -ne $feed.Helper) {throw 'Helper mismatch'}
+          & $newHelper Update
+          if ($LASTEXITCODE) {throw 'Updated helper failed'}
+          $null=$running.CloseMainWindow()
+          Write-Host 'PASS live launcher patch download, verified pair, window handoff and new helper'
