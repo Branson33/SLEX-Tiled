@@ -1,0 +1,15 @@
+{
+  "saved": {
+    "monster": 49673,
+    "visible": 8584,
+    "object": 8584,
+    "known": 422,
+    "dungeon": 75,
+    "trap": 808,
+    "effect": 34,
+    "artifact": 7339,
+    "room": 109
+  },
+  "events": [],
+  "stored_images": 81303
+}

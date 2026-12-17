@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+# Read the actual VOBJ blocks. Abort if a new module cannot be selected.
+python3 - <<'PY'
+import re
+from pathlib import Path
+text=Path('sys/winnt/Makefile.gcc').read_text(encoding='latin1').replace('\\\n',' ')
+parts=re.findall(r'^VOBJ\d+\s*=\s*(.*)$',text,re.M)
+names=' '.join(parts).split()+[f+'.o' for f in 'winnt pcsys pcunix nttty random ntsound nhlan version getline termcap topl wintty'.split()]
+if not parts or len(names)!=len(set(names)) or not {'objects.o','monst.o','artifact.o','allmain.o'}<=set(names):
+    raise ValueError('Review the upstream Windows source list')
+files=[]
+for name in names:
+    if not re.fullmatch('[A-Za-z0-9_]+[.]o',name):raise ValueError('Unsupported Windows module '+name)
+    hits=[Path(d)/(name[:-2]+'.c') for d in ('src','sys/share','sys/winnt','win/tty') if (Path(d)/(name[:-2]+'.c')).is_file()]
+    if not hits:raise ValueError('Missing source for '+name)
+    files.append(str(hits[0]))
+Path('build/files').write_text('\n'.join(files)+'\n')
+PY
+xargs -P5 -n1 sh -c 'o=build/$(basename "$0" .c).o; build/cc -c "$0" -o "$o" 2>"$o.log" || { echo "Compilation failed: $0"; tail -40 "$o.log"; exit 1; }' <build/files
+build/cc build/*.o build/hero.res -lgdi32 -lwinmm -luser32 -ladvapi32 -o build/SLEX.exe

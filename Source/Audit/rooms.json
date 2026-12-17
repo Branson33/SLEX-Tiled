@@ -1,0 +1,1097 @@
+{
+  "COURT": {
+    "id": 2,
+    "style": "Royal parquet",
+    "tiles": [
+      17795,
+      17796
+    ],
+    "silent": false
+  },
+  "GIANTCOURT": {
+    "id": 12,
+    "style": "Royal parquet",
+    "tiles": [
+      17795,
+      17796
+    ],
+    "silent": false
+  },
+  "SWAMP": {
+    "id": 3,
+    "style": "Marsh reeds",
+    "tiles": [
+      17797,
+      17798
+    ],
+    "silent": false
+  },
+  "MIRASPA": {
+    "id": 75,
+    "style": "Marsh reeds",
+    "tiles": [
+      17797,
+      17798
+    ],
+    "silent": false
+  },
+  "FUNGALMARSHROOM": {
+    "id": 94,
+    "style": "Marsh reeds",
+    "tiles": [
+      17797,
+      17798
+    ],
+    "silent": false
+  },
+  "VAULT": {
+    "id": 4,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "LEPREHALL": {
+    "id": 13,
+    "style": "Treasury",
+    "tiles": [
+      17799,
+      17800
+    ],
+    "silent": false
+  },
+  "COINHALL": {
+    "id": 31,
+    "style": "Treasury",
+    "tiles": [
+      17799,
+      17800
+    ],
+    "silent": false
+  },
+  "ROBBERCAVE": {
+    "id": 84,
+    "style": "Treasury",
+    "tiles": [
+      17799,
+      17800
+    ],
+    "silent": false
+  },
+  "BEEHIVE": {
+    "id": 5,
+    "style": "Honeycomb",
+    "tiles": [
+      17795,
+      17801
+    ],
+    "silent": false
+  },
+  "MIGOHIVE": {
+    "id": 19,
+    "style": "Honeycomb",
+    "tiles": [
+      17795,
+      17801
+    ],
+    "silent": false
+  },
+  "MORGUE": {
+    "id": 6,
+    "style": "Burial slabs",
+    "tiles": [
+      17802,
+      17803
+    ],
+    "silent": false
+  },
+  "CRYPTROOM": {
+    "id": 42,
+    "style": "Burial slabs",
+    "tiles": [
+      17802,
+      17803
+    ],
+    "silent": false
+  },
+  "LEVELSEVENTYROOM": {
+    "id": 65,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "BARRACKS": {
+    "id": 7,
+    "style": "Chevron",
+    "tiles": [
+      17802,
+      17804
+    ],
+    "silent": false
+  },
+  "DOOMEDBARRACKS": {
+    "id": 55,
+    "style": "Chevron",
+    "tiles": [
+      17802,
+      17804
+    ],
+    "silent": false
+  },
+  "ARMORY": {
+    "id": 33,
+    "style": "Chevron",
+    "tiles": [
+      17802,
+      17804
+    ],
+    "silent": false
+  },
+  "WEAPONCHAMBER": {
+    "id": 44,
+    "style": "Chevron",
+    "tiles": [
+      17802,
+      17804
+    ],
+    "silent": false
+  },
+  "ENCLAVEROOM": {
+    "id": 96,
+    "style": "Chevron",
+    "tiles": [
+      17802,
+      17804
+    ],
+    "silent": false
+  },
+  "ZOO": {
+    "id": 8,
+    "style": "Paw prints",
+    "tiles": [
+      17805,
+      17806
+    ],
+    "silent": false
+  },
+  "REALZOO": {
+    "id": 11,
+    "style": "Paw prints",
+    "tiles": [
+      17805,
+      17806
+    ],
+    "silent": false
+  },
+  "MENAGERIE": {
+    "id": 58,
+    "style": "Paw prints",
+    "tiles": [
+      17805,
+      17806
+    ],
+    "silent": false
+  },
+  "EXHIBITROOM": {
+    "id": 62,
+    "style": "Paw prints",
+    "tiles": [
+      17805,
+      17806
+    ],
+    "silent": false
+  },
+  "DELPHI": {
+    "id": 9,
+    "style": "Oracle mosaic",
+    "tiles": [
+      17807,
+      17808
+    ],
+    "silent": false
+  },
+  "ILLUSIONROOM": {
+    "id": 83,
+    "style": "Oracle mosaic",
+    "tiles": [
+      17807,
+      17808
+    ],
+    "silent": false
+  },
+  "TEMPLE": {
+    "id": 10,
+    "style": "Sanctuary",
+    "tiles": [
+      17809,
+      17810
+    ],
+    "silent": false
+  },
+  "ANGELHALL": {
+    "id": 24,
+    "style": "Sanctuary",
+    "tiles": [
+      17809,
+      17810
+    ],
+    "silent": false
+  },
+  "RELIGIONCENTER": {
+    "id": 68,
+    "style": "Sanctuary",
+    "tiles": [
+      17809,
+      17810
+    ],
+    "silent": false
+  },
+  "RUINEDCHURCH": {
+    "id": 80,
+    "style": "Sanctuary",
+    "tiles": [
+      17809,
+      17810
+    ],
+    "silent": false
+  },
+  "DRAGONLAIR": {
+    "id": 14,
+    "style": "Dragon scales",
+    "tiles": [
+      17811,
+      17812
+    ],
+    "silent": false
+  },
+  "BADFOODSHOP": {
+    "id": 15,
+    "style": "Market boards",
+    "tiles": [
+      17795,
+      17813
+    ],
+    "silent": false
+  },
+  "HAMLETROOM": {
+    "id": 50,
+    "style": "Market boards",
+    "tiles": [
+      17795,
+      17813
+    ],
+    "silent": false
+  },
+  "CHANGINGROOM": {
+    "id": 91,
+    "style": "Market boards",
+    "tiles": [
+      17795,
+      17813
+    ],
+    "silent": false
+  },
+  "COCKNEST": {
+    "id": 16,
+    "style": "Woven straw",
+    "tiles": [
+      17799,
+      17814
+    ],
+    "silent": false
+  },
+  "EMPTYNEST": {
+    "id": 41,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "SLEEPINGROOM": {
+    "id": 56,
+    "style": "Woven straw",
+    "tiles": [
+      17799,
+      17814
+    ],
+    "silent": false
+  },
+  "ANTHOLE": {
+    "id": 17,
+    "style": "Burrows",
+    "tiles": [
+      17815,
+      17816
+    ],
+    "silent": false
+  },
+  "VERMINROOM": {
+    "id": 74,
+    "style": "Burrows",
+    "tiles": [
+      17815,
+      17816
+    ],
+    "silent": false
+  },
+  "LEMUREPIT": {
+    "id": 18,
+    "style": "Embers",
+    "tiles": [
+      17817,
+      17818
+    ],
+    "silent": false
+  },
+  "HELLPIT": {
+    "id": 45,
+    "style": "Embers",
+    "tiles": [
+      17817,
+      17818
+    ],
+    "silent": false
+  },
+  "EVILROOM": {
+    "id": 67,
+    "style": "Embers",
+    "tiles": [
+      17817,
+      17818
+    ],
+    "silent": false
+  },
+  "FUNGUSFARM": {
+    "id": 20,
+    "style": "Mycelium",
+    "tiles": [
+      17797,
+      17819
+    ],
+    "silent": false
+  },
+  "CLINIC": {
+    "id": 21,
+    "style": "Infirmary",
+    "tiles": [
+      17809,
+      17820
+    ],
+    "silent": false
+  },
+  "GREENCROSSROOM": {
+    "id": 78,
+    "style": "Infirmary",
+    "tiles": [
+      17809,
+      17820
+    ],
+    "silent": false
+  },
+  "SANITATIONCENTRAL": {
+    "id": 85,
+    "style": "Infirmary",
+    "tiles": [
+      17809,
+      17820
+    ],
+    "silent": false
+  },
+  "TERRORHALL": {
+    "id": 22,
+    "style": "Fractures",
+    "tiles": [
+      17802,
+      17821
+    ],
+    "silent": false
+  },
+  "TROUBLEZONE": {
+    "id": 43,
+    "style": "Fractures",
+    "tiles": [
+      17802,
+      17821
+    ],
+    "silent": false
+  },
+  "TENSHALL": {
+    "id": 34,
+    "style": "Fractures",
+    "tiles": [
+      17802,
+      17821
+    ],
+    "silent": false
+  },
+  "XTENSHALL": {
+    "id": 103,
+    "style": "Fractures",
+    "tiles": [
+      17802,
+      17821
+    ],
+    "silent": false
+  },
+  "RAMPAGEROOM": {
+    "id": 81,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "BLOCKEDROOM": {
+    "id": 93,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "ELEMHALL": {
+    "id": 23,
+    "style": "Four winds",
+    "tiles": [
+      17822,
+      17823
+    ],
+    "silent": false
+  },
+  "CHAOSROOM": {
+    "id": 69,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "MIMICHALL": {
+    "id": 25,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "INSIDEROOM": {
+    "id": 39,
+    "style": "Mirage",
+    "tiles": [
+      17822,
+      17824
+    ],
+    "silent": false
+  },
+  "RARITYROOM": {
+    "id": 61,
+    "style": "Mirage",
+    "tiles": [
+      17822,
+      17824
+    ],
+    "silent": false
+  },
+  "NYMPHHALL": {
+    "id": 26,
+    "style": "Garden leaves",
+    "tiles": [
+      17825,
+      17826
+    ],
+    "silent": false
+  },
+  "MEADOWROOM": {
+    "id": 47,
+    "style": "Garden leaves",
+    "tiles": [
+      17825,
+      17826
+    ],
+    "silent": false
+  },
+  "SPIDERHALL": {
+    "id": 27,
+    "style": "Gossamer",
+    "tiles": [
+      17802,
+      17827
+    ],
+    "silent": false
+  },
+  "TROLLHALL": {
+    "id": 28,
+    "style": "Mountain stone",
+    "tiles": [
+      17805,
+      17828
+    ],
+    "silent": false
+  },
+  "ARDUOUSMOUNTAIN": {
+    "id": 72,
+    "style": "Mountain stone",
+    "tiles": [
+      17805,
+      17828
+    ],
+    "silent": false
+  },
+  "HUMANHALL": {
+    "id": 29,
+    "style": "Guild tiles",
+    "tiles": [
+      17822,
+      17829
+    ],
+    "silent": false
+  },
+  "PLAYERCENTRAL": {
+    "id": 86,
+    "style": "Guild tiles",
+    "tiles": [
+      17822,
+      17829
+    ],
+    "silent": false
+  },
+  "FEMINISMROOM": {
+    "id": 46,
+    "style": "Guild tiles",
+    "tiles": [
+      17822,
+      17829
+    ],
+    "silent": false
+  },
+  "REGULARKROOM": {
+    "id": 102,
+    "style": "Guild tiles",
+    "tiles": [
+      17822,
+      17829
+    ],
+    "silent": false
+  },
+  "GOLEMHALL": {
+    "id": 30,
+    "style": "Riveted plates",
+    "tiles": [
+      17802,
+      17830
+    ],
+    "silent": false
+  },
+  "MACHINEROOM": {
+    "id": 76,
+    "style": "Riveted plates",
+    "tiles": [
+      17802,
+      17830
+    ],
+    "silent": false
+  },
+  "DOUGROOM": {
+    "id": 32,
+    "style": "Binary",
+    "tiles": [
+      17831,
+      17832
+    ],
+    "silent": false
+  },
+  "VARIANTROOM": {
+    "id": 66,
+    "style": "Binary",
+    "tiles": [
+      17831,
+      17832
+    ],
+    "silent": false
+  },
+  "TRAPROOM": {
+    "id": 35,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "PRISONCHAMBER": {
+    "id": 63,
+    "style": "Grating",
+    "tiles": [
+      17802,
+      17833
+    ],
+    "silent": false
+  },
+  "KOPSTATION": {
+    "id": 51,
+    "style": "Grating",
+    "tiles": [
+      17802,
+      17833
+    ],
+    "silent": false
+  },
+  "POOLROOM": {
+    "id": 36,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "RIVERROOM": {
+    "id": 40,
+    "style": "Waterline",
+    "tiles": [
+      17807,
+      17834
+    ],
+    "silent": false
+  },
+  "DIVERPARADISE": {
+    "id": 57,
+    "style": "Waterline",
+    "tiles": [
+      17807,
+      17834
+    ],
+    "silent": false
+  },
+  "MIXEDPOOL": {
+    "id": 71,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "GRUEROOM": {
+    "id": 37,
+    "style": "Star field",
+    "tiles": [
+      17835,
+      17836
+    ],
+    "silent": false
+  },
+  "VOIDROOM": {
+    "id": 49,
+    "style": "Star field",
+    "tiles": [
+      17835,
+      17836
+    ],
+    "silent": false
+  },
+  "STATUEROOM": {
+    "id": 38,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "NASTYCENTRAL": {
+    "id": 59,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "COOLINGCHAMBER": {
+    "id": 48,
+    "style": "Frost",
+    "tiles": [
+      17837,
+      17838
+    ],
+    "silent": false
+  },
+  "BOSSROOM": {
+    "id": 52,
+    "style": "Obsidian",
+    "tiles": [
+      17839,
+      17840
+    ],
+    "silent": false
+  },
+  "THE_AREA_ROOM": {
+    "id": 90,
+    "style": "Obsidian",
+    "tiles": [
+      17839,
+      17840
+    ],
+    "silent": false
+  },
+  "QUESTORROOM": {
+    "id": 92,
+    "style": "Obsidian",
+    "tiles": [
+      17839,
+      17840
+    ],
+    "silent": false
+  },
+  "RNGCENTER": {
+    "id": 53,
+    "style": "Dice",
+    "tiles": [
+      17797,
+      17841
+    ],
+    "silent": false
+  },
+  "CASINOROOM": {
+    "id": 87,
+    "style": "Dice",
+    "tiles": [
+      17797,
+      17841
+    ],
+    "silent": false
+  },
+  "GAMECORNER": {
+    "id": 82,
+    "style": "Dice",
+    "tiles": [
+      17797,
+      17841
+    ],
+    "silent": false
+  },
+  "WIZARDSDORM": {
+    "id": 54,
+    "style": "Arcane knots",
+    "tiles": [
+      17842,
+      17843
+    ],
+    "silent": false
+  },
+  "EMPTYDESERT": {
+    "id": 60,
+    "style": "Dunes",
+    "tiles": [
+      17815,
+      17844
+    ],
+    "silent": false
+  },
+  "NUCLEARCHAMBER": {
+    "id": 64,
+    "style": "Contaminated",
+    "tiles": [
+      17831,
+      17845
+    ],
+    "silent": false
+  },
+  "CURSEDMUMMYROOM": {
+    "id": 70,
+    "style": "Linen",
+    "tiles": [
+      17846,
+      17847
+    ],
+    "silent": false
+  },
+  "LEVELFFROOM": {
+    "id": 73,
+    "style": "Road markings",
+    "tiles": [
+      17802,
+      17848
+    ],
+    "silent": false
+  },
+  "CENTRALTEDIUM": {
+    "id": 79,
+    "style": "Road markings",
+    "tiles": [
+      17802,
+      17848
+    ],
+    "silent": false
+  },
+  "SHOWERROOM": {
+    "id": 77,
+    "style": "Ceramic",
+    "tiles": [
+      17837,
+      17849
+    ],
+    "silent": false
+  },
+  "FULLROOM": {
+    "id": 88,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "LETTERSALADROOM": {
+    "id": 89,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "POKEMONROOM": {
+    "id": 95,
+    "style": "Arena",
+    "tiles": [
+      17805,
+      17850
+    ],
+    "silent": false
+  },
+  "QUESTTEMPROOMA": {
+    "id": 97,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "QUESTTEMPROOMB": {
+    "id": 98,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "QUESTTEMPROOMC": {
+    "id": 99,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "QUESTTEMPROOMD": {
+    "id": 100,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "QUESTTEMPROOME": {
+    "id": 101,
+    "style": "Terrain only",
+    "tiles": [],
+    "silent": true
+  },
+  "SHOPBASE": {
+    "id": 105,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "ARMORSHOP": {
+    "id": 106,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "SCROLLSHOP": {
+    "id": 107,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "POTIONSHOP": {
+    "id": 108,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "WEAPONSHOP": {
+    "id": 109,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "FOODSHOP": {
+    "id": 110,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "RINGSHOP": {
+    "id": 111,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "WANDSHOP": {
+    "id": 112,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "TOOLSHOP": {
+    "id": 113,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "PETSHOP": {
+    "id": 114,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "TINSHOP": {
+    "id": 115,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "BOOKSHOP": {
+    "id": 116,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "USELESSSHOP": {
+    "id": 117,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "GUNSHOP": {
+    "id": 118,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "BANGSHOP": {
+    "id": 119,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "AMMOSHOP": {
+    "id": 120,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "LITENSHOP": {
+    "id": 121,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "BOULDSHOP": {
+    "id": 122,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "ROCKSSHOP": {
+    "id": 123,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "WIERDSHOP": {
+    "id": 124,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "ZORKSHOP": {
+    "id": 125,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "HEALTHFOODSHOP": {
+    "id": 126,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "FASTFOODSHOP": {
+    "id": 127,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "RANDOMSHOP": {
+    "id": 128,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "CANDLESHOP": {
+    "id": 129,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  },
+  "BLACKSHOP": {
+    "id": 130,
+    "style": "Shop checker",
+    "tiles": [
+      17815,
+      17851
+    ],
+    "silent": false
+  }
+}

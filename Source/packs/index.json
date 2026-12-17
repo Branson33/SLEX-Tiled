@@ -1,0 +1,24 @@
+{
+  "SLASHEM-Extended-master.zip": {
+    "sha256": "c5b154a5e87aec3ad36494e5217c05914284d5d5dbee6a9149d79443a7936306",
+    "parts": [
+      "SLASHEM-Extended-master.zip.part0",
+      "SLASHEM-Extended-master.zip.part1",
+      "SLASHEM-Extended-master.zip.part2"
+    ]
+  },
+  "Audit/registry.json.gz": {
+    "sha256": "61da992675605c53f58a194aaea4718e932b0444a0dd4fa6fbbeb30f5943152f",
+    "parts": [
+      "registry.json.gz.part0",
+      "registry.json.gz.part1",
+      "registry.json.gz.part2"
+    ]
+  },
+  "Audit/art.json": {
+    "sha256": "67a8d13fd1bddc348ba78fa2d2f41829f9f485e8f4163276d07c50e2995b0303",
+    "parts": [
+      "art.json.part0"
+    ]
+  }
+}

@@ -1,0 +1,417 @@
+"""Exercise the renderer against recording Win32 stand-ins on a POSIX host.
+
+python3 test_panels.py [--sanitize]
+When tracing prevents LeakSanitizer startup, run with ASAN_OPTIONS=detect_leaks=0.
+The harness compiles the production snapshot, drawing and message dispatch
+code. The console/GUI APIs are mocks, so this does not test a real desktop.
+"""
+from pathlib import Path
+import subprocess,sys,tempfile
+here=Path(__file__).resolve().parent
+v=(here/'view.c').read_text()
+mock=r'''
+#include <assert.h>
+#include <limits.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define min(a,b) ((a)<(b)?(a):(b))
+#define max(a,b) ((a)>(b)?(a):(b))
+#define ROOM_FLOOR_ID 24
+#include "inlay.h"
+static const char artwork[32][257]={"","OPN"};
+typedef unsigned char BYTE;
+typedef unsigned short WORD,WCHAR;
+typedef unsigned int UINT,DWORD;
+typedef int HDC,HWND,COLORREF,HFONT,HBITMAP,HANDLE,SRWLOCK,BITMAPINFO;
+typedef intptr_t LPARAM,LRESULT;
+typedef uintptr_t WPARAM;
+typedef struct {int left,top,right,bottom;} RECT;
+typedef struct {short X,Y;} COORD;
+typedef struct {short Left,Top,Right,Bottom;} SMALL_RECT;
+typedef struct {struct {WCHAR UnicodeChar;} Char;WORD Attributes;} CHAR_INFO;
+typedef struct {COORD dwSize,dwCursorPosition;} CONSOLE_SCREEN_BUFFER_INFO;
+typedef struct {int size;} WINDOWPLACEMENT;
+typedef struct {int size;RECT rcMonitor;} MONITORINFO;
+typedef struct {int x,y;} POINT;
+typedef struct {POINT ptMinTrackSize;} MINMAXINFO;
+typedef int PAINTSTRUCT;
+typedef struct {int bKeyDown,wRepeatCount;WORD wVirtualKeyCode,wVirtualScanCode;
+ DWORD dwControlKeyState;union {WCHAR UnicodeChar;}uChar;} KEY_EVENT_RECORD;
+typedef struct {int EventType;struct {KEY_EVENT_RECORD KeyEvent;} Event;} INPUT_RECORD;
+enum {WM_ERASEBKGND=1,WM_TIMER,WM_SIZE,WM_PAINT,WM_GETMINMAXINFO,WM_MOUSEWHEEL,WM_SYSKEYDOWN,WM_KEYDOWN,WM_DESTROY,WM_CLOSE};
+static int closes;void tile_close_request(HWND w){closes++;}
+enum {VK_SHIFT=16,VK_CONTROL,VK_MENU,VK_CAPITAL,VK_NUMLOCK,VK_SCROLL,VK_LWIN,VK_RWIN,
+ VK_LCONTROL,VK_RCONTROL,VK_LMENU,VK_RMENU,VK_LEFT=37,VK_UP,VK_RIGHT,VK_DOWN,VK_F2=113,VK_F3,VK_F4,VK_F5,VK_F11=122};
+enum {SHIFT_PRESSED=1,RIGHT_CTRL_PRESSED=2,LEFT_CTRL_PRESSED=4,RIGHT_ALT_PRESSED=8,LEFT_ALT_PRESSED=16,
+ CAPSLOCK_ON=32,NUMLOCK_ON=64,SCROLLLOCK_ON=128,ENHANCED_KEY=256};
+#define KEY_EVENT 1
+#define CALLBACK
+#define TRUE 1
+#define FALSE 0
+#define WHEEL_DELTA 120
+#define GET_WHEEL_DELTA_WPARAM(w) ((short)((w)>>16))
+#define SRWLOCK_INIT 0
+#define AcquireSRWLockShared(p) assert(!(*(p))++)
+#define ReleaseSRWLockShared(p) assert(--(*(p))==0)
+#define AcquireSRWLockExclusive(p) AcquireSRWLockShared(p)
+#define ReleaseSRWLockExclusive(p) ReleaseSRWLockShared(p)
+#define RGB(r,g,b) (r)
+#define CreateCompatibleDC(...) 1
+#define CreateCompatibleBitmap(d,w,h) ((bw=(w)),(bh=(h)),2)
+#define SelectObject(...) 3
+#define SetBkMode(...)
+#define SetStretchBltMode(...)
+#define SetTextColor(d,c) current_ink=(c)
+#define DrawTextW(...) fallback++
+#define DeleteObject(...)
+#define DeleteDC(...)
+#define BitBlt(...)
+#define StretchBlt(...) scaled++
+#define SetDCBrushColor(...)
+#define FillRect(...)
+#define FrameRect(...)
+#define CreateFontW(...) 1
+#define StretchDIBits(dc,x,y,n,...) sprite(x,y,n)
+#define GetWindowPlacement(...) 1
+#define GetMonitorInfo(...) 1
+#define SetWindowLongPtr(...)
+#define SetWindowPos(...)
+#define SetWindowPlacement(...)
+#define IsIconic(...) 0
+#define InvalidateRect(...) invalidated++
+#define BeginPaint(...) 1
+#define EndPaint(...)
+#define DefWindowProcW(...) 72
+#define PostQuitMessage(...)
+#define GetConsoleOutputCP() 437
+#define GetKeyState(v) ((keys[v]&128)?0x8000:0)
+
+#define GetNumberOfConsoleInputEvents(h,p) (*(p)=pending,1)
+#define ToUnicode(vk,sc,k,b,n,z) (b[0]=vk,1)
+static BYTE keys[256];
+static int keyboard_ok=1,invalidated,pending,keystrokes,errors;
+static int GetKeyboardState(BYTE *data){memcpy(data,keys,256);return keyboard_ok;}
+static INPUT_RECORD lastkeys[2];
+static void slex_trace(const char *s){errors++;}
+static int WriteConsoleInputW(int h,const INPUT_RECORD *rec,int n,DWORD *num){
+ assert(n==2);memcpy(lastkeys,rec,sizeof lastkeys);keystrokes++;*num=n;return 1;
+}
+static int MultiByteToWideChar(UINT cp,int flags,const char *c,int n,WCHAR *w,int cap){
+ *w=(unsigned char)*c+256;return 1;
+}
+static int generic_title,pick_title,inv_title,current_ink,selected,headers;
+static int width,height,bw,bh,icons,sprites,ground,tiled,mode_text,lastY,scaled,fallback;
+static int minrow,maxrow,corrupt,change_midread;
+static CHAR_INFO tty[255*255];
+static CONSOLE_SCREEN_BUFFER_INFO info;
+static char content[160000];
+static int content_size;
+static int GetClientRect(HWND w,RECT *r){r->right=width;r->bottom=height;return 1;}
+static int GetConsoleScreenBufferInfo(int h,CONSOLE_SCREEN_BUFFER_INFO *b){*b=info;return 1;}
+static int ReadConsoleOutputW(int h,CHAR_INFO *dest,COORD chunk,COORD origin,SMALL_RECT *area);
+static void sprite(int x,int y,int n){
+ assert(x>=0&&x+n<=bw&&y>=39&&y+n<=bh-31);
+ if((ground||inv_title)&&x>=bw-min(bw*3/5,max(375,min(660,bw*2/5)))){
+  assert(n==16);icons++;return;
+ }
+ if(ground||inv_title)assert(x+n<=bw-min(bw*3/5,max(375,min(660,bw*2/5))));
+ else if(generic_title)assert(x+n<=bw-min(bw*3/5,max(410,min(850,bw/2))));
+ else assert(y>=lastY);
+ sprites++;
+}
+static void TextOutA(int dc,int x,int y,const char*s,int len){
+ if(!strcmp(s,"GROUND"))ground++;
+ if(!strcmp(s,"MENU")||!strcmp(s,"JOURNAL"))generic_title++;
+ if(!strcmp(s,"INVENTORY"))inv_title++;
+ if(!strcmp(s,"PICK UP")){inv_title++;pick_title++;}
+ if(!strcmp(s,"TILED  1.2"))tiled++;
+ assert(strcmp(s,"CONSOLE")&&strcmp(s,"ASCII")); if(!strcmp(s,"ADVENTURER"))mode_text++;
+}
+static void TextOutW(int dc,int x,int y,WCHAR *s,int len){
+ assert(x>=0&&x<bw&&y>=39&&y<bh-31);
+ if(mode_text){minrow=min(minrow,*s);maxrow=max(maxrow,*s);}
+}
+static void ExtTextOutW(int dc,int x,int y,int f,void *r,WCHAR *s,int len,int *dx){
+ int i;
+ assert(x>=0&&x+len*dx[0]<=bw&&y+dx[0]*2<=bh-31);
+ assert(content_size+len<sizeof content);
+ if(current_ink==127)selected++;if(current_ink==240)headers++;
+ for(i=0;i<len;i++)content[content_size++]=s[i];
+ content[content_size]=0;lastY=y+dx[0]*2;
+}
+'''
+test=r'''
+static int ReadConsoleOutputW(int h,CHAR_INFO *dest,COORD chunk,COORD origin,SMALL_RECT *area){
+ int j;
+ assert(!gate);
+ for(j=0;j<chunk.Y;j++)
+  memcpy(dest+j*chunk.X,tty+(area->Top+j)*info.dwSize.X,chunk.X*sizeof *tty);
+ if(corrupt)area->Bottom--;
+ if(change_midread){change_midread=0;tile_cell(0,0,'!',3,0,0);}
+ return 1;
+}
+static void draw(void){
+ generic_title=pick_title=inv_title=selected=headers=icons=sprites=ground=tiled=lastY=mode_text=scaled=fallback=content_size=0;
+ minrow=65535;maxrow=0;content[0]=0;paint(0,0);
+}
+static void render(int panel){
+ draw();assert(tiled==1&&sprites>0&&ground==panel);
+ if(!zoom)assert(sprites==W*H);
+}
+static void buffers(void){
+ static Panels p;
+ static Span parts[TEXTCAP];
+ static char huge[PILECAP+4];
+ char *lines[]={"",NULL,"!item",huge};
+ int len,i;
+ memset(huge,'a',sizeof huge-1);
+ joined(&p,"abc\ndef");note(&p,0,1,'D');assert(!strcmp(p.top,"abc\nDef")&&p.last==1);
+ note(&p,INT_MAX,1,'X');note(&p,0,INT_MAX,'x');assert(!strcmp(p.top,"abc\nDef"));
+ joined(&p,huge);note(&p,0,255,'?');assert(p.used==TEXTCAP-1&&p.top[0]=='a'&&p.last==0);
+ joined(&p,NULL);note(&p,TEXTCAP-3,0,'1');note(&p,INT_MAX,1,'2');
+ assert(strlen(p.top)==TEXTCAP-2);
+ len=wrap("alpha   \n\n beta",5,parts,10);assert(len==3&&parts[1].len==0&&parts[2].len==5);
+ assert(!wrap("abc",0,parts,10));assert(wrap("abcdefg",1,parts,2)==2);
+ pagecopy(&p,lines,4,huge);assert(p.lines==4&&strlen(p.items)==PILECAP-1);
+ assert(!strncmp(p.items,"\n\nitem\n",7)&&strlen(p.prompt)==255);
+ pagecopy(&p,NULL,12,NULL);assert(p.lines==0);pagecopy(&p,NULL,0,NULL);assert(!p.open);
+ /* Exercise every possible byte-sized cursor row, including bad writes. */
+ for(i=0;i<50000;i++){
+  int x=(int)(rand()%300)-2,y=(int)(rand()%259)-1;
+  note(&p,x,y,'x');
+  assert(p.used>=0&&p.used<TEXTCAP&&p.last>=0&&p.last<PANELROWS&&!p.top[p.used]);
+ }
+}
+static void layouts(void){
+ int sizes[][2]={{704,461},{800,600},{1280,720},{1920,1080},{3440,1440}};
+ char *list[]={"!Things that are here:","!a dagger {4}","!a food ration {0}"};
+ char *many[120];int i,j,k;
+ nc=80;nr=25;
+ for(i=0;i<120;i++)many[i]="!a very long item description with adjectives and several details that must wrap END";
+ for(i=0;i<5;i++)for(zoom=0;zoom<=6;zoom++){
+ width=sizes[i][0];height=sizes[i][1];
+ for(j=0;j<H;j++)for(k=0;k<W;k++){
+ frame[j][k]=(Cell){20,'.',j==10&&k==39,0};screen[(1+j)*nc+k].Char.UnicodeChar='.';
+ }
+ {
+ const char *combat[]={
+ "You kill the modron monodrone!  Your ring mail blocks the modron monodrone's attack.",
+ "You kill the modron monodrone!  Welcome to experience level 3.  The modron monodrone misses.",
+ "You hit the monster.  You hit the monster.  You hit the monster.  You kill it!--More--"};
+ int t;
+ for(t=0;t<3;t++){
+  for(k=0;k<80;k++)screen[k].Char.UnicodeChar=combat[t][k];
+  joined(&shown,combat[t]);render(0);
+  assert(strstr(content,t==0?"attack.":t==1?"misses.":"--More--"));
+  for(k=0,j=0;combat[t][k];k++)if(combat[t][k]!=' '){
+   while(content[j]==' ')j++;
+   assert(content[j++]==combat[t][k]);
+  }
+ }
+ for(k=79;k<=512;k++){
+  char text[530];memset(text,'b',k);text[k-1]='!';text[k]=0;
+  joined(&shown,text);render(0);
+  assert(strlen(content)==k&&content[k-1]=='!');
+ }
+ }
+ note(&shown,-1,0,0);
+ for(j=0;j<3;j++)for(k=0;k<78;k++)note(&shown,k,j,'a'+j);
+ for(k=0;k<8;k++)note(&shown,k,3,"--More--"[k]);
+ screen[nc+79].Char.UnicodeChar='z';
+ render(0);assert(strlen(content)==242&&strstr(content,"--More--"));
+ for(j=4;j<60;j++)for(k=0;k<78;k++)note(&shown,k,j,'x');
+ note(&shown,0,60,'Z');render(0);assert(limit>0);scroll=limit;render(0);assert(strchr(content,'Z'));
+ note(&shown,-1,0,0);memset(screen,0,sizeof screen);
+ pagecopy(&shown,list,3,"--More--");shown.icons[1]=5;shown.icons[2]=9;scroll=0;render(1);assert(icons==2);
+ assert(strstr(content,"Things that are here:")&&strstr(content,"food ration"));
+ pagecopy(&shown,many,120,"--More--");render(1);assert(limit>0);
+ scroll=limit;render(1);assert(!strcmp(content+strlen(content)-3,"END"));
+ pagecopy(&shown,NULL,0,NULL);assert(!shown.open);
+ }
+}
+#define WHEEL(n) proc(0,WM_MOUSEWHEEL,(WPARAM)(unsigned short)(n)<<16,0)
+static void snapshots(void){
+ static int overlay[W*H];char *lines[]={"!here","!test"};int ids[]={-1,7,9};
+ int i;
+ zoom=0;cols=80;rows=25;width=704;height=461;
+ info.dwSize=(COORD){80,25};
+ tile_reset();tile_menu(-1);tile_menu(1);tile_menu(1);tile_menu(-1);
+ assert(sample()&&menus&&menu_depth==1);assert(!sample());
+ tile_menu(-1);tile_cell(0,0,200,1,0,0);tty[80].Char.UnicodeChar=456;
+ assert(sample()&&!menus);draw();assert(sprites==1);
+ tty[80].Char.UnicodeChar='?';assert(sample());draw();assert(sprites==1&&!fallback&&!mode_text);
+ corrupt=1;tty[80].Char.UnicodeChar=123;assert(!sample()&&screen[80].Char.UnicodeChar=='?');
+ corrupt=0;change_midread=1;assert(!sample());assert(sample()&&frame[0][0].id==3);
+ tile_cell(-1,0,0,4,0,0);tile_cell(W,H,0,5,0,0);tile_cell(0,0,'!',24,0,0);
+ tty[80].Char.UnicodeChar='!';overlay[0]=10;tile_ground(overlay);
+ assert(sample()&&frame[0][0].id==10);tile_ground(overlay);assert(!sample());
+ overlay[0]=0;tile_ground(overlay);assert(sample()&&frame[0][0].id==24);
+ tile_page(lines,2,"--More--");tile_page_icons(ids,3);
+ assert(sample()&&shown.open&&shown.icons[0]==0&&shown.icons[1]==7);
+ draw();assert(sprites==1&&icons==1);
+ tile_page(NULL,0,NULL);tile_letter(0,0,'A');assert(sample()&&!shown.open);
+ scroll=9;tile_joined("Page two");assert(sample()&&!scroll);
+ tile_reset();assert(sample()&&!frame[0][0].id&&!maptext[0][0].Char.UnicodeChar);
+ draw();assert(!mode_text&&!sprites); /* A reset within play is never a text screen. */
+ world=0; /* new launcher, before the first map */
+ cols=rows=255;info.dwSize=(COORD){255,255};info.dwCursorPosition=(COORD){254,254};
+ memset(tty,0,sizeof tty);
+ for(i=0;i<255;i++)tty[i*255+254].Char.UnicodeChar=100+i;
+ assert(sample());draw();assert(mode_text&&maxrow==354&&limit>0);
+ WHEEL(120*100);draw();assert(minrow==100&&console_scroll==0);
+ WHEEL(-120*100);draw();assert(maxrow==354);
+ width=360;height=200;draw();assert(scaled==1);
+ width=0;draw();assert(!scaled);
+ width=704;height=461;info.dwSize=(COORD){1,1};assert(sample());draw();assert(mode_text);
+ assert(gate==0);
+ for(i=1;i<=16;i++)assert(shaded((Cell){1,0,0,(unsigned)i<<16}));
+}
+static void inventories(void){
+ int sizes[][2]={{704,461},{800,600},{1280,720},{1920,1080},{3440,1440},{400,270}};
+ int i,j,k,prior,after,ids[60]={0,4,9,-1,INT_MAX};
+ char marker[]="a - the blessed long sword (weapon in hand)";
+ char *rows1[]={"Weapons",marker,"b # a very long long long long wand that has many adjectives and extra modifiers which must stay visible END","c - unknown","d + selected"};
+ char *longrows[60],*groundrows[100],*empty[1]={NULL};
+ static char large[2048];
+ char caption[]="(1 of 2)";
+ for(i=0;i<100;i++)groundrows[i]="!ground item";
+ memset(large,'g',2047);large[2047]=0;
+ for(i=0;i<60;i++){
+  longrows[i]="k - this is a long item description with adjectives and several details that must wrap END";
+  if(i>=5)ids[i]=i%30+1;
+ }
+ cols=80;rows=25;info.dwSize=(COORD){80,25};info.dwCursorPosition=(COORD){0,0};
+ memset(tty,0,sizeof tty);
+ for(j=0;j<H;j++)for(k=0;k<W;k++){
+  tile_cell(k,j,'.',2,k==39&&j==10,0);
+  tty[(j+1)*80+k].Char.UnicodeChar='.';
+ }
+ tile_letter(-1,0,0);assert(sample());
+ for(i=0;i<6;i++)for(zoom=0;zoom<=6;zoom++){
+  width=sizes[i][0];height=sizes[i][1];
+  tile_page(groundrows,100,"--More--");assert(sample());draw();assert(ground&&limit>0);
+  WHEEL(-120);draw();prior=scroll;assert(prior==3);
+  tile_inventory(NULL,NULL,-1,NULL,0);
+  /* The console may be erased or contain a full-width menu. */
+  memset(tty,0,80*25*sizeof(*tty));tty[159].Char.UnicodeChar='?';
+  assert(sample());draw();assert(inv_title&&sprites&&!ground&&!mode_text&&!scroll);
+  marker[2]='-';caption[1]='1';
+  tile_inventory(rows1,ids,5,caption,0);
+  /* Game buffers can be reused immediately after publication. */
+  marker[2]='+';caption[1]='2';ids[1]=0;
+  assert(sample());draw();
+  assert(inv_title&&sprites&&icons==2&&headers>=2&&selected>=2&&!mode_text);
+  assert(strstr(content,"a - the blessed")&&strstr(content,"b # a very")&&strstr(content,"END")&&strstr(content,"(1 of 2)"));
+  assert(!shown.icons[3]&&!shown.icons[4]);
+  if(!zoom)assert(sprites==W*H);
+  ids[1]=4;
+  tile_inventory(rows1,ids,5,caption,0);assert(sample());draw();
+  assert(strstr(content,"a + the blessed")&&selected>=3);
+  tile_inventory(longrows,ids,60,"(2 of 2)",1);assert(sample());draw();assert(limit>0);
+  WHEEL(-240);draw();after=scroll;assert(after==6);
+  longrows[5]="k + another long item description with adjectives and several details that must wrap END";
+  tile_inventory(longrows,ids,60,"(2 of 2)",1);assert(sample());draw();assert(after==scroll);
+  WHEEL(-120*100);draw();assert(scroll==limit&&strstr(content,"END(2 of 2)"));
+  tile_menu(1);assert(sample());draw();assert(!mode_text&&inv_title&&sprites);
+  tile_menu(-1);assert(sample());draw();assert(inv_title&&!mode_text&&scroll==limit);
+  tile_inventory(rows1,ids,5,"(1 of 2)",0);assert(sample());draw();assert(scroll==0);
+  tile_inventory(empty,NULL,0,"(end)",0);assert(sample());draw();assert(inv_title&&strstr(content,"(end)")&&!icons);
+  tile_inventory(NULL,NULL,0,NULL,0);assert(sample());draw();
+  assert(!inv_title&&ground&&scroll==prior&&strstr(content,"ground item"));
+  {
+   char p1[]="a - 5 arrows",p2[]="b + an ether saw {35}";
+   char *pick[]={"Pick up what?",p1,p2};
+   int art[]={0,11,12};
+   tile_pickup(NULL,NULL,-1,NULL,0);assert(sample());draw();
+   assert(pick_title&&!mode_text&&sprites&&!ground);
+   tile_pickup(pick,art,3,"(1 of 2)",1);
+   p1[2]='+';art[1]=0;
+   assert(sample());draw();
+   assert(pick_title&&tiled&&!mode_text&&sprites&&icons==2);
+   assert(strstr(content,"a - 5 arrows")&&strstr(content,"b + an ether saw {35}"));
+   assert(selected&&strstr(content,"(1 of 2)"));
+   pick[1]="a # [2] 5 arrows";art[1]=11;
+   tile_pickup(pick,art,3,"(1 of 2)   Count 2",1);assert(sample());draw();
+   assert(pick_title&&strstr(content,"a # [2] 5 arrows")&&strstr(content,"Count 2"));
+   tile_pickup(longrows,ids,52,"(2 of 2)",2);assert(sample());draw();assert(limit>0&&!scroll);
+   WHEEL(-240);draw();after=scroll;assert(after==6);
+   tile_pickup(longrows,ids,52,"(2 of 2)",2);assert(sample());draw();assert(after==scroll);
+   tile_menu(1);assert(sample());draw();assert(!mode_text&&pick_title&&sprites);
+   tile_menu(-1);assert(sample());draw();assert(pick_title&&!mode_text);
+   tile_pickup(pick,art,3,"(1 of 2)",1);assert(sample());draw();assert(!scroll);
+   proc(0,WM_KEYDOWN,VK_F2,0);draw();assert(guide&&!mode_text&&pick_title&&sprites);
+   proc(0,WM_KEYDOWN,27,0);draw();assert(!guide&&pick_title&&!mode_text);
+   tile_pickup(NULL,NULL,0,NULL,0);assert(sample());draw();
+   assert(!pick_title&&ground&&scroll==prior&&!mode_text);
+  }
+  tile_page(NULL,0,NULL);tty[159].Char.UnicodeChar=0;assert(sample()&&!shown.open);
+ }
+ for(j=0;j<52;j++)longrows[j]=large;
+ tile_inventory(longrows,NULL,52,"(end)",0);assert(sample());draw();assert(limit>0&&shown.lines==52&&!icons);
+ assert(strlen(shown.items)==52*2048);
+ WHEEL(-120*100);draw();assert(scroll>0);
+ tile_inventory(NULL,NULL,0,NULL,0);assert(sample()&&!shown.open&&!gate);
+}
+static void sheets_check(void){
+ char *m[]={"Which option?","a + fruit","b - disclosure"};
+ char *t[64];int i;
+ for(i=0;i<64;i++)t[i]=i==63?"LAST ROW":"Long help entry";
+ width=704;height=461;zoom=0;
+ tile_menu(1);tile_sheet(3,NULL,NULL,-1,NULL,0);
+ tile_sheet(3,m,NULL,3,"(end)",1);assert(sample());draw();
+ assert(sprites==W*H&&selected&&strstr(content,"a + fruit")&&!mode_text);
+ tile_menu(1);tile_sheet(4,NULL,NULL,-1,NULL,0);tile_sheet(4,t,NULL,64,"--More--",1);
+ assert(sample());draw();assert(limit>0&&sprites&&!mode_text&&strstr(content,"Long help"));
+ WHEEL(-12000);draw();assert(scroll==limit&&strstr(content,"LAST ROW"));
+ tile_inventory(NULL,NULL,-1,NULL,0);tile_inventory(m,NULL,3,"(end)",1);assert(sample());draw();assert(inv_title);
+ tile_pickup(NULL,NULL,-1,NULL,0);tile_pickup(m,NULL,3,"(end)",1);assert(sample());draw();assert(pick_title);
+ tile_pickup(NULL,NULL,0,NULL,0);assert(sample());draw();assert(inv_title&&!pick_title);
+ tile_inventory(NULL,NULL,0,NULL,0);assert(sample());draw();assert(scroll==limit&&strstr(content,"LAST ROW"));
+ tile_sheet(4,NULL,NULL,0,NULL,0);tile_menu(-1);assert(sample());draw();assert(strstr(content,"fruit"));
+ tile_sheet(3,NULL,NULL,0,NULL,0);tile_menu(-1);assert(sample());draw();
+ assert(sprites==W*H&&!sheet_count&&!menu_depth&&!shown.open);
+ tile_cell(0,0,' ',4,0,0);tile_cell(1,0,' ',0,0,0);tile_cell(2,0,'?',0,0,0);
+ assert(sample());draw();assert(sprites==W*H-2&&!mode_text&&!fallback);
+ for(i=0;i<40;i++)tile_sheet(4,NULL,NULL,-1,NULL,0);
+ assert(sample());draw();assert(sprites&&!mode_text);
+ for(i=0;i<40;i++)tile_sheet(4,NULL,NULL,0,NULL,0);
+ assert(sample()&&!sheet_count&&!shown.open);
+ proc(0,WM_CLOSE,0,0);assert(closes==1);
+}
+static void controls(void){
+ long repeat=1L<<30;
+ int i;
+ zoom=2;limit=0;console_scroll=-1;
+ WHEEL(30);WHEEL(60);assert(zoom==2);WHEEL(30);assert(zoom==3);
+ WHEEL(360);assert(zoom==6);WHEEL(-1200);assert(zoom==1);
+ limit=40;scroll=2;WHEEL(-240);assert(scroll==8&&zoom==1);WHEEL(480);assert(scroll==0);
+ keys[VK_CONTROL]=keys[VK_SHIFT]=128;
+ for(i=0;i<50;i++)proc(0,WM_KEYDOWN,VK_RIGHT,0);
+ assert(ox==W&&keystrokes==0);proc(0,WM_KEYDOWN,VK_F5,0);assert(ox==0&&zoom==0);
+ proc(0,WM_KEYDOWN,VK_F2,0);proc(0,WM_KEYDOWN,VK_F2,repeat);assert(guide);proc(0,WM_KEYDOWN,VK_F2,0);assert(!guide);
+ proc(0,WM_KEYDOWN,VK_F11,0);proc(0,WM_KEYDOWN,VK_F11,repeat);assert(full);
+ assert(proc(0,WM_SYSKEYDOWN,VK_F4,1L<<29)==72);
+ proc(0,WM_KEYDOWN,VK_CONTROL,0);assert(!keystrokes);
+ keys[VK_CONTROL]=0;keys[VK_SHIFT]=128;keys[VK_RMENU]=128;keys[VK_RCONTROL]=128;
+ pending=1;proc(0,WM_KEYDOWN,'S',repeat);assert(!keystrokes);
+ proc(0,WM_KEYDOWN,'S',31L<<16);proc(0,WM_KEYDOWN,'S',31L<<16);
+ assert(keystrokes==2&&lastkeys[0].Event.KeyEvent.bKeyDown&&!lastkeys[1].Event.KeyEvent.bKeyDown);
+ assert(lastkeys[0].Event.KeyEvent.wVirtualScanCode==31);
+ assert(lastkeys[0].Event.KeyEvent.dwControlKeyState==(SHIFT_PRESSED|RIGHT_ALT_PRESSED|RIGHT_CTRL_PRESSED));
+ pending=0;proc(0,WM_KEYDOWN,VK_UP,repeat|(1L<<24)|(72L<<16));assert(keystrokes==3);
+ assert(lastkeys[0].Event.KeyEvent.dwControlKeyState&ENHANCED_KEY);
+ keyboard_ok=0;proc(0,WM_KEYDOWN,'Q',0);assert(errors==1&&keystrokes==3);
+}
+int main(void){
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();controls();
+ puts("PASS: 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
+}
+'''
+with tempfile.TemporaryDirectory() as d:
+ f=Path(d)/'test.c'
+ f.write_text(mock+v[v.index('#define W 79'):v.index('static void window_failure')]+test)
+ extra=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-g'] if '--sanitize' in sys.argv else []
+ subprocess.run(['gcc','-std=c11','-O1',*extra,'-I'+str(here),str(f),'-o',d+'/test'],check=True)
+ subprocess.run([d+'/test'],check=True)

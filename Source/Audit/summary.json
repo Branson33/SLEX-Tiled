@@ -1,0 +1,56 @@
+{
+  "artifacts": 7339,
+  "changes": {
+    "changed": 0,
+    "moved": 0,
+    "new": 0,
+    "retired": 0
+  },
+  "distinct": 71290,
+  "duplicate_groups": {
+    "exact": 37,
+    "palette": 295
+  },
+  "items": {
+    "appearance_tiles": 8584,
+    "known_alternates": 422,
+    "new_pixel_patterns": 9001,
+    "shared_identical": {
+      "tool": 38
+    },
+    "visible_keys": 8584
+  },
+  "keys": 59174,
+  "slots": 59757,
+  "sprites": 71388,
+  "summary": {
+    "dungeon": {
+      "Legacy": 40,
+      "Terrain": 35
+    },
+    "effect": {
+      "Effect": 34
+    },
+    "monster": {
+      "Candidate": 337,
+      "Element": 8493,
+      "Fauna": 6545,
+      "Heritage": 175,
+      "Myth": 5376,
+      "Oddity": 4682,
+      "People": 6144,
+      "Portrait": 8330,
+      "Recipe": 15,
+      "Special": 95,
+      "Study": 93,
+      "Undead": 9388
+    },
+    "object": {
+      "Item": 9167
+    },
+    "trap": {
+      "Legacy": 22,
+      "Trap": 786
+    }
+  }
+}

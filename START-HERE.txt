@@ -1,0 +1,33 @@
+SLEX Tiled 1.2   /   Windows x64
+
+Extract the whole ZIP into a new, writable folder. Keep earlier installs.
+Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
+needed. F2 opens controls, F5 fits the map, and F11 toggles fullscreen.
+Use Shift+S at a normal turn and confirm before switching versions.
+
+The update client uses Windows PowerShell 5.1 and a public GitHub channel.
+While the project is private, Play works offline and the anonymous update
+client cannot read the private feed. Use the complete ZIP from the private
+release page for testing. Never paste a GitHub token into the game.
+
+Choose Stable for approved releases or Experimental for earlier builds
+that passed automated checks. The channel button changes the preference.
+Press Update to check and install. Use View log for details. When Windows
+blocks an unsigned script or an organizational policy disallows it, leave
+the policy in place. You can use a fresh full release ZIP instead.
+
+Each game keeps its own settings, scores and saves. Games/original/SLEX
+is the bundled copy. Games/<build ID>/SLEX contains each update.
+Use Rollback to revisit an earlier installation. Back up the entire
+folder, including Releases and Games. A character does not automatically
+move between versions. Never extract an update over a previous folder.
+
+The launcher checks the publisher's withdrawal list during Update.
+An offline computer only knows about withdrawals it has already received.
+If a newly installed game reports a failure on first launch, the launcher
+tries to recover the previous usable installation. Rollback is also
+available manually. For a new launcher, download the full package.
+
+Look in the active game folder for SLEX-Controls.html, SLEX-Monster-Guide.html,
+SLEX-Item-Atlas.html, SLEX-Dungeon-Atlas.html and SLEX-Hazards.html.
+The game includes mature material. See NOTICE.md and LICENSE.

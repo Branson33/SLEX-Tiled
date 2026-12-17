@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>SLEX Tiled 1.2 · Controls and previews</title>
+<style>
+*{box-sizing:border-box} body{background:#0c1316;color:#ebefec;margin:0;font:16px/1.52 system-ui,sans-serif}
+main{margin:auto;max-width:1210px;padding:25px 4% 38px}header,nav,.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between;border-bottom:1px solid #314348;padding:5px 0 20px}
+b,small,button,kbd,.eyebrow,code{font:600 14px/1.5 Consolas,monospace}b{color:#ffcd7a;font-size:19px;letter-spacing:3px}
+b span,.eyebrow,#n{color:#84d6be}small,footer{color:#a8b7b8;font-size:13px}
+h1{margin:0;font-size:clamp(28px,3.8vw,44px);letter-spacing:-.035em;line-height:1.14}
+h2{margin:0;font-size:25px;letter-spacing:-.025em}p{margin:12px 0 14px;color:#ccd8d6}
+section{padding:30px 0 20px}article{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);gap:26px;margin-top:15px}
+figure{margin:0}img{width:100%;display:block;image-rendering:pixelated;border:1px solid #405256;border-radius:4px}
+figure a{display:block}figcaption{color:#aabfbc;font-size:13px;margin-top:8px}
+aside{align-self:center}.eyebrow{margin-bottom:5px;letter-spacing:1px}
+kbd,button,input{background:#18262b;color:#dee9e5;border-radius:5px;border:1px solid #384b51}
+button{padding:7px 12px;cursor:pointer}button[aria-pressed=true],button:hover{background:#9fe2c9;border-color:#9fe2c9;color:#0a2723}
+kbd{color:#ffcf86;padding:3px 7px;display:inline-block;overflow-wrap:anywhere;white-space:pre-wrap}code{color:#ffcf86}
+.top{justify-content:space-between;border-top:1px solid #314348;padding-top:24px;margin-top:8px;margin-bottom:13px}
+input{max-width:100%;padding:11px 13px;width:310px;font:inherit}input::placeholder{color:#b4c3c6}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd183}
+#tips{min-height:1.5em}#list{display:grid;grid-template-columns:1fr 1fr;column-gap:30px;padding:5px 0 30px}
+.entry{display:grid;grid-template-columns: minmax(75px,29%) minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid #26393f;min-height:57px;padding:10px 0}
+.entry span{overflow-wrap:anywhere;color:#d8e4e0}.entry kbd{justify-self:start}
+dialog{max-width:98vw;background:#101b20;border:1px solid #60847b;color:white;padding:12px}dialog::backdrop{background:#010509eb}dialog img{max-height:80vh;object-fit:contain;width:auto;max-width:100%}dialog form{text-align:right;padding-top:10px}footer{padding-top:16px;border-top:1px solid #314348}a{color:#9de4ce;text-decoration:none}
+@media(max-width:790px){main{padding:16px}article,#list{grid-template-columns:1fr}article{gap:12px}aside{order:-1}section{padding-top:22px}button{padding:6px 9px}nav{gap:5px}input{width:100%}.entry{min-height:50px}header small{font-size:12px}}
+</style>
+<main>
+<header><b>SLEX <span>TILED 1.2</span></b><small>OFFLINE PLAYER GUIDE &nbsp; / &nbsp; WINDOWS x64</small></header>
+<section><nav id="scenes" aria-label="Renderer previews"></nav>
+<article><figure><a id="expand" href="#preview" aria-label="Enlarge preview"><img id="preview" alt=""></a><figcaption id="caption"></figcaption></figure>
+<aside><div class="eyebrow" id="num"></div><h1 id="title"></h1><p id="explain"></p>
+<p>Start with <code>SLEX Tiled.exe</code> in the top folder and choose Play. Press <kbd>Shift + S</kbd> on your turn and confirm to save.</p></aside></article></section>
+<div class="top"><h2>Find a command</h2><input type="search" id="q" aria-label="Search commands in this list" placeholder="Filter this list by key or action" autocomplete="off"></div>
+<nav id="modes" aria-label="Key lists"></nav><p id="tips"></p>
+<small aria-live="polite" id="n"></small><div id="list"></div>
+<footer>These tables reflect the bundled game’s Help pages captured during testing. Options, platform features and custom bindings can change what is available. Use <kbd>?</kbd> in the game to check your current keys. The renderer previews use the production drawing code and a substitute font. They are offline replays and examples. The game archive contains the SLEX and NetHack licenses and original artwork credits.</footer>
+<dialog id="zoom"><img id="large" alt=""><form method="dialog"><button>Close preview</button></form></dialog>
+</main>
+<script>
+'use strict';
+const [shots,tables]=/*DATA*/;
+const el=id=>document.getElementById(id),make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+let mode=0;
+function menu(id,names,fn){
+ const nav=el(id);
+ names.forEach((name,i)=>{const button=make('button',name);nav.append(button);button.onclick=()=>{for(const b of nav.children)b.setAttribute('aria-pressed',String(b===button));fn(i)}});
+ nav.firstChild.click()
+}
+menu('scenes',shots.map(v=>v[0]),i=>{
+ const [name,text,src,example]=shots[i];el('preview').src=src;el('preview').alt=name+' in SLEX Tiled';el('num').textContent='IN THE DUNGEON  /  0'+(i+1);el('title').textContent=name;el('explain').textContent=text;
+ el('caption').textContent=(example?'Illustrative scene':'Replayed game data')+'  ·  Select the image to enlarge.'
+});
+el('expand').onclick=e=>{e.preventDefault();el('large').src=el('preview').src;el('large').alt=el('preview').alt;el('zoom').showModal()};
+function render(){
+ const lst=el('list');lst.replaceChildren();let count=0;
+ const q=el('q').value.trim().toLowerCase();
+ for(let [key,desc] of tables[mode]){
+ const display=key.replace(/^M-/,'Alt + ').replace(/^\^(?=.)/,'Ctrl + ');
+ if(![display,key,desc].join(' ').toLowerCase().includes(q))continue;
+ const entry=make('div','');entry.className='entry';entry.append(make('kbd',display),make('span',desc[0].toUpperCase()+desc.slice(1)));lst.append(entry);count++;
+ }
+ el('n').textContent=count?count+' of '+tables[mode].length+' entries':'No matches in this list. Clear the search or try another list.'
+}
+const tips=['F2 brings up the controls card. Use the wheel to read a long page before advancing it.','Number pad mode is on by default. Use 7, 9, 1 and 3 for diagonal movement. Keypad 0 opens inventory.','With number_pad off, h j k l move left, down, up and right. Use y u b n for diagonals.','Press #, enter the command name, then press Enter. Some commands need a particular role, item or mode.'];
+menu('modes',['Window & menus','Number pad','Vi keys','# Commands'],i=>{mode=i;el('tips').textContent=tips[i]+' Uppercase letters indicate Shift.';render()});
+el('q').oninput=render;
+</script></html>

@@ -1,0 +1,787 @@
+symbol	name	game_color	art
+S_ice_trap	ice trap	CLR_BRIGHT_CYAN	frost.ice
+S_spear_trap	spear trap	CLR_BROWN	spear.spring
+S_falling_rocks_trap	ceiling collapse trap	CLR_GRAY	rocks.crack.rain
+S_magic_beam_trap	magic beam trap	CLR_YELLOW	ray.rune
+S_pile_of_shit	heap of shit	CLR_ORANGE	dung.mud
+S_animation_trap	animation trap	CLR_WHITE	statue.sigil
+S_glyph_of_warding	glyph of warding	CLR_RED	shield.rune
+S_scything_blade	blade trap	CLR_RED	blade.spring
+S_bolt_trap	bolt trap	CLR_GREEN	bolt.bow
+S_acid_pool	acidpool	CLR_BRIGHT_GREEN	acid.pool!G
+S_water_pool	waterpool	CLR_BRIGHT_BLUE	water.pool!B
+S_poison_gas_trap	poison gas trap	CLR_YELLOW	cloud.vent.poison!G
+S_slow_gas_trap	slow gas trap	CLR_GREEN	cloud.vent.wait
+S_shock_trap	shock trap	CLR_ORANGE	zap.arc
+S_rmb_loss_trap	rmb loss trap	CLR_WHITE	mouse.grid.cut
+S_display_trap	display trap	CLR_BRIGHT_BLUE	screen.grid
+S_spell_loss_trap	spell loss trap	CLR_GRAY	tome.sigil.cut
+S_yellow_spell_trap	yellow spell trap	CLR_YELLOW	tome.rune.glow!H
+S_auto_destruct_trap	auto destruct trap	CLR_ORANGE	bomb.grid
+S_memory_trap	memory trap	CLR_RED	head.grid
+S_inventory_trap	inventory trap	CLR_WHITE	pack.grid
+S_black_ng_wall_trap	black ng wall trap	CLR_BLACK	wall.grid!A
+S_menu_trap	menu trap	CLR_BROWN	list.grid
+S_speed_trap	speed trap	CLR_BRIGHT_BLUE	wing.grid
+S_superscroller_trap	superscroller trap	CLR_ORANGE	scroll.grid
+S_active_superscroller_trap	active superscroller trap	CLR_ORANGE	scroll.grid.zap
+S_swarm_trap	swarm trap	CLR_WHITE	swarm.nest
+S_automatic_switcher	automatic switcher	CLR_GREEN	lever.spring
+S_unknown_trap	an unknown trap	CLR_BRIGHT_GREEN	mystery.trap
+S_heel_trap	heel trap	CLR_GREEN	heel.spring
+S_vuln_trap	vulnerability trap	CLR_YELLOW	shield.crack.down
+S_lava_trap	lava trap	CLR_RED	lava.crack!C
+S_flood_trap	flood trap	CLR_BRIGHT_BLUE	wave.pool
+S_drain_trap	drain trap	CLR_BLACK	drain.pool
+S_free_hand_trap	free hand trap	CLR_YELLOW	hand.spring
+S_disintegration_trap	disintegration trap	CLR_BLACK	dust.crack
+S_unidentify_trap	unidentify trap	CLR_GREEN	lens.crack.cut
+S_thirst_trap	thirst trap	CLR_CYAN	drop.sand
+S_luck_trap	luck trap	CLR_YELLOW	clover.rune.down
+S_shades_of_grey_trap	shades of grey trap	CLR_GRAY	eye.fog!Q
+S_item_telep_trap	item teleporter	CLR_MAGENTA	chest.portal
+S_gravity_trap	gravity trap	CLR_GRAY	weight.pit.down
+S_death_trap	death trap	CLR_BLACK	skull.grave
+S_stone_to_flesh_trap	stone to flesh trap	CLR_WHITE	statue.mud.heart
+S_quicksand_trap	quicksand	CLR_BROWN	sand.pit
+S_faint_trap	faint trap	CLR_BLACK	sleep.fog
+S_curse_trap	curse trap	CLR_GREEN	curse.sigil
+S_difficulty_trap	difficulty trap	CLR_BLACK	stairs.spike.up
+S_sound_trap	sound trap	CLR_BRIGHT_CYAN	sound.grid
+S_caster_trap	caster trap	CLR_BRIGHT_GREEN	witch.rune
+S_weakness_trap	weakness trap	CLR_BRIGHT_GREEN	fist.down.down
+S_rot_thirteen_trap	rot13 trap	CLR_ORANGE	cipher.grid
+S_bishop_trap	bishop trap	CLR_MAGENTA	bishop.check
+S_confusion_trap	sudden confusion trap	CLR_CYAN	swirl.fog
+S_nupesell_trap	super nupesell nix area	NO_COLOR	percent.spike
+S_drop_trap	drop trap	CLR_BROWN	box.pit.down
+S_dstw_trap	DSTW trap	CLR_BRIGHT_BLUE	wall.spike
+S_status_trap	status trap	CLR_WHITE	list.rune
+S_alignment_trap	alignment trap	CLR_BLACK	scales.sigil
+S_stairs_trap	stairs trap	CLR_GRAY	stairs.hatch
+S_pestilence_trap	pestilence trap	CLR_BRIGHT_GREEN	bug.grave
+S_famine_trap	famine trap	CLR_MAGENTA	bread.grave
+S_relocation_trap	relocation trap	CLR_MAGENTA	portal.portal.down
+S_uninformation_trap	uninformation trap	CLR_BRIGHT_CYAN	info.grid.cut
+S_intrinsic_loss_trap	intrinsic loss trap	CLR_BRIGHT_CYAN	star.rune.down
+S_blood_loss_trap	blood loss trap	CLR_RED	drop.blade!D
+S_bad_effect_trap	bad effect trap	CLR_BROWN	curse.trap
+S_multiplying_trap	multiplicator trap	CLR_WHITE	twins.spike
+S_auto_vuln_trap	automatic vulnerability trap	CLR_YELLOW	shield.trap.down
+S_tele_items_trap	teleporting items trap	CLR_MAGENTA	gem.portal
+S_nastiness_trap	nastiness trap	CLR_MAGENTA	curse.spike
+S_recursion_trap	recursion trap	CLR_MAGENTA	loop.sigil
+S_respawn_trap	respawn trap	CLR_MAGENTA	monster.nest
+S_warp_zone	warp zone	CLR_MAGENTA	portal.sigil
+S_captcha_trap	captcha trap	CLR_YELLOW	question.grid
+S_mind_wipe_trap	mind wipe trap	CLR_YELLOW	head.fog.cut
+S_shuriken_trap	throwing star trap	CLR_CYAN	shuriken.spring
+S_shit_pit	shit pit	CLR_ORANGE	dung.pit
+S_shaft_trap	shaft	CLR_BROWN	fall.pit
+S_lock_trap	lock trap	CLR_CYAN	lock.spring
+S_mc_trap	MC trap	CLR_BRIGHT_GREEN	armor.sigil.down
+S_farlook_trap	farlook trap	CLR_RED	eye.trap
+S_gateway_trap	gateway from hell	CLR_MAGENTA	gate.lava
+S_growing_trap	growing trap	CLR_GREEN	plant.mud
+S_cooling_trap	cooling trap	CLR_BRIGHT_CYAN	frost.vent
+S_bar_trap	bar trap	CLR_CYAN	bars.hatch
+S_locking_trap	locking trap	CLR_BLACK	door.spring.lock
+S_air_trap	air trap	CLR_WHITE	cloud.fog
+S_terrain_trap	terrain trap	CLR_BRIGHT_BLUE	hill.crack
+S_loudspeaker	loudspeaker	CLR_BLACK	sound.spring
+S_nest_trap	nest trap	CLR_YELLOW	nest.nest
+S_bullet_trap	bullet trap	CLR_GRAY	bullet.bow
+S_paralysis_trap	paralysis trap	CLR_CYAN	chain.spring
+S_cyanide_trap	cyanide trap	CLR_BRIGHT_CYAN	vial.vent.skull!G
+S_laser_trap	laser trap	CLR_YELLOW	ray.arc
+S_giant_chasm	giant chasm	CLR_BROWN	chasm.pit
+S_fart_trap	fart trap	CLR_MAGENTA	smoke.vent
+S_confuse_trap	confusion trap	CLR_GREEN	swirl.rune
+S_stun_trap	stun trap	CLR_ORANGE	stars.spring
+S_hallucination_trap	hallucination trap	CLR_YELLOW	eye.fog.star
+S_petrification_trap	petrification trap	CLR_BLACK	statue.crack
+S_numbness_trap	numbness trap	CLR_ORANGE	hand.ice
+S_freezing_trap	freezing trap	CLR_BRIGHT_CYAN	frost.fog
+S_burning_trap	burning trap	CLR_RED	flame.vent
+S_fear_trap	fear trap	CLR_WHITE	skull.fog
+S_blindness_trap	blindness trap	CLR_YELLOW	eye.crack.cut
+S_glib_trap	glib trap	CLR_BRIGHT_GREEN	hand.pool
+S_slime_trap	slime trap	CLR_BRIGHT_GREEN	slime.mud
+S_inertia_trap	inertia trap	CLR_YELLOW	weight.mud
+S_time_trap	time trap	CLR_BRIGHT_CYAN	clock.rune
+S_lycanthropy_trap	lycanthropy trap	CLR_BLACK	wolf.grave
+S_unlight_trap	unlight trap	CLR_BLACK	torch.fog.cut
+S_elemental_trap	elemental trap	CLR_MAGENTA	elements.sigil
+S_escalating_trap	escalating trap	CLR_BRIGHT_BLUE	stairs.trap.up
+S_negative_trap	negative trap	CLR_BLACK	minus.rune
+S_mana_trap	mana trap	CLR_BRIGHT_BLUE	crystal.rune
+S_sin_trap	sin trap	CLR_MAGENTA	halo.crack.cut
+S_destroy_armor_trap	destroy armor trap	CLR_BLACK	armor.blade.cut
+S_divine_anger_trap	divine anger trap	CLR_BRIGHT_CYAN	halo.arc.zap
+S_genetic_trap	genetic trap	CLR_BRIGHT_GREEN	spiral.mud
+S_missingno_trap	missingno trap	CLR_BRIGHT_GREEN	noise.grid
+S_cancellation_trap	cancellation trap	CLR_MAGENTA	star.sigil.cut
+S_hostility_trap	hostility trap	CLR_BLACK	monster.spike
+S_boss_trap	boss trap	CLR_MAGENTA	crown.nest
+S_wishing_trap	wishing trap	CLR_MAGENTA	lamp.rune
+S_recurring_amn_trap	amnesia trap	CLR_MAGENTA	head.fog
+S_bigscript_trap	bigscript trap	CLR_WHITE	scroll.trap
+S_bank_trap	bank trap	CLR_BROWN	coin.hatch
+S_only_trap	Only percentapercents can go there!	CLR_RED	percent.trap
+S_map_trap	map trap	CLR_BROWN	map.grid
+S_tech_trap	tech trap	CLR_YELLOW	gear.grid
+S_disenchant_trap	disenchantment trap	CLR_BRIGHT_BLUE	wand.crack.cut
+S_verisiert	verisiert!	CLR_WHITE	target.grid
+S_chaos_trap	chaos trap	CLR_MAGENTA	chaos.sigil
+S_muteness_trap	muteness trap	CLR_BROWN	sound.grid.cut
+S_ntll_trap	ntll	CLR_BROWN	list.grid.cut
+S_engraving_trap	engraving trap	CLR_WHITE	chisel.stone
+S_magic_device_trap	magical device trap	CLR_CYAN	wand.arc
+S_book_trap	book trap	CLR_BROWN	tome.stone
+S_level_trap	level trap	CLR_RED	stairs.rune
+S_quiz_trap	quiz trap	CLR_ORANGE	question.sigil
+S_falling_boulder_trap	falling boulder trap	CLR_GRAY	boulder.stone.down
+S_glass_arrow_trap	glass arrow trap	CLR_CYAN	arrow.bow.star!W
+S_glass_bolt_trap	glass bolt trap	CLR_CYAN	bolt.bow.star!W
+S_out_of_magic_trap	out of magic trap	CLR_BRIGHT_BLUE	crystal.crack.down
+S_plasma_trap	plasma trap	CLR_ORANGE	plasma.arc
+S_bomb_trap	contact bomb	CLR_ORANGE	bomb.spring
+S_earthquake_trap	earthquake trap	CLR_BLACK	quake.crack
+S_noise_trap	noise trap	CLR_BRIGHT_CYAN	sound.vent
+S_glue_trap	glue trap	CLR_BRIGHT_GREEN	glue.mud
+S_guillotine_trap	guillotine trap	CLR_BLACK	axe.blade.down
+S_bisection_trap	bisection trap	CLR_RED	half.blade
+S_volt_trap	volt trap	CLR_YELLOW	spark.arc
+S_horde_trap	horde trap	CLR_WHITE	army.nest
+S_immobility_trap	immobility trap	CLR_YELLOW	chain.mud
+S_green_glyph_trap	glyph of guarding	CLR_GREEN	shield.sigil.glow
+S_blue_glyph_trap	glyph of protection	CLR_BRIGHT_BLUE	shield.sigil
+S_yellow_glyph_trap	glyph of animation	CLR_YELLOW	statue.rune
+S_orange_glyph_trap	glyph of summoning	CLR_ORANGE	monster.rune
+S_black_glyph_trap	glyph of massive damage	CLR_BLACK	burst.rune
+S_purple_glyph_trap	glyph number seven	CLR_MAGENTA	seven.rune!T
+S_metabolic_trap	metabolic trap	CLR_ORANGE	heart.mud
+S_no_return_trap	trap of no return	CLR_YELLOW	fall.hatch.deny
+S_ego_trap	egotrap	CLR_YELLOW	mirror.sigil
+S_fast_forward_trap	fast forward trap	CLR_YELLOW	fast.grid
+S_rotten_trap	trap of rottenness	CLR_BROWN	fish.mud.skull
+S_unskilled_trap	unskilled trap	CLR_CYAN	sword.stone.down
+S_low_stats_trap	low stats trap	CLR_MAGENTA	meter.crack.down
+S_training_trap	training trap	CLR_BROWN	sword.stone
+S_exercise_trap	exercise trap	CLR_MAGENTA	weight.stone
+S_falling_loadstone_trap	falling loadstone trap	CLR_GRAY	boulder.spring.down
+S_summon_undead_trap	summon undead trap	CLR_MAGENTA	skull.nest
+S_falling_nastystone_trap	falling nastystone trap	CLR_GRAY	boulder.spike.down
+S_spined_ball_trap	spined ball trap	CLR_CYAN	mace.spring
+S_pendulum_trap	pendulum trap	CLR_CYAN	pendulum.blade
+S_turn_table	turn table	CLR_BROWN	disc.spring
+S_scent_trap	scent trap	CLR_ORANGE	scent.vent
+S_banana_trap	banana trap	CLR_YELLOW	banana.mud
+S_falling_tub_trap	falling tub trap	CLR_CYAN	tub.spring.down
+S_alarm	alarm	CLR_RED	bell.spring
+S_caltrops_trap	caltrops trap	CLR_CYAN	spike.spike
+S_blade_wire	blade wire	CLR_BLACK	blade.wire
+S_magnet_trap	magnet trap	CLR_BRIGHT_MAGENTA	magnet.arc
+S_slingshot_trap	slingshot trap	CLR_GRAY	fork.bow
+S_cannon_trap	cannon trap	CLR_BRIGHT_CYAN	cannon.bow
+S_venom_sprinkler	venom sprinkler	CLR_YELLOW	rain.vent.poison!G
+S_fumarole	fumarole	CLR_GREEN	smoke.lava
+S_mana_pit	mana pit	CLR_BRIGHT_BLUE	crystal.pit
+S_elemental_portal	elemental portal	CLR_GRAY	elements.portal
+S_girliness_trap	girliness trap	CLR_MAGENTA	ribbon.sigil
+S_fumbling_trap	fumbling trap	CLR_BRIGHT_GREEN	glove.mud
+S_egomonster_trap	egomonster trap	CLR_YELLOW	monster.sigil
+S_flooding_trap	flooding trap	CLR_BRIGHT_BLUE	wave.vent
+S_monster_cube	monster cube	CLR_BRIGHT_CYAN	cube.nest
+S_cursed_grave	cursed grave	CLR_BLACK	grave.grave.skull
+S_limitation_trap	limitation trap	CLR_BRIGHT_CYAN	bars.rune
+S_weak_sight_trap	weak sight trap	CLR_YELLOW	lens.fog
+S_random_message_trap	random message trap	CLR_WHITE	question.scroll
+S_desecration_trap	desecration trap	CLR_BLACK	grave.crack
+S_starvation_trap	starvation trap	CLR_MAGENTA	bread.crack
+S_dropless_trap	dropless trap	CLR_BRIGHT_GREEN	box.hatch.cut
+S_low_effect_trap	low effect trap	CLR_YELLOW	star.sigil.down
+S_invisible_trap	invisible trap	CLR_WHITE	ghost.fog
+S_ghost_world_trap	ghost world trap	CLR_WHITE	ghost.grave
+S_dehydration_trap	dehydration trap	CLR_CYAN	drop.crack
+S_hate_trap	hate trap	CLR_BLACK	heart.blade.cut
+S_spacewars_trap	spacewars trap	CLR_MAGENTA	ship.nest
+S_temporary_recursion_trap	temporary recursion trap	CLR_MAGENTA	loop.sigil.wait
+S_totter_trap	totter trap	CLR_GREEN	boot.mud
+S_nonintrinsical_trap	nonintrinsical trap	CLR_BRIGHT_GREEN	star.crack.minus
+S_dropcurse_trap	dropcurse trap	CLR_YELLOW	box.pit.skull
+S_nakedness_trap	nakedness trap	CLR_BROWN	shirt.hatch.cut
+S_antilevel_trap	antilevel trap	CLR_BLACK	stairs.crack.cut
+S_ventilator	ventilator	CLR_BLACK	fan.vent
+S_stealer_trap	stealer trap	CLR_MAGENTA	hand.hatch.coin
+S_rebellion_trap	rebellion trap	CLR_WHITE	flag.spike
+S_crap_trap	crap trap	CLR_YELLOW	dung.vent
+S_misfire_trap	misfire trap	CLR_RED	bolt.crack
+S_trap_of_walls	trap of walls	CLR_ORANGE	wall.hatch
+S_disconnect_trap	disconnect trap	CLR_CYAN	plug.grid.cut
+S_interface_screw_trap	interface screw trap	CLR_YELLOW	gear.grid.cut
+S_dimness_trap	dimness trap	CLR_CYAN	candle.fog
+S_evil_artifact_trap	evil artifact trap	CLR_MAGENTA	sword.grave.star
+S_bossfight_trap	bossfight trap	CLR_RED	crown.spike.sword
+S_entire_level_trap	entire level trap	CLR_YELLOW	map.hatch
+S_bones_trap	bones trap	CLR_GRAY	bone.grave
+S_rodney_trap	rodney trap	CLR_BRIGHT_GREEN	witch.grave
+S_autocurse_trap	autocurse trap	CLR_ORANGE	curse.spring
+S_highlevel_trap	highlevel trap	CLR_BRIGHT_CYAN	stairs.stone.up
+S_spell_forgetting_trap	spell forgetting trap	CLR_BRIGHT_BLUE	tome.fog.cut
+S_sound_effect_trap	sound effect trap	CLR_ORANGE	sound.sigil
+S_trap_percents	trap percents	CLR_WHITE	percent.grid
+S_nexus_trap	nexus trap	CLR_MAGENTA	nexus.portal
+S_leg_trap	leg trap	CLR_BROWN	leg.spring
+S_artifact_jackpot_trap	artifact jackpot trap	CLR_MAGENTA	sword.hatch.coin
+S_map_amnesia_trap	map amnesia trap	CLR_YELLOW	map.fog.cut
+S_spreading_trap	spreading trap	CLR_CYAN	spikes.nest
+S_adjacent_trap	adjacent trap	CLR_BLACK	spike.spring.plus
+S_superthing_trap	superthing from level 55	CLR_GRAY	beast.nest
+S_current_shaft	current shaft	CLR_BROWN	fall.pit.zap
+S_levitation_trap	levitation trap	CLR_CYAN	balloon.fog
+S_bowel_cramps_trap	bowel cramps trap	CLR_RED	knot.mud
+S_unequipping_trap	unequipping trap	CLR_BRIGHT_GREEN	armor.hatch.down
+S_good_artifact_trap	good artifact trap	CLR_MAGENTA	sword.rune.star
+S_gender_trap	gender trap	CLR_BRIGHT_CYAN	gender.sigil
+S_trap_of_oa	trap of opposite alignment	CLR_CYAN	scales.sigil.turn
+S_sincount_trap	sincount trap	CLR_YELLOW	halo.sigil.minus
+S_beamer_trap	beamer	CLR_MAGENTA	ray.portal
+S_level_beamer	level beamer	CLR_MAGENTA	stairs.portal
+S_pet_trap	pet trap	CLR_BLACK	paw.nest
+S_piercing_beam_trap	piercing beam trap	CLR_YELLOW	ray.spike
+S_wrenching_trap	wrenching trap	CLR_MAGENTA	gear.spring
+S_tracker_trap	tracker trap	CLR_MAGENTA	target.sigil
+S_nurse_trap	nurse trap	CLR_ORANGE	nurse.nest
+S_back_to_start_trap	back to start trap	CLR_BRIGHT_BLUE	gate.portal.turn
+S_nemesis_trap	nemesis trap	CLR_MAGENTA	mask.nest
+S_strew_trap	strew trap	CLR_WHITE	scatter.hatch
+S_outta_depth_trap	outta depth trap	CLR_BLACK	stairs.pit.down
+S_punishment_trap	punishment trap	CLR_CYAN	chain.pit
+S_boon_trap	boon trap	CLR_MAGENTA	halo.rune.plus
+S_fountain_trap	fountain trap	CLR_BRIGHT_BLUE	fountain.pool
+S_throne_trap	throne trap	CLR_YELLOW	throne.stone
+S_anoxic_pit	anoxic pit	CLR_BLACK	cloud.pit.cut
+S_arabella_speaker	arabella speaker	CLR_BLACK	sound.spike
+S_femmy_trap	femmy trap	CLR_YELLOW	gender.trap
+S_madeleine_trap	madeleine trap	CLR_BRIGHT_BLUE	boot.rose.hit
+S_marlena_trap	marlena trap	CLR_GREEN	leaf.rose!G
+S_anastasia_trap	anastasia trap	CLR_BRIGHT_BLUE	dung.rose
+S_filler_trap	filler trap	CLR_YELLOW	block.crack
+S_toxic_venom_trap	toxic venom trap	CLR_BRIGHT_MAGENTA	vial.vent.poison!G
+S_insanity_trap	insanity trap	CLR_MAGENTA	swirl.arc
+S_madness_trap	madness trap	CLR_YELLOW	swirl.crack
+S_jessica_trap	jessica trap	CLR_BRIGHT_CYAN	hand.rose.down
+S_solvejg_trap	solvejg trap	CLR_ORANGE	sound.rose.wave
+S_wendy_trap	wendy trap	CLR_BRIGHT_MAGENTA	fist.rose.up
+S_katharina_trap	katharina trap	CLR_BRIGHT_CYAN	sword.rose
+S_elena_trap	elena trap	CLR_BLACK	heel.rose.heart
+S_thai_trap	thai trap	CLR_BLACK	basin.rose.down
+S_elif_trap	elif trap	CLR_WHITE	ghost.rose
+S_nadja_trap	nadja trap	CLR_ORANGE	fist.rose.turn
+S_sandra_trap	sandra trap	CLR_BROWN	boot.rose.blade
+S_natalje_trap	natalje trap	CLR_BRIGHT_MAGENTA	shoe.rose.down
+S_jeanetta_trap	jeanetta trap	CLR_BRIGHT_BLUE	leg.rose.blade
+S_yvonne_trap	yvonne trap	CLR_BRIGHT_BLUE	basin.rose
+S_maurah_trap	maurah trap	CLR_YELLOW	smoke.rose.note
+S_lootcut_trap	lootcut trap	CLR_BROWN	chest.blade.cut
+S_monster_speed_trap	monster speed trap	CLR_MAGENTA	monster.nest.fast
+S_scaling_trap	scaling trap	CLR_YELLOW	scales.trap
+S_enmity_trap	enmity trap	CLR_BLACK	swords.spike
+S_white_spell_trap	white spell trap	CLR_WHITE	tome.rune.star!N
+S_gray_spell_trap	complete gray spell trap	CLR_GRAY	tome.stone.rain!Q
+S_quasar_trap	quasar trap	CLR_MAGENTA	sun.arc
+S_momma_trap	momma trap	CLR_CYAN	ribbon.nest
+S_horror_trap	horror trap	CLR_ORANGE	skull.spike
+S_artificer_trap	artificer trap	CLR_MAGENTA	anvil.nest
+S_wereform_trap	wereform trap	CLR_BROWN	wolf.sigil
+S_nonprayer_trap	non-prayer trap	CLR_BLACK	altar.crack.cut
+S_evil_patch_trap	evil patch trap	CLR_MAGENTA	patch.crack
+S_hard_mode_trap	hard mode trap	CLR_RED	skull.stone
+S_secret_attack_trap	secret attack trap	CLR_GREEN	dagger.spike
+S_eater_trap	eater trap	CLR_GREEN	bread.nest
+S_covetous_trap	covetousness trap	CLR_MAGENTA	hand.sigil.coin
+S_not_seen_trap	not seen trap	CLR_BLACK	eye.fog.cut
+S_dark_mode_trap	dark mode trap	CLR_BLACK	moon.grid
+S_antisearch_trap	antisearch trap	CLR_CYAN	lens.grid.cut
+S_homicide_trap	homicide trap	CLR_BLACK	dagger.grave
+S_nasty_nation_trap	nasty nation trap	CLR_MAGENTA	flag.grave
+S_wakeup_call_trap	wakeup call trap	CLR_WHITE	bell.vent
+S_grayout_trap	grayout trap	CLR_GRAY	screen.fog!Q
+S_gray_center_trap	gray center trap	CLR_GRAY	target.fog!Q
+S_checkerboard_trap	checkerboard trap	CLR_GRAY	check.grid
+S_clockwise_spin_trap	clockwise spin trap	CLR_BRIGHT_CYAN	turn.grid
+S_counterclockwise_trap	counterclockwise spin trap	CLR_BRIGHT_CYAN	back.grid
+S_lag_trap	lag trap	CLR_BRIGHT_BLUE	clock.grid
+S_blesscurse_trap	blesscurse trap	CLR_RED	star.rune.skull
+S_delight_trap	de-light trap	CLR_CYAN	torch.grid.cut
+S_discharge_trap	discharge trap	CLR_CYAN	wand.arc.minus
+S_trashing_trap	trashing trap	CLR_BROWN	dust.hatch
+S_filtering_trap	filtering trap	CLR_BROWN	filter.grid
+S_deformatting_trap	deformatting trap	CLR_BRIGHT_GREEN	list.grid.down
+S_flicker_strip_trap	flicker strip trap	CLR_BRIGHT_BLUE	noise.grid.zap
+S_undressing_trap	undressing trap	CLR_BRIGHT_BLUE	shirt.blade
+S_hyperbluewall_trap	hyperbluewall trap	CLR_BRIGHT_BLUE	wall.arc!B
+S_nolite_trap	nolite trap	CLR_WHITE	candle.crack.cut
+S_paranoia_trap	paranoia trap	CLR_YELLOW	eye.spike
+S_fleecescript_trap	fleecescript trap	CLR_BRIGHT_MAGENTA	scroll.spike
+S_interrupt_trap	interrupt trap	CLR_YELLOW	stop.grid
+S_dustbin_trap	dustbin trap	CLR_BROWN	bin.hatch
+S_mana_battery_trap	mana battery trap	CLR_CYAN	battery.arc
+S_monsterfingers_trap	monsterfingers trap	CLR_GREEN	claw.grid
+S_miscast_trap	miscast trap	CLR_BRIGHT_GREEN	wand.crack.zap
+S_message_suppression_trap	message suppression trap	CLR_WHITE	bubble.grid.cut
+S_stuck_announcement_trap	stuck announcement trap	CLR_YELLOW	bubble.grid.lock
+S_bloodthirsty_trap	bloodthirsty trap	CLR_RED	fang.grave
+S_maximum_damage_trap	maximum damage trap	CLR_RED	burst.blade
+S_latency_trap	latency trap	CLR_WHITE	clock.grid.wait
+S_starlit_trap	starlit trap	CLR_MAGENTA	stars.fog
+S_knowledge_trap	knowledge trap	CLR_YELLOW	tome.sigil.star
+S_highscore_trap	highscore trap	CLR_GRAY	cup.grid
+S_pink_spell_trap	pink spell trap	CLR_BRIGHT_MAGENTA	tome.rose.heart!U
+S_green_spell_trap	green spell trap	CLR_BRIGHT_GREEN	tome.nest.leaf!G
+S_evc_trap	EVC trap	CLR_GRAY	eye.grid
+S_underlayer_trap	underlayer trap	CLR_BLACK	layers.grid
+S_damage_meter_trap	damage meter trap	CLR_RED	meter.grid
+S_arbitrary_weight_trap	arbitrary weight trap	CLR_GRAY	weight.grid
+S_fucked_info_trap	fucked info trap	CLR_BRIGHT_BLUE	question.grid.cut
+S_black_spell_trap	black spell trap	CLR_BLACK	tome.grave.moon!A
+S_cyan_spell_trap	cyan spell trap	CLR_BRIGHT_CYAN	tome.pool.drop!V
+S_heap_trap	heap trap	CLR_BROWN	dung.hatch
+S_blue_spell_trap	blue spell trap	CLR_BRIGHT_BLUE	tome.arc.zap!B
+S_tron_trap	tron trap	CLR_BRIGHT_BLUE	grid.arc
+S_red_spell_trap	red spell trap	CLR_RED	tome.lava.hit!D
+S_too_heavy_trap	too heavy trap	CLR_BROWN	weight.crack
+S_elongation_trap	elongation trap	CLR_YELLOW	chain.grid
+S_wrapover_trap	wrapover trap	CLR_MAGENTA	fast.grid.turn
+S_destruction_trap	destruction trap	CLR_BRIGHT_GREEN	burst.crack
+S_melee_prefix_trap	melee prefix trap	CLR_CYAN	sword.grid
+S_automore_trap	automore trap	CLR_BLACK	bubble.grid.fast
+S_unfair_attack_trap	unfair attack trap	CLR_MAGENTA	swords.blade
+S_kop_cube	kop cube	CLR_BRIGHT_BLUE	helm.nest
+S_boss_spawner	boss spawner	CLR_MAGENTA	crown.nest.plus
+S_contamination_trap	contamination trap	CLR_BRIGHT_CYAN	bug.mud
+S_evil_heel_trap	evil heel trap	CLR_MAGENTA	heel.grave
+S_bad_equipment_trap	bad equipment trap	CLR_BLACK	armor.spike.skull
+S_tempoconflict_trap	tempoconflict trap	CLR_CYAN	swords.sigil.wait
+S_tempohunger_trap	tempohunger trap	CLR_YELLOW	bread.sigil.wait
+S_teleportitis_trap	teleportitis trap	CLR_MAGENTA	portal.rune.loop
+S_polymorphitis_trap	polymorphitis trap	CLR_BRIGHT_GREEN	spiral.rune.loop
+S_premature_death_trap	premature death trap	CLR_BLACK	skull.grave.wait
+S_lasting_amnesia_trap	lasting amnesia trap	CLR_YELLOW	head.fog.lock
+S_ragnarok_trap	ragnarok trap	CLR_ORANGE	sun.grave
+S_single_disenchant_trap	single disenchant trap	CLR_BLACK	wand.sigil.minus
+S_acid_pit	acid pit	CLR_GREEN	acid.pit!G
+S_severe_disenchant_trap	severe disenchant trap	CLR_BLACK	wand.spike.cut
+S_pain_trap	pain trap	CLR_YELLOW	pain.blade
+S_trembling_trap	trembling trap	CLR_BROWN	quake.stone
+S_techcap_trap	techcap trap	CLR_BROWN	gear.stone.stop
+S_spell_memory_trap	spell memory trap	CLR_BRIGHT_BLUE	tome.rune.wait
+S_skill_reduction_trap	skill reduction trap	CLR_CYAN	sword.stone.minus
+S_skillcap_trap	skillcap trap	CLR_MAGENTA	sword.stone.stop
+S_permanent_stat_damage_trap	permanent stat damage trap	CLR_BRIGHT_BLUE	meter.grave.down
+S_orange_spell_trap	orange spell trap	CLR_ORANGE	tome.vent.flame!C
+S_violet_spell_trap	violet spell trap	CLR_MAGENTA	tome.portal.moon!T
+S_trap_of_longing	trap of longing	CLR_BRIGHT_MAGENTA	heart.sigil
+S_cursed_part_trap	cursed part trap	CLR_CYAN	mask.spike
+S_quaversal_trap	quaversal trap	CLR_MAGENTA	swirl.spike
+S_appearance_shuffling_trap	appearance shuffling trap	CLR_YELLOW	mask.sigil.turn
+S_brown_spell_trap	brown spell trap	CLR_BROWN	tome.mud.leaf!J
+S_choiceless_trap	choiceless trap	CLR_BRIGHT_CYAN	list.spring.lock
+S_goldspell_trap	goldspell trap	CLR_YELLOW	tome.hatch.coin!X
+S_deprovement_trap	deprovement trap	CLR_BLACK	meter.rune.down
+S_initialization_trap	initialization trap	CLR_WHITE	lever.grid
+S_gushlush_trap	gushlush trap	CLR_GREEN	wave.mud
+S_soiltype_trap	soiltype trap	CLR_BROWN	hill.mud
+S_dangerous_terrain_trap	dangerous terrain trap	CLR_RED	hill.spike
+S_fallout_trap	fallout trap	CLR_CYAN	rain.grave
+S_mojibake_trap	mojibake trap	CLR_MAGENTA	noise.grid.turn
+S_gravation_trap	gravation trap	CLR_BLACK	weight.spike
+S_uncalled_trap	uncalled trap	CLR_BRIGHT_GREEN	bubble.grid.minus
+S_exploding_dice_trap	exploding dice trap	CLR_ORANGE	die.lava.hit
+S_permacurse_trap	permacurse trap	CLR_BLACK	curse.grave.lock
+S_shrouded_identity_trap	shrouded identity trap	CLR_GRAY	mask.fog
+S_feeler_gauges_trap	feeler gauges trap	CLR_RED	ruler.grid
+S_long_screwup_trap	long screwup trap	CLR_MAGENTA	gear.grid.wait
+S_wing_yellow_changer	wing yellow changer	CLR_YELLOW	wing.sigil.turn!H
+S_life_saving_trap	life saving trap	CLR_BLACK	heart.rune.plus
+S_curseuse_trap	curseuse trap	CLR_BLACK	hand.sigil.skull
+S_cut_nutrition_trap	cut nutrition trap	CLR_YELLOW	bread.blade
+S_skill_loss_trap	skill loss trap	CLR_BROWN	sword.crack.cut
+S_autopilot_trap	autopilot trap	CLR_CYAN	helm.grid
+S_force_trap	force trap	CLR_CYAN	fist.arc
+S_monster_glyph_trap	monster glyph trap	CLR_BRIGHT_MAGENTA	monster.grid
+S_changing_directive_trap	changing directive trap	CLR_WHITE	lever.grid.turn
+S_container_kaboom_trap	container kaboom trap	CLR_RED	chest.lava.hit
+S_steal_degrade_trap	steal degrade trap	CLR_GRAY	hand.crack.down
+S_left_inventory_trap	left inventory trap	CLR_WHITE	pack.hatch.down
+S_fluctuating_speed_trap	fluctuating speed trap	CLR_BRIGHT_BLUE	wing.grid.turn
+S_tarmustrokingnora_trap	tarmustrokingnora trap	CLR_MAGENTA	hand.rose.smoke
+S_failure_trap	failure trap	CLR_GREEN	cross.trap
+S_bright_cyan_spell_trap	bright cyan spell trap	CLR_BRIGHT_CYAN	tome.ice.star!W
+S_frequentation_spawn_trap	frequentation spawn trap	CLR_BRIGHT_BLUE	monster.nest.loop
+S_pet_ai_trap	pet AI trap	CLR_YELLOW	paw.grid
+S_satan_trap	satan trap	CLR_RED	devil.grave
+S_rememberance_trap	rememberance trap	CLR_BROWN	head.rune.star
+S_pokelie_trap	pokelie trap	CLR_BRIGHT_GREEN	lie.grid
+S_autopickup_trap	autopickup trap	CLR_BLACK	hand.spring.up
+S_dywypi_trap	dywypi trap	CLR_MAGENTA	question.hatch
+S_silver_spell_trap	silver spell trap	CLR_BRIGHT_CYAN	tome.sigil.glow!P
+S_metal_spell_trap	metal spell trap	CLR_CYAN	tome.spring.gear!V
+S_platinum_spell_trap	platinum spell trap	CLR_BLACK	tome.stone.glow!O
+S_manler_trap	manler trap	CLR_MAGENTA	beast.grid
+S_doorning_trap	doorning trap	CLR_BROWN	door.hatch
+S_nownsible_trap	nownsible trap	CLR_MAGENTA	list.fog
+S_elm_street_trap	elm street trap	CLR_GREEN	claw.grave
+S_monnoise_trap	monster noise trap	CLR_RED	monster.vent.note
+S_rang_call_trap	rang call trap	CLR_MAGENTA	bell.sigil
+S_recurring_spell_loss_trap	recurring spell loss trap	CLR_MAGENTA	tome.crack.loop
+S_antitraining_trap	antitraining trap	CLR_BROWN	sword.stone.cut
+S_techout_trap	techout trap	CLR_BROWN	gear.crack.cut
+S_stat_decay_trap	stat decay trap	CLR_MAGENTA	meter.mud.down
+S_movemork_trap	movemork trap	CLR_GREEN	boot.grid
+S_hybrid_trap	hybrid trap	CLR_YELLOW	twins.sigil
+S_shapechange_trap	shapechange trap	CLR_BRIGHT_GREEN	spiral.portal
+S_meltem_trap	meltem trap	CLR_BRIGHT_GREEN	fist.rose.zap
+S_miguc_trap	miguc trap	CLR_BRIGHT_BLUE	wand.sigil.turn
+S_directive_trap	directive trap	CLR_WHITE	flag.grid
+S_satatue_trap	satatue trap	CLR_GRAY	statue.spike
+S_farting_web	farting web	CLR_MAGENTA	web.vent
+S_cataclysm_trap	cataclysm trap	CLR_ORANGE	quake.lava
+S_data_delete_trap	data delete trap	CLR_BLACK	bin.grid
+S_elder_tentacling_trap	elder tentacling trap	CLR_MAGENTA	tentacle.grave
+S_footerer_trap	footerer trap	CLR_GREEN	boot.nest
+S_bad_part_trap	bad part trap	CLR_BLACK	mask.crack
+S_completely_bad_part_trap	completely bad part trap	CLR_GRAY	mask.grave.skull
+S_evil_variant_trap	evil variant trap	CLR_MAGENTA	devil.sigil
+S_grave_wall_trap	grave wall trap	CLR_YELLOW	wall.grave
+S_tunnel_trap	tunnel trap	CLR_RED	tunnel.stone
+S_farmland_trap	farmland trap	CLR_BRIGHT_GREEN	plant.stone
+S_mountain_trap	mountain trap	CLR_BLACK	hill.stone
+S_water_tunnel_trap	water tunnel trap	CLR_BRIGHT_BLUE	tunnel.pool
+S_crystal_flood_trap	crystal flood trap	CLR_BRIGHT_CYAN	gem.pool
+S_moorland_trap	moorland trap	CLR_GREEN	grass.mud
+S_urine_trap	urine trap	CLR_YELLOW	drop.pool!H
+S_shifting_sand_trap	shifting sand trap	CLR_BROWN	sand.mud
+S_styx_trap	styx trap	CLR_BRIGHT_GREEN	wave.grave
+S_pentagram_trap	pentagram trap	CLR_ORANGE	devil.rune
+S_snow_trap	snow trap	CLR_WHITE	frost.stone
+S_ash_trap	ash trap	CLR_RED	ash.lava
+S_sand_trap	sand trap	CLR_BROWN	sand.stone
+S_pavement_trap	pavement trap	CLR_GRAY	block.stone
+S_highway_trap	highway trap	CLR_YELLOW	road.stone
+S_grassland_trap	grassland trap	CLR_GREEN	grass.stone
+S_nether_mist_trap	nether mist trap	CLR_BRIGHT_MAGENTA	cloud.grave
+S_stalactite_trap	stalactite trap	CLR_MAGENTA	icicle.stone
+S_cryptfloor_trap	cryptfloor trap	CLR_BRIGHT_BLUE	grave.stone
+S_bubble_trap	bubble trap	CLR_ORANGE	bubble.pool
+S_rain_cloud_trap	rain cloud trap	CLR_BRIGHT_BLUE	rain.pool
+S_item_nastification_trap	item nastification trap	CLR_BLACK	chest.spike.skull
+S_sanity_increase_trap	sanity increase trap	CLR_MAGENTA	head.rune.up
+S_psi_trap	psi trap	CLR_MAGENTA	psi.sigil
+S_gay_trap	gay trap	CLR_YELLOW	rainbow.sigil
+S_sarah_trap	sarah trap	CLR_BRIGHT_BLUE	sound.rose.note
+S_claudia_trap	claudia trap	CLR_YELLOW	swirl.rose
+S_ludgera_trap	ludgera trap	CLR_GRAY	basin.rose.note
+S_kati_trap	kati trap	CLR_RED	shoe.rose.star
+S_sanity_treble_trap	sanity treble trap	CLR_GRAY	head.rune.plus
+S_stat_decrease_trap	stat decrease trap	CLR_MAGENTA	meter.stone.down
+S_simeout_trap	simeout trap	CLR_MAGENTA	clock.crack
+S_spressing_trap	s-pressing trap	CLR_BROWN	key.grid
+S_nelly_trap	nelly trap	CLR_BROWN	heart.rose.hit
+S_eveline_trap	eveline trap	CLR_BRIGHT_CYAN	wing.rose.fast
+S_karin_trap	karin trap	CLR_WHITE	leg.rose.hit
+S_juen_trap	juen trap	CLR_BLACK	bone.rose.down
+S_kristina_trap	kristina trap	CLR_ORANGE	smoke.rose
+S_lou_trap	lou trap	CLR_GRAY	shirt.rose.mud
+S_almut_trap	almut trap	CLR_WHITE	hand.rose.hit
+S_julietta_trap	julietta trap	CLR_BRIGHT_BLUE	die.rose.skull
+S_arabella_trap	arabella trap	CLR_ORANGE	spike.rose
+S_kristin_trap	kristin trap	CLR_BLACK	heel.rose.star
+S_anna_trap	anna trap	CLR_BLACK	ribbon.rose.fast
+S_ruea_trap	ruea trap	CLR_BROWN	halo.rose.turn
+S_dora_trap	dora trap	CLR_ORANGE	bird.rose.shoe
+S_marike_trap	marike trap	CLR_WHITE	smoke.rose.wave
+S_jette_trap	jette trap	CLR_BLACK	gender.rose
+S_ina_trap	ina trap	CLR_ORANGE	bread.rose.skull
+S_sing_trap	sing trap	CLR_RED	boot.rose.mud
+S_victoria_trap	victoria trap	CLR_BROWN	fist.rose.hit
+S_melissa_trap	melissa trap	CLR_BLACK	heart.rose
+S_anita_trap	anita trap	CLR_BLACK	heel.rose.blade
+S_henrietta_trap	henrietta trap	CLR_BROWN	boot.rose.down
+S_verena_trap	verena trap	CLR_BLACK	ribbon.rose!H
+S_annemarie_trap	annemarie trap	CLR_BRIGHT_CYAN	weight.rose
+S_jil_trap	jil trap	CLR_BROWN	sock.rose
+S_jana_trap	jana trap	CLR_BLUE	glove.rose
+S_katrin_trap	katrin trap	CLR_MAGENTA	glue.rose.lock
+S_gudrun_trap	gudrun trap	CLR_CYAN	knot.rose
+S_ella_trap	ella trap	CLR_WHITE	sword.rose.hit
+S_manuela_trap	manuela trap	CLR_RED	boot.rose.hit2
+S_jennifer_trap	jennifer trap	CLR_BLACK	smoke.rose.cut
+S_patricia_trap	patricia trap	CLR_BLUE	mace.rose
+S_antje_trap	antje trap	CLR_BLUE	shoe.rose.wave
+S_antje_x_trap	antje trap 2	CLR_BLACK	basin.rose.wave
+S_kerstin_trap	kerstin trap	CLR_BLUE	plant.rose.shoe
+S_laura_trap	laura trap	CLR_ORANGE	shirt.rose.hit
+S_larissa_trap	larissa trap	CLR_BLUE	heel.rose.mud
+S_nora_trap	nora trap	CLR_BLACK	bread.rose.cut
+S_natalia_trap	natalia trap	CLR_GRAY	drop.rose!D
+S_susanne_trap	susanne trap	CLR_BLACK	crown.rose
+S_lisa_trap	lisa trap	CLR_YELLOW	shirt.rose
+S_bridghitte_trap	bridghitte trap	CLR_RED	bridge.rose.mud
+S_julia_trap	julia trap	CLR_ORANGE	fist.rose.cut
+S_nicole_trap	nicole trap	CLR_BLACK	moon.rose
+S_rita_trap	rita trap	CLR_BRIGHT_CYAN	lever.rose.turn
+S_janina_trap	janina trap	CLR_ORANGE	pants.rose
+S_rosa_trap	rosa trap	CLR_BRIGHT_MAGENTA	clock.rose
+S_ksenia_trap	ksenia trap	CLR_BRIGHT_CYAN	shoe.rose.hit
+S_lydia_trap	lydia trap	CLR_RED	heel.rose.hit
+S_conny_trap	conny trap	CLR_BLACK	chain.rose
+S_katia_trap	katia trap	CLR_BROWN	dung.rose.wave
+S_mariya_trap	mariya trap	CLR_BLACK	smoke.rose.down
+S_elise_trap	elise trap	CLR_BRIGHT_GREEN	twins.rose
+S_ronja_trap	ronja trap	CLR_BLACK	nurse.rose.plus
+S_ariane_trap	ariane trap	CLR_BLACK	army.rose
+S_johanna_trap	johanna trap	CLR_RED	boot.rose.heart
+S_inge_trap	inge trap	CLR_BLACK	smoke.rose.heart
+S_wall_trap	wall trap	CLR_GRAY	wall.stone
+S_monster_generator	monster generator	CLR_CYAN	monster.nest.gear
+S_potion_dispenser	potion dispenser	CLR_BRIGHT_CYAN	vial.spring
+S_spacewars_spawn_trap	spacewars spawn trap	CLR_MAGENTA	ship.nest.plus
+S_tv_tropes_trap	tv tropes trap	CLR_ORANGE	screen.nest
+S_symbiote_trap	symbiote trap	CLR_WHITE	bug.sigil
+S_kill_symbiote_trap	kill symbiote trap	CLR_BLACK	bug.sigil.cut
+S_symbiote_replacement_trap	symbiote replacement trap	CLR_MAGENTA	bug.sigil.turn
+S_shutdown_trap	shutdown trap	CLR_BLUE	plug.grid
+S_corona_trap	corona trap	CLR_BLUE	virus.vent
+S_unproofing_trap	unproofing trap	CLR_BLUE	armor.crack.drop
+S_visibility_trap	visibility trap	CLR_WHITE	eye.rune
+S_feminism_stone_trap	feminism stone trap	CLR_BRIGHT_MAGENTA	rock.rose
+S_branch_teleporter	branch teleporter	CLR_BRIGHT_MAGENTA	tree.portal
+S_branch_beamer	branch beamer	CLR_BRIGHT_MAGENTA	tree.arc
+S_poison_arrow_trap	poison arrow trap	CLR_BRIGHT_GREEN	arrow.bow.poison!G
+S_poison_bolt_trap	poison bolt trap	CLR_BRIGHT_GREEN	bolt.bow.poison!G
+S_mace_trap	mace trap	CLR_CYAN	mace.blade
+S_shueft_trap	shueft trap	CLR_YELLOW	clock.mud
+S_moth_larvae_trap	moth larvae trap	CLR_BROWN	worm.nest
+S_worthiness_trap	worthiness trap	CLR_YELLOW	halo.stone
+S_conduct_trap	conduct trap	CLR_MAGENTA	scroll.sigil
+S_strikethrough_trap	strikethrough trap	CLR_YELLOW	sword.blade
+S_multiple_gather_trap	multiple gather trap	CLR_BROWN	magnet.hatch
+S_vivisection_trap	vivisection trap	CLR_MAGENTA	knife.blade
+S_instafeminism_trap	instafeminism trap	CLR_BRIGHT_MAGENTA	gender.arc.zap
+S_instanasty_trap	instanasty trap	CLR_MAGENTA	devil.arc
+S_skill_point_loss_trap	skill point loss trap	CLR_BLUE	sword.stone.hit
+S_perfect_match_trap	perfect match trap	CLR_BRIGHT_GREEN	heart.sigil.twins
+S_dumbie_lightsaber_trap	dumbie lightsaber trap	CLR_MAGENTA	saber.arc
+S_wrong_stairs	wrong stairs	CLR_CYAN	stairs.hatch.turn
+S_techstop_trap	techstop trap	CLR_ORANGE	gear.spring.stop
+S_amnesia_switch_trap	amnesia switch trap	CLR_WHITE	head.spring.cut
+S_skill_swap_trap	skill swap trap	CLR_MAGENTA	sword.sigil.turn
+S_skill_upordown_trap	skill upordown trap	CLR_BLUE	sword.sigil.twins
+S_skill_randomize_trap	skill randomize trap	CLR_RED	sword.sigil.die
+S_skill_multiply_trap	skill multiply trap	CLR_GRAY	sword.sigil.plus
+S_trapwalk_trap	trapwalk trap	CLR_CYAN	boot.spike
+S_cluster_trap	cluster trap	CLR_GREEN	spikes.spring
+S_field_trap	field trap	CLR_WHITE	field.sigil
+S_monicide_trap	monicide trap	CLR_YELLOW	monster.blade.cut
+S_trap_creation_trap	trap creation trap	CLR_ORANGE	spike.nest.plus
+S_leold_trap	leold trap	CLR_RED	mirror.grave!A
+S_animeband_trap	animeband trap	CLR_BRIGHT_CYAN	ribbon.nest.star
+S_perfume_trap	perfume trap	CLR_BRIGHT_MAGENTA	perfume.vent
+S_court_trap	court trap	CLR_GREEN	crown.stone
+S_elder_scrolls_trap	elder scrolls trap	CLR_BLACK	gate.grave
+S_joke_trap	joke trap	CLR_BRIGHT_BLUE	smile.nest
+S_dungeon_lords_trap	dungeon lords trap	CLR_GRAY	monster.grave.loop
+S_fortytwo_trap	fortytwo trap	CLR_YELLOW	answer.sigil
+S_randomize_trap	randomize trap	CLR_MAGENTA	die.trap
+S_evilroom_trap	evilroom trap	CLR_MAGENTA	devil.hatch
+S_aoe_trap	aoe trap	CLR_BROWN	axe.nest
+S_elona_trap	elona trap	CLR_YELLOW	scales.nest
+S_religion_trap	religion trap	CLR_BROWN	altar.nest
+S_steamband_trap	steamband trap	CLR_RED	gear.nest
+S_hardcore_trap	hardcore trap	CLR_BLACK	note.nest
+S_machine_trap	machine trap	CLR_CYAN	machine.nest
+S_bee_trap	bee trap	CLR_YELLOW	bee.nest
+S_migo_trap	migo trap	CLR_BRIGHT_GREEN	alien.nest
+S_angband_trap	angband trap	CLR_BLACK	mine.nest
+S_dnethack_trap	dnethack trap	CLR_BLUE	die.nest
+S_evil_spawn_trap	evil spawn trap	CLR_MAGENTA	devil.nest
+S_shoe_trap	shoe trap	CLR_BRIGHT_MAGENTA	shoe.nest
+S_inside_trap	inside trap	CLR_BLUE	devil.nest.up
+S_doom_trap	doom trap	CLR_GRAY	frog.nest
+S_military_trap	military trap	CLR_GRAY	helm.nest.sword
+S_illusion_trap	illusion trap	CLR_CYAN	glass.nest
+S_diablo_trap	diablo trap	CLR_ORANGE	horns.nest
+S_giant_explorer_trap	giant explorer trap	CLR_GRAY	giant.nest
+S_trapwarp_trap	trapwarp trap	CLR_MAGENTA	spike.portal
+S_yawm_trap	yawm trap	CLR_YELLOW	sleep.nest
+S_cradle_of_chaos_trap	cradle of chaos trap	CLR_MAGENTA	chaos.nest
+S_tez_trap	tezcatlipoca trap	CLR_ORANGE	sun.nest
+S_enthu_trap	enthumesis trap	CLR_WHITE	skull.nest.star
+S_mikra_trap	mikraanesis trap	CLR_BRIGHT_MAGENTA	bird.nest
+S_gots_too_good_trap	go'ts too good trap	CLR_RED	star.nest
+S_killer_room_trap	killer room trap	CLR_RED	skull.hatch
+S_no_fun_walls_trap	no fun walls trap	CLR_BLUE	wall.spike.cut
+S_ruth_trap	ruth trap	CLR_WHITE	lever.rose.skull
+S_magdalena_trap	magdalena trap	CLR_BROWN	fist.rose
+S_marleen_trap	marleen trap	CLR_YELLOW	shield.rose.up
+S_klara_trap	klara trap	CLR_BLUE	heel.rose.note
+S_friederike_trap	friederike trap	CLR_ORANGE	ribbon.rose.heart!H
+S_naomi_trap	naomi trap	CLR_MAGENTA	heel.rose.down
+S_ute_trap	ute trap	CLR_BRIGHT_BLUE	heel.rose.cut
+S_jasieen_trap	jasieen trap	CLR_BRIGHT_MAGENTA	sword.rose.loop
+S_yasaman_trap	yasaman trap	CLR_GRAY	spiral.rose
+S_may_britt_trap	may-britt trap	CLR_BLACK	pack.rose.down
+S_calling_out_trap	trap of calling out	CLR_BRIGHT_MAGENTA	sound.trap
+S_field_break_trap	field break trap	CLR_BROWN	field.crack
+S_tenth_trap	tenth trap	CLR_BROWN	coin.blade.minus
+S_debt_trap	debt trap	CLR_RED	coin.crack.down
+S_inversion_trap	inversion trap	CLR_MAGENTA	back.rune
+S_wince_trap	wince trap	CLR_RED	pain.spike
+S_u_have_been_trap	u have been trap	CLR_BLUE	bubble.spike
+S_really_bad_trap	really bad trap	CLR_RED	devil.spike
+S_covid_trap	covid trap	CLR_BRIGHT_CYAN	virus.grave
+S_artiblast_trap	artiblast trap	CLR_MAGENTA	sword.arc.hit
+S_persistent_fart_trap	persistent fart trap	CLR_MAGENTA	smoke.vent.loop
+S_attacking_heel_trap	attacking heel trap	CLR_GREEN	heel.blade
+S_trap_teleporter	trap teleporter	CLR_MAGENTA	spike.portal.turn
+S_alignment_trash_trap	alignment trash trap	CLR_BLACK	scales.crack.down
+S_reshuffle_trap	reshuffle trap	CLR_MAGENTA	shuffle.grid
+S_musehand_trap	musehand trap	CLR_MAGENTA	hand.grid
+S_dogside_trap	dogside trap	CLR_BLUE	paw.sigil.turn
+S_bankrupt_trap	bankrupt trap	CLR_BLACK	coin.grave.cut
+S_fillup_trap	fillup trap	CLR_GRAY	block.hatch
+S_airstrike_trap	airstrike trap	CLR_ORANGE	bomb.bow.down
+S_dynamite_trap	dynamite trap	CLR_ORANGE	dynamite.lava
+S_malevolence_trap	malevolence trap	CLR_MAGENTA	devil.rune.star
+S_leaflet_trap	leaflet trap	CLR_BRIGHT_CYAN	scroll.hatch
+S_tentadeep_trap	tentadeep trap	CLR_MAGENTA	tentacle.pit
+S_stathalf_trap	stathalf trap	CLR_WHITE	meter.blade.half
+S_cutstat_trap	cutstat trap	CLR_YELLOW	meter.blade.cut
+S_rare_spawn_trap	rare spawn trap	CLR_BRIGHT_BLUE	gem.nest
+S_you_are_an_idiot_trap	you are an idiot trap	CLR_WHITE	smile.grid
+S_nastycurse_trap	nastycurse trap	CLR_MAGENTA	curse.spike.hit
+S_repeating_nastycurse_trap	repeating nastycurse trap	CLR_MAGENTA	curse.spike.loop
+S_nadine_trap	nadine trap	CLR_BLACK	devil.rose
+S_luisa_trap	luisa trap	CLR_ORANGE	shoe.rose.zap
+S_irina_trap	irina trap	CLR_GRAY	twins.rose.shoe
+S_liselotte_trap	liselotte trap	CLR_BLUE	boot.rose.fast
+S_greta_trap	greta trap	CLR_BLUE	flag.rose
+S_jane_trap	jane trap	CLR_BROWN	dagger.rose
+S_sue_lyn_trap	sue lyn trap	CLR_WHITE	smoke.rose.twins
+S_charlotte_trap	charlotte trap	CLR_BROWN	target.rose
+S_hannah_trap	hannah trap	CLR_MAGENTA	hand.rose.coin
+S_little_marie_trap	little marie trap	CLR_YELLOW	swords.rose
+S_real_lie_trap	real lie trap	CLR_ORANGE	lie.sigil
+S_escape_past_trap	escape past trap	CLR_BLACK	gate.portal.wait
+S_pethate_trap	pethate trap	CLR_BLACK	paw.spike.skull
+S_pet_lashout_trap	pet lashout trap	CLR_RED	paw.blade.hit
+S_petstarve_trap	petstarve trap	CLR_MAGENTA	paw.grave.bread
+S_petscrew_trap	petscrew trap	CLR_MAGENTA	paw.spike.zap
+S_tech_loss_trap	tech loss trap	CLR_BROWN	gear.crack.minus
+S_proofloss_trap	proofloss trap	CLR_CYAN	armor.crack.cut
+S_un_invis_trap	un-invis trap	CLR_CYAN	ghost.rune.cut
+S_detectation_trap	detectation trap	CLR_WHITE	eye.sigil
+S_option_trap	option trap	CLR_WHITE	list.grid.gear
+S_miscolor_trap	miscolor trap	CLR_BLUE	paint.grid.cut
+S_one_rainbow_trap	one rainbow trap	CLR_BRIGHT_MAGENTA	rainbow.grid
+S_colorshift_trap	colorshift trap	CLR_ORANGE	paint.grid.turn
+S_top_line_trap	top line trap	CLR_BRIGHT_GREEN	ruler.grid.up
+S_caps_trap	caps trap	CLR_RED	key.grid.up
+S_un_knowledge_trap	un-knowledge trap	CLR_BLUE	tome.crack.cut
+S_darkhance_trap	darkhance trap	CLR_BLACK	moon.sigil.up
+S_dschueueuet_trap	dschueueuet trap	CLR_BROWN	swirl.grid
+S_nopeskill_trap	nopeskill trap	CLR_MAGENTA	sword.grid.cut
+S_fuckfuckfuck_trap	fuckfuckfuck trap	CLR_BRIGHT_MAGENTA	curse.lava
+S_burden_trap	burden trap	CLR_GRAY	pack.stone.down
+S_magic_vacuum_trap	magic vacuum trap	CLR_BLUE	drain.rune
+S_tanja_trap	tanja trap	CLR_GRAY	boot.rose.zap
+S_sonja_trap	sonja trap	CLR_MAGENTA	bell.rose.plus
+S_rhea_trap	rhea trap	CLR_BLACK	perfume.rose.wave
+S_lara_trap	lara trap	CLR_BLACK	boot.rose.lock
+S_fuck_over_trap	fuck over trap	CLR_YELLOW	cross.spike
+S_dagger_trap	dagger trap	CLR_CYAN	dagger.spring
+S_razor_trap	razor trap	CLR_RED	razor.blade
+S_phosgene_trap	phosgene trap	CLR_BRIGHT_CYAN	cloud.vent.skull
+S_chloroform_trap	chloroform trap	CLR_CYAN	cloud.vent.sleep
+S_corrosion_trap	corrosion trap	CLR_GREEN	acid.vent
+S_flame_trap	flame trap	CLR_ORANGE	flame.lava
+S_wither_trap	wither trap	CLR_WHITE	leaf.grave
+S_phaseport_trap	phaseporter	CLR_MAGENTA	portal.sigil.wait
+S_phasebeam_trap	phase beamer	CLR_MAGENTA	ray.portal.wait
+S_vulnerate_trap	vulnerate trap	CLR_YELLOW	shield.blade.down
+S_epvi_trap	epvi trap	CLR_RED	psi.grid
+S_sabrina_trap	sabrina trap	CLR_BLUE	boot.rose.up
+S_aefde_trap	we select now the aefde trap	CLR_CYAN	list.spring.turn
+S_falling_rock_cold_trap	falling rock cold	CLR_CYAN	boulder.ice.down
+S_return_trap	return trap	CLR_YELLOW	back.portal
+S_intrinsic_steal_trap	intrinsic steal trap	CLR_BRIGHT_GREEN	star.hatch.down
+S_score_axe_trap	score axe trap	CLR_GRAY	cup.blade.cut
+S_score_drain_trap	score drain trap	CLR_MAGENTA	cup.pit.down
+S_single_unidentify_trap	single unidentify trap	CLR_BLACK	lens.sigil.minus
+S_hypoxic_pit	hypoxic pit	CLR_BLACK	cloud.pit.down
+S_unlucky_trap	unlucky trap	CLR_YELLOW	clover.crack
+S_alignment_reduction_trap	alignment reduction trap	CLR_MAGENTA	scales.stone.down
+S_malignant_trap	malignant trap	CLR_BLACK	virus.spike
+S_stat_damage_trap	stat damage trap	CLR_RED	meter.spike.down
+S_half_memory_trap	half memory trap	CLR_GRAY	head.blade.half
+S_half_training_trap	half training trap	CLR_BROWN	sword.blade.half
+S_debuff_trap	debuff trap	CLR_CYAN	minus.sigil
+S_trip_once_trap	trip once trap	CLR_GREEN	boot.wire
+S_narcolepsy_trap	narcolepsy trap	CLR_BRIGHT_BLUE	sleep.sigil
+S_martial_arts_trap	martial arts trap	CLR_WHITE	fist.blade
+S_mean_burden_trap	mean burden trap	CLR_ORANGE	pack.spike
+S_carrcap_trap	carrcap trap	CLR_BRIGHT_CYAN	weight.stone.stop
+S_umeng_trap	umeng trap	CLR_MAGENTA	knot.grid
+S_spell_cooldown_trap	spell cooldown trap	CLR_BLUE	tome.ice.wait
+S_turbodull_trap	turbodull trap	CLR_GRAY	blade.mud.down
+S_reddam_trap	reddam trap	CLR_ORANGE	shield.crack.minus
+S_redinc_trap	redinc trap	CLR_ORANGE	shield.arc.plus
+S_mulch_trap	mulch trap	CLR_GRAY	dust.mud
+S_inaccuracy_trap	inaccuracy trap	CLR_YELLOW	target.crack.cut
+S_monster_multishot_trap	monster multishot trap	CLR_MAGENTA	arrow.nest.twins
+S_have_a_pin_trap	do you have a pin trap	CLR_BRIGHT_BLUE	key.hatch
+S_costly_failure_trap	costly failure trap	CLR_RED	coin.crack.cut
+S_inventory_size_trap	inventory size trap	CLR_YELLOW	pack.grid.stop
+S_spike_trap	spike trap	CLR_WHITE	spike.blade
+S_paper_arrow_trap	paper arrow trap	CLR_WHITE	arrow.bow.leaf!N
+S_knife_trap	knife trap	CLR_CYAN	knife.spring
+S_summon_monster_trap	summon monster trap	CLR_MAGENTA	monster.portal
+S_red_damage_trap	red damage trap	CLR_RED	burst.lava!D
+S_green_damage_trap	green damage trap	CLR_GREEN	burst.mud.leaf!G
+S_yellow_damage_trap	yellow damage trap	CLR_YELLOW	burst.arc.glow!H
+S_white_damage_trap	white damage trap	CLR_WHITE	burst.ice.star!N
+S_blue_damage_trap	blue damage trap	CLR_BRIGHT_BLUE	burst.pool.drop!E
+S_multi_debuff_trap	multi debuff trap	CLR_BRIGHT_CYAN	minus.sigil.twins
+S_magic_damage_trap	magic damage trap	CLR_BRIGHT_BLUE	burst.sigil.star
+S_wild_weather_trap	wild weather trap	CLR_BRIGHT_BLUE	storm.vent
+S_antiswitch_trap	antiswitch trap	CLR_WHITE	lever.grid.cut
+S_janet_trap	janet trap	CLR_BLACK	swords.rose.hit
+S_bounddaychoice_trap	bound day choice trap	CLR_MAGENTA	sun.grid
+S_sabine_trap	sabine trap	CLR_WHITE	boot.rose.turn
+S_judith_trap	judith trap	CLR_RED	swords.rose.shoe
+S_pokemon_trap	pokemon trap	CLR_BRIGHT_GREEN	paw.nest.leaf
+S_anja_trap	anja trap	CLR_RED	shoe.rose.plus
+S_celia_trap	celia trap	CLR_YELLOW	paw.rose.twins
+S_chloe_trap	chloe trap	CLR_BRIGHT_GREEN	heel.rose.coin
+S_johanetta_trap	johanetta trap	CLR_BRIGHT_MAGENTA	boot.rose.plus
+S_antimatter_trap	antimatter trap	CLR_BLACK	nexus.grave
+S_enclave_spawner	enclave spawner	CLR_BLACK	gate.nest
+S_one_way_portal	one-way portal	CLR_BRIGHT_MAGENTA	gate.portal.fast
+S_javelin_trap	javelin trap	CLR_CYAN	javelin.spring
+S_claymore_trap	claymore trap	CLR_CYAN	claymore.spring
+S_unicorn_trap	unicorn trap	CLR_WHITE	horn.spring
+S_shovel_trap	shovel trap	CLR_GRAY	shovel.spring
+S_pick_axe_trap	pick-axe trap	CLR_GRAY	pick.spring
+S_shield_trap	shield trap	CLR_BROWN	shield.spring!J
+S_iron_shield_trap	iron shield trap	CLR_GRAY	shield.stone!P
+S_sling_trap	sling trap	CLR_GRAY	sling.spring
+S_bone_sling_trap	bone sling trap	CLR_GRAY	sling.grave.bone!O
+S_cobalt_sling_trap	cobalt sling trap	CLR_BLUE	sling.arc.star!E
+S_shell_sling_trap	shell sling trap	CLR_ORANGE	sling.pool.wave!C
+S_bronze_sling_trap	bronze sling trap	CLR_RED	sling.blade.gear!K
+S_green_sling_trap	green sling trap	CLR_GREEN	sling.mud.leaf!F
+S_black_sling_trap	black sling trap	CLR_BLACK	sling.grave.moon!A
+S_amber_sling_trap	amber sling trap	CLR_YELLOW	sling.stone.glow!X
+S_timerun_trap	timerun trap	CLR_BRIGHT_CYAN	hourglass.grid.fast

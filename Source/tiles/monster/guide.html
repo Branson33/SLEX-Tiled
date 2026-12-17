@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'">
+<title>SLEX · Monster Field Guide</title>
+<style>
+:root{--pine:#153734;--moss:#28514b;--ink:#233833;--muted:#596963;--line:#c6c6b0;--page:#f3f0e3;--card:#fffdf3;--amber:#fbd387;--rust:#8f3d21;--tile:#476c6c;--mono:'Cascadia Mono',Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--page);font:15px/1.46 'Segoe UI',system-ui,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;border:1px solid var(--line);padding:8px 12px;background:var(--card);border-radius:5px;min-width:0}button,select,summary{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #e3933d;outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}button:hover:enabled,select:hover{border-color:var(--moss)}button:active:enabled{transform:translateY(1px)}
+canvas{image-rendering:pixelated;flex-shrink:0;vertical-align:middle}.bound{max-width:1390px;margin:auto;padding:0 clamp(15px,3.6vw,52px)}.flex,nav,header,.hero,.pagers,.row{display:flex;align-items:center;gap:10px}.row{flex-wrap:wrap}.spread,nav,header,.hero,.pagers{justify-content:space-between}.mono,small,.serial,code{font:13px/1.45 var(--mono)}small,.label{letter-spacing:.07em;text-transform:uppercase;font-weight:bold;font-size:11px}.dim{color:var(--muted)}.gold{color:var(--amber)}
+.banner{background:#102f2e;color:#fdf5dd;border-bottom:4px solid #bc8244}.banner header{padding:14px 0 12px;border-bottom:1px solid #3c5750}.mark{font:bold 19px var(--mono);letter-spacing:5px;color:var(--amber)}.stamp{letter-spacing:.12em;font:12px var(--mono);color:#c7d9c8}.banner button{background:transparent;border:1px solid #70877b;color:#fff6de;padding:6px 12px;font-size:13px}.banner button:hover:enabled{background:#305047;border-color:var(--amber)}
+.hero{padding:25px 0 27px;gap:26px}.hero>div:first-child{flex:1}h1{font:normal clamp(38px,4.6vw,65px)/1.03 Georgia,serif;letter-spacing:-.047em}.hero p{margin-top:11px;color:#c6d8ca;font:14px/1.5 var(--mono)}#march{display:flex;align-items:flex-end;justify-content:end;gap:12px;max-width:42%}#march canvas{width:clamp(59px,6.05vw,90px);height:auto;filter:drop-shadow(0 3px 0 #051918);flex-shrink:1;min-width:0}
+main{padding:24px 0}.toolbar{display:grid;grid-template-columns:minmax(150px,2fr) minmax(126px,1fr) minmax(130px,1.15fr) minmax(125px,1.05fr) auto;gap:10px}
+input,select{width:100%;padding:11px 10px}select{font-size:14px}.search{position:relative}.search svg{position:absolute;top:14px;left:13px}.search input{padding-left:41px}.toolbar button{background:transparent;border-color:#a5aa98}
+#tabs{padding:17px 0 20px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}#tabs button{padding:7px 12px;font-size:14px;font-weight:600;border-radius:19px;background:transparent}
+#tabs button[aria-pressed=true],.primary{background:var(--pine);color:var(--card);border-color:var(--pine)}
+#tabs span{margin-left:8px;font:12px var(--mono);opacity:.82}.catalog{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,32vw,437px);gap:clamp(18px,2.1vw,30px);align-items:start}
+nav{min-height:64px;flex-wrap:wrap}.pagers{gap:6px}.pagers button{padding:4px 10px;font-size:15px}.pagers .mono{min-width:50px;text-align:center}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:10px}#grid.short{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+.card{padding:8px;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;background:var(--card);border-radius:7px;position:relative}
+.card:hover:enabled{box-shadow:0 2px 3px #1537341a}.card[aria-pressed=true]{border-color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine);background:#dbe7d9}
+.thumb{height:100px;background:var(--tile);display:grid;place-items:center;border-radius:3px;position:relative}.thumb canvas{width:80px;height:80px}
+.glyph{font:bold 54px/1 var(--mono);text-shadow:0 2px #101f21}.empty{background:#243b39}.empty .glyph{font-size:46px}
+.badge{color:var(--rust);font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em}.caption{font-size:14px;font-weight:650;line-height:1.23;padding:0 2px 2px;flex:1}.card .row{margin:0 2px;gap:2px}.serial{font-size:11px;color:var(--muted)}.card .kind{font-size:12px;color:var(--muted);margin:0 2px}.card i{position:absolute;right:5px;top:4px;width:7px;height:7px;background:#fbd387;border:1px solid #534831}
+aside{margin-top:20px;min-width:0;background:var(--card);border:1px solid #a2ab99;border-radius:9px;overflow:hidden;box-shadow:0 3px 0 #23383313}
+aside>section{padding:16px 21px}aside h2{font:normal 34px/1.06 Georgia,serif;letter-spacing:-.03em;margin:7px 0 13px}
+.portrait{background:var(--pine);color:var(--card);padding:18px 21px 20px}.portrait .mono{color:#c7dccd}.portrait .shot{display:flex;align-items:center;gap:18px}.portrait .art{background:var(--tile);width:144px;height:144px;border-radius:4px;display:grid;place-items:center;flex-shrink:0;overflow:hidden}.art canvas{width:144px;height:144px}.shot .swatches{margin:8px 0;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.shot .swatches span{width:15px;height:15px;border:1px solid #ffffff59}
+.shot .mono{font-size:12px}.portrait .art.empty{background:#0e2221}.portrait .glyph{font-size:82px}.native{display:flex;align-items:center;gap:11px;margin-bottom:9px}.native code{font:bold 24px var(--mono)}
+.portrait button{background:transparent;border:1px solid #789991;color:inherit;padding:5px 9px;font-size:13px}.portrait button:hover:enabled{background:#41675e;border-color:#e4f4d7}
+.hdr{color:var(--rust);display:block;margin-bottom:7px}h3{font:normal 23px Georgia,serif;letter-spacing:-.02em}
+.brief p+p{margin-top:8px}.brief p{font-size:15px}.brief .notes{font-size:13px;color:var(--muted);margin-top:7px}.brief ul{margin:8px 0 0;padding-left:19px}.brief li{margin-top:5px}.brief li code{font-size:11px;display:block;color:var(--muted)}
+.tip{background:#f7ead1;border-left:3px solid #c7823f;padding:9px 12px;margin-top:10px;font-size:13px}.traits{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);gap:4px;padding:12px 18px}.traits span{display:block;text-align:center;font:17px var(--mono)}.traits small{display:block;font-size:10px;color:var(--muted);margin:0 0 3px}
+details{border-top:1px solid var(--line);padding:12px 20px}summary{font-weight:640;font-size:14px}details p,details li{font-size:14px;margin-top:7px}details code{font-size:12px}details ul{padding-left:17px;margin:0}
+.compare{display:flex;gap:10px;align-items:center;background:#e4ecdf;text-align:left;width:100%;margin:13px 0 0;padding:9px 10px}.compare small{display:block;font-size:10px}.compare canvas{width:48px;height:48px}.compare .glyph{font-size:30px;background:#26403f;padding:5px 10px}.compare strong{display:block;font-weight:600;font-size:14px}.compare .go{margin-left:auto}
+.data{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}.data dd{margin:0;min-width:0}.data dt{color:var(--muted)}.attack{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:11px 0;border-bottom:1px dashed var(--line);padding-bottom:8px}.attack:last-child{border:0;padding-bottom:0;margin-bottom:0}.attack span:first-child{font-weight:640;font-size:14px}.attack .effect{grid-column:1/-1;color:var(--muted);font-size:13px}
+#exports{padding-top:0}#exports button{flex:1;font-size:14px;padding:7px 8px}.keys{color:var(--muted);font-size:13px;margin:15px 0 5px}.none{margin:12px 0 18px;background:var(--card);padding:26px;border:1px dashed #9ca893;border-radius:6px}
+#again{justify-content:center;margin:18px 0}footer{padding:18px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}dialog{width:min(650px,95%);max-height:87vh;padding:22px;background:var(--card);color:var(--ink);border:2px solid var(--pine);border-radius:8px}dialog::backdrop{background:#031e1fba}dialog h2{font:30px Georgia,serif}dialog p{margin:12px 0}dialog .data{background:var(--page);padding:14px;grid-template-columns:1fr auto}dialog .data dd{font:14px var(--mono)}#loading{padding:60px 10px;font:19px Georgia,serif}.back{display:none}
+@media(min-width:901px){aside{position:sticky;top:12px;max-height:calc(100vh - 26px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}}
+@media(max-width:1110px){.toolbar{grid-template-columns:1.65fr 1fr 1fr 1fr auto}.bound{padding:0 22px}#tabs button{font-size:13px;padding:6px 10px}.catalog{grid-template-columns:minmax(0,1fr) 352px}.portrait .art,.portrait .art canvas{width:128px;height:128px}}
+@media(max-width:900px){.catalog{display:block}.toolbar{grid-template-columns:1fr 1fr 1fr auto}.search{grid-column:1/-1}.back{display:block}.hero{gap:12px}.hero p{font-size:12px}#march{max-width:34%;gap:7px}#march canvas:nth-child(n+4){display:none}aside{scroll-margin-top:6px}#tabs{gap:6px}.keys{display:none}}
+@media(max-width:610px){.bound{padding:0 14px}.stamp{display:none}#march{display:none}.hero{padding:18px 0}.hero p{font-size:12px;margin-top:8px}h1{font-size:39px}.banner header{padding:10px 0}main{padding-top:14px}.toolbar{grid-template-columns:1fr 1fr;gap:7px}.toolbar button,select,input{font-size:14px;padding:9px 6px}#tabs{padding:12px 0}.search svg{top:11px}
+#tabs span{font-size:11px}#tabs button{font-size:12px;padding:5px 9px}#grid,#grid.short{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.card{padding:6px;gap:5px}.thumb{height:82px}.thumb canvas{width:64px;height:64px}.caption{font-size:13px}.card .kind{font-size:11px}.serial{font-size:10px}.badge{font-size:9px}.pagers button{padding:4px 9px}.pagers .mono,nav .mono{font-size:12px}.portrait,aside>section,details{padding-left:16px;padding-right:16px}.shot{gap:12px}.hero p{font-size:11px;max-width:365px}.mark{font-size:17px}.banner button{font-size:12px}nav{min-height:53px}.card .row{margin:0}#again{margin:12px 0}}@media(max-width:355px){#grid,#grid.short{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pagers .jump{font:14px var(--mono);padding:5px 2px;width:49px;text-align:center;border:1px solid var(--line);border-radius:4px}.pagers .mono{min-width:0}
+@media(max-width:450px){nav{flex-wrap:wrap;row-gap:6px;padding:8px 0}.pagers{gap:4px}.pagers .jump{width:39px;font-size:12px}.pagers button{padding:4px 7px}}
+.compareSets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}.compareSets>div{text-align:center;min-width:0}.compareSets canvas{width:min(160px,32vw);height:auto;display:block;margin:12px auto 8px}.compareSets .plot{display:grid;grid-template-columns:1fr 1fr;gap:4px}.compareSets .plot canvas{width:100%;margin:0}.compareSets strong{font:600 17px/1.2 Georgia,serif}.compareSets p{font-size:13px;color:var(--muted);margin:6px 0}.compareSets .actual canvas{width:32px;display:inline-block;vertical-align:middle;margin:0 3px}.compareSets .actual canvas:first-child{width:16px}.pairView{font-size:13px;padding:7px 10px;margin-top:9px;width:100%;background:var(--pine);color:var(--card)}#duo h2{font:normal 28px Georgia,serif}.duoLabel{margin-top:8px;font:13px var(--mono);color:var(--muted)}
+
+.portrait .edition{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:16px 0 0;padding:7px 10px;border-color:#68877a;background:#254b44;color:#fff6dd;font-weight:600;font-size:14px}
+.edition .symbol{display:grid;place-items:center;border-radius:3px;width:32px;height:32px;flex:none;background:#0d2723}.edition .symbol canvas{width:32px;height:32px}.edition .symbol .glyph{font-size:23px}.edition .mono{margin-left:auto;color:var(--amber);font-weight:bold}
+.versNote{padding:12px 21px 13px;border-bottom:1px solid var(--line);background:#f2f4e8}.versNote .hdr{margin:0}.versNote .mono{font-size:12px}.versNote p{margin-top:4px;color:#3c5049;font-size:13px}
+#revision{width:min(700px,96%);padding:0;overflow:auto}#revision .heading{position:sticky;top:0;z-index:1;background:var(--pine);padding:18px 22px;color:var(--card);border-bottom:3px solid #bf8649;flex-wrap:nowrap}#revision h2{margin-top:3px;font-size:clamp(23px,4vw,31px);line-height:1.1}#revision .heading button{flex:none;padding:6px 13px;background:transparent;color:inherit;border-color:#85a193}
+#versions{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:18px 22px 0}#versions section{text-align:center;min-width:0}#versions .ver{display:block;font:bold 15px var(--mono);color:var(--moss);margin:0 0 10px}
+#versions .canvasFrame{background:var(--tile);display:flex;align-items:center;justify-content:center;min-height:0;padding:12px 0;border-radius:6px}#versions .canvasFrame canvas{width:min(224px,34vw);height:auto}#versions .maskFrame{background:#eae4cf}
+#versions .actual{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:9px;min-height:32px}#versions .actual canvas+canvas{width:32px;height:32px}
+#versions .ascii{background:#203e3b;height:calc(min(224px,34vw) + 24px)}#versions .ascii .glyph{font-size:clamp(48px,15vw,110px)}#versions .actual .glyph{font-size:22px;padding:0 6px;background:#203e3b;border-radius:3px}#versions .actual .mono{font-size:11px;color:var(--muted)}#versions p{font-size:14px;margin:7px 0 0}
+#revision .versionTools{background:#e5eddf;padding:10px 22px;border-bottom:1px solid var(--line);font-size:13px}
+#revision .versionTools button{font-size:13px;padding:5px 12px}
+#revision .verdict{padding:14px 22px 18px;color:#475b50;font-size:14px}#revision .verdict p{margin:5px 0 0}
+#versionNav{padding:10px 22px;background:var(--card);position:sticky;bottom:0;border-top:1px solid var(--line);gap:6px;flex-wrap:nowrap}#versionNav button{padding:6px 12px;font-size:13px}#versionNav .mono{text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:610px){.versNote{padding:10px 16px}.portrait .edition{font-size:13px;gap:6px}.edition .symbol,.edition .symbol canvas{width:22px;height:22px}#versions{gap:9px;padding:12px 12px 0}#versions .ver{font-size:13px;margin-bottom:6px}#versions p{font-size:12px}#revision .heading,#revision .versionTools,#revision .verdict,#versionNav{padding:12px}#versionNav button{padding:5px 8px}#versionNav .mono{font-size:11px}#revision .versionTools{font-size:12px;gap:6px}#revision .versionTools button{padding:4px 8px}#versions .actual .mono,.edition .mono{display:none}}
+@media(max-height:680px){#revision .heading{position:static}#versions .canvasFrame canvas{width:min(144px,34vw)}#versions .ascii{height:calc(min(144px,34vw) + 24px)}}
+
+.tabRow{display:contents}#census span{display:inline-block}#census span+span:before{content:' · ';white-space:pre}
+@media(max-width:460px){#census span{display:block}#census span+span:before{display:none}}
+@media(min-width:1111px) and (max-width:1349px){#tabs button{font-size:13px;padding:6px 10px}}
+@media(max-width:900px){
+ #tabs{display:grid;grid-template-columns:100%;padding-bottom:10px}
+ #tabs .tabRow{display:flex;align-items:center;gap:6px}
+ #tabs .improvements{flex-wrap:wrap}
+ #tabs .otherTabs{overflow:auto;padding:6px 0 8px;scrollbar-width:thin;scrollbar-color:#87968c transparent;scroll-snap-type:x proximity}
+ .otherTabs.canScroll{mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent)}
+ .otherTabs button{flex:none;white-space:nowrap;scroll-snap-align:start}
+ .otherTabs button:focus-visible{outline-offset:-3px}
+ .portrait .shot{gap:13px}
+}
+@media(max-width:370px){#tabs button{padding:5px 7px}.hero p{max-width:250px}.card .kind{margin-left:0}.native{gap:6px}.portrait .art,.portrait .art canvas{height:112px;width:112px}}
+
+#tabs .tabStep{display:none}
+@media(max-width:900px){
+ #tabs{grid-template-columns:26px minmax(0,1fr) 26px;gap:0 6px}
+ #tabs .improvements{grid-column:1/-1}
+ #tabs .tabStep{display:block;align-self:center;padding:0;line-height:24px;border-radius:50%;font-size:16px}
+}
+details.reviewScore{padding:8px 0 0;margin-top:9px;border-top:1px dashed var(--line);color:var(--muted)}
+.reviewScore summary{font-size:13px;color:var(--moss)}
+.reviewScore table{width:100%;margin:7px 0;border-collapse:collapse;font-size:13px}
+.reviewScore th,.reviewScore td{padding:4px;text-align:left}
+.reviewScore tbody th{font-weight:400}
+.reviewScore td,.reviewScore th+th{text-align:right;font-family:var(--mono)}
+.reviewScore th{font-size:12px}
+.reviewScore tr+tr{border-top:1px solid #dfddcd}
+.reviewScore thead,.reviewScore tfoot{background:#dce7d9;color:var(--pine);font-weight:600}
+.reviewScore p{font-size:12px}
+</style></head>
+<body><dialog id="duo" aria-labelledby="duoTitle"><div class="row spread"><h2 id="duoTitle">Compare drawings</h2><button id="done">Close</button></div><p class="duoLabel" id="why"></p><div class="compareSets" id="both"></div><p>Color and silhouette above, actual size and double size below. When shown, the percentage measures the overlap of filled pixels after alignment.</p></dialog>
+<dialog id="revision" aria-labelledby="editionTitle">
+ <div class="row spread heading"><div><small class="gold" id="editFamily"></small><h2 id="editionTitle" aria-live="polite"></h2></div><button id="closeVersion">Close</button></div>
+ <div class="row spread versionTools"><span id="versionStatus"></span><button id="versionMask" aria-pressed="false">Silhouette</button></div>
+ <div id="versions"></div>
+ <div class="verdict" id="verdict"></div>
+ <div id="versionNav" class="row spread"><button id="prevVer">← Previous</button><span class="mono" id="versionCount"></span><button id="nextVer">Next →</button></div>
+</dialog>
+<div class="banner"><div class="bound">
+<header><div class="flex"><span class="mark">SLEX</span><small class="stamp">Tiled &nbsp; / &nbsp; 1.2</small></div><button id="audit">About &amp; checks</button></header>
+<div class="hero"><div><h1>Monster Field Guide</h1><p id="census">Opening the roster…</p></div><div id="march" aria-hidden="true"></div></div>
+</div></div>
+<div class="bound"><div id="loading" role="status">Reading the local catalog…</div>
+<main hidden id="main">
+<div class="toolbar" id="top">
+<label class="search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="#506457" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/></g></svg><input type="search" aria-label="Search the roster" placeholder="Name, #slot, shape or attack" id="q" autocomplete="off"></label>
+<select aria-label="Monster family" id="family"></select><select aria-label="Art phase" id="phase"></select><select aria-label="Evidence filter" id="evidence"></select>
+<button id="reset">Reset</button></div>
+<div id="tabs"></div>
+<div class="catalog"><div><nav><span id="count" class="mono" aria-live="polite"></span><div class="pagers" id="pages"></div></nav>
+<div id="grid"></div><div class="none" id="none" hidden>No matching entries. Try another spelling or reset the filters.</div>
+<div class="pagers" id="again"></div>
+<p class="keys">Use the arrow keys to browse. Type a page number and press Enter to jump. Press / to search. A gold corner marks new or revised artwork. Press V on a marked entry to compare versions.</p>
+</div><aside id="specimen" aria-label="Selected monster"></aside></div>
+</main><footer>Tiled 1.2 &nbsp; · &nbsp; Offline reference with spoilers and mature source text. Initial species data can differ from a live encounter. Original NetHack tiles by Warwick Allison. License and tile.doc accompany the game.</footer></div>
+<dialog id="info"><div class="row spread"><h2>Reading the guide</h2><button id="close">Close</button></div><div id="about"></div></dialog>
+<script type="application/octet-stream" id="roster">@@DATA@@</script>
+<script type="application/octet-stream" id="blocks">@@BLOCKS@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), friendly=s=>s.replaceAll('_',' '), short=s=>friendly(s.replace(/^[A-Z0-9]+_/,'').toLowerCase());
+function el(tag,text,cls){const v=document.createElement(tag);if(text!=null)v.textContent=text;if(cls)v.className=cls;return v}
+function button(text,fn,cls){const b=el('button',text,cls);b.type='button';b.onclick=fn;return b}
+const para=(t,c)=>el('p',t,c), eyebrow=t=>el('small',t,'hdr');
+function lines(data){const out=el('dl',null,'data');for(const [key,value] of data){out.append(el('dt',key),el('dd',value))}return out}
+function section(title,open=false){const e=el('details');e.append(el('summary',title));e.open=open;return e}
+function save(blob,name){const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000)}
+async function unpack(s){
+ const b=atob(s),a=new Uint8Array(b.length);
+ for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);
+ const stream=new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(stream).text())
+}
+const navs=[['all','All entries'],['new','New in 6.8'],['refined','Refined'],['retained','Retained'],['special68','Specials'],['heritage68','Legacy revisions'],['portrait','6.7 Portraits'],['myth','6.4 Myth'],['element','6.5 Elements'],['oddity','6.6 Oddities'],['people','6.2 People'],['undead','6.3 Undead & demons'],['fauna','6.1 Animals'],['pilot','6.0 studies'],['drawn','All artwork'],['missing','Needs art'],['interpretation','Inferred'],['similar','Similar outlines']];
+const labels={corrected:'Corrected',refined:'6.8 refined',retained:'6.7 retained',special68:'6.8 specials',heritage68:'Legacy revisions',invented:'Generated names',undead:'Undead flag',demonic:'Demon flag',family:'Family-based proposal',traits:'Inferred from traits',note:'Source notes',gear:'Possible starting gear',unique:'Unique flag',special:'Special display slots',variable:'Variable traits',flag:'Check source flags',overlap:'Shared composition',warning:'Conflicting cues',legacy:'Legacy matches',scramble:'Scrambled display',homonym:'Name used twice',ambiguous:'Ambiguous artwork',changed:'Changed definition'};
+const grades={Special:'Special',Heritage:'Revised',Portrait:'Portrait',Myth:'6.4',Element:'6.5',Oddity:'6.6',Candidate:'Legacy',Recipe:'Early',Study:'6.0',Fauna:'6.1',People:'6.2',Undead:'6.3',Reviewed:'Edited',Blocked:'Held',Changed:'Review',Missing:'Marker',Ambiguous:'Review'};
+const cache=new Map(), qty=24;
+let db,R,parts,selected=-1,active='all',page=0,list=[],order,serial=0,mode=false,terms,needle;
+async function get(i){
+ const k=Math.floor(i/db.chunk);
+ if(!cache.has(k)){if(cache.size>=5)cache.delete(cache.keys().next().value);cache.set(k,unpack(parts[k]))}
+ return (await cache.get(k))[i%db.chunk]
+}
+function pixel(id,how='solid'){return pixels(db.art[id],how)}
+function pixels(p,how='solid'){
+ const c=el('canvas');c.width=c.height=16;const g=c.getContext('2d');
+ for(let k=0;k<256;k++){
+  if(p[k]==='M'&&how==='clear')continue;
+  g.fillStyle=how==='mask'?(p[k]==='M'?'#eae4cf':'#173535'):'#'+db.hex[p.charCodeAt(k)-65];
+  g.fillRect(k%16,Math.floor(k/16),1,1)
+ }
+ return c
+}
+function glyph(i){
+ const g=el('span',R[i][2],'glyph');
+ const c=db.ansi[R[i][8]];
+ g.style.color='#'+db.hex[c.charCodeAt(0)-65];
+ if(['A','J','E','R'].includes(c))g.style.textShadow='0 0 3px #fff,1px 1px #eee';
+ return g
+}
+const displayFamily=(family,status)=>status==='Special'?'Special display':friendly(family);
+const illustrated=i=>R[i][5]>0;
+function image(i){return illustrated(i)?pixel(R[i][5],mode?'mask':'solid'):glyph(i)}
+function join(a){return a.length?a.join(' · '):'None'}
+function rel(i,label){
+ const b=button('',()=>see(i,true),'compare'),t=el('span');
+ t.append(el('small',label),el('strong',R[i][0]));
+ b.append(image(i),t,el('span','→','go'));return b
+}
+const naturals={AT_NONE:'Passive',AT_TUCH:'Touch',AT_WEAP:'Weapon',AT_MAGC:'Magic',AT_CLAW:'Claw',AT_BREA:'Breath',AT_STNG:'Sting',AT_ENGL:'Engulf',AT_EXPL:'Explosion',AT_HUGS:'Hug',AT_TENT:'Tentacle',AT_GAZE:'Gaze',AT_BOOM:'Death burst',AT_KICK:'Kick',AT_MULTIPLY:'Multiply',AT_SCRA:'Scratch',AT_TRAM:'Trample',AT_RATH:'Ranged thorns'};
+function combat(m){
+ const d=section('Attacks  ·  '+m.attacks.length+' of 6',true);
+ if(!m.attacks.length)d.append(para('No populated attack slots.','dim'));
+ m.attacks.forEach(([a,t,n,s],j)=>{
+  const e=el('div',null,'attack');
+  const title=naturals[a]||short(a).replace(/^./,c=>c.toUpperCase());
+  e.append(el('span',m.attack_slots[j]+'  '+title),el('code',n+'d'+s),el('span',db.lexicon[t]||short(t),'effect'),el('code',a+' · '+t,'effect'));d.append(e)
+ });
+ if(m.attacks.length)d.append(para('Raw dice can encode a duration or special effect.','dim'));
+ return d
+}
+function source(m){
+ const d=section('Source evidence');
+ const a=[['Definition','src/monst.c · line '+m.source_line],['Symbol',m.pm],['Class',m.source_family+'  '+m.symbol],['Base color',m.source_color+' → '+m.color_name],['Size',m.source_size],['Armor class',m.ac],['Magic resist',m.mr],['Alignment',m.align],['Weight',m.weight],['Nutrition',m.nutrition],['Sound',m.source_sound],['Frequency',m.frequency],['Generation',join(m.generation)],['Resists',join(m.resists)],['Conveys',join(m.conveys)]];
+ if(m.encyclopedia_line)a.push(['Index match','dat/data.base · line '+m.encyclopedia_line]);
+ if(m.runtime_fields?.length)a.push(['May change',join(m.runtime_fields)]);
+ d.append(lines(a));
+ if(m.note)d.append(eyebrow('Source comment'),para(m.note));
+ if(m.gear.length)d.append(eyebrow('Potential equipment'),para(m.gear.join(', ')),para('Direct branches in makemon.c. Conditions and random rolls affect each encounter.','dim'));
+ d.append(eyebrow('Trait flags'));
+ const flags=el('ul');
+ for(const f of m.flags){const li=el('li');li.append(el('code',f));if(db.lexicon[f])li.append('  '+db.lexicon[f]);flags.append(li)}
+ d.append(flags,para('Stable key  '+m.key,'mono'),para('Trait hash  '+m.traits_hash,'mono'));
+ return d
+}
+async function comparePair(m,peer){
+ const stamp=serial,other=await get(peer);
+ if(stamp!==serial||$('duo').open||$('revision').open)return;
+ const panel=$('both');panel.replaceChildren();
+ for(const rec of [m,other]){
+  const col=el('div'),big=el('div',null,'plot'),small=el('div',null,'actual');
+  big.append(pixel(rec.tile),pixel(rec.tile,'mask'));
+  small.append(pixel(rec.tile),pixel(rec.tile));
+  col.append(big,el('p',displayFamily(rec.family,rec.status)+' / #'+rec.slot),el('strong',rec.name),el('p',rec.artist||rec.form.shape),small);
+  panel.append(col)
+ }
+ $('why').textContent=peer===m.alternate?'Alternate forms':peer===m.pair?'Related drawings':'Closest outline · '+(m.closest[1]/10).toFixed(1)+'%';
+ $('duo').showModal()
+}
+// Older drawings live in the same lazy-loaded detail block as their replacements.
+const revisionLabels={corrected:'Corrected in 6.8',refined:'Refined in 6.8',retained:'Retained from 6.7',special:'Special display tile',heritage:'Legacy revision'};
+const changed=r=>r[7].some(t=>t==='refined'||t==='corrected'||t==='special68'||t==='heritage68');
+const canCompare=m=>m.tile&&m.review68&&(m.review68.decision==='special'||m.review68.before&&m.review68.before!==db.art[m.tile]);
+let edition=null,editionMask=false,editionSerial=0,editionOrder=[],editionPos=-1;
+function trialCount(q){
+ return Number.isInteger(q.tested)&&q.tested>0?fmt(q.tested)+(q.tested===1?' pose tested':' poses tested'):''
+}
+function scores(parent,q){
+ if(![q.components_before,q.components_after].every(row=>Array.isArray(row)&&row.length===4&&row.every(Number.isInteger))||![q.previous_score,q.selected_score].every(Number.isInteger))return;
+ const box=section('How the pose scored');box.className='reviewScore';
+ const table=el('table'),head=table.createTHead(),body=table.createTBody(),foot=table.createTFoot();
+ table.setAttribute('aria-label','6.7 and 6.8 selection scores');
+ function row(group,title,a,b){
+  const r=group.insertRow(),h=el('th',title);
+  h.scope=group===head?'col':'row';r.append(h);
+  for(const n of [a,b]){
+   const cell=el(group===head?'th':'td',n);
+   if(group===head)cell.scope='col';r.append(cell)
+  }
+ }
+ function points([clarity,hues,clusters,anatomy],total){
+  return [clarity,hues,clusters,-anatomy,total-clarity-hues-clusters+anatomy]
+ }
+ const a=points(q.components_before,q.previous_score),b=points(q.components_after,q.selected_score);
+ row(head,'Selection points','6.7','6.8');
+ ['Readability','Color','Connected detail','Anatomy and name penalty','Similarity penalty'].forEach((label,i)=>row(body,label,a[i],b[i]));
+ row(foot,'Total',q.previous_score,q.selected_score);
+ box.append(table,para('The selector favors readable shapes, clear colors and connected highlights. Conflicting cues or a close match to another outline reduce the score. These estimates guide the choice of pose. They do not affect gameplay.'));
+ parent.append(box)
+}
+function revisionNote(q){
+ const note=el('section',null,'versNote'),heading=el('div',null,'row spread');
+ heading.append(eyebrow(revisionLabels[q.decision]||'Artwork review'));
+ if(trialCount(q))heading.append(el('span',trialCount(q),'mono dim'));
+ note.append(heading);
+ if(q.reason)note.append(para(q.reason));
+ scores(note,q);
+ return note
+}
+function revisionButton(m){
+ const btn=button('',()=>openEdition(m),'edition');
+ const small=p=>{const v=el('span',null,'symbol');v.append(p?pixels(p):glyph(m.slot));return v};
+ btn.append(small(m.review68.before),el('span','→','gold'),small(db.art[m.tile]),el('span','Compare 6.7 and 6.8'),el('span','V','mono'));
+ btn.setAttribute('aria-label','Compare 6.7 and 6.8');return btn
+}
+function showEdition(m){
+ const q=m.review68,how=editionMask?'mask':'solid';
+ $('editFamily').textContent=displayFamily(m.family,m.status)+' / #'+m.slot;
+ $('editionTitle').textContent=m.name;
+ $('versionStatus').textContent=revisionLabels[q.decision]||'Artwork review';
+ $('versionMask').textContent=editionMask?'Show colors':'Silhouette';
+ $('versionMask').setAttribute('aria-pressed',String(editionMask));
+ const panel=$('versions');panel.replaceChildren();
+ for(const [ver,p,note] of [['6.7',q.before,q.before_note],['6.8',db.art[m.tile],m.artist]]){
+  const col=el('section'),big=el('div',null,'canvasFrame'),small=el('div',null,'actual');
+  if(p){
+   big.append(pixels(p,how));
+   if(editionMask)big.classList.add('maskFrame');
+   small.append(pixels(p,how),pixels(p,how),el('span','1× / 2×','mono'))
+  }else{
+   big.classList.add('ascii');big.append(glyph(m.slot));
+   small.append(glyph(m.slot),el('span','Original glyph','mono'))
+  }
+  col.append(el('span',ver,'ver'),big,small);
+  if(note)col.append(para(note));
+  else if(!p)col.append(para('SLEX symbol'));
+  panel.append(col)
+ }
+ const verdict=$('verdict');verdict.replaceChildren();
+ verdict.append(eyebrow(['Artwork review',trialCount(q)].filter(Boolean).join(' · ')));
+ if(q.reason)verdict.append(para(q.reason));
+ scores(verdict,q);
+ $('prevVer').disabled=editionPos<=0;
+ $('nextVer').disabled=editionPos+1>=editionOrder.length;
+ $('versionCount').textContent=fmt(editionPos+1)+' of '+fmt(editionOrder.length);
+ $('versionNav').hidden=editionOrder.length<2
+}
+function openEdition(m){
+ if(!canCompare(m)||$('revision').open)return;
+ editionOrder=list.filter(i=>changed(R[i]));
+ editionPos=editionOrder.indexOf(m.slot);
+ if(editionPos<0){editionOrder=[m.slot];editionPos=0}
+ editionMask=mode;edition=m;showEdition(m);
+ $('revision').showModal();$('revision').scrollTop=0
+}
+async function stepEdition(n){
+ const index=editionPos+n;
+ if(index<0||index>=editionOrder.length)return;
+ const pending=++editionSerial;
+ const m=await get(editionOrder[index]);
+ if(pending!==editionSerial||!$('revision').open||!canCompare(m))return;
+ editionPos=index;edition=m;showEdition(m);$('revision').scrollTop=0
+}
+function describe(m){
+ const f=m.form,d=m.design,v=el('section',null,'brief');
+ if(m.artist){
+  v.append(eyebrow(['People','Undead','Fauna','Myth','Element','Oddity'].includes(m.status)?'Design notes':'Artist’s notes'),para(m.artist));
+  if(m.portrait_reasons)v.append(para('Fixed portrait · '+m.portrait_reasons.join(' · '),'notes'));
+  if(['People','Undead','Fauna','Myth','Element','Oddity'].includes(m.status)){
+   v.append(para(d.color_note,'notes'));
+   if(m.tags.includes('invented'))v.append(para('The source uses a generated name. Its family, anatomy and abilities guide the drawing.','notes'));
+   if(m.tags.includes('interpretation'))v.append(para('Inferred anatomy · '+f.basis,'notes'))
+  }
+ }else if(m.phase===8&&m.tile){
+  v.append(eyebrow('Special display'),para('This entry shares a family with the long worm tail. The game decides when to show its map glyph.','notes'));
+ }else if(m.phase===8){
+  v.append(eyebrow('Special display review'),para(f.outline),para('This family includes interface strings and parts of other creatures. Check the context before replacing the symbol.','notes'));
+ }else{
+  v.append(eyebrow(m.tile?'Design review':'Proposed drawing'),para(f.outline),para(d.pose));
+  if(f.constraints?.length)v.append(para(f.constraints.join(' · '),'notes'));
+  v.append(para(d.color_note,'notes'));
+  const ul=el('ul');d.details.forEach((a,k)=>{const li=el('li',a);li.append(el('code',d.evidence[k]));ul.append(li)});v.append(ul);
+  v.append(para('Basis  ·  '+f.basis,'notes'));
+  if(f.method==='family')v.append(para('The name alone does not establish a species. Treat this family resemblance as a starting point.','notes'));
+ }
+ if(m.status==='Special')v.append(para('This record belongs to the worm_tail table. Only the monster’s map glyph uses this tile. Ordinary messages keep their text.','notes'));
+ if(m.tags.includes('flag'))v.append(para('Review the compiled trait masks. '+m.misplaced_flags.map(x=>x[0]+' appears in bank '+x[1]+'.').join(' '),'tip'));
+ if(m.tags.includes('scramble'))v.append(para('This species can scramble the glyph shown during play. Its own drawing appears only when SLEX displays that glyph.','tip'));
+ if(m.tags.includes('variable'))v.append(para('This species can change during play. The record describes its starting definition.','tip'));
+ if(m.tags.includes('ambiguous'))v.append(para('More than one legacy match is possible. The game uses a neutral marker.','tip'));
+ if(m.tags.includes('changed'))v.append(para('The upstream definition changed. Compare the earlier drawing before approving this match.','tip'));
+ for(const w of d.warnings||[])v.append(para(w,'tip'));
+ if(m.siblings)v.append(para(fmt(m.siblings)+' other '+(m.siblings===1?'entry shares':'entries share')+' this starting composition. Change the outline or stance before using it.','tip'));
+ const peer=[m.alternate,m.pair,m.closest?.[0]].find(i=>i!=null&&illustrated(i));
+ if(m.tile&&peer!=null)v.append(button('View side by side',()=>comparePair(m,peer),'pairView'));
+ if(m.alternate!=null)v.append(rel(m.alternate,m.phase===2?'See animal form':'See human form'));
+ if(m.pair!=null)v.append(rel(m.pair,'Compare the pair'));
+ if(m.closest&&m.closest[0]!==m.pair&&!m.similar_art?.length)v.append(rel(m.closest[0],'Closest outline · '+(m.closest[1]/10).toFixed(1)+'%'));
+ if(m.peer!=null)v.append(rel(m.peer,'Shared composition'));
+ if(m.analogue!=null)v.append(rel(m.analogue,'Family reference'));
+ if(m.similar_art?.length){let [id,n]=m.similar_art[0];v.append(rel(id,n===1000?'Same outline':'Outline overlap · '+(n/10).toFixed(1)+'%'))}
+ return v
+}
+function swatch(dest,p){
+ const colors=[...new Set(p)].filter(k=>k!=='M');
+ const v=el('div',null,'swatches');
+ for(const key of colors){const c=el('span');c.title='#'+db.hex[key.charCodeAt(0)-65];c.style.background=c.title;v.append(c)}
+ if(colors.length)dest.append(v)
+}
+async function see(i,scroll=false){
+ if(i==null)return;
+ const stamp=++serial;selected=i;
+ for(const b of $('grid').children)b.setAttribute('aria-pressed',String(+b.dataset.id===i));
+ const m=await get(i);if(stamp!==serial)return;
+ const side=$('specimen');side.hidden=false;
+ const h=el('section',null,'portrait'),line=el('div',null,'row spread');
+ line.append(el('small',displayFamily(m.family,m.status)+'  /  #'+i,'gold'),el('small',m.tile?'Tile '+m.tile:'Marker','gold'));
+ h.append(line,el('h2',m.name));
+ const top=el('div',null,'shot'),a=el('div',null,'art'+(m.tile?'':' empty')),b=el('div');
+ a.append(image(i));
+ const sw=el('div',null,'native');sw.append(el('code',m.symbol));
+ if(m.tile)sw.append(pixel(m.tile),el('span','16 × 16','mono'));
+ b.append(sw,el('strong',m.plate||(m.status==='Special'?'Special tile':m.form.shape)),para(short(m.color_name),'mono'));
+ swatch(b,m.tile?db.art[m.tile]:m.design.inks);
+ if(m.tile)b.append(button(mode?'Show colors':'Silhouette',()=>{mode=!mode;render(false,i)},'mask'));
+ else b.append(para(m.phase===8?'Context check':'Art pending','mono'));
+ top.append(a,b);h.append(top);
+ if(canCompare(m))h.append(revisionButton(m));
+ const stat=el('section',null,'traits');
+ for(const [k,s] of [['Level',m.level],['Speed',m.speed],['Size',short(m.size_name)],['Phase','6.'+m.phase]]){
+  const t=el('span',s);if(String(s).length>6)t.style.fontSize='13px';t.prepend(el('small',k));stat.append(t)
+ }
+ const out=el('section',null,'row');out.id='exports';
+ out.append(button('Save record',()=>save(new Blob([JSON.stringify(m,null,2)],{type:'application/json'}),'slex-'+i+'.json')));
+ if(m.tile)out.append(button('Save PNG',()=>pixel(m.tile).toBlob(blob=>save(blob,'slex-'+i+'.png')),'primary'));
+ out.append(button('Back to list',()=>$('top').scrollIntoView(),'back'));
+ side.replaceChildren(h,stat,...(m.review68?[revisionNote(m.review68)]:[]),describe(m),out,combat(m),source(m));side.scrollTop=0;
+ if(scroll&&innerWidth<=900)side.scrollIntoView({block:'start'})
+}
+function pager(parent){
+ const a=button('←',()=>move(-1)),b=button('→',()=>move(1));
+ a.setAttribute('aria-label','Previous page');b.setAttribute('aria-label','Next page');
+ const total=Math.max(1,Math.ceil(list.length/qty)),jump=el('input',null,'jump');
+ jump.setAttribute('aria-label','Go to page');jump.inputMode='numeric';jump.value=String(page+1);jump.maxLength=5;
+ jump.onfocus=()=>jump.select();
+ function go(){const q=Number(jump.value);if(Number.isInteger(q)&&q>=1&&q<=total&&q!==page+1)move(q-page-1);else jump.value=String(page+1)}
+ jump.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}else if(e.key==='Escape'){jump.value=String(page+1);jump.blur()}};
+ jump.onblur=()=>{jump.value=String(page+1)};
+ a.disabled=!page;b.disabled=(page+1)*qty>=list.length;parent.replaceChildren(a,jump,el('span','/ '+total,'mono'),b)
+}
+function move(n){page+=n;render();if($('count').getBoundingClientRect().top<0)$('top').scrollIntoView()}
+function render(scroll=false,id){
+ const start=page*qty,end=Math.min(list.length,start+qty);
+ $('grid').replaceChildren();$('grid').classList.toggle('short',end-start<qty);
+ $('count').textContent=end?fmt(start+1)+'–'+fmt(end)+' of '+fmt(list.length):'No results';
+ for(const target of ['pages','again'])pager($(target));
+ $('again').hidden=list.length<=qty;
+ $('none').hidden=!!end;$('specimen').hidden=!end;
+ if(!end){++serial;selected=-1;return}
+ for(const i of list.slice(start,end)){
+  const [name,family,s,ph,shape,tile,status]=R[i];
+  const b=button('',()=>see(i,true),'card');b.dataset.id=i;
+  const v=el('div',null,'thumb'+(tile?'':' empty'));v.append(image(i));if(changed(R[i])){const mark=el('i');mark.title='New or revised in 6.8';v.append(mark)}
+  const bar=el('div',null,'row spread');bar.append(el('span','#'+i,'serial'),el('span',R[i][7].includes('refined')?'Refined':R[i][7].includes('corrected')?'Corrected':grades[status]||status,'badge'));
+  b.append(v,bar,el('span',name,'caption'),el('span',displayFamily(family,status),'kind'));$('grid').append(b);
+ }
+ see(id??list[start],scroll)
+}
+const layer={portrait:'Portrait',myth:'Myth',element:'Element',oddity:'Oddity',people:'People',undead:'Undead',fauna:'Fauna',pilot:'Study'};
+function test(r,k){
+ if(k==='all')return true;
+ if(k==='new')return changed(r);
+ if(k==='drawn')return r[5]>0;
+ if(k==='missing')return !r[5];
+ return layer[k]?r[6]===layer[k]:r[7].includes(k)
+}
+function search(){
+ const q=$('q').value.trim().toLowerCase(),fam=$('family').value,phase=$('phase').value,tag=$('evidence').value;
+ const slot=/^#\d+$/.test(q)?Number(q.slice(1)):-1;
+ const hints=q.length>=2?new Set(db.terms.flatMap((t,j)=>t.toLowerCase()===q||short(t)===q?[j]:[])):new Set();
+ list=order.filter(i=>{
+  const r=R[i];
+  return (!fam||r[1]===fam)&&(!phase||r[3]===+phase)&&(!tag||r[7].includes(tag))&&test(r,active)&&(!q||(slot>=0?slot===i:needle[i].includes(q)||hints.size&&r[11].some(j=>hints.has(j))))
+ });
+ if(q&&!q.startsWith('#')){
+  const exact=list.filter(i=>R[i][0].toLowerCase()===q);
+  if(exact.length)list=exact.concat(list.filter(i=>R[i][0].toLowerCase()!==q))
+ }
+ for(const b of $('tabs').querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===active));
+ page=0;render()
+}
+function reset(){for(const id of ['q','family','phase','evidence'])$(id).value='';active='all';mode=false;search()}
+function about(s){
+ const d=$('about');
+ d.append(para('A gold corner marks a changed tile. Choose Compare 6.7 and 6.8 or press V to see its earlier form, then browse changes with the arrow keys. Retained entries kept the earlier pixels after pose review. The phase filter follows the source group, even when the artwork is newer.'),para('Portraits use individual compositions with shared hand-drawn pixel stencils. Ordinary designs combine family anatomy with game data and pose selection. Both are stored as finished tiles. Invented names can have several plausible interpretations. Open Source evidence for the compiled definition, flags, author notes and possible starting equipment.'),lines([
+ ['Source entries',fmt(s.total)],['Families',fmt(Object.keys(s.family).length)],['Body plans in use',fmt(Object.keys(s.shape).length)],['Populated attack slots',fmt(s.attacks)],['With author comments',fmt(s.tags.note||0)],['With gear leads',fmt(s.tags.gear||0)],['Artwork assigned',fmt(s.illustrated)],['New or revised in 6.8',fmt(R.filter(changed).length)],['Earlier poses refined',fmt(s.tags.refined||0)],['Earlier poses retained',fmt(s.tags.retained||0)],['New special tiles',fmt(s.tags.special68||0)],['Legacy revisions',fmt(s.tags.heritage68||0)],['Naming corrections',fmt(s.tags.corrected||0)],['Fixed portraits',fmt(s.portrait||0)],['Illustrated pairs checked',fmt(s.compared)],['Distinct outlines',fmt(s.silhouettes)],['Shared outline groups',fmt(s.silhouette_groups.length)],['Pending entries with shared composition',fmt(s.tags.overlap||0)]]));
+ d.append(para('A drawing can be assigned even when an encounter hides or replaces its normal glyph. The special group includes message-like creatures and test entries. Its new tiles only appear when the game draws that species. Unillustrated entries in future updates keep their SLEX symbols.'),para('The outline check removes color, aligns the occupied pixels and tries a mirror image. Exact silhouette copies are rejected for new drawings. An overlap of 92% or more flags a pair for review. The closest outline link compares occupied pixels within one pixel of alignment and shows matches of 65% or more. The portrait set includes replacements for earlier designs.'),para('A shared composition is a warning about an undrawn plan. Similar outlines compare actual pixels. Neither count expresses how many monsters were personally inspected.'),para('The roster opens with a selection of revised artwork. Search by name, body plan, slot such as #850, or a trait code such as AD_FIRE. Filter categories can be combined. Save record downloads the full design and source attributes for one entry.'),para('Source text contains spoilers and may be explicit. This offline guide does not access saves or the internet.'))
+}
+async function init(){
+ db=await unpack($('roster').textContent);R=db.entries;parts=$('blocks').textContent.trim().split('\n');
+ const s=db.summary;
+ $('census').replaceChildren(el('span',fmt(R.length)+' entries  ·  '+Object.keys(s.family).length+' families'),el('span',fmt(R.filter(changed).length)+' new or revised'));
+ // Interleave families on the first page. Only feature names that actually
+ // changed in this build. Category filters still use the whole roster.
+ const favorites=[
+  ['Fauna','vorpal bunny|ice hound|scarab|seahorse|ladybug|blue dragonfly|fire hound|running ant|eagle|tarantula|alligator|glowworm|mammoth|silver hawk|werewolf|fumblebee|hawk|bookworm|sea horse|salmon'],
+  ['People','gnoll cleric|flame giant|gnome queen|werejackal|werepanther|dwarf smith|bard|pirate|mage|sea ogre|gnome adept|frost ogre|aztec warrior|marauder|orc griefer|bandit soldier|shield maiden|archer cadet'],
+  ['Undead','fire lich|death knight|reaper|vampire queen|ice lich|pharaoh|undead mimic|bone archer|ghost bat|balor|banshee|zombee|black knight|redcap|zombie dragon|mummy|abyss wraith|miner zombie|feral ghoul'],
+  ['Special','Kristina|hilted polearm|archglorkum|slex save|red missingno|winning ticket|test dummy|Funo|wild hild|glorkum|cyan missingno|wuxtina|cast dummy|perfumehugger'],
+  ['Heritage','tiger|silver dragon|wizard|frost giant|hellcat|archer|giant bat|blue dragon|red dragon|kobold mummy|ghost|knight|stone golem|skeleton|cobra|wolf|giant rat|ogre|fox|white unicorn|soldier ant|vampire|wraith|water demon|black mold']
+ ];
+ const rank=R.map(r=>r[7].includes('corrected')?34:changed(r)?200:r[6]==='Portrait'?300:r[5]?400:500);
+ for(const [group,[status,names]] of favorites.entries()){
+  const priority=new Map(names.split('|').map((n,i)=>[n,i]));
+  const pool=[];
+  for(let i=0;i<R.length;i++){
+   const r=R[i];if(r[6]!==status||!r[5]||!changed(r))continue;
+   if(priority.has(r[0])||r[0].length<15&&!r[7].includes('invented'))pool.push(i)
+  }
+  const score=i=>priority.get(R[i][0])??100;
+  pool.sort((i,j)=>score(i)-score(j)||i-j);
+  pool.slice(0,8).forEach((i,j)=>rank[i]=j*favorites.length+group)
+ }
+ order=R.map((r,i)=>i).sort((i,j)=>rank[i]-rank[j]||i-j);
+ for(const i of order.filter(i=>R[i][5]).slice(0,5))$('march').append(pixel(R[i][5],'clear'));
+ needle=R.map(r=>[r[0],friendly(r[1]),r[4],r[12],r[13]].join(' ').toLowerCase());
+ for(const [id,label] of [['family','All families'],['phase','All phases'],['evidence','All evidence']])$(id).add(new Option(label,''));
+ for(const key of Object.keys(s.family).sort())$('family').add(new Option(friendly(key)+' · '+fmt(s.family[key]),key));
+ for(const [key,label] of Object.entries(db.phases))$('phase').add(new Option('6.'+key+' · '+label,key));
+ for(const [key,label] of Object.entries(labels))if(s.tags[key])$('evidence').add(new Option(label+' · '+fmt(s.tags[key]),key));
+ const primary=el('div',null,'tabRow improvements'),secondary=el('div',null,'tabRow otherTabs');
+ const previous=button('‹',()=>scrollTabs(-1),'tabStep'),following=button('›',()=>scrollTabs(1),'tabStep');
+ previous.setAttribute('aria-label','Earlier collections');following.setAttribute('aria-label','More collections');
+ function scrollTabs(direction){
+  secondary.scrollBy({left:direction*Math.max(80,secondary.clientWidth-60)})
+ }
+ function tabState(){
+  previous.disabled=secondary.scrollLeft<=1;
+  following.disabled=secondary.scrollLeft+secondary.clientWidth>=secondary.scrollWidth-1;
+  secondary.classList.toggle('canScroll',!following.disabled)
+ }
+ secondary.onscroll=tabState;
+ $('tabs').append(primary,previous,secondary,following);
+ window.addEventListener('resize',tabState);
+
+ for(const [key,label] of navs){
+  const b=button(label,()=>{
+   active=key;search();
+   if(b.parentNode===secondary&&innerWidth<=900)b.scrollIntoView({block:'nearest',inline:'center'})
+  });b.dataset.tab=key;b.append(el('span',fmt(R.filter(r=>test(r,key)).length)));(['all','new','refined','retained','special68','heritage68'].includes(key)?primary:secondary).append(b)
+ }
+ for(const id of ['family','phase','evidence'])$(id).onchange=search;
+ $('q').oninput=search;$('reset').onclick=reset;
+ $('done').onclick=()=>$('duo').close();
+ $('closeVersion').onclick=()=>$('revision').close();
+ $('versionMask').onclick=()=>{editionMask=!editionMask;showEdition(edition)};
+ $('prevVer').onclick=()=>stepEdition(-1);$('nextVer').onclick=()=>stepEdition(1);
+ $('revision').onclose=()=>{
+  ++editionSerial;
+  const index=edition?.slot;edition=null;editionOrder=[];
+  const pos=list.indexOf(index);
+  if(pos<0||index===selected)return;
+  const next=Math.floor(pos/qty);
+  if(next===page)see(index,true);else{page=next;render(true,index)}
+  if(innerWidth>900)$('grid').querySelector('button[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+ };
+ $('audit').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();about(s);
+ document.addEventListener('keydown',e=>{
+  if($('duo').open||$('info').open||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+  if($('revision').open){
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepEdition(e.key==='ArrowRight'?1:-1)}
+   return
+  }
+  if(e.key==='v'&&selected>=0){
+   e.preventDefault();
+   const stamp=serial;get(selected).then(m=>{if(stamp===serial)openEdition(m)});
+   return
+  }
+  if(e.key==='/'){e.preventDefault();$('q').focus()}
+  if(list.length&&['ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();let j=list.indexOf(selected)+(e.key==='ArrowRight'?1:-1);
+   if(j<0||j>=list.length)return;
+   const next=Math.floor(j/qty);if(next===page)see(list[j]);else{page=next;render(false,list[j])}
+  }
+ });
+ $('loading').hidden=true;$('main').hidden=false;reset();tabState()
+}
+init().catch(e=>{$('loading').hidden=false;$('loading').textContent='Unable to open this guide. Use a recent browser with gzip support. '+e.message})
+</script></body></html>

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${ZIG:-zig}" cc -target x86_64-windows-gnu -std=gnu89 -w -Wno-error=incompatible-function-pointer-types -fcommon -Iinclude -Isys/winnt -DWIN32CON -DSUPPRESS_GRAPHICS -DDLB -O0 -fno-sanitize=all -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -g0 "$@"

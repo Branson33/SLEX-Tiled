@@ -1,0 +1,98 @@
+# Number | x y | design note | hand-painted rows. Dots leave the slate field visible.
+00|1 2|A black calibration mannequin inside four silver corner marks.|QQQ.......QQQ/Q.....A.....Q/Q...AAQAA...Q/....AQARA/....ARRRA/..AAAAAAAAA/..QRARQRAAQ/....AAAAA/....AA.AA/Q...RA.RA...Q/Q..AAA.AAA..Q/QQQ.......QQQ
+01|1 1|A constellation wound around a many-hued wand, tipped with a bright star.|........A/..Z....ANA/......ANHNA/....AAHZNHAA/..A..ANHNA..N/.AN...ANA/ANHNAAHA..T/..A..IAA/.B..ATA...Z/..AAEA..AZZA/..AFA...AHA/.AHA.A..A/ACA..NA/DA
+02|1 1|A living three-pronged ranseur with an extra crossguard below the head.|..........AAA/.........AZPA/.......AAZPA/.....AAZQVA.A/....APAAZVAPA/....AAAZQPPA/.....AVVAAR/....AVVA.A/...AVVA/..AVVA/.XAVA/..XXA/.QAAKA/AA..A
+03|1 0|A turquoise clock with a ratcheted rim and three delayed echoes.|.....AAA/....AWWWA/.....AVA/....AAAAAA/..AAZWWWWVA/..AWNANNNWVA.W/.AZONANNONWVA.V/.AWONAAAONWWA.V/.AWONNNNONWVA.V/.AVONNANOWVA.W/..AVWWWWVVA.V/...AAVVVAA/.....AAA
+04|1 1|A silver ferry bell dissolving into the green waves of Lethe.|......AAA/.....ANQA/....AAQQQA/....ANQQQA/...ANQQQRA/...AQQQQQRA/..ANNQQQRRQA/..AAANQAAAA/..AW..AQ..WW/.AWZWV..VZWVW/AVV.WZZWWV..V/....VVVV
+05|2 0|An animated pendant with reversible teal and silver halves.|..AAA..AAA/.AVAAAVAAVA/AVA..V...VA/AWA.....AVA/.AVA....VA/..AVA..VA/...AVVVA/....AXA/...AAWAA/..AWNVVVA/.AWNWVVNVA/.AWNVVNVVA/..AWVNQVA/...AVQVA/....AAA
+06|1 2|A charm of two intertwined silver hearts hangs from a rose cord.|..AAA.....AA/.AUUUA...AUNA/.AUAUA...AUUA/.AY.AUUUUAUA/.A..AQAAQAU/..AANQQNQA/.ANNNQONNQA/.AQNNNQQQQA/..AQNNQQQA/...AQNQQA/....AQRA/.....AA
+07|1 1|A watchful magenta pupil peers through an asymmetrical pair of shears.|...A.......A/..APA.....APA/..ANPA...APA/...APA..APA/....APAAPA/....AAAQA/..AANISINAA/.ANIIAAIIINA/..AANISINAA/...AYA.AYA/..AIIA.AIIA/.AI.AA.AA.IA/.AIIA...AIIA/..AA.....AA
+08|1 1|A hooked whip rising from a closed violet padlock.|.AAAAA/AUIIIIA/AISAAIA...AA/ASA..AIA.AUIA/.A....AIAISA/.......AISA/....AAAAAAA/...ASUTIIISA/...ATIIAIISA/...ATIAAAISA/...ATIISISSA/...ASISSSSSA/....AAAAAAA
+09|2 1|A tiny grave marker with a tilted white cross and grass tufts.|....AAA/....ANA/..AANNNAA/..AANNNAA/....ANA/....AOA/....ANA/...AAOAA/...ANNQA/.F.AOQRA.G/..FARRRAF/.AQQQRRRAA/AAAAAAAAAAA
+10|2 1|A chipped ivory skull by a fallen bone.|....AAAAA/..AANNONNA/..ANNNNNNOA/.ANNAANOANA/.AONAANOANA/.AQQONANNQA/..AAONNNOA/....ANANA/..A..AAA/.AOA....A/.ANNNQQONA/..AAOOANNA/....A..AA
+11|1 1|A snapped tuning fork sends two rings of gray sound into empty air.|....AA..AA/..Q.AN..AQ..Q/.Q..AQ..AR...Q/Q...AQ..AQ.Q.Q/Q.Q.AQ..AQ.Q.Q/Q.Q.ARAAQA.Q/Q...AAQRA...Q/.Q....QA...Q/..Q..AQA/.....AQA/.....ARA/.....ARA/......A
+12|0 2|A white javelin skims the open center of a broken target.|......AAAA/....AARRQNA/...ARA...AQA/..AQA.....AR/..AA..DD..AA/.ZNNNNNNNNNNA..A/..AA..YD..AA/..AQA.....AR/...AQA...ARA/....AANQRA/......AAA
+13|0 1|The escaped experiment has an asymmetrical green arm, a split coat and one steel shackle.|.......AAA/....AAAAGFAA/....AFGGFGFA/...AFFAGGDA.A/..AGGFFYFFFA/..AFFAOONFFA/.AGFAONNFAPA/.AFFAOQNNAAA/AFFRAOQQQRA/AGFAAAQAAAA/AVVA.RFA.FA/.AA.AFRA.AFA/...AGFFA.AFFA/...AAAA..AAAA
+14|1 1|A lime-clad acrobat lifts one boot while reaching for a tiny purse.|....AAA/...AGGFA..A/..AGGLAA.AXA/...AALLAA.JA/...AGFFGAJA/..ALGGFFFRA/.ALA.GFFFA/.AA.AGFGGA/..AFGGGFFAA/.AQQAQFFAALA/.AQ..ALAA.AA/.....ALA/.....AFA/.....AAA
+15|1 2|A hooded blue figure in a broken outline suggests the unseen pickpocket.|......AAAA/.....ABEEA/....ABERA.A/....AEEA.BA/..A..A.EEA..A/.ABAAEAABEE.A/.A..AEEEEA.EA/....ABBEEA/...ABA.EEA/..AE..AE.AE/..RA..BA..A/.AA..ARA
+16|1 1|Two red gate leaves part around a bright seam and a central portcullis.|...AAA..AAA/..ADDA..ADDA/.ADCDA..ADYDA/.ADDAH..HADYA/.ADDYA..AYDDA/.ADXYA..AYXDA/.ADYYA..AYYDA/.ADYA.CC.AYDA/.ADYA.HH.AYDA/.AYDA.HH.AYYA/.AYA.C..C.AYA/.AA.D....D.AA
+17|1 1|An empty horned helmet with two cheek plates and an offset eye slit.|A..........A/AOA........AOA/AQOA.AAAA.AOQA/.AOAQNQQQAAOA/..AAQQQRRRAA/..AQNQQQRRRA/.AQNOQQQQRRA/.AAQAAAAQAAA/..ARA.QA.ARA/..ARA.QA.ARA/..AQAAQA.ARA/..AAA.A..AAA
+18|1 1|A lucky ticket with clipped corners, a gold star and tantalizing sparks.|.H........X/.....X.....H/.......AAAAA/....AAAHHHHXA/.AAAHHHHXHXA/AHHHHXHHXHXA/AHAXHHHXXHHA/.AXAAAHHXHA/.AHHAHHXAA/.AHXXXAA..H/..AAA...X/.H....H
+19|2 1|A silver floppy disk with a sliding shutter, a dark label and two tiny feet.|AAAAAAAAAA/AQAOQQAAPQA/AQANQAAAPRA/AQAQQQQAARA/AQAAAAAAARA/AQQQQQQQRRA/AQARRRRRARA/AQANNNONARA/ARANQZONARA/ARANNNONARA/ARAOOQOOARA/AAAAAAAAAAA/..AR...AR/.AAQ..AAQ
+20|0 2|A brown fanged mouth takes a bite out of folded tripe.|..AAAAAAA/.AKKJJJJJA/AKKJJJJJJJAA/AJNOAONAONJA/AOAA.AA..AOA/A....AAALLLA/AA..AKLLKLLA/.AO.AKLKLLKA/.AJNOAKKLA/..AJJJJAA/...AAAA
+21|1 2|A white shop tag bearing a gold coin and a looping cord.|.......AAAA/.....AAOOQQA/....AONNNANAA/..AANNONNOAA.A/.ANNNNXXNNQA.A/ANNNAXHHXNQA.A/AONAXXHXANAA.A/.AOAXXHANQA.A/..AONAANQA.A/...AONQQA.A/....AAAA
+22|0 1|A fallen black hood and crossed steel daggers mark the thief's demise.|...A......AA/..AQA....AQA/..ANQAA.AQA/...AQAARQA/...ARQQRRA/..ARAAAAQRA/.AARAHHAARA/.ARAARRAARA/.ARARQQRAAA/AAQRAAAARAA/..AAARRRAAAA/.AXQAAAAAXQA/AA.J......JA
+23|1 1|A ward of ivory feathers surrounds a suspended blue shield.|A.....A.....A/ANAA.AZA.AANA/ANONAANAANONA/.AQONAANAOQA/.ANQAABAANNA/..AONBBZONA/..AOABZPANA/...AAPZBQA/....APBQA/....AQBQA/.....APA/......A
+# Signal apparitions. Each is a separate motif, including the ones with a similar color cue.
+24|2 2|A white beacon skips out of its own rectangular shadow.|..AAA..AA/..ANA..ANA/.ANZNAAONA/.ANANNNNNA/.ANOOAAQOA/AAANONNAA/ANOQA.NA/AA.NNNA/..AAONA/..AANA....N/...AAA
+25|2 2|Gray scan lines pile up in a crooked spiral.|..AAAAA/.AQQNNQAA/AQQQAAQQRA/ARA..AARQA/ARA.AAAAQA/AA.AQQQQRA/..ARA.AAA/.AQQQAA/..ARRQQQRRA/...AAAAAAA
+26|1 2|A dark broken pixel with pinprick silver eyes.|AA..AAAAAA/AQAAAARRRA/AAAAARRAAA/..AAAAA.AAA/..AQAAAQARA/..AAAAARRA/..ARAAARAA/.AA.AAAA.AA/....ARAA..RA/.....AAA
+27|2 1|An angry red zigzag snapped into three halves.|.....AAAA/....ADCCA/...ADDYAA/..AYDAA/.ADDAAAA/ADDCDDYDA/AAAYDDDA/...ADDA/..ADYA/.AYA...DA/.AA...ARA/.....AAA
+28|2 2|A green fork of short-circuited branches.|AA......AA/AGA.AA..AF/AGAAFGA.FA/.AFFGAFAFA/..AAFFFAA/..AGFFAA/..AFAGFAA/...A.AFFA/..AF..AGA/..AA..AAA
+29|2 2|A brown fault in a stepped stone tablet.|...AAAAAA/...AKKJJA/AA.AAJJJA/AKAJJKAAA/AKJJJAAJA/AJAKJA.JA/AAAJJAAA/.AJAAJKA/.AA.AKJA/....AAAA
+30|2 1|A magenta pulse arcs between two squared coils.|AA......AA/AIA.AA.AUA/AISAIUAAIA/AIIAISASIA/.AAIIISSAA/..AAISAA/..AIISIA/..AISAIIA/.AIISA.SIA/.AAA...AAA
+31|1 2|Turquoise streaks run through a doubled teal frame.|AAAAA/...AAAAA/AWVVAWVVA/AVA.AVVVAA/AVAVWAAAVVA/AVVVA..AVVA/AAVAVVWWVVA/..AVVA.AAA/..AAAA.VVA/.......AAA
+32|1 2|An orange comet trails square embers.|...AAA../..AXCCAA...C/.ACHXCJCAC/AACCCCCA..AA/ACHCCCA..ACA/AACCJCCCJAAA/.AJCCJAAA/..AJAAA...C/..AA
+33|2 1|Bright green pixels peel away from a narrow fin.|AA...GGGA/AGAA.AGA/AGGGAAFGA/AFGFGGGA/..AAGGA/..AGGFGAA/..AFGGGGGA/..AAGGFAA/....AFGA/....AGGA/..GG.AAA
+34|2 2|Two yellow fragments form a broken hourglass.|AAAAAAAAAA/AHHHHHHXXA/.AXHHHHXA/..AXHHXA/...AXXA/..AAHA..H/..AXAHA/.AH..XHA/AHHAAHHXA/AAAHHHAAA
+35|2 1|A blue shard splits over a misaligned pedestal.|....AAAAA/..AAZZBBA/..ABBBEA/..ABEAA/.AAEAA/ABZBBBBEAA/AEEBBAAAAA/AA.ABA/..AABBEA/..AEBBBEA/...AAAAAAA
+36|1 2|Bright magenta rails twist around a single black tile.|.AAA....AA/.AUIA..AIIA/.AUIIAAIIIA/..AISSSAIA/.ASIAAAISA/AUIIA.AIISA/AIIAAASISAA/.ASIIISSA/..AAAIA/...AISA/....AA
+37|2 1|Bright cyan chips form an open key with a split tooth.|..AAA/.AZWWA.AA/AWVAWWAWZA/AVA..AWVA/AWWVWWWA/.AAAVWVA/....AWVA/...AWWWA/...AVWVA/....AWWAA/....AWVWA/....AAAAA
+38|0 1|A headless knot of liquid silver with thin clinging legs.|..A.......AA/.AWA.....AWWA/.A.WA...AW.A/.A..AW.AW..A/..A.AZWWA.A/.AAWZAVZWAAA/AWWZVWZWVWVWA/A.AWZWWAWA..AWA/..AWVVVVA...AA/.AW.AAWWA.A/.AV.AW.AWVWA/A..AW..AAA.A/...A
+39|1 1|An unclosed white lattice holding a sling and a metal shard.|.AAAAA/.ANNN.....AA/.ANAA...AARA/.ANA....AQA/..A..A..AR/..ONONA.JA/.ANAAOAJA/.ANA..JJA/.AOOA.J.A/..ANAA..JA/..AQOQA.AA/..AAA
+40|1 1|A shattered white heart with a single surviving red pulse.|..AAA...AAA/.ANONA.ANOQA/ANNNNOANNNQA/ANNNNAAONNQA/AONOAAANNNQA/.AODA.DDDOA/..AA.D.AAA/..D..D.AOA/.D.DD..AQA/D......AA
+41|1 2|A wandering eye with a doubled punctuation trail.|......AA..N/....AAQQAA/.AAANNNNNQA.N/AOONNBBBNOQA/.ANNAEANNRA/..AAABANAA.N/...ANNRA/....AAA.AA/..AA...ANA/.AA.....A
+42|2 2|A tiny charcoal glorkum with one toothy cleft and two stalks.|.AA....AA/ANA...AQA/.AQA..ARA/..AQQQAA/.AONQQQRA/AQQNAQOQRA/ARAONANAQA/.AROAAORA/..AQQQRA/.AA.AAA
+43|0 1|The playable glorkum rises onto two feet and carries twin knives.|A...........A/ANA..AA.AA.ANA/.APAANAANAAQA/..ARAQQQRARA/..AXQNOQQAXA/..AQANANQAQA/..ARAONOAQRA/....AQQQAA/...AQOQQRA/...AQQRQRA/....AA.AA/...AQA.ARA/..AAA..AAA
+44|1 1|A white-garbed summoner cradles a perfume flacon amid violet fumes.|.U...AAA...U/..T.ANNNA..T/.U.AOOLLA.U/...ANALLA/..AANNOAA/...ANONNA.AX/..ANNNLLAANA/..AONAQRAAUA/..ANNANNAATA/.ANNNNNQA.A/..AQOOQA/..ALAAALA/..AA..AAA
+45|1 1|A sweeping white hood frames a high kick and a pungent green plume.|..AAAA.....F/.ANNNNA..FG/ANONLAA...F/AQALOLA.A..G/.AAQANNAOLA/..ANNNOAALA/.ANNNNAALA/.AOOQANNA/..ANNNRA/..ANQQA/...AALA/....ANA/...AAAA
+46|1 1|A red blade glances past two hollow cipher rings.|.........AA/.AAA....ACA/ADCA...ACA/AYDA..ADA/.AA..ADA/....ADA/...ADA.AAA/..AYA.ACDA/.AYA..ADYA/.AXA...AA/AA.AA
+47|0 0|Funo carries a teal miner’s pick and steps into a broken portal.|........A/..AAA..AWWA/.AONPA.AVVVA/APAA.AAWNXWA/A...JAOLLA.A/....AJALRA.A/....AJVVAA.W/...ALJWWVA.V/...AAJVVWVAA/..V.AJAVVALA/.W..AJVVRAAA/.V..AAAALA.V/..W..AVAA..V/...V.AAAVA.W/....WV..AAW
+48|2 2|A pale beige shell drops squares from its lower edge.|.AAAAA/AONLLLAA/ALKNLLLKA/ANKKALKLA/AALLAAAAA/..ALLLNA/..AKLALA/..AAA.AA/.L..AALKA/....AAA
+49|2 1|A gray stair-shadow with a sloping visor.|.AA.....AA/.AQAA..AQA/.ARQAAQQRA/..AQQQQRA/..ARAAARA/..ARRRRAAA/..AAAQQQQA/.ARQAARQRA/AQA...AAA/AA
+50|2 2|A fractured eclipse with a black central void.|..AAAAAA/.AQQRRAAA/AQAAAAAAA/ARAAA..AA/AAA.A....A/AAA.AA..AA/.ARAAAAQAA/.AAAARRRA/..AAAAAA/...A..A
+51|1 3|A scarlet double wave walks out of phase.|.AAAA....AA/ADCCDA..ADA/ADYYDAAADA/AAYADDCDDA/..AAAAYAA/ADAA.ADDDAA/AADAAAYDDCA/..ADDA.AAAA/...AA
+52|2 2|A viridian seed of corrupted data with two split roots.|.....AAA/..AA.AGA/.AGAAFFA/.AFFAGFA/AAGFFFFA/AFAGFFAA/AA.AFFFA/..AFAAFGA/.AFA..AFA/.AA...AAA
+53|0 1|A golden duelist takes a high step through billows of yellow vapor.|..AA....AAA/.ANA...AXHHA/.APA..AHXLLA/..PA..AHALLA/..AJ...AXHA/..ALAAAHHXA.A/...AAAAHHXLLA/..A...AXXHAA/.AHA.AHHHHXA/AHHXAAAAXXAA/AXAALA..ALA.A/.AHHXHA.AAHHA/..AAAA...AAA
+54|1 1|Swept hair, yellow cloak and a low kick beneath three scent curls.|.H..AA..H..X/..XAHHXA..H/.FAHHHXAA/..AXLLAXA.A/..AXLAAHAQA/..AAXXHAAPA/...ALHHXAPA/..AHHHXAJAA/.AXHHHXXALA/AAALLAHHA.A/ARLLAAALA/.AAA..ALA/.....ARRA
+55|1 2|Orange coordinate arrows intersect on a small floating grid.|.....AAA/....ACXCA/...AACCAAA/..A..AC..A../..A..AC..A.A/ACCXXCHCCCCCA/..A..AC..A.A/..A..AC..A/..AAACAACA/.....AC/.....AA
+56|1 1|A stout brown bow strung with a white arrow, with more in reserve.|.A.....AA/.AA....AKA/.AJAA..AJA/.A.KA.AKA/.A..JAJA/.A..AKAA...AA/AONNNNNNNNNNNA/.A..AKAA...AA/.A..JAJA/.A.KA.AKA/.AJAA..AJA/.AA....AKA/.A.....AA
+57|1 1|A brown shadow runs down a column and splinters sideways.|..AAAAAAA/..AKJJJRA/.AJAAAAAA/AJJA.JAA/AAA.AKJA/....AJJAA/..KKAKJJAA/...AAAJJJA/....AJAA.AA/....AJA.AKJA/....AAA..AA
+58|0 1|Four icy streams burst from a small blue mouth.|.A..ZZB......B/ABA...BBBB..B/ABBA.....BBZ/ANBBAAAA..B/AEABBZBBBA.A/.ABEAAA..BBBB/.ANA....BB...B/.ABEA..BB..B/..AEBBBZ..BBB/..AA..BB.....B/...A...BBBB/.........ZZB
+59|1 2|A wounded gray heart held together with two ivory straps.|.AAA....AAA/AQQNA..AQNQA/AOOQNAANOOQA/AQQOQNNQQQRA/ARQNOQQQQQRA/.AONQQQQQRA/..AQQOQQRA/...AQNOQA/....AQOA/.....AA
+60|1 2|An unfolded miniature chart and a blinking locator star.|AAA...AAA...W/ANNAAAONA..AN/AQNOQONNAAW/AQNQNANNNNA/ANONQWNONNA/ANQNWZWQNOA/ANONNWNOQQA/AQNNQANONNA/ANNANAANOAA/AAA...AAA
+61|2 1|A wild plume of magenta hair above a tiny hooked spear.|......A...A/.AI..AU..AQA/..AIAIIAAAPA/.AUIUIIISAJ/..AOLLASAJ/..AALLAAAJ/.AIIISAALJ/.AUISA.AAJ/...AIIA..J/..ALALA..A/..AA.AA
+62|0 1|A scarlet amphibian with a barbed tail and a healing glow between her claws.|.........D.A/..AAA...ACDA/.ADCDDA..AYA/.ADDAALA..YA/.AYLLLA...DA/..AAYYA..ADA/..ACDDYAA.DA/.AGADDDLAADA/AGNGADDAAYA/.AGADDDAYYA/.ALDAADAAA/..AA.ALYA/.....AAAA
+63|1 1|The displaced twin has a split red crest and an upturned lava sting.|.A.AA..A/.ADDCADDA/.AYDDDDA...C/..AALLA...ACA/.ADLAALA.ADCA/.AYYADDA..YA/..AADDYYA.AA/..ADCDDDAYA/.ALAYYAYA.AA/.AAADAAAYAA/..AYLA.ADA/.AAAA..ALA/.......AAA
+64|1 4|A cyan sandal with a raised ankle ring and straight pillar heel.|.........AAA/........AZWZA/.......AWA.AA/..AA..AWA..VA/.AWZA.AWA.AVA/.AWWWVWWWWVVA/AVVVVVVVAWWVA/.AAAAAAA.AWVA/.........AWVA/.........AVVA/.........AAAA
+65|1 2|A purple pulse stutters across magenta plane fragments.|....AAA...AA/..AATSA..ASA/.AISSAA.AISA/ASSAA..ASSTA/AAA.TAASIAA/.AISTSTSA/...AAAASA/..AA..AISA/.ASA...AAA/..A
+66|1 1|A brushed steel lattice breaks along a teal fault.|..AAPPA..A/.APNPPAAAPA/APQAAAAPVPA/AVA.AV.APVA/AVA.AVAAQPA/AAA.APNPVAA/..A.AAVAAA/..AA.APVA/..APPPPVA/...APQQAA/....AAA
+67|1 1|A larger glorkum with three magenta feelers and a double row of teeth.|......AA/.AA..AUA...AA/.AIA.ASA..AIA/..AIAAISAAIA/..AIUIIISA/.AIHIIIHISA/.AIAANANAIA/AUANANAANASA/ASISAONASIAA/.AISIASIIA/..AAISISA/..A.AA.AA
+68|1 2|An orange flare leaves three offset steps in its wake.|.......AAAAA/..A..AAHCCJA/.ACA.ACXAAA/..ACAACCA/...ACCXCA/AAACCACAAA/ACCCAAACCJA/AAA.ACAAAA/....ACCA/.....AAA
+69|2 1|A poisoned teal growth arrow emerges from two gold counters.|.....AA/....AWVA/...AWWVVA/..AWVVVVVA/..AAAWVAAA/...GAWVA.G/.G..AVVA/..GAWVVGA/.AAXAAAXXA/AHXHAXAHXA/AXXXAXAXXA/.AAA..AAA
+70|1 1|A floating teal microchip with paired contact rows and beam emitters.|..AA.AA.AA/..AQ.AQ.AQ/.AAAAAAAAAA/AAWVWWWWWWVA/AAVVAAAAAVAA/..AVAZZAVVA.W/AAWVAWWAVAAA/..AVAAAAVVA.W/AAVVVVVVVVAA/.AAAAAAAAAA/..AQ.AQ.AQ/..AA.AA.AA
+71|2 1|Two venom-green drops run from a broken lime bracket.|.AAAA.AAA/.AGGAGGGA/..AFGGGFA/AAAGAAFAA/AGGGGGGA/AFAAFAGAA/AAA.F.AGGA/..A.G.AFA/....A.AA/...AGA.....G/....A
+72|2 1|A broken topaz lattice with a golden highlight.|...AA.AA/..AHXAXAA/.AHXXAAXHA/AHXCXXAHXA/AAAAXHHCAA/..AXAAXA/..ACXXXA/...AAXHA/..AHXA.A/..AAA
+73|1 1|A red demon boot with a high column heel and flared knee cuff.|....A.....AA/....ACAAADCA/.....ADDDDA/.....ADCYYA/.....ADODYA/.....ADDDYA/....AADDYYA/..AADDDDDYA/.ADCCDYYYRA/ADDYYAAADDA/AAAAA..ACDA/.......ACDA/.......AYYA/.......AAAA
+74|1 2|Two red palms pass a burning ball between them.|.....H/.AC.ACCA..A/.AD.AHDA.ADA/.AD..AA..ADA/ADDA....ADDA/ADDAA..AADDA/AYCCAAAACCYA/AAYYDA.ADYYA/.AAYA..AYAA/..AA....AA
+75|0 2|A green dragon's profile sends a fork of flame into a gray shield.|A...A/AGAAFA.....AA/.AGGGFA...AQA/.AHFFGA...ANA/AAGFGGAA.CARA/AFFAAADCHCXRA/..AGOAA.D.AQA/.AFFGA..C.AQA/.AFAA......AA/.AA
+76|0 0|A gigantic tilde wraith arches a segmented lash above two clawed hands.|......AIIIA/....AISSSSIA/...AIA.....IA/..AIA..AAA..UA/..AUA.AUIIA.AA/..AISAIHHSA/..AAISAISA...IA/AIA.AUIISA..ASA/ASIAAISSSAASIUA/.AISIIAAIIIIAA/..AAISA..ASA/.....AIA.AA/....AIA..IA/....AA.AISA/.......AAA
+77|0 2|The lower tilde drifts sideways, trailing a hooked ribbon and bolts.|.AA.......A/AUIA..A..AIA/.AISA.AIIIUA..U/..AIIAASSSAA.I/..AIAAIHHSI.AA/.AISA.ISISAISA/AIISSAAUIIISA.U/.AAAIISSSAA.A/.I..AAAAIISA...I/...AIA.ASIIIA/...AA...AAA
+78|0 2|Kristina’s red sneaker has a thick ivory sole, a gold heel badge and a fiery kick.|.C..H/.CHAC.....AAAA/.ADDA....ADCHA/..AYA..AAADDXA/....AAADNOADYA/...ACDNOADDYYA/..ADNNAADCXXYA/.ACCCDDDDYYDYA/ANNNNNNNNNNNNA/AOQQOQQOQQOQOA/.ARRARRARRARRA/..AA.AA.AA.AA
+79|2 1|An ultramarine fault opens beneath a bright blue ledge.|AAAA..AAAA/AZBBABZBBA/ABEAAAEBEA/AAA.AA.AAA/.AB.ABAA/..A.AEBBA/..ABAAEBA/..ABEAAA/..AEEA/..AA.AA/...ABA
+80|1 2|A pink burst skips a beat beneath two magenta prongs.|..A...AA/.AUA.AUIA..AA/.AUIAAUAA.AIA/..AIUUUA.AUA/..AUANUAAUIA/AUUIAAAUIIAA/AAAUIA.AAA/..AAIUA/....AAA
+81|1 1|A pair of blue spell hands turns a star over an open book.|......Z/...B..Z..B/..W..BZB..W/..ZZZZNZZZZ/..B..BZB..B/.AEA..Z..AEA/.ABA..Z..ABA/.AEB....BEA/..AANAAAANA/.APONAANOPPA/.AAAOPPOAAA/....ABBA/.....AA
+82|1 1|Green fingers snatch a long kelp frond at the base of its frill.|..AA..A/..AGAAFA/..AFAGGA../..AFFA.AA/..AAGAAFGAA/..AGFAA.AFA/.AAFA..AAA/AGAGA.AA/.AFFA.AGA/..AFGAAGA/..AAVVFFA/...AGGFFA/....AAAA
+83|0 0|Kristina wears a sun-yellow coat, red padded trainers and a flame crest. She carries a small cure vial.|....AA...C..Z/...AXXA.AHA.V/..AXHHXA.AC.A/..AXHLALA.ANA/..AJLLALA.AL/..AJXLAAALLA/..AJHHHXA.AA/.ALAHNXHA/.NAAXHHHAA/AZWAXYXXLA/AWUAAHHAAALA/.AAAXXALAADA/..ALA.ADAAAA/.ADDDA.AO/.AOOOA/..AAA
+84|2 1|Azure windows split into two columns of cyan snow.|.AAAAA.AAA/.AZBWA.AWA/.AWBBAABA/AAWEAAABA/ABBA.AZWBA/AAAA.AAAAA/.AA..AWAA/.AWAAABBA/..ABWAAA/..AAA..B
+85|1 2|A winged percentage sign flickers, its broken half already knitting back together.|.AA......AAA/ANA.....ANAA/AONA..ZANA/.AA...ANA.AAA/N....ANA.AOONA/.N..ANA..AONQA/..AANA...AQQA/..ANA..F..AA/.ANA..FGF/.AA....F
+86|1 2|A gray zero slips from the notch of a falling counter.|.AAA..AAA/.ANAAAAQQA/.AQNNAAQRA/..AA..AAA/.......AA/..AAA..ARA/.AQNQA..A/ANRAAQA/AQRAAQA/.AQQRA/..AAA
+87|1 1|A white seam cuts through a multicolored stair of broken pixels.|AA.....AA/ADAA...ATA/ADDCAAATEA/ACCCHABBEA/.AHHFFBBA/.AAFNAAA/...ANFBA/.AANAAETA/.ANAAAATTAA/ANADDCHHFBA/AA.AAAAAAA
+88|1 1|An elder black glorkum with frost-tipped horns and a silver ribbed mantle.|.AA.......AA/.AZA.AAA.AZA/.ARAAARAAARA/..AAAQAAQAA/..AQAAAAAAQA/.ARAAHAHAAQA/AQAAAAAAAARA/ARANANANANAA/.AANAANANRA/.AQRARRAAQA/..ARAQARAA/..AA..AA
+89|0 0|A vast empty cloak carries one paralyzing eye and a crescent blade.|.......AAA/..AA..AQAAA/.AQA.AARARA/ANA..AAHHAA/ARA.AAAAAAAA/ARA.AAAAAAAQA/.AQAARQQRRAAAA/..ARAAARAAA.AAA/...AAAQRAAA..AA/..AAAARAAARA.A/.ARAARAAAAAAA/AQA.AAA..AAAAA/AA..ARA.AA.AAAA/...AA...A....AA
+90|1 1|A silver buckler splits an incoming red weapon in two.|.....AAAA/....AQNNRA.DA/...ANQQQRRAA/..ANQQNNQRA/.ANAARAQOAA/ANNAQQRAA.A/AQNAQQRAQA/AQNOAAQQRA/.AQQNNQRA.DA/..AQQQRA...A/...ARRA/....AA
+# The existing long worm tail plate at index 91 is intentionally preserved.
+92|1 1|A lime practice dummy with a painted bull’s-eye strapped to a wooden tee.|.....AAA/....AGGFA/....AFAFA/....AGGFA/AAAAAAAAAAAAA/AKKAGNNNGAJJA/AAAANADANAAAA/....NGDGN/....AGNGFA/....AAAAA/.....AJA/....AKJJA/...AAAAAAA
+93|1 0|A green training doll with a wizard hat and a floating blue spell.|......AA/.....AGFA/....AGGFA/....AFGFA..Z/..AAGGGFAAABA/..AAFGFFAA.Z/....AGHGA..B/...AJAAAJA.J/..AAGGFGGAJA/.AJAGGFFAJAA/.AAAFGFFAAA/....AJA/....AJA/..AAAJAAA/..AAAAAAA
+94|1 1|A padded green ram on a training post, its heavy brow tilted to butt.|...AAAAAA/..AGFFGGFA/.AGGGFFGGA/AGAGGGGGFJA/AFAGGHAAGJA/AFAAAFFAAJA/.AAAGFAA.JA/..AAAA..AJA/....AJAAKA/....AKJJA/....AJAA/...AKJJA/..AAAAAAA
+95|1 1|A lime grappling dummy holds two padded arms out for a clinch.|.AA..AAA..AA/AGA.AGGGA.AGA/AGA.AFFFA.AGA/AGA.AGGFA.AFA/.AFAAAAAAAFA/.AGGGAAGGGFA/..AAGFFGGAA/...AGGGGFA/...AGFFGFA/....AAAAA/....AJA/...AKJJA/..AAAAAAA

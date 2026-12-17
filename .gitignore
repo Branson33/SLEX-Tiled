@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/dist/
+/build/
+/Releases/
+/Games/
+/Update.log
+/upstream.zip
+/release.json
+/Source/SLASHEM-Extended-master.zip
+/Source/Audit/registry.json.gz
+/Source/Audit/art.json

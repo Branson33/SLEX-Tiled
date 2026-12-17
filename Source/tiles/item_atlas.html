@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLEX · Item Atlas</title>
+<style>
+:root{color-scheme:dark;--ink:#eae6d5;--dim:#aac2bc;--line:#314d4d;--panel:#142526;--mint:#93e3c7;--gold:#efbc6a;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#0d191b;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1400px;margin:auto;padding:28px 4% 48px}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(42px,5vw,70px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:29px;letter-spacing:-.022em;overflow-wrap:anywhere}
+small,.mono{font:12px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mint)}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font:bold 16px var(--mono);letter-spacing:.3em;color:var(--gold)}.brand span{font-size:12px;letter-spacing:.08em;color:var(--dim);margin-left:12px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:28px 0 30px}
+.intro{max-width:515px}.intro p{max-width:440px;color:var(--dim);margin-top:10px}
+#samples{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center}
+.example{max-width:490px;background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.example small{color:var(--gold);display:block;margin-bottom:12px}
+figure{margin:0}figcaption{font-size:12px;line-height:1.3;margin-top:5px}
+canvas{image-rendering:pixelated;display:block;margin:auto;width:64px;height:64px}
+button,input,select{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;font:inherit;padding:10px 14px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button:hover,select:hover{background:#203a39}button:focus-visible,input:focus,select:focus{outline:2px solid var(--gold)}
+button.on{color:#0d2222;background:var(--mint);border-color:var(--mint);font-weight:650}button:disabled{opacity:.4;cursor:default}
+nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{border-block:1px solid var(--line);padding:16px 0;margin-bottom:18px}
+input{flex:1;min-width:165px}select{max-width:200px}input::placeholder{color:#abc2bd}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:23px;align-items:start}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(123px,1fr));gap:8px}
+.card{display:flex;align-items:center;flex-direction:column;gap:8px;padding:14px 7px 10px;min-height:144px;position:relative;background:#152728}
+.card.sel{border-color:var(--gold);background:#253534;box-shadow:inset 0 0 0 1px var(--gold)}
+.card b{font:normal 14px/1.24 system-ui;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card small{overflow-wrap:anywhere;font-size:10px;letter-spacing:.045em;color:var(--dim);margin-top:auto}.card.sel small{color:var(--gold)}
+.spacer{flex:1}
+.paging{margin:0 0 12px}.paging button{padding:4px 11px}#count{font:13px var(--mono);color:var(--dim)}
+aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);padding:18px}
+#tag{color:var(--gold);display:block;margin-bottom:8px}#hero{width:144px;height:144px}#real{width:16px;height:16px;margin:0}
+.stage{display:flex;align-items:flex-end;gap:10px;padding:18px 0;justify-content:center}.stage canvas{margin:0}
+#variant{justify-content:center;margin-bottom:12px}#variant button,#save{font-size:13px;padding:7px 10px}
+#spec{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
+#spec div{border-top:1px solid var(--line);padding:8px 0}#spec b{display:block;font-weight:500;color:var(--ink)}
+#spec i{display:inline-block;width:14px;height:14px;margin:0 5px 0 0;vertical-align:-2px;border:1px solid #ffffff50}
+#save{margin-top:8px;width:100%}footer,details{margin-top:20px;color:var(--dim);font-size:14px}summary{cursor:pointer;color:var(--mint)}details p{margin-top:8px;max-width:90ch}
+#back{display:none}.empty{grid-column:1/-1;color:var(--dim);padding:30px}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero{align-items:start;flex-direction:column;padding:19px 0}.example{width:100%;max-width:none}.layout{grid-template-columns:minmax(0,1fr) 238px;gap:12px}#cards{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}nav input{order:2;flex-basis:100%}}
+@media(max-width:660px){main{padding:15px 12px}.brand span{font-size:10px}header small{display:none}.intro p{font-size:14px}.hero{gap:15px}.layout{display:block}.example{padding:12px 8px}.example canvas{width:48px;height:48px}.example small{font-size:10px}nav button,nav select{padding:9px 7px;font-size:14px;flex:auto}nav select{max-width:45%}#cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.card{padding-inline:4px}.card b{font-size:13px}.card small{font-size:9px}.paging{gap:4px}aside{display:none}aside.open{display:block;position:fixed;z-index:10;top:4vh;bottom:auto;max-height:92vh;overflow:auto;left:4vw;right:4vw;box-shadow:0 0 0 3000px #061214dd}#back{display:block;float:right;padding:4px 10px}#count{font-size:12px}h2{font-size:25px}}
+</style>
+<main>
+<header><div class="brand">SLEX<span>CLASSIC TILES &nbsp;/&nbsp; 06.8</span></div><small>16 × 16 &nbsp; · &nbsp; Object collection</small></header>
+<div class="hero">
+<div class="intro"><h1>Item Atlas</h1><p>Browse the shapes and colors of <span id="total"></span>. Select a tile to inspect it at full scale.</p></div>
+<section class="example"><small>Design tests &nbsp; / &nbsp; Illustrative names</small><div id="samples"></div></section>
+</div>
+<nav aria-label="Browse items">
+<button class="on" id="objects">Objects</button><button id="artifacts">Artifacts</button>
+<input id="query" type="search" aria-label="Search" placeholder="Name, appearance, shape or #slot">
+<select id="family" aria-label="Item family"><option value="">All families</option></select>
+<select id="shade" aria-label="Named color"><option value="">All colors</option></select>
+<button id="clear">Reset</button>
+</nav>
+<div class="layout"><section><div class="row paging"><span id="count" role="status"></span><div class="spacer"></div><button id="prev" aria-label="Previous page">←</button><span class="mono" id="page"></span><button id="next" aria-label="Next page">→</button></div>
+<div id="cards"></div></section>
+<aside id="focus" aria-label="Selected item"><button id="back" aria-label="Close item">×</button><small id="tag"></small><h2 id="title"></h2><div class="stage"><canvas id="hero"></canvas><canvas id="real" title="Native 16 by 16"></canvas></div><div class="row" id="variant"></div><div id="spec"></div><button id="save">Save 16 × 16 PNG</button></aside></div>
+<details><summary>Reading the catalog · spoilers and source names</summary>
+<p>The cards show source pairings of names and appearances. A dash marks a missing tile. Artifacts without a separate design show their base item when available. SLEX shuffles many appearances each game. A healing potion in your save can have a different color from the one listed here. An empty name means the slot supplies a possible appearance. Game text may contain mature language.</p>
+<p>The game uses the visible appearance first. Some identified items have a second design. Artifacts use their listed base type and a decorative emblem. The game keeps the actual object sprite if the base type changes or if a shuffled appearance would conflict with a default design. An explicit color in a discovered artifact’s own name takes priority. Scroll inscriptions are represented by tiny strokes.</p>
+<p>Color filters include both appearances and identified designs. When only the identified design matches, the card shows that version. Explicit color words take priority, followed by material and game color cues. Each design fits the same grid. A larger shape uses more space inside the tile. The four design tests above are illustrations and do not add items to SLEX.</p>
+</details>
+<footer>SLEX &nbsp;·&nbsp; Offline reference &nbsp;·&nbsp; SLEX Tiled 1.2 &nbsp;·&nbsp; Original game credits and license accompany the Windows archive.</footer>
+</main>
+<script>
+'use strict';
+const [rows,art,examples,hex,inks]=/*DATA*/;
+const $=k=>document.getElementById(k),el=t=>document.createElement(t),fmt=n=>n.toLocaleString('en-US');
+const family=f=>f=='spbook'?'spellbook':f=='illobj'?'special':f;
+function paint(c,p){c.width=c.height=16;const ctx=c.getContext('2d');if(!p){ctx.fillStyle='#aac2bc';ctx.fillRect(4,7,8,2);return}for(let n=0;n<256;n++){ctx.fillStyle='#'+hex[p.charCodeAt(n)-65];ctx.fillRect(n%16,n>>4,1,1)}}
+function visible(r){const [id,f,n,d]=r;if(r[7]!==null)return n;let t=d||n||'Unnamed';if(!d)return t;
+ if(f=='scroll' && !t.toLowerCase().includes('scroll'))return '“'+t+'”';
+ if(['potion','wand','spbook','amulet','ring','implant'].includes(f)&&!t.toLowerCase().includes(family(f)))return t+' '+family(f);
+ if(f=='gem')return t+(t=='gray'?' stone':' gem');return t}
+for(let [name,p] of examples){let fig=el('figure'),c=el('canvas'),cap=el('figcaption');paint(c,p);cap.textContent=name;fig.append(c,cap);$('samples').append(fig)}
+
+inks.forEach((s,i)=>{if(i!=12)$('shade').add(new Option(s,String.fromCharCode(65+i)))});
+let isArtifact=false,selected,named=false,hits=[],page=0,limit=30;
+// Pin by family and source label so insertions never promote an unrelated slot.
+const favorites=[
+ ['coin:gold piece','wand:uncovered','wand:wrapped','weapon:long sword','armor:elven shield',
+  'potion:healing','weapon:basterd sword','ring:conflict','armor:red dragon scale mail','food:apple',
+  'gem:luckstone','tool:expensive camera','armor:rainbow dragon scale mail','weapon:trident',
+  'wand:enlightenment','spbook:force bolt','potion:gain ability','scroll:create monster','tool:torch',
+  'amulet:amulet of change','implant:implant of absorption','armor:plain robe','weapon:silver dagger',
+  'potion:rainbow','tool:crystal ball','gem:touchstone','food:cream pie','weapon:bow','food:cheese',
+  'armor:rainbow dragon scale shield'],
+ ['The Red Sword','Blue Shirt of Death','Excalibur','Green Color','Blue Screen of Death','Max One Gray',
+  'Sting','Gold Standard','Firewall','Green Status','Victoria Is Evil But Pretty','Pwnhammer Duece']
+];
+const norm=s=>s.toLowerCase().replace(/grey/g,'gray').replace(/[-_]/g,' ');
+const index=rows.map(r=>norm([visible(r),r[2],r[3],family(r[1]),r[4]?.[1],r[5]?.[1]].join(' ')));
+const lists=favorites.map((labels,j)=>{
+ const ids=[],lookup=new Map();
+ rows.forEach((r,i)=>{
+  if((r[7]!==null)!==Boolean(j))return;
+  ids.push(i);
+  const key=j?r[2]:r[1]+':'+(r[2]||r[3]);
+  if(!lookup.has(key))lookup.set(key,i)
+ });
+ const first=new Set(labels.map(k=>lookup.get(k)).filter(i=>i!==undefined));
+ return [...first,...ids.filter(i=>!first.has(i))]
+});
+$('total').textContent=fmt(lists[0].length)+' object slots and '+fmt(lists[1].length)+' named artifacts';
+const matches=(m,s)=>!!m&&m[2].includes(s);
+const useKnown=r=>!!$('shade').value&&!matches(r[4],$('shade').value)&&matches(r[5],$('shade').value);
+function field(k,v){let t=el('div'),b=el('b');t.textContent=k;b.textContent=v;t.append(b);$('spec').append(t);return b}
+function inspect(r,known=false,open=false){
+ selected=r;named=!!(known&&r[5]);const m=named?r[5]:r[4],artif=r[7]!==null;
+ $('focus').hidden=false;if(open&&innerWidth<=660)$('focus').classList.add('open');$('focus').scrollTop=0;
+ $('title').textContent=visible(r);$('tag').textContent=(artif?'Artifact ':'')+'#'+r[0]+' · '+family(r[1]);
+ for(let id of ['hero','real'])paint($(id),m&&art[m[0]]);
+ $('variant').replaceChildren();$('spec').replaceChildren();
+ if(r[5])for(let a of [false,true]){let b=el('button');b.textContent=a?'Identified':'Appearance';b.className=(a==named?'on':'');b.onclick=()=>inspect(r,a);$('variant').append(b)}
+ if(artif)field('Base object',r[3]+' · #'+r[7]);else if(r[3])field('Source name',r[2]||'Appearance only');
+ if(m){field('Form',m[1]);if(r[8])field('Display','Base item fallback');let c=field('Design colors',m[2]?'':'Unspecified');
+ [...m[2]].forEach((s,j)=>{let i=s.charCodeAt(0)-65,dot=el('i');dot.style.background='#'+hex[i];if(j)c.append(' · ');c.append(dot,inks[i])});
+ field('Drawing size',m[3][0]+' × '+m[3][1]+' px · '+m[3][2]+' filled');
+ if(r[6]>1)field('Shared appearance',fmt(r[6])+' object slots');
+ }else field('Display','Marker');
+ $('save').disabled=!m;
+ for(let b of $('cards').children)b.classList.toggle('sel',b.r===r)
+}
+function browse(){
+ let last=Math.max(0,Math.ceil(hits.length/limit)-1);page=Math.min(last,Math.max(page,0));
+ $('prev').disabled=!page;$('next').disabled=page===last;$('page').textContent=(page+1)+' / '+(last+1);$('count').textContent=fmt(hits.length)+(isArtifact?' artifacts':' object slots');
+ $('cards').replaceChildren();$('focus').classList.remove('open');
+ for(let i of hits.slice(page*limit,page*limit+limit)){
+  let r=rows[i],b=el('button'),c=el('canvas'),t=el('b'),m=el('small');b.className='card';b.r=r;
+  const alt=useKnown(r),design=alt?r[5]:r[4];paint(c,design&&art[design[0]]);t.textContent=visible(r);m.textContent=family(r[1])+' · '+r[0]+(alt?' · ID':!design?' · Marker':'');b.append(c,t,m);
+  b.title=t.textContent+' · '+(r[7]!==null?r[3]:r[2]||'Appearance only');b.onclick=()=>inspect(r,alt,true);$('cards').append(b)
+ }
+ if(hits.length){let r=rows[hits[page*limit]];inspect(r,useKnown(r))}else{selected=null;$('save').disabled=true;let d=el('p');d.className='empty';d.textContent='No matches. Try another name or reset the filters.';$('cards').append(d);$('focus').hidden=true}
+}
+function filter(){
+ const f=$('family').value,q=norm($('query').value.trim()),s=$('shade').value;
+ hits=lists[+isArtifact].filter(i=>{let r=rows[i];return (!f||f==r[1])&&(!s||matches(r[4],s)||matches(r[5],s))&&(!q||(q[0]=='#'?q=='#'+r[0]:q.split(/\s+/).every(t=>index[i].includes(t))))});page=0;browse()
+}
+function mode(a){isArtifact=a;
+ $('family').replaceChildren(new Option('All families',''));
+ for(const f of [...new Set(lists[+a].map(i=>rows[i][1]))].sort())$('family').add(new Option(family(f),f));
+ $('objects').classList.toggle('on',!a);$('artifacts').classList.toggle('on',a);$('query').value=$('family').value=$('shade').value='';filter()}
+$('objects').onclick=()=>mode(false);$('artifacts').onclick=()=>mode(true);$('clear').onclick=()=>mode(isArtifact);
+$('query').oninput=$('family').onchange=$('shade').onchange=filter;
+$('next').onclick=()=>{page++;browse()};$('prev').onclick=()=>{page--;browse()};
+$('back').onclick=()=>$('focus').classList.remove('open');document.onkeydown=e=>{if(e.key=='Escape')$('back').click()};
+$('save').onclick=()=>{let a=el('a');a.href=$('real').toDataURL();a.download='SLEX-'+(isArtifact?'artifact':'item')+'-'+selected[0]+(named?'-known':'')+'.png';a.click()};
+mode(false);
+</script></html>

@@ -1,0 +1,208 @@
+SLEX Tiled 1.2    /    Windows x64    /    17 December 2026
+Based on Sadistic Levels of Endless X-Citement 3.0.0
+
+Getting started
+Start the top-level SLEX Tiled.exe. Play works offline. Update downloads
+a tested package when the publisher has enabled a release channel. The
+launcher does not compile source or require WSL. A private test build
+can be played offline even when no public update channel is available.
+
+Keep the complete installation, including Games and Releases. Choose
+Rollback to return to your prior installed game. Save on your turn and
+quit before changing versions. Saves stay with their own installation.
+See START-HERE.txt in the launcher folder for update and recovery details.
+
+Enter a name and answer the game's questions. The dungeon appears once
+your character is ready. The initial view uses 32-pixel tiles. Press F5
+to see the full map or F11 for fullscreen. F2 opens the controls card.
+Press F2 or Esc to dismiss the card. The game does not receive these keys
+while the card is open.
+
+Saving and quitting
+At a normal turn, press Shift+S and confirm the save. Return to the same
+folder and use the same name to continue. The X button and Alt+F4 ask
+before force-closing. Choose No to return and save. Forcing a close can
+lose the character or leave a stale lock. If startup fails, keep a copy
+of SLEX-startup.log before the next attempt.
+
+The bundled SLEX-Controls.html includes searchable command lists and
+eight example views. Open it in a browser. The game’s Help menu shows
+your current settings and is the best reference for a custom build.
+
+Press i to open inventory over the tiled map. Scroll long lists with
+the wheel. Use Space for the next game page and an item's letter for
+its description. Escape backs out or clears a count. Headings, letters
+and counts come from the game. Icons follow visible appearances and
+are hidden when the character cannot see the item clearly.
+The Windows executable is unsigned. The game contains mature material.
+
+Existing characters
+Save and quit, then back up the whole game folder. Play this release in
+a new folder. Keep older characters with the version that created them.
+The bundled source has the 5.1 layout and ordinary save filenames.
+An updated source tree gets a separate save group. This is not a save
+converter. Very long names may get shorter filenames from 5.2 onward.
+
+Picking up items
+Press , while standing over a pile. The PICK UP panel shows the game’s
+letters and item icons over the map. Select letters, then press Enter.
+A + marks a whole stack. A # and a number in brackets show a partial
+stack. Type a number before its letter. Escape clears an active count
+or cancels the menu. Use < and > for game pages and the mouse wheel to
+scroll wrapped text on each page. Single items still use SLEX's normal
+direct pickup.
+
+Ice now has blue facets and fine cracks in place of the white square
+and ring. The glyph and properties remain unchanged.
+
+Monster Field Guide
+Open SLEX-Monster-Guide.html in a recent desktop browser. It works offline.
+Open a changed entry and press V for a side-by-side comparison. Use
+the arrow keys to step through changes. Switch to silhouettes to compare
+the outer shapes without color. The Filters and search controls work with
+names, #slot numbers and source traits. The guide includes spoilers.
+
+The 6.8 artwork covers all 49,673 monster records. That pass reviewed 22,077 ordinary
+drawings from 6.1 to 6.3, including the following decisions.
+
+    Original group         Updated      Retained      Reviewed
+    Fauna                    4,007         2,538         6,545
+    People                   2,163         3,981         6,144
+    Undead and demons        4,584         4,804         9,388
+    Total                   10,754        11,323        22,077
+
+The selector tested 357,424 alternatives using anatomy, color placement,
+connected highlights, outline separation and legibility at native size.
+An existing tile wins a close call. These are visual heuristics. Sample
+sheets and unusual cases received additional inspection.
+
+Try searching for police dog, kaleidoscope ant, gnome researcher or
+burgundy giant. A weapon or element now needs stronger evidence than
+letters inside an unrelated word. The elbow devil still has a bow because
+its source equipment includes one. The 6.6 rainbow ogre received a separate
+correction. 175 older tiles received individually composed changes to
+resolve inherited outline similarities. 93 related originals remain intact.
+
+All 95 previously unillustrated special entries have hand-authored artwork,
+including four test dummies. Some have names that resemble text prompts.
+The images are only assigned to actual monster glyphs. The long worm tail
+retains its previous tile. Four colorless fungi can exchange randomized
+names after reload. Their tiles follow the underlying species.
+
+All 8,330 protected portraits remain unchanged. Dynamic boss modifiers
+on ordinary species keep their species artwork. Disguises, hallucination,
+invisibility, scrambled displays and individual equipment still follow
+the game. Assigned art does not guarantee a visible creature or encounter.
+The coverage count excludes separate categories for traps and effects.
+
+The new drawings are part of the game executable. Special vision, pets,
+riding, invisibility and other states still follow the game's chosen glyph.
+Existing object numbers and save group are preserved. Use the
+same name in a separate backed-up copy if testing an existing character.
+
+Update support
+Each release pins the upstream source. Update-report.html compares its
+artwork to the 1.1 baseline. The Windows client never runs an upstream
+build script. Workshop pixel decisions require a custom developer build.
+
+Controls
+F2                    Controls card
+F3 / F4               Zoom out / in
+F5                    Fit the level and reset pan
+F11                   Borderless fullscreen
+Ctrl+Shift+arrows     Pan without consuming regular movement keys
+Wheel                 Scroll long pages or zoom when the map has focus
+Ctrl+Shift+PgUp/PgDn  Scroll five lines without advancing the game
+? / # / O             In-game help / extended commands / options
+Shift+S               Save and quit from a normal turn
+
+The keyboard follows SLEX's bindings. Use the arrow keys or keypad to move.
+Number pad mode is on by default. Keypad 0 opens inventory. Use simple
+English letters for names. This engine uses seven-bit text and explicit
+Meta commands. The relay filters extended characters.
+Esc opens the system menu at a normal turn. In its Inventory submenu,
+i opens inventory, v invokes, d drops and p dips. These are local menu
+letters. Press Space to advance a text page or Esc to go back.
+The F2 card and zoom controls belong to the renderer. Use the in-game
+help listing for current gameplay bindings after changing options.
+
+Item art
+All 9,167 object slots in the bundled snapshot have a 16 by 16 drawing.
+They use 8,584 distinct visible designs. 422 slots also have an alternate
+for an identified item. Some alternates reuse a suitable existing drawing.
+The 7,339 named artifact designs combine their base type with a small
+emblem. These are original, rule-generated drawings. Related items can
+share shapes or differ in palette. Abstract names require interpretation.
+Inscription strokes suggest tiny writing. They do not reproduce legible
+scroll labels. The ground list now includes small icons when visible.
+
+The map uses SLEX's current shuffled appearance. Identical descriptions
+in one family share a tile, including unidentified gray stones. A real
+visible item with known details can use identified artwork. A discovered
+artifact must match the original type and name. A changed base type or
+a shuffled description without an explicit artifact color falls back to
+the current item. Detection, memory and obscured views do not request
+named alternates. Object art does not simulate every status tint, dynamic
+dye, renamed object, unusual form or context-specific name.
+
+Open SLEX-Item-Atlas.html in a browser to filter by family, color, name,
+form or #slot. Select Artifacts to look up The Red Sword. For a
+comparison, open Objects and try gray stone or purple-red potion. A tile can
+be saved at 16 by 16 pixels. The four design tests at the top are examples
+and add no new items. Atlas entries show default source data. The name
+and appearance pairing can change in a real game. Both catalogs contain
+spoilers, work offline and never open a saved game.
+
+Dungeon art from Phase 4
+Open SLEX-Dungeon-Atlas.html in your browser to inspect all 75 symbols
+and 128 room or shop codes. The example layouts are hand-arranged studies,
+not gameplay screenshots. Choose a room and click a tile to preview it.
+The atlas includes spoilers.
+
+32 new terrain and feature graphics, two redesigned corridors and revised ice.
+Walls, corridor details and branch stairs use the game's display colors.
+A room can show paving and inlays on plain, visible floor while inside
+after the game prints an entrance message. Returning to a save inside a
+room may require re-entry to see the pattern. Rooms without any bare floor
+keep their features. 109 codes are eligible and share 39 designs, including
+a common checker for shops. 19 silent or quest-specific codes deliberately
+use ordinary floor. No new signs mark hidden room contents. Secret passages
+and grayout use the same symbols the game emits for them. A change in light or memory can
+change the colors of terrain.
+
+The 3.2 combat text wrapping and right-hand ground panel are retained.
+Use the wheel for long messages and lists. Space advances --More--.
+
+Open SLEX-Workshop.html in a browser for the offline encyclopedia and
+editor. It opens on the object slots. Browse all resets filters.
+The catalog contains spoilers. It does not interact with your save.
+Draw with the palette. Right-click samples a color. Keep design stages a
+decision. Use marker stages a block. Unstage removes a staged decision.
+Export decisions before closing. Load decisions to resume. The resulting
+decisions.json goes to the next source rebuild. Edits require rebuilding the executable. An appearance edit replaces named
+alternates for its whole group. Artifact variants are generated separately.
+SLEX-Tile-Preview.html is the earlier two-turn Phase 2 replay.
+
+Bundled snapshot assignments
+49,673 monster slots including special display entries
+9,167 object slots and 7,339 conditional artifact variants
+75 dungeon symbols, 808 trap symbols and 34 effect symbols
+102 additional effect, warning and visibility frames
+
+See SLEX-Hazards.html for the hazard and effect gallery. The engine
+chooses which symbols to reveal. Unseen creatures get an anonymous
+marker. Hidden spaces stay blank. A visible slot with blocked or missing
+art uses a small teal marker. The hero and corpse have special handling.
+Commands, dialogue, descriptions, lists and status lines remain text.
+SLEX-Tile-Preview.html includes a historical comparison of the old
+two-turn capture. Its text-mode switch applies only to that web page.
+Counts refer to the bundled source. Custom builds can differ.
+
+The x64 build was cross-compiled. Native Windows play remains untested.
+See Checks.txt for the game, static, Linux and browser checks.
+The renderer observes room entry, visibility, object identity and glyphs.
+The renderer does not add content to the upstream dungeon generator.
+Original artwork credited to Warwick Allison. Original notices are in
+tile.doc and license. Modifications by ChatGPT, 17 December 2026. See
+the corresponding source archive for changes and build tools. No warranty.
+

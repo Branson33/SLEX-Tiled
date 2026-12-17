@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+tools=$(cd "${SLEX_PORT_TOOLS:-$(dirname "$0")}" && pwd)
+# Repacked source ZIPs sometimes lose executable attributes. GNUmakefile
+# calls this script directly. Only the disposable build copy is modified.
+if [[ -f util/version.sh ]];then chmod u+x util/version.sh;fi
+cp sys/share/*_comp.h include
+cp sys/share/*_{lex,yacc}.c util
+python3 "$tools/align.py" native
+build=(make -f sys/unix/GNUmakefile -j5 CFLAGS='-w -O0 -fcommon -std=gnu89')
+# Generate entity counts first. The second pass relinks makedefs with the
+# Windows structure sizes before anything is serialized to the data library.
+"${build[@]}" include/pm.h include/onames.h include/filename.h
+python3 "$tools/align.py" fingerprint
+rm -f util/makedefs.o util/makedefs
+"${build[@]}" dat/nhdat

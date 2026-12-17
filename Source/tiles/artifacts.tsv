@@ -1,0 +1,7340 @@
+0	0	
+1	15	Firewall
+2	18	Sting
+3	40	Giantkiller
+4	77	Quick Blade
+5	91	Orcrist
+6	84	Dragonbane
+7	95	Excalibur
+8	84	Luck Blade
+9	95	Sunsword
+10	108	Snickersnee
+11	95	Sword of Justice
+12	95	Demonbane
+13	161	Werebane
+14	161	Grayswandir
+15	165	Skullcrusher
+16	251	Trollsbane
+17	280	Ogresmasher
+18	382	Reaper
+19	418	Holy Spear of Light
+20	232	Rod of Lordly Might
+21	15	Magicbane
+22	127	Doom Chainsaw
+23	62	Luckblade
+24	75	Sword of Balance
+25	95	Frost Brand
+26	95	Fire Brand
+27	95	Vorpal Blade
+28	232	Disrupter
+29	287	Mjollnir
+30	280	Other Mjollnir
+31	1570	Gauntlets of Defense
+32	1675	Mirrorbright
+33	1245	Deluder
+34	1703	Whisperfeet
+35	1	Grimtooth
+36	15	Deep Freeze
+37	2	Serpent's Tongue
+38	4483	The Marauder's Map
+39	56	Cleaver
+40	61	Doomblade
+41	90	Stormbringer
+42	131	Reaver
+43	116	Deathsword
+44	178	Bat from Hell
+45	402	Elfrist
+46	471	Plague
+47	95	Mumakbane
+48	38	Wormbiter
+49	113	Shocker
+50	4054	The Burned Moth Relay
+51	578	Hellfire
+52	3927	Houchou
+53	3871	Wallet of Perseus
+54	2	Sea Gull
+55	34	Jungle Guard
+56	54	Dark Moon Rising
+57	58	Digging Dog
+58	82	World's Largest Cock
+59	92	Stormbringer's Little Brother
+60	93	Thorn Rose
+61	106	Bluewrath
+62	114	Kamehamehadoken
+63	115	Electrifier
+64	128	Double Bestard
+65	142	Guardian of Aranoch
+66	153	Dullswandir
+67	164	Goldswandir
+68	168	Sounding Iron
+69	183	Firmnail
+70	194	Superclean Deseamer
+71	200	Soothing Fan
+72	201	Generic Japanese Melee Weapon
+73	247	Thwack-Whacker
+74	251	Evening Star
+75	262	Flogging Rhythm
+76	266	Modified Pocket Calculator
+77	277	Bitchwhipper
+78	750	Orc Magic
+79	1765	Anti-Disenchanter
+80	2041	Hot and Cold
+81	4062	Glorious Dead
+82	4543	Precious Wish
+83	9009	Trolled by the RNG
+84	279	Starcraft Flail
+85	292	Pwnhammer
+86	288	Pwnhammer Duece
+87	293	Dockside Walk
+88	294	Karate Kid
+89	295	Girlful Bonking
+90	296	Armor-Piercing Hug
+91	296	Asian Winter
+92	297	French Maria
+93	302	Force India
+94	303	Stupidity In Motion
+95	304	Sexy Nurse Sandal
+96	305	Tender Beauty
+97	305	Massive But Lovely
+98	305	Sweetheart Pump
+99	306	Sandra's Evil Minddrill
+100	311	Ribcracker
+101	341	Dull Metal
+102	345	Gnarlwhack
+103	346	Fire Leader
+104	350	Fumata Yari
+105	354	Non-Sucker
+106	377	Dimoak's Hew
+107	381	Land Knight Piercer
+108	382	Apply B
+109	389	Cock Application
+110	396	Not A Hammer
+111	396	It's A Polearm
+112	401	Bec De Ascorbin
+113	415	Paleolithic Relic
+114	413	Bronze Age Relic
+115	428	Misguided Missile
+116	430	Mare's Special Rocket
+117	438	Lightning Blade
+118	446	Fishing Grandpa
+119	447	Static Stick
+120	449	The People-Eating Trident
+121	458	Madeline's Guardian
+122	459	Penguin's Thrusting Sword
+123	463	Lackware
+124	475	Wild Hunt
+125	485	Buffy Ammo
+126	488	Heavy Hitter Arrow
+127	501	Agora
+128	501	Upgraded Lemure
+129	504	Walther PPK
+130	504	Desert Eagle
+131	508	Ingram Mac-10
+132	510	FN M249 Para
+133	512	Surefire Gun
+134	517	Mosin-Nagant
+135	518	Leone M3 Guage Super
+136	521	Citykiller Combat Shotgun
+137	522	Smugglers End
+138	523	Colonel Bastard's Laser Pistol
+139	526	Cookie Cutter
+140	528	Doomguy's Wet Dream
+141	530	Grand Daddy
+142	532	Extra Firepower
+143	585	Demon Machine
+144	587	ICBM
+145	588	Bearkiller
+146	602	Puncture Missile
+147	610	Instant Death
+148	613	Needle-like the new log
+149	629	Catwomanbane
+150	631	Doctor Jones' Aid
+151	639	Cruel Punisher
+152	648	Bristly String
+153	650	Police Brutality
+154	650	Demonstrants Go Home
+155	650	We Are Not Oppressive
+156	650	Death To Shoplifters
+157	672	Legendary Shirt
+158	683	Sexy Convicts
+159	684	Nobility Worldwide
+160	684	Peace Advocate
+161	685	Gentle-Soft Clothing
+162	685	Helen's Discarded Shirt
+163	685	Antimagic Shell
+164	685	Memorial Garments
+165	685	Total Control
+166	685	Victoria Is Evil But Pretty
+167	707	Medical Recon Armor Prototype
+168	711	As Heavy As It Is Ugly
+169	714	Volume Armament
+170	718	Fucking Orichalcum
+171	727	Stealth Suit
+172	730	Little Big Midget
+173	731	Cathan's Network
+174	779	Fly Like An Eagle
+175	780	Pretty Little Magical Girl
+176	781	Playboy With Ears
+177	783	Antisepsis Coat
+178	744	Falcet
+179	745	Superescape Mail
+180	754	Grayscale Wanderer
+181	765	CD Rome Arena
+182	767	Chastity Armor
+183	790	Laura Croft's Battlewear
+184	791	Offense Owns Defense
+185	897	Protection With A Price
+186	905	Cute Idea
+187	914	All Hail The Mighty RNG
+188	937	Ho-Oh's Feathers
+189	944	Upgrade This
+190	955	Don Suicune Does Not Approve
+191	961	Pretty Puff
+192	986	Invisible Visibilitity
+193	986	Visible Invisibilitity
+194	987	Blackcloak
+195	993	Eveline's Lab Coat
+196	993	Ina's Lab Coat
+197	1004	Superman's Super Suit
+198	1005	Full Wings
+199	1006	Broken Wings
+200	1012	Acquired Poison Resistance
+201	1013	It's A Wonderful Failure
+202	1015	Rita's Deceptive Mantle
+203	1019	Stunted Helper
+204	1054	Insufficient Protection
+205	1063	Memory Aid
+206	1065	Frequent But Weak Status
+207	1068	A Reason To Live
+208	1070	Full Moon Tonight
+209	1071	All-In-One Ascension Kit
+210	1072	Radar Cloak
+211	1073	Hostes Ad Pulverem Ferire
+212	1074	Uberjackal Effect
+213	1075	Variatio Delectat
+214	1076	Speedrunner's Dream
+215	1081	Can't Kill What You Can't See
+216	1082	Image Projector
+217	1120	Silent Noise
+218	1121	Dark Angels
+219	1123	Skills Beat Stats
+220	1124	Baron Von Richthofen's Premiere
+221	1125	RNG's Gamble
+222	1247	Fightright
+223	1253	Vitamin B
+224	1255	Spectral Resistance
+225	1256	Giant WOK
+226	1270	Playboy Supplement
+227	1273	Real Speed Devil
+228	1276	Royal Tiara
+229	1277	Functional Radio
+230	1279	Warner Brother
+231	1280	Dark Nadir
+232	1282	Loving Deity
+233	1283	COW Enchantment
+234	1284	Thor's Mythical Helmet
+235	1285	Clang Compilation
+236	1288	Surface-To-Air Site
+237	1289	Massive Cranium
+238	1292	Burger Eater
+239	1296	Omniscient
+240	1301	Spacewarp
+241	1302	Dictatorship
+242	1318	Safe Insecurity
+243	1320	You Are Already Dead
+244	1324	Shpx Guvf Fuvg
+245	1326	Go Other Place
+246	1327	Beeswax Helmet
+247	1328	Low Local Memory
+248	1329	Severe Aggravation
+249	1330	Formfiller
+250	1331	Stone Erosion
+251	1338	Blinding Fog
+252	1397	Big Bonnet
+253	1398	Eulogy's Eulogy
+254	1405	Mind Shielding
+255	1406	Conspiracy Theory
+256	1444	Box Fist
+257	1447	Swing Less Cast More
+258	1448	Molass Tank
+259	1449	Science Fliction
+260	1451	AFK Means Ass-Fucker
+261	1452	Signons Steel Total
+262	1466	Double Luck
+263	1468	Plug And Pray
+264	1471	Gauntlets of Slaying
+265	1472	Iris's Precious Metal
+266	1474	Flictionless Combat
+267	1485	Come Back To Life
+268	1491	ScrollScrollScroll
+269	1494	Sealed Knowledge
+270	1496	Fifty Shades Of Fucked Up
+271	1504	Arabella's Bank of Crossroads
+272	1506	Out Of Control
+273	1571	Shadowdisk
+274	1605	Lurtz's Wall
+275	1607	Aeaeaeaeaegis
+276	1610	Shattered Dreams
+277	1617	Burning Disk
+278	1618	The Type Of Ice Block Hates You
+279	1619	Numbed Can't Do
+280	1620	Venomat
+281	1624	They Must All Die
+282	1625	Whang Clink Clonk
+283	1626	Reflector Ejector
+284	1627	Little Thorn Rose
+285	1629	Teh Bash0r
+286	1632	Too Good To Be True
+287	1639	Solar Power
+288	1643	Brass Guard
+289	1647	Systematic Chaos
+290	1649	Golden Dawn
+291	1666	Real Psychos Wear Purple
+292	1676	Binder Crash
+293	1677	Mephisto's Brogues
+294	1680	Gnomish Boobs
+295	1682	Kokyo no pafomansuu-oku
+296	1683	Little Girl's Revenge
+297	1686	AmyBSOD's Vampiric Sneakers
+298	1687	Cinderella's Slippers
+299	1688	Eveline's Lovelies
+300	1688	Natalia's Punisher
+301	1688	Ella's Bloodlust
+302	1689	Anastasia's Gentleness
+303	1689	Katrin's Paralysis
+304	1690	Eva's Inconspicuous Charm
+305	1690	Solvejg's Stinking Slippers
+306	1690	Jessica's Tenderness
+307	1692	Leather Pumps of Horror
+308	1692	Lilac Beauty
+309	1692	Rhea's Combat Pumps
+310	1693	Mandy's Rough Beauty
+311	1694	I'm A Bitch, Deal With It
+312	1694	Manuela's Torture Heels
+313	1694	Beautiful Topmodel
+314	1695	Corina's Unfair Scratcher
+315	1705	Sporked
+316	1708	Hermes' Unfairness
+317	1713	Yet Another Stupid Idea
+318	1714	Hot Flame
+319	1719	Jesus Footwear
+320	1720	Cursing Anomaly
+321	1727	Fun All In One
+322	1729	Lollerskates
+323	1734	Desertwalk
+324	1756	Waiting Timeout
+325	1757	Nose Enchantment
+326	1758	Fantastic Shoes
+327	1759	Untrained Half Marathon
+328	1760	Black Diamond Icon
+329	1763	Riddle Me This
+330	1766	Base for Speed Ascension
+331	1769	Paranoia Stride
+332	1979	Ding Dong Ping Pong
+333	1988	Ring of Woe
+334	2000	Werefoo Go Home
+335	2004	Secret Detective
+336	2005	Magic Signet
+337	2007	Eat More Kittens
+338	2015	The Ring of the Schwartz
+339	2020	Afterthought
+340	2022	Polar Opposites
+341	2055	Win Or Lose
+342	2056	Crylock
+343	2061	GoldenIvy's Rage
+344	2063	Team Nastytrap's Bauble
+345	2064	Float Eyeler's Condition
+346	2072	Skill-less of the service
+347	2073	Fatally Low
+348	2094	Criminal Queen
+349	2394	Life Sucks
+350	2399	Bestestor
+351	2401	Traitorious Devil
+352	2402	Warned and Protected
+353	2403	Controlled Teleportitis
+354	2405	Guardian Angle
+355	2410	Snorefest
+356	2412	Precious Unobtainable Properties
+357	2420	Ballsy Bastard
+358	2421	Fix Everything
+359	2494	Only One Escape
+360	2429	Oh Come On
+361	2430	Amulet of Carlammas
+362	2435	Computer Amulet
+363	2441	Stinging Medallion
+364	2450	Recovered Relic
+365	2464	Tyranitar's Quest
+366	2465	Space Cycle
+367	2471	Necklace of Adornment
+368	2481	Good Bee
+369	2482	Where Did It Go
+370	2486	Confusticator
+371	2487	Eeh-Eeh
+372	2489	The 10th Nazgul
+373	3873	Very Tricky Indeed
+374	3861	One Size Fits Everything
+375	3928	Stonesplitter
+376	3940	Darkening Thing
+377	3961	Roommate's Special Idea
+378	3983	Lights, Camera, Action
+379	3984	Fairest In The Land
+380	3989	The Eyes of the Spying Academy
+381	3995	Blindfold of Mispelling
+382	3998	The Answer Is 42
+383	3999	Penis Safety
+384	4003	Knight's Aid
+385	4003	Vroom Vroom
+386	4003	Motorcycle Race
+387	4019	Yasdorian's Trophy Getter
+388	4022	Yasdorian's Junethack Identity
+389	4022	Tin-Fu
+390	4029	Vibe Lube
+391	4031	Guaranteed Special Pet
+392	4032	Pen of Randomness
+393	4063	Egg of Splat
+394	4146	Hoe Pa
+395	4150	Yasdorian's Partly Eaten Tin
+396	4151	Boomshine
+397	4167	Cursed Parts
+398	4217	Planechangers
+399	7124	Sandman Volume 8
+400	7143	And Your Mortal World Shall Perish In Flames
+401	7167	Source Codes of Work Avoidance
+402	7375	Eru Iluvatar's Bible
+403	7226	Orthodox Manifest
+404	7252	The Secrets of Invisible Pleasure
+405	7269	Acta Metallurgica Vol. 3
+406	4486	IBM guild manual
+407	7888	Nothing Ventured Nothing Gained
+408	7889	Know Your Intrinsics
+409	7895	Stealing Protection
+410	7902	Rare Findings
+411	7903	Snare Begone
+412	7909	Fook Yoo
+413	7919	Overleveler
+414	7923	Un-Death
+415	7932	Not Known Anymore
+416	7945	Uselessness of Plenty
+417	7951	Arabella's Secret Weapon
+418	7952	AWOL Party
+419	7960	Funny Segfault
+420	7985	Bunga Bunga
+421	7994	Sovetskaya Pyat' Lo Nenavidit Igroki
+422	8009	Faeaeaeaeaeau
+423	8520	Digger Gem
+424	8693	Khor's Curse
+425	9163	Strange Protector
+426	9086	Roadrash Weapon
+427	3909	Vuvuzela
+428	62	Clarent
+429	24	Shadowblade
+430	473	Yoichi no yumi
+431	108	Kiku-ichimonji
+432	1675	Itlachiayaque
+433	149	Queen's Guard
+434	504	Peacekeeper
+435	165	Restkeeper
+436	40	Icebiter
+437	95	Shock Brand
+438	95	Acid Brand
+439	791	Snakeskin
+440	438	Poseidon's Treasure
+441	62	Gladius
+442	95	Hrunting
+443	15	Debugger
+444	15	Acidtester
+445	464	Straightshot
+446	339	Shimmerstaff
+447	790	Full Metal Jacket
+448	993	Tesla's Coat
+449	36	Oathkeeper
+450	1011	Blackshroud
+451	17	Silvershard
+452	107	Mirror Brand
+453	2	Dirk
+454	292	Tenderizer
+455	95	Fungisword
+456	164	Diplomat
+457	165	Petslayer
+458	149	Mouser's Scalpel
+459	116	Graywand
+460	62	Heartseeker
+461	2	Cat's Claw
+462	108	Nightingale
+463	24	Bloodmarker
+464	24	Shawshank
+465	36	Spineseeker
+466	995	Crown Royal Cloak
+467	784	The Gambler's Suit
+468	7983	The Wand of Might
+469	287	Warforger
+470	496	The Sling of David
+471	3902	The Golden Whistle of Nora
+472	84	Fuma-itto no Ken
+473	3928	The Pick of the Grave
+474	3905	The Flute of Slime
+475	1294	The Fire Chief Helmet
+476	24	The Deluxe Yendorian Knife
+477	3920	The Harp of Lightning
+478	3920	The Harp of Harmony
+479	311	The Cudgel of Cuthbert
+480	116	The Sword of Svyatogor
+481	508	The Tommy Gun of Capone
+482	3902	The Whistle of the Warden
+483	3984	The Hand Mirror of Cthylla
+484	37	The Scalpel of the Bloodletter
+485	3918	The Gourd of Infinity
+486	3877	The Lockpick of Arsene Lupin
+487	311	The Staff of Withering
+488	464	The Bow of Skadi
+489	1280	The Crown of the Saint King
+490	1280	The Helm of the Dark Lord
+491	491	Sunbeam
+492	485	Moonbeam
+493	1014	Veil of Latona
+494	2	Carnwennan
+495	58	The Slave to Armok
+496	450	Dragonlance
+497	36	Kingslayer
+498	15	Peace Keeper
+499	450	Rhongomyniad
+500	131	Gilded Sword of Y'ha-Talla
+501	56	The Axe of the Dwarvish Lords
+502	625	Windrider
+503	232	The Rod of the Ram
+504	3954	Atma Weapon
+505	53	Limited Moon
+506	493	The Black Arrow
+507	126	Tensa Zangetsu
+508	108	Sode no Shirayuki
+509	95	Tobiume
+510	418	The Lance of Longinus
+511	8513	The Harkenstone
+512	400	Release from Care
+513	349	The Silence Glaive
+514	343	The Garnet Rod
+515	3939	Helping Hand
+516	418	The Blade Singer's Spear
+517	17	The Blade Dancer's Dagger
+518	165	The Limb of the Black Tree
+519	631	The Lash of the Cold Waste
+520	346	Ramiel
+521	62	Spinesearcher
+522	266	Quicksilver
+523	108	Sky Render
+524	8556	Fluorite Octahedron
+525	653	The Tie-Dye Shirt of Shambhala
+526	791	The Grandmaster's Robe
+527	899	The Platinum Dragon Plate
+528	790	Beastmaster's Duster
+529	1606	The Shield of the All-Seeing
+530	1604	The Shield of Yggdrasil
+531	1706	Water Flowers
+532	1711	Hammerfeet
+533	1570	The Shield of the Resolute Heart
+534	1450	The Gauntlets of Spell Power
+535	1450	Premium Heart
+536	1281	Stormhelm
+537	4003	Hellrider's Saddle
+538	418	The Rod of Seven Parts
+539	232	The Field Marshal's Baton
+540	95	Werebuster
+541	126	Masamune
+542	3985	The Black Crystal
+543	3985	The Water Crystal
+544	3985	The Fire Crystal
+545	3985	The Earth Crystal
+546	3985	The Air Crystal
+547	627	The Annulus
+548	9012	The Iron Ball of Levitation
+549	3927	The Iron Spoon of Liberation
+550	149	Silver Starlight
+551	583	Wrathful Spider
+552	266	The Tentacle Rod
+553	161	The Crescent Blade
+554	991	The Darkweaver's Cloak
+555	727	Spidersilk
+556	387	Webweaver's Crook
+557	78	Lolth's Fang
+558	727	The Web of Lolth
+559	1570	The Claws of the Revenancer
+560	583	Liecleaver
+561	251	The Ruinous Descent of Stars
+562	397	Sickle Moon
+563	95	Arcor Kerym
+564	90	Aryfaern Kerym
+565	106	Aryvelahr Kerym
+566	723	The Armor of Khazad-dum
+567	1328	The War-mask of Durin
+568	40	Durin's Axe
+569	91	Glamdring
+570	686	The Armor of Erebor
+571	339	The Sceptre of Lolth
+572	991	The Web of the Chosen
+573	991	The Cloak of the Consort
+574	578	The Rogue Gear-spirits
+575	470	The Moonbow of Sehanine
+576	143	The Spellsword of Corellon
+577	280	The Warhammer of Vandria
+578	1675	The Shield of Saint Cuthbert
+579	470	Belthronding
+580	241	The Rod of the Elvish Lords
+581	116	Sol Valtiva
+582	311	The Staff of the Archmagi
+583	791	The Robe of the Archmagi
+584	1252	The Hat of the Archmagi
+585	95	The Kusanagi no Tsurugi
+586	116	Genocide
+587	232	The Rod of Dis
+588	62	Avarice
+589	438	Fire of Heaven
+590	1254	The Diadem of Amnesia
+591	17	Thunder's Voice
+592	15	Serpent's Tooth
+593	3940	Unblemished Soul
+594	95	Wrath of Heaven
+595	1440	The All-seeing Eye of the Fly
+596	354	Cold Soul
+597	341	The Sceptre of the Frozen Floor of Hell
+598	631	Caress
+599	161	The Iconoclast
+600	266	The Three-Headed Flail
+601	382	Heartcleaver
+602	165	Wrathful Wind
+603	266	The Sting of the Poison Queen
+604	631	The Scourge of Lolth
+605	116	Doomscreamer
+606	8012	The Wand of Orcus
+607	95	The Sword of Erathaol
+608	161	The Saber of Sabaoth
+609	116	The Sword of Onoel
+610	349	The Glaive of Shamsiel
+611	450	The Lance of Uriel
+612	396	The Hammer of Barquiel
+613	16	Silver Sniver
+614	21	Jesus Must Die
+615	22	The Randomisator
+616	23	Mini People Eater
+617	39	Tigator's Thorn
+618	55	Gimli's War Axe
+619	76	Rattle Battle
+620	79	Sleepless Nights
+621	125	Schringeling
+622	179	Memetal
+623	182	Cubic Bone
+624	195	Broomchamber Endurance
+625	198	Pinselflinseling
+626	199	Teamantbane
+627	249	Laser Paladin
+628	253	Armorwreaker
+629	254	Destruction Ball
+630	264	Yesterday Asterisk
+631	273	Melee Duality
+632	274	Smaaaaaaaaaaaash
+633	342	Strombringer
+634	344	Blazerunner
+635	384	Civil War
+636	386	Heavy Thunderstorm
+637	388	Rightlash Left
+638	398	Alassea Telemnar
+639	419	Gilraen Seregon
+640	421	Vampirebane
+641	422	Golembane
+642	426	Pointless Javelin
+643	444	Eelbane
+644	452	Move In The Shadows
+645	454	Anachrononononaut Package
+646	456	Glasspoint
+647	457	Eamane Luinwe
+648	506	Gun Control Laws
+649	527	Overheater
+650	531	Maximum Launch Power
+651	535	Kill Them All
+652	562	Pschiiiiiiiii
+653	565	Electrocution
+654	567	Power Pellet
+655	575	Fire In The Hole
+656	586	Powered Arbalest
+657	596	Demon Breakpoint
+658	609	Little Annoyance
+659	618	Ouchie Ouch
+660	621	Lag Spike
+661	645	Punishment For You
+662	646	Shocklash
+663	647	Everything Must Burn
+664	669	Female Beauty
+665	678	Bienvenido a Miami
+666	679	Thermal Bath
+667	681	Giant Swinging Penis
+668	726	Maedhros Saralonde
+669	778	Water Shyness
+670	782	Precious Virginity
+671	787	Very Invisible
+672	788	Check Your Escapes
+673	739	Woodstock
+674	746	Nopped Suit
+675	768	Luke's Jedi Power
+676	771	Gregor's Gangster Garments
+677	772	Soft Girl
+678	773	Shrink's Aid
+679	988	Lea's School Uniform
+680	990	Larien Telrunya
+681	997	Fireburn Coldshatter
+682	998	No More Explosions
+683	999	Premium Viscosity
+684	1000	Cooking Course
+685	1001	Rokko Chan's suit
+686	1002	Fully Lionized
+687	1003	Cold like a Corpse
+688	1007	Yaui Gaui Furs
+689	1008	Deathclaw Hide
+690	1009	Fast Camo Predator
+691	1010	Predatory Stability
+692	1037	Spacewaste
+693	1051	Bugnose
+694	1064	Disbelieving Powerlord
+695	1066	Double Negation
+696	1079	Donald Trump's Presidential Coat
+697	1080	Godless Void
+698	1127	Number 8192
+699	1190	Jana's Extreme Hide-and-Seek
+700	1192	The Last Steeling
+701	1193	Nothing Really Special
+702	1194	Primitive Shielding
+703	1246	Tari Fefalas
+704	1248	Steelskull Protector
+705	1258	Elessar Elendil
+706	1268	Sexyness Has A Name
+707	1269	Squeaky Tenderness
+708	1271	It Breathes More
+709	1272	Coneshape Hat
+710	1274	Hard Hat Area
+711	1275	Dunce Pounce
+712	1278	Remote Gamble
+713	1286	Hot-Headed Hat
+714	1287	Green Status
+715	1290	Alluration
+716	1293	The Wolf King
+717	1319	Wschiiiiie!
+718	1321	Never Clean
+719	1322	Web Radio
+720	1332	Dullifier
+721	1333	SOON THERE WILL BE AN ERROR
+722	1334	Double Jeopardy
+723	1335	If The Right Mouse Button Fails Now
+724	1336	The Iron Helm of Gorlim
+725	1337	Nevereater
+726	1339	Certain Slow Death
+727	1340	Drink Coca Cola
+728	1341	Have All You Need
+729	1373	Nosed Bug
+730	1374	The Massive Iron Crown of Morgoth
+731	1376	Randomness Prevails
+732	1377	Casquespire Translate
+733	1378	Gold Standard
+734	1389	Helmet of Digging
+735	1390	Army Leader
+736	1391	Secure Bathmaster
+737	1395	Deep Insanity
+738	1396	Radar Not Working
+739	1401	Bettervision
+740	1404	Refuel Badly
+741	1441	Burn Or No
+742	1445	Free Action Called Free Action
+743	1446	Fumblefingers Quest
+744	1469	Oh Look At That
+745	1470	Line In The Sand
+746	1490	Handboxed
+747	1492	Yes to Ranged Combat
+748	1495	Spectrator
+749	1497	Use The Force Luke
+750	1505	Expertengame the entire level
+751	1507	What's Up Bitches
+752	1508	Balls Flying Back And Forth
+753	1529	What Do
+754	1530	Grabber Master
+755	1532	Defensive Magic
+756	1533	Non-Something
+757	1534	Doubler Gloves
+758	1615	Dwarven Bong
+759	1681	Absurd-Heeled Tileset
+760	1685	Grandpa's Brogues
+761	1691	Vera's Freezer
+762	1709	High Heeled Hug
+763	1712	Free For Enough
+764	1717	Double Safety
+765	1732	Lovely Girls Wear Plateau Soles
+766	1761	Fatality
+767	1764	Porcelain Elephant
+768	1767	FD Deth
+769	1768	Lovely Girl Plateaus
+770	1919	Kylie Lum's Snakeskin Boots
+771	1920	Sandra's Beautiful Footwear
+772	1922	Uneven Stilts
+773	1923	Neanderthal Soccer Club
+774	1924	Shin Kick of Love
+775	2071	Absolute Autocurse
+776	1998	Lucky Gadget
+777	1999	Clearvision
+778	2016	Guaranteed Hit Power
+779	2017	Unbelievably Strong Punch
+780	2065	Deathly Cold
+781	2057	Magical Shock
+782	2059	Good Things Will Happen Eventually
+783	2060	Required Gladness
+784	2062	Never Needed
+785	2074	Knowledgeable Failure
+786	2075	Scrawny Pipsqueak
+787	2396	Tschoeck Kloeck
+788	2453	Spellcaster's Dream
+789	2454	Low Zero Number
+790	2483	Dynamitus
+791	2484	I Never Take Drugs
+792	2485	Uoy Ot Kcab Dnes
+793	3852	Goodbye Trolls
+794	3856	Priamos' Treasure
+795	3862	Ice Block Harharharharhar
+796	3863	Recycler Bin
+797	3869	Surfing Fun
+798	3872	Monsterator
+799	3903	Go Away You Bastard
+800	3911	Battlehorn of Sescheron
+801	3912	Hellish Wartube
+802	3913	Heaven's Call to Arms
+803	3921	Bimmel Bimmel
+804	4033	Scrabble Babble
+805	4034	i the Sage
+806	4052	F-PROT
+807	4606	Panic in Gotham Forest
+808	8003	ENSBADEB FRAUSED
+809	8006	Movie Analogy
+810	8567	Supergirl's Jump and Run Fun
+811	8699	Automatic Poke Ball
+812	8989	Cubic Sodium Chloride
+813	9010	Magic Resistance Get
+814	9036	Shocking Therapy
+815	9048	Enigmatic Riddle
+816	9060	Do You Even Lift
+817	9100	Gangbanging Like A Boss
+818	9111	Freezemetal
+819	9134	Kings Ransom For You
+820	9166	Do Not Throw Me
+821	1128	Waters of Oblivion
+822	1716	Jonadab's Winter Wear
+823	2473	Madman's Power
+824	1129	Remembering The Bad Times
+825	2475	Eighth Deadly Sin
+826	1131	Permanentitis
+827	1132	Waterforce 2.0
+828	1136	Now It's For Real
+829	1137	Black Veil of Blackness
+830	1138	Clapclap
+831	1143	More Higher
+832	1145	Filthy Mortals Will Die
+833	1146	Dschlschlschlschlsch
+834	1149	Hahaha-ha hahahahaha
+835	1154	Cleanliness Lab
+836	1164	Floating Flame
+837	1172	Demonic Undead Radar
+838	1174	Sexy Stroking Units
+839	1175	War Me Nevertheless
+840	1180	Jedi Mind Power
+841	1182	Arabella's Lightningrod
+842	520	Ka-Blammo
+843	812	RNG's Fun
+844	816	You're The Best
+845	817	Anastasia's Soft Clothes
+846	3918	Plentyhorn of Famine
+847	9003	Marine Threat Neutered
+848	520	Bang Bang
+849	581	Tuna Cannon
+850	3900	Pfiiiiiiiiet
+851	4011	Dogwalk
+852	4472	Friend Call
+853	4475	For The Good Cause
+854	2096	Warpchange
+855	2097	Semi Shape Control
+856	2396	Formtaker
+857	2456	Colorless Variety
+858	4017	Medical Ophthalmoscope
+859	2046	Search And You Will Find
+860	2052	Lots of Knowledge
+861	4053	Hoyo Hoyo Wololo
+862	4467	Haaaaaaaaaaaaa leluja
+863	4143	Gruum Gruum
+864	4592	Ancient Sacrifice
+865	4559	Zen Buddhism
+866	7359	Chrrrrrrrrrrrrr
+867	7472	Useless Element
+868	7149	Inversion Therapy
+869	7138	Magical Blindfolding
+870	7169	Tool-Assisted Magic
+871	7168	Add Acid To Water
+872	7199	Ohmygodhelpme
+873	7195	Cursebreaking 101
+874	7220	Malignant Aura
+875	7229	Coated For Good
+876	7260	Arabella's Escape Route
+877	7344	Night Movement
+878	7272	Spamming Defense Magic
+879	7270	Fartbolt
+880	168	Jonadab's Evil Patch Artifact
+881	7211	What It Says On The Tin
+882	7298	Deadly Gambling
+883	7425	Prismatic Protection
+884	7123	Irresistible Offense
+885	7241	Eurgh
+886	7286	Quick Slowness
+887	7304	Final Explosion
+888	7438	Stalwart Bunker
+889	7408	Frozen Polar Bear
+890	4145	Doenerteller Versace
+891	1446	ProzacElf Shatterhand
+892	1071	ProzacElf's Autohealer
+893	7306	ProzacElf's Poopdeck
+894	7947	Dikkin's Deadlight
+895	2456	Dikkin's Dragon Teeth
+896	7255	Dikkin's Favorite Spell
+897	4544	Anastasia's Perilous Gamble
+898	4633	Erase All Data
+899	4038	Garok's Hammer Kit
+900	2851	Actual Precision
+901	2852	Henrietta's Tenaciousness
+902	2853	Healeneration
+903	2854	Can't Bring Us Down
+904	2855	Scrooge's Money Memory
+905	2865	The White Whale Hath Come
+906	2866	Brrrrrrrrrrrrrmmmmmm
+907	2868	Katrin's Sudden Appearance
+908	2869	Sinful Repenter
+909	2872	Gymnastic Love
+910	2874	SLEX Wants You To Die A Painful Death
+911	2876	Fukrosion
+912	2880	Yes You Can
+913	2881	Rhea's Missing Eyesight
+914	2882	Rubber Shoals
+915	2883	Thai's Erotic Bitch-Fu
+916	2884	Dompfination
+917	2889	Burn Baby Burn
+918	2890	Timeage of realms
+919	2891	Wary Protectorate
+920	2896	Some Little Aid
+921	2897	Ho yoo-yoyo
+922	2900	Decapitation Up
+923	2902	Wonderloveliness
+924	2905	Mighty Molass
+925	2909	Unforgettable Event
+926	2914	Dubai Tower Break
+927	2916	Arrgh Ouch
+928	2918	Etheratorgarden
+929	2920	Ready For A Ride
+930	2921	Jana's Make-Up Putty
+931	2926	Potatorok
+932	2932	They're All Yellow
+933	2936	Gelmer-Kelana Twin
+934	2938	No Abnormal Future
+935	2939	Significant RNG Jitter
+936	2941	Laughing At Midnight
+937	2943	You Should Surrender
+938	2944	Arabella's Sexy Charm
+939	2947	Newfound And Useful
+940	2028	Magical Purpose
+941	1380	Luxidream's Ascension
+942	3952	Good Guys Always Win
+943	3979	Nex-Xus
+944	3980	Litebane
+945	3981	Juupad Style
+946	311	Rafschar's Superweapon
+947	1692	Leng's Kryptonite
+948	4003	Cure Hassia Course
+949	4003	Western Frankish Course
+950	348	Amy's Sex Toy
+951	353	Ether Penetrator
+952	385	Fuurker
+953	383	Overlong Stick
+954	395	Japanese Women
+955	162	Plaidswandir
+956	139	Rip Strategy
+957	38	Tooth of Shai-hulud
+958	1577	Dolores' Virginity
+959	168	Jonadab's Brainstorming
+960	710	Lynn's Fleecy Wish
+961	311	Staff of Saint Patrick
+962	280	Ogresmasher 2.0
+963	578	Bashcrash
+964	349	You're Stucco
+965	456	Lucky Shards
+966	460	Royal Casino Bets
+967	4002	Everything Well Protected
+968	4036	Multicharge
+969	4037	Suck The Mind Flayer
+970	95	Soulcalibur
+971	95	Undeadbane
+972	95	Rainbowswandir
+973	95	Wizardbane
+974	95	Vorpal Edge
+975	754	Dark Magic
+976	95	Beam Control
+977	95	Sandra's Secret Weapon
+978	95	Dumboak's Hew
+979	602	Power Ammo
+980	464	Blobloblobloblo
+981	464	Pschiuditt
+982	464	Rattattattattatt
+983	464	Flam0r
+984	464	Sureshot
+985	602	Stingwing
+986	685	Nobile Mobility
+987	685	Antimagic Field
+988	685	Natalia Is Lovely But Dangerous
+989	754	Tape Armament
+990	2007	Cathan's Sigil
+991	754	Fleeing Mine Mail
+992	754	Grey Fuckery
+993	754	Little Penis Wanker
+994	754	D-Type Equipment
+995	754	Incredible Sweetness
+996	754	Queen Articuno's Hull
+997	754	Don Suicune Used Selfdestruct
+998	987	Wondercloak
+999	987	Eveline's Civil Mantle
+1000	987	Ina's Overcoat
+1001	987	Groundbummer
+1002	987	Rita's Lovely Overgarment
+1003	987	Lunar Eclipse Tonight
+1004	1280	Lorskel's Speed
+1005	1280	106Dot1 Alien Radio
+1006	1280	Nadja's Darkness Generator
+1007	754	Tha Wall
+1008	1280	LLLLLLLLLLLLLM
+1009	1444	Arabella's Great Banisher
+1010	1625	No Future But Agony
+1011	1625	Bonus Hold
+1012	1625	The Grexit Is Near
+1013	1625	Real Men Wear Psychos
+1014	1677	AmyBSOD's New Footwear
+1015	1677	Manuela's Unknown Heels
+1016	1677	Hades the Meanie
+1017	1677	Amy Loves Autocursing Items
+1018	1677	AllyNone
+1019	1677	Khor's Required Idea
+1020	1677	Error In Play Enchantment
+1021	2007	Whoa Hold On Dude
+1022	2007	The Achromantic Ring
+1023	2007	GoldenIvy's Engagement Ring
+1024	2412	Tyranitar's Own Game
+1025	2412	One Moment In Time
+1026	2412	Bueing
+1027	2412	Nazgul's Revenge
+1028	7895	Harry's Blackthorn Wand
+1029	7895	Professor Snape's Dildo
+1030	7895	French Magical Device
+1031	602	Saggittii
+1032	464	Bentshot
+1033	95	Jellywhack
+1034	95	One Through Four Scepter
+1035	464	Al Canone
+1036	987	Veil of Ministry
+1037	95	Zankai Hung Ze Tung Do Hai
+1038	95	Awkwardness
+1039	95	Schwanzus Langus
+1040	685	Trap Dungeon of Shambhala
+1041	1280	Zero Percent Failure
+1042	987	Henrietta's Heavy Caster
+1043	754	The ROFLcopter Web
+1044	754	ShivanHunter's Unused Prize
+1045	95	Arabella's Artifact Creation Result
+1046	1280	The Tiara of Amnesia
+1047	1280	Flue Flue Flueflue Flue
+1048	95	Lixertypie
+1049	95	The Sameness of Chris
+1050	95	Donald Trump's Rage
+1051	95	Prick Pass
+1052	95	Thranduil Lossehelin
+1053	95	Feanaro Singollo
+1054	464	Winsett's Big Daddy
+1055	685	Feminist Girl's Purple Wear
+1056	987	Lea's Spokeswoman Uniform
+1057	987	Heretical Figure
+1058	987	Jana's Secret Car
+1059	1280	Unimplemented Feature
+1060	1280	Flat Insanity
+1061	1444	Freeze Or Yes
+1062	1444	Princess Bitch
+1063	1444	Would You Raight That
+1064	1444	Difficulty 5
+1065	1677	Swarm-Soft High Heels
+1066	1677	Weak From Hunger
+1067	2007	Arabella's Resist Cold
+1068	2412	Ratsch Watsch
+1069	2412	Arabella's Precious Gadget
+1070	95	Arabella's Warding Hoe
+1071	987	Shapetake Number Five
+1072	987	Arabella's Wand Booster
+1073	464	Intelligent Pope
+1074	754	RNG's Pride
+1075	1444	RNG's Joy
+1076	1677	RNG's Sexiness
+1077	987	RNG's Embrace
+1078	1280	RNG's Grimace
+1079	7169	Complete Mon Dieu
+1080	7169	Agathe Bauer
+1081	7169	Anneliese Brown
+1082	7169	I Will Think About You
+1083	7169	Del Olelong
+1084	7169	Jubeljubijeeah
+1085	7169	Duedelduedelduedelduedeldueueueueue
+1086	7169	Cause I'm A Cheater
+1087	7169	Batman Night
+1088	7169	Nikkenikkenik
+1089	987	Jana's Grave Wall
+1090	1677	Henrietta's Dogshit Boots
+1091	95	Fireproof Wall
+1092	95	Spearblade
+1093	95	Radiator Area
+1094	95	Jessica's Winning Strike
+1095	95	Markus's Justice
+1096	95	Katharina's Melee Prowess
+1097	95	Lichbane
+1098	95	Forked Tongue
+1099	95	All Seriousness
+1100	95	Special Lack
+1101	95	Wing Wing
+1102	7169	Carmoufalsch
+1103	7169	Wie Es Auch Sei
+1104	7169	Morton Theirs of Ravel Radio
+1105	7169	Deep Friends
+1106	7169	Hae-hae hiiii
+1107	7169	For Mommy Ever Forselessault
+1108	7169	Lawfire
+1109	7169	Wae wae wae daedeldaedeldaedellodeledeledelel
+1110	7169	President Schiesskanista
+1111	7169	Knbloeloeloelodrio
+1112	95	Desert Maid
+1113	95	Cygniswan
+1114	95	Talkator
+1115	95	Magesooze
+1116	95	Resistant Resistor
+1117	95	Vernon's Potterbasher
+1118	95	Schwoingeloingeloing oooar
+1119	95	Femmy's Lash
+1120	95	Casque Outlook
+1121	95	Unfair Pee
+1122	95	Sea Captain Piercer
+1123	95	End Of Look Worse
+1124	95	Space Begins After Here
+1125	95	Corina's Thunder
+1126	95	Inner Tube
+1127	464	Solo Slacker
+1128	602	Ammo of the Machine
+1129	464	Dae-oe-oe-oe-oe-oe
+1130	464	Cannoneer
+1131	464	Speedhack
+1132	464	Earth Gas Gun
+1133	602	Fire Already
+1134	95	Human Wipeout
+1135	754	Splinter Armament
+1136	754	Absolute Monster Mail
+1137	1677	Rita's Tender Stilettos
+1138	987	Half Moon Tonight
+1139	987	Pantap
+1140	1280	Ruth's Dark Force
+1141	1280	Hamburg One
+1142	95	Arabella's Melee Power
+1143	95	Asbestos Material
+1144	1444	Tanks A Lot
+1145	1444	Dimvision
+1146	1625	I'm Getting Hungry
+1147	1625	CCC CCC CCCCCCC
+1148	1625	Five Star Party
+1149	1677	Gudrun's Stomping
+1150	1677	Goeffelboeffel
+1151	1677	Temperator
+1152	2007	Green Color
+1153	2007	Scarab of Adornment
+1154	2412	Schwueu
+1155	7895	Fully The Long Penis
+1156	7895	World of Coq
+1157	7895	Whooshzap
+1158	95	Nadja's Silence
+1159	95	A Sword Named Sword
+1160	95	Heritage Ignorer
+1161	95	Mimicbane
+1162	95	Hahahahahahahaaaaaaaaaaaa
+1163	95	Poison Pen Letter
+1164	1677	Sunali's Summoning Storm
+1165	464	Filthy Press
+1166	95	Mub Puh Mub Dit Dit
+1167	95	Donnnnnnnnnnnng
+1168	95	Provocateur
+1169	464	Foeoeoeoeoeoeoe
+1170	95	Never Will This Be Useful
+1171	754	Quarry
+1172	987	Conny's Combat Coat
+1173	987	Acidshock Castlecrusher
+1174	987	Laura's Swimsuit
+1175	987	Protect What Cannot Be Protected
+1176	1280	Girlful Farting Noises
+1177	1280	YOU SEE HERE AN ARTIFACT
+1178	1444	Numb Or Maybe
+1179	1444	Dead-Slam The Time Shut
+1180	1677	Anastasia's Unexpected Ability
+1181	1677	Eliane's Shin Smash
+1182	2412	Mysterious Magic
+1183	464	BangCock
+1184	754	RNG's Completion
+1185	1677	RNG's Beauty
+1186	1625	RNG's Safeguard
+1187	2412	Black Darkness
+1188	2412	Fleecy Green
+1189	95	Peek
+1190	95	Tailcutter
+1191	987	Phantom Of The Opera
+1192	1677	High Desire of Fatality
+1193	1677	Choice of Matter
+1194	1677	Melissa's Beauty
+1195	1677	Corina's Snowy Tread
+1196	1280	Number 23
+1197	987	Hauntnight
+1198	1444	Lorskel's Special Protection
+1199	1444	Robbery Gone Right
+1200	1677	Josefine's Evilness
+1201	1444	Whiny Mary
+1202	1677	Warp Speed
+1203	1677	Greneuvenia's Hug
+1204	987	Shelly
+1205	1444	Spread Your Legs Wide
+1206	987	Greeb
+1207	1677	Prince of Persia
+1208	1677	Anastasia's Playfulness
+1209	1677	Katie Melua's Female Weapon
+1210	1444	Cockuetry
+1211	987	PercentIoeoepsPercentD-thief
+1212	1444	Peeping Groove
+1213	1677	Rare Asian Lady
+1214	987	Jana's Fairness Cup
+1215	1677	Out Of Time
+1216	987	Paleolithic Elbow Contractor
+1217	1280	Nuclear Bomb
+1218	1444	Beeeeeeeanpole
+1219	1677	Legma
+1220	791	Terry Pratchett's Ingenuity
+1221	987	Arabella's Sexy Girl Butt
+1222	987	Long-Lasting Joy
+1223	987	Light Absorption
+1224	987	Catherine's Sexuality
+1225	987	Pokewalker
+1226	987	Winds of Change
+1227	987	Lightspeed Travel
+1228	987	T-O-M-E
+1229	987	Femmy Fatale
+1230	987	Artificial Fake Difficulty
+1231	987	Junethack 2016 Winner
+1232	987	Yog-Sothoth Help Me
+1233	4016	Softness of Teleportation
+1234	4010	Joy Ride
+1235	4018	Fissility
+1236	1614	Blocking Extreme
+1237	20	Ewscratch
+1238	35	Tarmac Champion
+1239	33	Gauge-O-Meter
+1240	28	U Are A Cheater
+1241	59	Cool Chamber
+1242	74	Animalbane
+1243	83	Always Hit For Little Damage
+1244	94	Grinder
+1245	104	Ouchfire
+1246	112	Antivamp Whoosh
+1247	124	Resistomatic
+1248	120	Goodie of Use
+1249	139	Arrrrrr Matey
+1250	140	Spambait Fire
+1251	141	Arabstreet Sound
+1252	160	Halluduckdir
+1253	167	Whackdock
+1254	177	Jonadab's Idea Generator
+1255	180	Rattleclinker
+1256	187	See Animals
+1257	248	Wild Heavy Swings
+1258	263	Orangery
+1259	267	Melissa's Peacebringer
+1260	278	Manuela's Practicant Terrorizer
+1261	289	Thor's Strike
+1262	283	Black Poison Inside
+1263	298	Luisa's Charming Beauty
+1264	307	Amy's First Girlfriend
+1265	299	Patricia's Femininity
+1266	308	Henrietta's Mistake
+1267	327	Teaching Stick
+1268	312	Wetting Weather
+1269	325	Mana Meter Booster
+1270	129	The Grandpa
+1271	50	Road Trash
+1272	57	Also Matte Mask
+1273	320	Crushing Impact
+1274	347	Why Do You Have Such A Little Penis
+1275	390	The Longest Stick
+1276	351	Healhealhealheal
+1277	383	Type Of Arms Discovery
+1278	391	Extremely Hard Mode
+1279	392	Equalhit
+1280	412	Softspire
+1281	434	Explosion Missile
+1282	429	And It Keeps On Moving
+1283	453	High Roller's Luck
+1284	451	Long Rod of Est
+1285	469	Minolong Elbow
+1286	484	Alchemical Prohibition
+1287	476	Auntie Hilda
+1288	483	Red Gas Bullet
+1289	482	Flysting
+1290	498	Streamshooter
+1291	499	Luck Versus Bad
+1292	519	Eloplus Stat
+1293	524	Immobilaser
+1294	580	Sniper Crosshair
+1295	579	Atomic Missing
+1296	589	Leather-Soft Sting
+1297	591	Super Effective Rock
+1298	605	Anti-Intelligence
+1299	604	Completely Off
+1300	615	Ow Wow Wow
+1301	616	Racer Projectile
+1302	632	Indigenous Fun
+1303	633	Vest Replacement
+1304	651	Whereabout of X
+1305	661	Prismatic Shirt
+1306	706	Non-Bladeturner
+1307	705	Armor of Isildur
+1308	717	Essentiality Extreme
+1309	733	Nonexistance
+1310	734	Formula One Suit
+1311	702	Incredibly Frequent Cage
+1312	728	Mithral Cancellation
+1313	741	Impractical Combat Wear
+1314	749	Blueform
+1315	1058	The Light of Deception
+1316	1059	The Enemies Shall Laugh Too
+1317	1616	Armor Class Wall
+1318	1573	Someprotector
+1319	1578	Cutting Through
+1320	1599	Antinstant Death
+1321	1994	Blind Pilot
+1322	3901	Guantanamera
+1323	3930	Derrsch
+1324	3932	Steel Greater Rock
+1325	3941	Hellbringer
+1326	3943	Killer Piano
+1327	3991	Soundtone FM
+1328	3996	Stable Stunt
+1329	3992	Crawling From The Woodwork
+1330	3997	Breather Show
+1331	4020	True Grime
+1332	4025	Supermarket Fu
+1333	4030	Grease Your Butt
+1334	9039	Too Precious To Eat
+1335	9124	Mmmmmmmmmmmm x 200
+1336	1753	Arvogenia's High Heelses
+1337	2491	Now You Have Lost
+1338	1754	Fingermash
+1339	1313	Null the Living Database
+1340	2492	Archeologist Song
+1341	1509	Difficult!
+1342	1677	Luisa's Irresistible Charm
+1343	1280	Jana's Deceptive Mask
+1344	987	Now It Becomes Different
+1345	1444	Natascha's Stroking Units
+1346	1677	Speak to OJ
+1347	1280	Due Due-Due-Due Brmmmmmmm
+1348	987	Toilet Noises
+1349	1444	Line Can Play By Yourself
+1350	1677	Too Fast, Too Furious
+1351	987	Nourofibroma
+1352	1444	Madeline's Stupid Girl
+1353	2076	Arabella's Radar
+1354	2077	Henrietta's Magical Aid
+1355	8699	Jonadab's Heavyload
+1356	4	Hanging Call
+1357	1320	Blue Screen of Death
+1358	4003	Saddle of Reflection
+1359	161	50-Shades-Of-Grayswandir
+1360	24	Puddingbane
+1361	24	Faded Uselessness
+1362	1100	Most Charismatic President
+1363	1102	Magicaint
+1364	1103	Secant Wherelocation
+1365	1104	DuffDuffDuff
+1366	1105	Insane Mind Screw
+1367	1111	Resistant Punching Bag
+1368	1112	Honored Fairness
+1369	1113	Fast Speed Bump
+1370	1115	Turn Loss Extreme
+1371	1117	Can't Touch This
+1372	1118	Changed Random Numbers
+1373	1360	UBB Rupture
+1374	1361	No RMB Vacation
+1375	1363	Sincere Mania
+1376	1366	Television Wonder
+1377	1367	Video Decoder
+1378	1368	Unimportant Elements
+1379	1369	Marlena's Song
+1380	1372	Drelitt
+1381	1510	Russian Ice Blocks
+1382	1516	Blacky's Back Without L
+1383	1518	Disenchanting Blackness
+1384	1519	Raaaaaaaarrrrrrgh
+1385	1770	Uneven Engine
+1386	1771	Indian Smoke Symbol
+1387	1775	Powerwarp
+1388	1777	Equipped for Trouble
+1389	1778	Stonewall Checkerboard Disease
+1390	1779	Bluede
+1391	1780	Shortfall
+1392	1782	Bridge Shitte
+1393	1783	Such A Wonderful Roommate
+1394	1785	Vrrrrrrrrrrrr
+1395	1786	Nastist
+1396	1787	Zerdroy Gunning
+1397	2079	Hypocritical Fun
+1398	2080	Like A Real Server
+1399	2081	Evil Detector
+1400	2516	Wouuu
+1401	1116	Gagarin's Translator
+1402	2518	Surterstaff
+1403	22	Heliokopis's Wizarding Aid
+1404	4530	Total Genocide
+1405	987	Jana's Roulette of Life
+1406	987	Magic Juggulate
+1407	987	High King of Skirim
+1408	987	Allcolor Prism
+1409	1444	Mary Inscription
+1410	1444	Fathien Elder's Secret Power
+1411	1444	Si-Oh-Wee
+1412	1677	Johanetta's Rough Gentleness
+1413	1677	Jana's Vaginal Fun
+1414	1677	Very Nice Person
+1415	1677	Julia's Real Love
+1416	1677	Eliane's Combat Sneakers
+1417	1677	Mailie's Challenge
+1418	1677	Merlot Future
+1419	1677	Madeleine's Girl Footsteps
+1420	1677	Ruth's Mortal Enemy
+1421	1677	Larissa's Anger
+1422	1677	Pretty Roommaid
+1423	1677	Aliseh's Red Color
+1424	1677	Katie Melua's Fleeciness
+1425	1280	Elona's Snail Trail
+1426	1090	Henrietta's Little Problem
+1427	1092	Failset Gamble
+1428	1093	Kangaroo Snort
+1429	1094	Ultraggravate
+1430	1096	Ziratha's Casting Legend
+1431	1344	Trip Terrain
+1432	1345	Jestes Taka Kurwa
+1433	1346	Fully Working at Half Maximum
+1434	1347	Claudia's Direction Finder
+1435	1348	Bomb Blow
+1436	1349	You Don't Know Shit
+1437	1350	Turkish Empire
+1438	1352	Virus Attack
+1439	1353	Bad Luck In Droves
+1440	1354	Yith Versus Baby
+1441	1521	Stout Immurring
+1442	1522	Jonadab's Keycode
+1443	1523	Volcano Boom
+1444	1789	Hugging, Groping and Stroking
+1445	1790	Smexy Berries
+1446	1792	Smell Like Dog Shit
+1447	1793	Elenettes
+1448	1794	Headcrunch
+1449	1795	Variantish Design
+1450	1796	Wumshin
+1451	1798	Jonadab's Bug Mastery
+1452	1799	Cruel Goddess Ana
+1453	1801	Kristin's Nobility
+1454	1802	Satan's Chopping Block
+1455	1806	Satan's Hypercharge
+1456	1806	A Spoonful Of Fo(u)rk
+1457	2090	Fire Night
+1458	2501	Arabella's Swooning Beauty
+1459	2503	You Have Ugh Memory
+1460	2504	Anastasia's Lure
+1461	2505	Apathy Strategy
+1462	2507	Mosh Pit Scramble
+1463	987	Arabella's Weapon Storage
+1464	987	Kys Yourself
+1465	987	Ina's Sorrow
+1466	1280	Why Not Do The Real Thing
+1467	1280	Claudia's Sexy Scent
+1468	1280	Vacuum Cleaner Death
+1469	1280	Nypherisbane
+1470	1280	Christmas Medal
+1471	1444	Longest Ray
+1472	1677	Endorphic Scratching
+1473	1677	Sonja's Torn Soul
+1474	1677	Ruea's Failed Conversion
+1475	1677	Hawaiian Kamehameha
+1476	1677	Larissa's Gentle Sleep
+1477	1677	Stefanje's Problem
+1478	1677	Malena's Ladyness
+1479	1677	Elevecult
+1480	1677	Shit Kickers
+1481	1677	Sarah's Granny Wear
+1482	1677	Cliche Wear
+1483	95	Dirge
+1484	165	Keolewa
+1485	116	The Sword of Bheleu
+1486	2020	The Ring of P'hul
+1487	653	The Really Cool Shirt
+1488	2511	Heliokopis's Keyboard Curse
+1489	2510	Satan's Final Trick
+1490	2509	Arabella's Dicinator
+1491	685	The King of Porn
+1492	3940	Unicorn Drill
+1493	2507	Automatically Metal
+1494	1677	Yvonne's Model Ambition
+1495	2007	Version Control
+1496	1615	Aegis
+1497	95	Egrid Bug
+1498	438	The Trident of Poseidon
+1499	375	Weakite Thrust
+1500	364	Dizzy Metal Storm
+1501	374	Payback Time
+1502	201	Annoying Dog Whistle
+1503	233	Zombiebane
+1504	737	Petrogeneration
+1505	98	Konrad's Attack
+1506	507	Sylvie's Invention
+1507	189	Protection Racket
+1508	4039	Multijuice
+1509	674	Keith's Underoos
+1510	394	Flowerbane
+1511	649	Rhorn
+1512	1303	Transmemorizer
+1513	1188	HEV Suit
+1514	1189	Too Many Affixes
+1515	1478	Realsteal
+1516	675	Lepre-Luck
+1517	1297	Teh Physique
+1518	1298	Very Memory
+1519	516	Russia's Salvo
+1520	2050	Belkar's Warpoportation
+1521	2051	Reliable Trinsics
+1522	1179	Dragonhide Armer
+1523	1473	WhooshZhoosh
+1524	2001	Bile Patch
+1525	2439	Do Not Forget Grace
+1526	4187	Perpetual Memory
+1527	2978	RNG's Extravaganza
+1528	2982	Ime Spew
+1529	2984	Eternal Soreness
+1530	2988	Fullgrease
+1531	2990	Bucket House
+1532	2991	Coronation Culmination
+1533	2996	Restroom Drenching
+1534	2994	Deine Mudda
+1535	3878	Hair Bracket
+1536	4038	Diceroller's Kit
+1537	4038	Material Rain
+1538	4038	New Overcast
+1539	3995	Scentfold
+1540	9004	Extra Heavy Bullet
+1541	9005	Arena Litter
+1542	9041	Bad Hitter Boy
+1543	9031	Sven's Garbage Booster
+1544	9070	Giant Meat Stick
+1545	9074	Variant Source Package
+1546	9081	Different Timer
+1547	9091	Waller Smack
+1548	9126	Cycle Whack-Whack
+1549	9116	Fuyer Brev
+1550	9143	Goldification
+1551	9150	Softrash
+1552	9156	Zero Notion
+1553	3933	Geology Rules The World
+1554	3948	Yes, Hit It More Often
+1555	3962	Science Power
+1556	3963	Equality Twin
+1557	26	Heritage Digger
+1558	71	Sandy Oases
+1559	85	H.'s Brittle Replica
+1560	118	Daedra Seeker
+1561	130	Pernicious Grid
+1562	133	Today's Repair
+1563	134	Hallow Moonfall
+1564	181	Need Elite Upgrade
+1565	234	Deathwrecker
+1566	268	Peregrine of Night
+1567	269	Boarded Shelf
+1568	336	Queue Staff
+1569	336	Mana Eater
+1570	358	Quicker Rheology
+1571	359	Cantonese Smack
+1572	435	Pricker Smacker
+1573	445	Arabella's Black Prong
+1574	461	Crash Joust
+1575	467	Lulwy's Trick
+1576	533	Parable Ammunition
+1577	569	Casing Buckshot
+1578	597	Becoming Greener
+1579	600	Mesherabane
+1580	611	Manyfolt Shots
+1581	623	Technical Wonder
+1582	630	Clayface's Fear
+1583	640	Harmony Virgin
+1584	654	Onyx Mantle
+1585	655	Asteroid Belt
+1586	698	Required Power Plant Gear
+1587	735	Stable Exoskeleton
+1588	1025	Terrifying Loss
+1589	1026	Pheromone Case
+1590	1602	No Reduction Allowed
+1591	1603	I in the sky
+1592	1696	Lisa's Buckled Beauties
+1593	1696	Kristin's Cheats
+1594	1696	Johanna's Red Charm
+1595	1696	Dora's Scratchy Heels
+1596	1696	Elena's Challenge
+1597	1701	Kati's Irresistible Stilettos
+1598	1701	Verena's Dueling Sandals
+1599	1701	The Impossible Catwalk
+1600	2030	Corgon's Ring
+1601	2030	Jana's Diminisher
+1602	2452	Walt Versus Anna
+1603	656	Sue Lyn's Sex Game
+1604	716	Rejuvenation By Gate
+1605	756	Incredibly Sexy Squeaking
+1606	996	Fooking Tank
+1607	1259	Darksight Helm
+1608	1442	AA's Crashing Tragedy
+1609	1623	Kite Me
+1610	1702	Prada's Devil Wear
+1611	9	Lena's Peace Offering
+1612	43	Self-Protection Implement
+1613	72	Suicidal Unique
+1614	89	Once In A Blue Moon
+1615	97	Sortie A Gauche
+1616	119	Etruscian Swimming Lesson
+1617	137	Missing Unique Item
+1618	158	Glacierdale
+1619	169	Jonadab's Vehemence
+1620	202	Signo One
+1621	202	Moloch's Personal Phone
+1622	242	Klingon Commander's Arms
+1623	243	Prick Bearer's Ransom
+1624	256	Texas Instruments XS
+1625	270	Full-Lead A Fast-Being
+1626	301	Saxs Beauty
+1627	301	Yvonne's Honor
+1628	310	Millicent's Cone
+1629	310	Martha's Foreign Goer
+1630	310	Tommy's Deferred Heel
+1631	340	Marital Action
+1632	362	Hit Em Really Hard
+1633	363	Stop Evading Me
+1634	437	Projection Faulter
+1635	462	Jouster Power
+1636	466	Game Knowledge Cheat Sheet
+1637	601	APEC Production
+1638	612	APEC Exploit
+1639	624	Nez Special Offer
+1640	641	Misty's Melee Pleasure
+1641	3936	Corporal Digging
+1642	3982	Colonel Proudster
+1643	9008	Common Shotter
+1644	465	Jarmen Cheatertype Kell
+1645	282	Elvin's Press
+1646	3950	Tubhackor
+1647	203	Sorc Tendency
+1648	218	Poison Burst
+1649	219	Acceleration Claw
+1650	220	Ironbox
+1651	228	Camohameha
+1652	689	Ubergage
+1653	926	Garyx
+1654	1028	Hitec Neo
+1655	1735	Floatover
+1656	755	People Coat
+1657	715	Away-Hamm Armor
+1658	284	Susanne's Headsmasher
+1659	9012	Iron Ball of Ball Ironing
+1660	314	Gary's Rivalry
+1661	95	Sunscreen
+1662	1982	Real Life Effector
+1663	8012	Avada Porkavra
+1664	658	Blue Shirt of Death
+1665	207	Redwood Stinker
+1666	3964	Peeplue
+1667	221	Natalia's Mark
+1668	4022	Suntinopener
+1669	650	Sunrubberhose
+1670	132	Neutron Star
+1671	316	The Staff of Necromancy
+1672	665	Nude And Free
+1673	517	Ziratha's Iron Sights
+1674	203	Piece of Sky
+1675	204	Drama Staff
+1676	205	Save Your Run
+1677	205	What You Really Needed
+1678	206	Frozen Orb
+1679	212	Clever Cleaver
+1680	219	Jinada
+1681	220	Counterstrike Cestus
+1682	1609	Norse Mithril
+1683	732	Compliant Armor
+1684	216	Rishrash Saw
+1685	809	Wrong Turn
+1686	49	Hellpit Flame
+1687	378	Straight Outta Coding Hell
+1688	380	Weight Anchor
+1689	323	Sharpening Slat
+1690	151	Dolores's Sadism
+1691	152	Covetor Saber
+1692	634	Greenlings Lash
+1693	25	Valensina's Blade
+1694	117	Meager Curd
+1695	157	Big Smoke's Murder Car
+1696	258	Brass Cup
+1697	365	Shrinekeeper
+1698	366	War Declaration
+1699	367	Why Always Conundrum
+1700	440	Foamonia Water
+1701	9054	Falling Perseis
+1702	9021	Latchstack
+1703	9107	High Oriental Praise
+1704	987	Bowser's Fun Arena
+1705	987	Bills Paid
+1706	987	Finding Thyself
+1707	1280	Saladin's Desert Fox
+1708	1280	Jamila's Belief
+1709	1280	Slipping Sucking
+1710	1677	Inert Greaves
+1711	1677	Desert Meditation
+1712	1677	Gorgeous Veil Model
+1713	1677	Sublevel Flooding
+1714	1677	Use The Normalness Turns
+1715	1677	Unfellable Tree
+1716	967	Free Extra Cancel
+1717	923	Nice Cyan Color
+1718	1656	Look How It Blocks
+1719	4040	Scientific Symbiont Kit
+1720	4040	Xom's Scrollinator
+1721	4040	Healthy Parasite
+1722	4040	Holden Middle Post
+1723	4003	Rock Solid Seat
+1724	2017	Tasty Tame Nasty
+1725	130	Laughtersnee
+1726	1983	Nenya
+1727	9053	Porkman's Balls of Steel
+1728	925	Overrated Face Protection
+1729	1677	Carmark
+1730	1677	Anita's Rashlust
+1731	1677	Jonadab's Everyday Wear
+1732	1677	Amateursports
+1733	1677	Ronja's Female Pushing
+1734	1677	Snailhunt
+1735	1677	Antje's Powerstride
+1736	1677	Nadine's Cuteness
+1737	1807	Beautyqueak
+1738	1808	Little But Robust
+1739	1809	Everything Is Green
+1740	1811	Endless Deseaming
+1741	1812	Far East Relation
+1742	1813	Camelic Scent
+1743	1817	Airship Dancing
+1744	1818	Deep Sigh
+1745	1820	Final Challenge
+1746	1821	Little Bitch is ructious
+1747	1822	Hit Their Hands
+1748	1824	Totally The Sexy Bitch
+1749	1825	Thick Farting Girl
+1750	1826	Crashing Your Sister's Wedding
+1751	1827	Star Soles
+1752	1828	What A Cuddly Color
+1753	1829	Strong Getaway Desire
+1754	1830	Wild Sex Game
+1755	1831	First Place Guaranteed
+1756	1832	Rubber Love
+1757	1833	Find The Secret Course
+1758	1834	That's Super Unfair
+1759	1835	Final Exam Time
+1760	1836	Everywhere At Once
+1761	1837	Too Much Bravery
+1762	1838	Shin Kicking Game
+1763	1839	Bitchsmoke
+1764	1840	Wasteful Player
+1765	1841	Don't Fall Into The Abyss
+1766	1842	Ouu-eech
+1767	1843	Arabella's Girl Kick
+1768	1721	Grasshopper's Antidote
+1769	1299	Stroking Combat
+1770	1300	Doggo Friendship
+1771	322	Asuka's Torture Instrument
+1772	736	Swimchamp
+1773	667	Sweet Victoria
+1774	668	Give Me Stroke, Jo'Anna
+1775	355	Resist Against Its Damage
+1776	357	Ain't Gonna Disintegrate Nothing
+1777	2443	Demobling
+1778	2444	Max One Gray
+1779	1677	Ampersand Harem
+1780	1677	Dip-Dive
+1781	1677	Mandy's Raidwear
+1782	1677	Phanto's Retardedness
+1783	1677	Claudia's Self-Will
+1784	1677	Faster Than All Others Into Shit
+1785	1677	Ruth's Undead Inlay
+1786	1677	Krawasaki Steerer
+1787	1677	Upward Heels
+1788	1677	Ludgera's Secret Course
+1789	1280	There Are Several Of Them
+1790	1280	Football Mask
+1791	1280	FFP-3 Mask
+1792	1280	Acu Become Have
+1793	987	Priestest Bless
+1794	987	Satan's Suggestion
+1795	1444	Egasso's Gibberish
+1796	2909	Cortex Coprocessor
+1797	301	Amysbane
+1798	27	Shoe Brand
+1799	1677	Sandals of Jesus Christ
+1800	2412	Amulet of Splendor
+1801	661	Luisa's Fellow Feeling
+1802	4142	The Pill That Killed Michael Jackson
+1803	530	Bug Bazooka
+1804	786	Now For The Discharge
+1805	2045	Ring of Fast Living
+1806	1706	Mareyoungwoman Action
+1807	425	CrySpear
+1808	4557	Gauget Unlocker
+1809	4031	Hostilitawn
+1810	4031	Neutralness Neutered
+1811	4017	Pierce Device
+1812	2096	PolyFast
+1813	2096	Wobblesteady
+1814	7947	Psi-Change
+1815	1677	Arthur's high-heeled platform sandals
+1816	7407	The Angel And The Thin Sections
+1817	116	Sinsword
+1818	4022	Schwilililili Morph
+1819	1444	Green Thumb
+1820	4003	No-Damage
+1821	4003	Bike Saddle
+1822	4003	Clown Car
+1823	4003	Steering Wheel
+1824	377	Bridgebane
+1825	177	System of Sexual Pleasure
+1826	358	Kronscher Bar
+1827	84	Sigix Broadsword
+1828	1677	Geavy Greaves
+1829	299	Heel of Fortune
+1830	34	Swiss Amy Knife
+1831	3940	Magicbone
+1832	803	Robe of Retribution
+1833	817	Robe of Infestation
+1834	65	The Blade of Grasshopper
+1835	23	The Mysterious Force
+1836	327	The Staff of Leibniz
+1837	758	Moebius Armor
+1838	9	Stingswanbur
+1839	3932	Coppered Off From Me
+1840	3989	Flotation Device
+1841	2909	Fastplant
+1842	4040	Gimmie Dat Skill
+1843	441	Fook The Obstacles
+1844	315	Pogo Stick
+1845	315	Duurvoid
+1846	205	It Become Light
+1847	4003	Speedo-Car
+1848	4003	Deeper-Laid BMW
+1849	4000	Freebound
+1850	4010	Macan-Stretch
+1851	659	Owesome Bro
+1852	3966	Nuse Le Grand
+1853	3969	Luke's Bluelight
+1854	3968	Enturn Swash
+1855	3967	Baobhan Mountain
+1856	1844	Unfair Fighting
+1857	1845	Eroticlamp
+1858	1846	Ratch Closure Scratching
+1859	1851	Scratche Hussy
+1860	1852	Fingernail Front
+1861	1853	Give The Art A Home
+1862	1854	Sorrow and Despair
+1863	1855	Deseaming Game
+1864	1856	Do Not Pee
+1865	1857	PractiClassy
+1866	1858	Now You Are However To
+1867	1859	Such A Sigher
+1868	1918	Steerboat
+1869	1677	Perminant Increase
+1870	1677	Whiny Teacher Inside Woman
+1871	1677	Now You Look Like A Beggar
+1872	1677	Anja's Wide Field
+1873	1677	U Be Curry
+1874	3965	Brightmace
+1875	3965	Delightsaber
+1876	4035	Bitcher 3: The Wild Cunt
+1877	211	Havana Nero
+1878	207	Lucky Melee Attacks
+1879	784	The Eighth Badge
+1880	404	Elbergofukyourself
+1881	235	Omghaxereth
+1882	1292	The Vore of the Rings
+1883	7133	Political Correctness for Game Design 101
+1884	1677	H.'s Gangster Kicks
+1885	182	The Longbone of Banana
+1886	473	The Longbow of Banana
+1887	641	Fleecyswandir
+1888	310	Hallucolorswandir
+1889	150	Veryverydarkgreyswandir
+1890	219	Blackswandir
+1891	375	Darkerthanblackswandir
+1892	474	Wtfswandir
+1893	83	Brighterthanwhiteswandir
+1894	376	Ultravioletswandir
+1895	3936	Hooloovooswandir
+1896	4	Octarineswandir
+1897	458	#F183D5swandir
+1898	2	Agswandir
+1899	43	Constructionworkeryellowswandir
+1900	194	Schoolbusyellowswandir
+1901	633	Aquamarineswandir
+1902	314	Wizardswandir
+1903	248	Clayswandir
+1904	196	Yayswandir
+1905	412	Bundleswandir
+1906	412	Excalibundle
+1907	412	Fleecybrand
+1908	440	Ogrebundle
+1909	200	Trollsbundle
+1910	307	Stormbundler
+1911	104	The Longbundle of Diana
+1912	482	Quiver of Fleecy Arrows
+1913	3985	The Orb of Fleece
+1914	2418	The Eye of the FleecyBundle
+1915	95	Fear Brand
+1916	96	Faith Brand
+1917	95	Fleece Brand
+1918	198	Bundlebundlebundle Brand
+1919	252	Brand Brand
+1920	7900	Bundle of Opening
+1921	3887	Candelebundle
+1922	202	Bundleabrum of Invocation
+1923	7197	The Book of the Fleecy Bundlebundlebundle
+1924	5	Enchanteasy
+1925	19	Elven Dooh
+1926	41	True Masterpiece
+1927	42	Autosmash
+1928	51	Guns In My Head
+1929	60	Everything Else Too
+1930	81	Blackgash
+1931	109	Double Me!
+1932	110	Censerhero
+1933	159	True Aim
+1934	163	Whaw Whaw
+1935	166	Bong-Gong
+1936	170	Sharptooth Sayer
+1937	184	Doors Are No Obstacles
+1938	185	Makeshift Bridge
+1939	186	Go Away You Stupid Bee
+1940	186	Exterminate The Bugs
+1941	188	Drop Everything And Kill The Mosquito
+1942	197	Dainty Sload
+1943	213	Thirst For Blood
+1944	231	Discharger
+1945	237	Melated Metal
+1946	241	Sneakeritis
+1947	244	Wanderzapper
+1948	250	Death To All Who Oppose Us
+1949	255	Wonderlight
+1950	259	Shred Them!
+1951	265	Timeshifter
+1952	286	Charsi's Throwaway Tool
+1953	286	Orgruk's Training
+1954	286	Psi-Tec
+1955	324	Nursing The Flame
+1956	326	Real Walking
+1957	328	Wizmelee
+1958	337	At Last You Found It
+1959	352	Not Quite A Noob
+1960	360	One Hundred Stars
+1961	361	Bohem Fuelkanal
+1962	405	Cha-Shatter
+1963	416	Lightning Stroke
+1964	417	Dumpsterman
+1965	418	Searsharp
+1966	420	Gift To Nature
+1967	423	The Stake of Khazad-Dum
+1968	424	Selfbane
+1969	427	Danger Sign
+1970	439	Hoe BlackPro
+1971	448	Edergrade
+1972	457	Cosomonono
+1973	503	Hal Scope
+1974	513	M1 Garand
+1975	514	Sig-SG 552
+1976	636	Cronvert
+1977	3931	Double Mystery
+1978	3934	Digsru
+1979	3937	Irmgar's Non-Inventory
+1980	3944	Wowzer Spike
+1981	3947	Allelujah
+1982	3951	Doubleburn
+1983	3951	Flamescorch
+1984	3951	Thunk Thunk
+1985	3951	Darklite
+1986	3951	Astraltor-tschh
+1987	3953	Alora's Practice
+1988	3955	Rosh Trainor
+1989	3977	Great Antilles
+1990	897	Soresure
+1991	325	Neverman
+1992	106	Ataru One
+1993	81	Ataru Two
+1994	390	Outjuyoing
+1995	444	This Is Vaapad
+1996	201	Concentrator
+1997	253	Ma-Strike
+1998	283	Rusma-Sro
+1999	1610	Shienside
+2000	325	Control Help
+2001	81	Woeblade
+2002	390	Elements Time Three
+2003	444	BellelDouble
+2004	253	Techction
+2005	283	Damn Ski Wedge
+2006	667	Teleportits
+2007	1677	Vera's Icecube Smash
+2008	1158	Keystrusite
+2009	1159	Be Hi Without Drugs
+2010	140	Runez Scazmatar
+2011	3953	ScjWillX5
+2012	3952	Serialsaber
+2013	3974	Pessivetroin
+2014	3974	Link's Master Sword
+2015	3974	Actual Beamer
+2016	3974	Schwillschwillschwillschwillschwill
+2017	3975	Djarwethereyet
+2018	3975	Multishottemso
+2019	1595	Spectrate Etteckor
+2020	1984	Now It's I-Vel
+2021	2408	Variant Guard
+2022	4151	Wonder Watering Place
+2023	4471	The Secret Recipe
+2024	4471	Upside Down Playing Card
+2025	4151	Berrybrew
+2026	8701	Cursed With The Worst
+2027	8583	Femity Solve
+2028	9012	Heavy-Heavy-Babe
+2029	9086	Hamstrung Four Sure
+2030	9012	Vaper-Baper
+2031	9086	Tschend For Eternity
+2032	8513	Pawnermaster
+2033	8513	The Machine That Goes Pling
+2034	8699	Jonadab's Death Ray Insurance
+2035	8699	Jonadab's Reflectiosus
+2036	8699	Jonadab's Stalwartness
+2037	8699	Donald Thump!
+2038	1446	Jonadab's Metal Guard
+2039	754	Cockbanger Armor
+2040	255	Tlahuizcalpantecuhtli
+2041	4003	Panzer Tank
+2042	1694	Eimi wa bakadesu
+2043	4010	Shut Up You Fuck
+2044	4010	Utter Uselessness
+2045	518	Chrome Good
+2046	527	Gaygun
+2047	28	Antimagicbane
+2048	1444	Gantulets of Mispealing
+2049	656	Sue Lyn's Usage
+2050	590	Mr. Outlash
+2051	4134	Schokolade-eea
+2052	4135	Christmas Egg
+2053	7297	Anikibombo-neau
+2054	4548	Goa-Evilgate
+2055	280	Pushmicebire
+2056	7169	The Secret Book of Venom
+2057	3967	Aldebaran Form
+2058	3977	Jeditation
+2059	4054	The Wire of Luck
+2060	8693	Amateurhour's Sigh
+2061	4513	Huro Haehae
+2062	3977	Teh-Hunk
+2063	1625	Thermo Nuclear Chamber
+2064	1625	Super Energy Lines
+2065	1691	Sarah's Sneakers of Instant Sadness
+2066	625	Lamerang
+2067	648	Sexcalibur
+2068	4022	Slexcalibur
+2069	948	Flockdown
+2070	481	Flingtile
+2071	6	Al'azzared Gyeth Gyeth
+2072	7	Pouschen Oph Gaein Lewel
+2073	8	Tezcatlipoca's Bubblestorm
+2074	245	You Lil Pussy
+2075	379	Regularer Anchor
+2076	379	Stop The Airships
+2077	379	Fire-Branded Hellhunk
+2078	379	Seeveen
+2079	414	Birdbane
+2080	73	Rasschen Taak
+2081	176	Smoking Squirrel
+2082	502	SpeerThrow
+2083	99	Neko's Whiteout
+2084	319	Klima Pledsche
+2085	637	Bimmselimmelimm
+2086	44	Vampire-Sing's Bloodrush
+2087	111	Ultimate World Fall
+2088	208	Death's Fathom
+2089	217	Zantasbore
+2090	230	Strike The Ball
+2091	338	Hachurate
+2092	620	Ore Evil Wight
+2093	638	Woh
+2094	664	Elvis's Bones File
+2095	664	Capital Rap
+2096	687	Silks of the Victor
+2097	1596	Healthier Feel
+2098	3864	Whitewater Rafting
+2099	3868	Daisy's Handbag
+2100	3868	Minnie's Handbag
+2101	3876	Ilja's Assholery
+2102	3876	Attic Code
+2103	3958	Vader's Charge
+2104	3959	Kyle's Jackpot
+2105	9080	Puckock
+2106	9154	Ero-Ero-Ero-Ero-Mushroom-Mushroom
+2107	4023	Cutrition
+2108	4026	Fisto!
+2109	4028	Pneumatic Force
+2110	3954	Tavion's Charge
+2111	3954	Desann's Wrath
+2112	495	Boah What A Stack
+2113	598	Niner
+2114	9007	Self-Sufficience
+2115	622	Slittem Off
+2116	566	Zieieie!
+2117	4634	Maximum Penalty
+2118	3956	Gluckercharge
+2119	3976	Lets Make It Official
+2120	599	Mindturner
+2121	608	Change The Play
+2122	478	Pauered By The Cap
+2123	478	Strew Anywhere
+2124	593	Fuel Nail
+2125	619	Trapperate
+2126	605	Femmy Loves You
+2127	616	Powered By Hunger
+2128	478	Dessintergrate
+2129	478	Piercethrough
+2130	598	Actually The Matter Comes From Switzerland
+2131	478	Dam Hit
+2132	477	Re-Poison
+2133	486	Stelshot
+2134	487	Mattertack
+2135	490	Thousand Fragments
+2136	492	Nuka Shot
+2137	494	Use-A-Lot
+2138	534	Ampersand Eraser
+2139	561	Moretrain
+2140	573	Kaflummp
+2141	576	Loitemup
+2142	8991	Elven Spandex
+2143	8992	Trackstop
+2144	8998	Flusch
+2145	8999	Become Normal
+2146	9000	Razorshard
+2147	9001	Superhard Stone
+2148	9006	Map End
+2149	478	Zackschrack
+2150	754	Hunksterman
+2151	754	Lu Nonname
+2152	754	Alpha Tauri
+2153	1860	In Awe
+2154	1861	FlySkyHgh
+2155	1862	Gravy Hide
+2156	1863	Psi-Onic
+2157	1864	Onset of Winter
+2158	1865	Hersay Price
+2159	1866	Very Prostituted
+2160	1867	Way Too Soft
+2161	1868	Silvesterblam
+2162	1869	Dyke Resists
+2163	1870	Double Desire
+2164	1871	Shockgene
+2165	1872	Cutesy Girl
+2166	1873	Take Won Do
+2167	1874	Oh The Elements
+2168	1875	Exciting Spflotch
+2169	1876	Skin And Bone
+2170	1877	Sandalmens
+2171	1878	Away You Stalker
+2172	1879	Stolp
+2173	1880	Callgirl
+2174	1881	Lovelane
+2175	1882	Dark Ball of Light
+2176	1883	Giggling
+2177	1884	Thosefromthere
+2178	1677	Too Old Model
+2179	1677	Dampener
+2180	1677	May-Britt's Adulthood
+2181	1677	Lydia's Sexyroom
+2182	1677	Sharpspike
+2183	1677	Wedding Challenge
+2184	1677	Anaconda Heels
+2185	1677	Jana's Deviousness
+2186	1677	Playing Anastasia
+2187	1885	Lilly's Secret Agency
+2188	3978	Dis Is E Prisem
+2189	3978	Constant Change
+2190	3978	Switch To Another
+2191	754	Plantoplim
+2192	754	Elmhere
+2193	1887	Ne Prosto Krasivo
+2194	1888	Sexroom For Free
+2195	1889	Full Program
+2196	1890	Bend From The Noise
+2197	1891	Exhaust Damage
+2198	1892	So Wonderfully Fluffy-Soft
+2199	1893	Heels Made Of Cuddle Cloth
+2200	1894	Got That Starwars Entrance
+2201	1895	Say The Wrong Line
+2202	1897	Is There A Sound?
+2203	1677	Jasieen's Fear
+2204	1677	She Really Likes It
+2205	540	P-p-p-p!
+2206	543	Sustained Fires
+2207	544	BOOM BOOM BOOM BOOM BOOM BOOM BOOM
+2208	547	ShredShredShred
+2209	548	Totally The Cunt
+2210	551	Head Shot!
+2211	552	Paeaeaeaeaeaeau Klink Klink
+2212	555	Turn Into Ash Heap
+2213	556	Reuseme
+2214	559	Heavydrain
+2215	564	Damn I'm Good
+2216	563	Tschieieieieie
+2217	570	Combat Pellet
+2218	542	Rare 10mm
+2219	546	You And Your Para
+2220	550	7.62mm Warzone
+2221	554	Legendary Shot
+2222	558	5.56 Stockpile
+2223	572	Tschongboeller
+2224	568	Everything Greens So Green
+2225	549	Tschamm
+2226	553	Partial Mantle Projectile
+2227	1613	Barrowgrim's Army
+2228	1055	Peace Brother
+2229	1584	Heatem Up
+2230	120	Bidethander
+2231	4072	Justice For Garlic
+2232	4072	Divine Garlic
+2233	3928	Hope of Sokoban
+2234	651	Dreamoule Eleyele
+2235	1999	Puzzle Me Maybe
+2236	996	Porter's Think
+2237	1677	Lissie's Sheagentur
+2238	57	Schoscho Barbituer
+2239	1001	Siechelaluer
+2240	1800	Bale of Boden Speedstock
+2241	524	Sa Bla Ndo Mwa
+2242	1685	The End of Lewdness
+2243	1286	Verscent!
+2244	207	Brighte See, Eeee
+2245	1467	Kamahewa
+2246	33	Arshtrittmesser
+2247	144	Oleg's Attack
+2248	145	Basta Time
+2249	146	Boindil's Choice
+2250	148	Munzur's Clubmate
+2251	4003	Becht's Ride
+2252	4003	Becht's Speedmobile
+2253	4003	Mount of the Mad Potato
+2254	4010	Hovercraft Ride
+2255	34	Green Assistant
+2256	211	Lettuce Blunt
+2257	4003	Grand Theft Auto
+2258	4003	Driver's License
+2259	9011	Satan's Secret Storage
+2260	4134	Sweet Sweet Lana
+2261	4134	Quadratic Practic Bang Bag
+2262	4040	Pooling
+2263	1355	Incredible View
+2264	1356	Waiting For Melee
+2265	2479	Super Graphics Card Bug
+2266	2066	Fall Warting Number
+2267	2068	Welltravel
+2268	1628	Yohualli Tezcatl
+2269	1788	Truly Magnified
+2270	1280	Soarup
+2271	1677	Safari Rockz
+2272	1677	Spirit Rockz
+2273	1677	Purple Jungle
+2274	1677	Eazy Going
+2275	1677	Simply White
+2276	1677	Simply Black
+2277	1677	Wood Feeling
+2278	1677	College Rockz
+2279	1677	Welcome On Board
+2280	1677	Wonderful Lotus
+2281	1677	Underwater Love
+2282	1677	Sweet Cherry
+2283	1677	Tire Rockz
+2284	1677	Happy Cloud
+2285	1677	Delfi Rockz
+2286	1677	All Time Favz
+2287	1677	Rockz Army
+2288	1677	Sketch It
+2289	1677	Pokerface
+2290	1677	White Karma
+2291	1677	Street Rockz
+2292	1677	Black Mandala
+2293	1677	My Love
+2294	1677	Yes I Rockz
+2295	1677	Bunny Rockz
+2296	1677	Cat Rockz
+2297	1677	Scan Me
+2298	1677	Bacteria
+2299	97	Blockparry
+2300	1627	Profane Streichenblockansatz
+2301	1477	Prickbuff
+2302	95	Final Consequence
+2303	714	Autoswitch
+2304	714	Versus Instadeath
+2305	714	Going Display
+2306	714	Secret Course Vacuum Cleaner
+2307	714	Third Next Mission
+2308	714	Nothingatallbane
+2309	714	Demo Case
+2310	714	Spy Em Out
+2311	714	See The Entire Map
+2312	714	Backpack Bomber
+2313	714	Lasershit
+2314	108	Assslasher Katana
+2315	8697	Suckstone
+2316	714	Player Radar
+2317	714	tz8;glgg!3aIv$fm03
+2318	714	Go Away Type Of Arms
+2319	714	Avenger Appearance
+2320	714	Complete Reset
+2321	714	Radiogram Overhearing
+2322	714	MG Rattering
+2323	714	Orbcharge
+2324	714	Curse Purify
+2325	1975	effect that is DEACTIVATED
+2326	3979	Purple Spectrum
+2327	3959	Occasional Eeh
+2328	3958	Damnblast
+2329	714	Collecting Expansion
+2330	4003	Kerstin's Cowboy Boost
+2331	165	Experimental Chunk
+2332	714	Rotate Me
+2333	1677	Julia's Slippers
+2334	8583	Que Tangherisonja
+2335	1625	Fluidshield
+2336	514	Gat From Hell
+2337	7888	Vivarium Stick
+2338	3875	Key to the Golden Items
+2339	3875	Key to the Green Items
+2340	1056	Invstate
+2341	1600	Open Retribution
+2342	2053	Bernceld
+2343	1898	Undead Stink
+2344	1899	Scratch The Shred
+2345	1900	Soft Karate Kick
+2346	1901	Front Target
+2347	1902	As Strong As Boots
+2348	1903	Laugh When You Fall
+2349	1904	Live Among The Wild
+2350	1905	Dad's Money
+2351	1906	Barbed Hook Zipper
+2352	1907	Little Ice Block With The White Skirt
+2353	1677	Arvogenia's Biker Heels
+2354	1677	Precursor to the 69
+2355	1677	Heelmarji
+2356	1677	She's Still An Anastasia
+2357	1677	Killcap
+2358	517	PSG
+2359	510	Borked Para
+2360	686	Wrong Rune
+2361	686	Mark and Recall
+2362	686	Strong Enchantment
+2363	686	Airstrike!
+2364	686	Randart Reroll
+2365	686	Skill Reset
+2366	686	Build A Wall
+2367	686	Blankit Now
+2368	3955	Wild Whirling
+2369	664	Artitfact
+2370	686	Entertaining Clear
+2371	686	Free Skill Slots
+2372	686	Moneysack
+2373	686	Joke's Over
+2374	686	Boner Hider
+2375	686	Hazardous Equipment
+2376	686	Changering Enviroment
+2377	7944	Fully Stupid Item
+2378	95	Do Not Display The Charges
+2379	95	Versus Electrically-Based Monsters
+2380	128	Star-Slay Giants
+2381	4223	Ooop Elixer
+2382	4162	Completely Nothing
+2383	4534	ooooooooooar.
+2384	4555	Let Blind People See
+2385	4136	Nez Morsel
+2386	4123	Incandescent Triangle
+2387	4124	Flushemout
+2388	4125	Colorvision
+2389	4126	That's An Arti!
+2390	4127	Ripper
+2391	4128	Rare Res Obtained
+2392	4106	Feed The Horse
+2393	4107	Flufflight
+2394	4108	Newtraltoxin
+2395	4109	Lansio'r Blifiau
+2396	4111	Blank Slate
+2397	4112	Nanika Ga Okotta
+2398	4113	Gnurps
+2399	4114	Kokoro o kaiho suru
+2400	4115	Grape Taste
+2401	4116	White Christmas Dream
+2402	4117	Very Good Meal
+2403	4118	Oh Nooooooo
+2404	4119	Melon Flavor
+2405	4120	Make Yourself Heavy
+2406	4121	Acrolein Addiction
+2407	4122	Arti-Choke
+2408	4139	Not In The Lab
+2409	4129	Ugh-Ugghh
+2410	4130	Yakkaina Tori O Mitsuketa
+2411	4131	Oishi
+2412	4132	Matia Seibun Juyo
+2413	4133	Gekito ni yoru hentai shojo-zeme
+2414	4137	Okukuba Obutereevu
+2415	4138	Mind Cleared Off
+2416	377	Ultra Annoyance
+2417	3937	Dimension Fishing
+2418	3932	Houzanha
+2419	4095	Sally's Baking Mixture
+2420	1677	Lorenzi's Cleaning Residue
+2421	95	Final Door Solution
+2422	4097	Stat Jackpot
+2423	4096	Cha-otherstat
+2424	4096	Smart at the cost of Self
+2425	4096	Soldier's Nutricase
+2426	4096	Dancer's Vegetables
+2427	4096	Philosopher's Breath
+2428	4096	Priestess's Manna
+2429	4096	Rhetor's Crumbs
+2430	342	Piranhabane
+2431	1976	The Ring of Everything Resistance
+2432	3877	Doorbane
+2433	3998	Magic Carpet
+2434	989	Mantle of the Manta Ray
+2435	745	Nularmor
+2436	1677	BS-3008
+2437	1677	Formo-212
+2438	731	Coal Peer
+2439	24	Cutrelease
+2440	497	Strike One Run Ther
+2441	497	Aftermine
+2442	1908	Xtra Cuteness
+2443	1909	Saucy Girl
+2444	1910	Teach Ya But Cannot Learn
+2445	1911	Cruel Parents
+2446	1912	Climate Protection Is Erring Sense
+2447	1913	Jump Kick Action
+2448	1914	Thicker Than The Head
+2449	1915	Background Holding
+2450	1916	Gloatsane
+2451	1917	Clone!
+2452	1677	The Godly Postman
+2453	1677	Such A Lovely Shark
+2454	1677	Spflotch! Hahahahaha!
+2455	311	Helicopter Twirl
+2456	4001	Counter-Terrorists Win
+2457	4001	Mac's Box
+2458	1479	Protect From Backlash
+2459	9160	Ksschl! Ksschl!
+2460	9160	Wediforce
+2461	9160	Dongor
+2462	9160	Wiwiu!
+2463	9163	Real Acid
+2464	9163	Strong!
+2465	9162	Wendy's Drain
+2466	9161	Klieau!
+2467	9160	Ridget Phasto
+2468	9160	Hol'on Man
+2469	3	Main Gauche
+2470	66	Piratte Hunting
+2471	505	Double Beretta
+2472	505	Double Colt 1911
+2473	505	Double SAA
+2474	536	Death To Heathen
+2475	537	Lead Syringe
+2476	538	Fommp
+2477	539	Their Ded
+2478	603	Krerratsch
+2479	614	Ding-Ding
+2480	436	Actual Flame
+2481	406	Burdensome Log
+2482	407	Corroser Lance
+2483	3970	Astral Lightwell
+2484	3971	Minopower
+2485	3972	Jaden's Mission
+2486	3973	Fyarr's Fyre
+2487	7370	Movenin Hosasa
+2488	1986	Spiked Knuckles
+2489	7303	Iwa Erwi
+2490	2938	SymPlant
+2491	2938	Maxhit Boost
+2492	800	Extrapugeln
+2493	3990	Trinnie's Snipersights
+2494	2477	Nag me, fuck me!
+2495	714	You Cannot See Me
+2496	2	Total Gauche
+2497	1677	Vorpal Heels
+2498	107	The Master Sword
+2499	686	Erdrick's Armor
+2500	292	Tendo Mallet
+2501	84	Grandleon
+2502	108	Kusanagi Blade
+2503	686	Alucart Mail
+2504	508	Klobb
+2505	90	Excalipoor
+2506	84	Soul Edge
+2507	4041	Covidivac
+2508	4569	Entropy Shootout
+2509	77	Grassswandir
+2510	311	Rayswandir
+2511	305	Laidswandir
+2512	464	Painbowswandir
+2513	252	Moldswandir
+2514	127	Fullswandir
+2515	8699	Repeating Load
+2516	1758	Ultracursed Vampiric High-Heeled Shoes
+2517	2938	Iron of Innermost Joy
+2518	4039	Lower Turncount
+2519	1357	Hahareduction
+2520	745	See The Mulch State
+2521	1677	Erotic Stat Train
+2522	720	Paeau paeau paeau paeau paeau!
+2523	720	Go Up In Flameses
+2524	720	Fire Cold Aeff
+2525	720	Upper Rum
+2526	720	What Miss I Constantly
+2527	731	Brings Nothing
+2528	731	Brings Which
+2529	746	Dueueueuet
+2530	746	Made Of Iron
+2531	754	Beginner Suit
+2532	754	Ah Nah
+2533	754	Rare Early Bauble
+2534	744	Incaputable
+2535	744	Gilded Mail
+2536	744	Demanding Entry
+2537	95	Acidfall
+2538	131	Avalon
+2539	84	Balmung
+2540	450	Bradamante's Fury
+2541	24	Worse Carnwennan
+2542	9086	Chains of Malcanthet
+2543	311	Circe's Witchstaff
+2544	400	The End (c Grim Reaper)
+2545	426	Gae Bulg
+2546	419	Gae Dearg
+2547	419	Gae Buidhe
+2548	3939	Gleipnir
+2549	423	Gungnir
+2550	575	Hand Grenade of Antioch
+2551	15	Idspike
+2552	349	Imhullu
+2553	62	Luckless Folly
+2554	311	Origin of Casting
+2555	1612	Pridwen
+2556	438	Poseidon's Other Trident
+2557	438	Seafoam
+2558	251	Sonicboom
+2559	232	Sunspot
+2560	4146	Vladsbane
+2561	116	War's Sword
+2562	84	Sword of Fair Play
+2563	377	The Power Pole
+2564	266	Unlimited Moon
+2565	450	Dismounter
+2566	631	Final Death
+2567	311	Balance Pseudoshield
+2568	1703	Seven-League Boots
+2569	7470	The King in Yellow
+2570	108	Murasame
+2571	18	Dagger of Uukai
+2572	266	Winblows
+2573	62	Maneater
+2574	108	The Sword of Madurai
+2575	280	Gnollbane
+2576	578	Crossbow of the Gnoll Lords
+2577	266	Howling Flail
+2578	232	Mace of Orcus
+2579	3928	The Ark of the Covenant
+2580	450	Famous Lance
+2581	116	The Emerald Sword
+2582	110	The Katana of Masamune
+2583	126	The Kusanagi
+2584	2007	Serpent Ring of Set
+2585	1570	Gauntlets of Yin and Yang
+2586	311	The Holy Grail
+2587	251	Hammer of Justice
+2588	62	Snow Illusion
+2589	2	Swordbreaker
+2590	127	Winkchainsword
+2591	108	Misumaru
+2592	56	Barukkheled
+2593	232	Celestial Sceptre
+2594	287	Dwarven Thrower
+2595	288	Remmah Dluks
+2596	183	Escaliborg
+2597	196	Laiceps Niksud
+2598	194	Stringfellow Houki
+2599	266	Libra of Justice
+2600	266	Holybasher
+2601	311	Raising Heart
+2602	403	Tenrai
+2603	382	Amanonuboko
+2604	377	Bardiche Assalt
+2605	450	Windmillbaster
+2606	450	Quixotic Spirit
+2607	450	Lance Armstrong
+2608	58	Break Out
+2609	645	Lovemechain
+2610	473	Ebony Lacquered Bow
+2611	464	Aquarhapsody
+2612	496	Goliathbane
+2613	625	Firebird
+2614	114	Shugo
+2615	84	Steambringer
+2616	62	Fire Soul
+2617	149	Sword of Revolution
+2618	2	Daefaroth
+2619	131	Noclaf
+2620	109	Jinrai
+2621	73	Dual Mastery
+2622	40	Eutats Enots
+2623	56	Labryth
+2624	232	Pendulum of Balance
+2625	197	The Sharpened Oar
+2626	266	Brainstorm
+2627	274	Fowler
+2628	251	Polar Star
+2629	251	Polaris
+2630	342	Runebreaker
+2631	311	Parryingstaff
+2632	423	Sakushnir
+2633	422	Revolter
+2634	3940	Asuibihc fo Naidraug
+2635	3928	Stonebiter
+2636	631	Cliffhanger
+2637	645	Snakefire
+2638	464	Flamesniper
+2639	578	Southern Cross
+2640	625	Thunderbird
+2641	93	Flower Hurricane
+2642	92	Black Sarena
+2643	62	Snatcher
+2644	62	Stellaris Materia
+2645	36	Calcar
+2646	23	The Fang of Midgardsormr
+2647	128	Dragonkiller
+2648	127	Redrum
+2649	131	Atlach Nacha
+2650	56	Flame Eater
+2651	139	Fire Eater
+2652	108	Onikirimaru
+2653	183	Spineshooter
+2654	287	Confetto
+2655	288	Crusty Hammer
+2656	287	Wincows
+2657	185	Battering Ram
+2658	186	Seven in One Blow
+2659	274	Rekaerb Arbil
+2660	266	Lux Regina
+2661	251	Regina Lux
+2662	319	Nyoibou
+2663	344	Staff of Moon
+2664	401	Pole of Moon
+2665	343	Staff of Star
+2666	403	Kemononoyari
+2667	415	Sun Piercer
+2668	438	The Harpoon of Triton
+2669	3940	Merciless Mare
+2670	349	Enrai
+2671	349	Niur Krad
+2672	349	Principium Incerti
+2673	645	Tira-mi-su
+2674	647	Durin's Bane
+2675	464	The Bow of Hercules
+2676	473	Kikyounoreikyuu
+2677	586	The Seventh Scripture
+2678	93	Edelweiss
+2679	115	Ajihei
+2680	115	The First Carrying Box
+2681	76	Magemasher
+2682	62	Gradius
+2683	17	Shizugami's Mizuchi
+2684	16	Azoth
+2685	34	Progressiveknife
+2686	37	Occam's razor
+2687	128	Lunaticbringer
+2688	110	Benizakura
+2689	111	Kouka
+2690	108	Momiji
+2691	109	Kousetsu
+2692	43	Hatchet of Hinamizawa
+2693	183	Gourai
+2694	282	Maxwell's Hammer
+2695	201	Cooking of Devoting Wife
+2696	199	Bsikeslayer
+2697	200	Gossip Harisen
+2698	200	Tukkomi Harisen
+2699	194	Ojousamahamajo
+2700	198	Miracle Paint
+2701	267	Flare Flake
+2702	364	Jack-o' Lantern
+2703	343	Twinklestar
+2704	343	Starring Inferno
+2705	402	Yokoyari
+2706	403	Arm of Olympia
+2707	437	Hide Penetrator
+2708	403	Flame Pillar
+2709	403	Ice Pillar
+2710	384	Skazka ob Durake
+2711	400	Ten-Dimensional Scythe
+2712	458	Alietta's Parasol
+2713	625	Buttobasu Boomerang
+2714	1005	Silpheed
+2715	718	A.M. Suit
+2716	783	Ladies Nightingale
+2717	998	Gentlemans Nightingale
+2718	993	Neutrino
+2719	792	Brass Snakeskin
+2720	936	Scale Mail of the Dragon Lord
+2721	995	Mantle of Beast
+2722	686	Powered Suit
+2723	781	Poppy's Striped Tights
+2724	779	Phoenix Battlesuit
+2725	1252	The Hat of Lady
+2726	1016	The Overcoat of Daughter
+2727	1007	Mink Coat
+2728	1472	Fist of Fury
+2729	1444	Kazaana
+2730	1277	Satellite Linker
+2731	4017	Fairy Ear
+2732	4031	The Beckoning Cat
+2733	3984	Shadow Reflector
+2734	3902	Summonor
+2735	8552	The Lapis of Star
+2736	1978	Praefame
+2737	8583	Philosopher's Stone
+2738	25	Secespita
+2739	3871	Bag of the Hesperides
+2740	438	Angelslayer
+2741	274	Yeen's Butcher
+2742	502	Xiuhcoatl
+2743	578	The Crossbow of Carl
+2744	3909	Gjallar
+2745	995	Tomorrow Wendy's Choicena
+2746	506	Nock Gun
+2747	504	Cannondancer
+2748	4045	Emergency Radiation Remover
+2749	4044	Residual Blood Effect
+2750	7235	Dolcevain
+2751	7235	You Can Hurt
+2752	744	John Cena Split Mail
+2753	8583	jyl -not xlated call ken
+2754	3904	Musical Snorkel
+2755	4003	Quick Jock
+2756	790	Faer Me
+2757	24	Give Crap A Bad Name
+2758	1677	Claudia's Beauty
+2759	1444	Max the Secret Agent
+2760	1444	Kati's Antagonism
+2761	995	Now Your Able To Poly
+2762	995	Pineapple Tycoon's Finish
+2763	2495	Protected Mode Run-time
+2764	311	Heliokopis's Playstyle
+2765	1774	Property Grumble
+2766	745	Arabella's Lightswitch
+2767	1280	Habiba's Matronage
+2768	1487	Ahaund
+2769	1755	Particularly Heavy Stone
+2770	1316	CAPS LOCK
+2771	2496	On Trance
+2772	2497	Klenschgor
+2773	9115	Taste The Rainbow
+2774	62	Unattainable Nineteen
+2775	165	Godawful Enchantment
+2776	660	Some Chamber Door
+2777	95	Gondolin's Hidden Passage
+2778	711	School Satchel
+2779	739	Farther Into The Jungle
+2780	711	Just A Hunk Of AC
+2781	711	Cold Insignia
+2782	711	Scarabrooch
+2783	711	Fartdetection
+2784	722	Meet Woman Antje
+2785	722	Punked by Heidi
+2786	722	Arms Oversight
+2787	251	Go Fully Off
+2788	3954	Half Super Enchantment
+2789	4046	Gambleboy
+2790	4046	Welcoming Gift
+2791	4046	Woozie's Fish
+2792	4046	Main Win
+2793	4046	Sindacco's Forgery
+2794	8011	Web Conference
+2795	203	blu.toe
+2796	743	asseignment(curse)
+2797	464	Dolores' Winning Strat
+2798	749	Fivefoldswitch!
+2799	287	Children Mjollnir
+2800	280	Weaker Mjollnir
+2801	346	Schwoingle
+2802	350	Latin Spear
+2803	382	Dark Singer
+2804	396	Seu
+2805	459	Ga-bradda dana breight bag
+2806	287	Iceblock's Negation
+2807	7993	Back To Origin
+2808	95	The Best Offense Is A Good Defense
+2809	178	Bat from Nowopetrovsk
+2810	178	Bat from Baltimore
+2811	2498	fook sri saeve
+2812	8731	Severe Uninformation
+2813	8952	The Womanler Gives Chase
+2814	8953	Doorning Day
+2815	8713	del alles.bkk
+2816	8718	Arabella's Bedrock
+2817	8719	Extra-High Difficulty
+2818	8926	Fred's Optiometrist
+2819	8932	Fully Id Or Nope
+2820	8934	Deep Descent
+2821	8935	Halfcut Hahahahaha Hahaha Haha
+2822	8806	Clap It Away
+2823	8807	I See Youuuuu
+2824	8890	Beyond Help
+2825	8974	Fffff Queak Prrrt
+2826	8977	Gas As A Weapon
+2827	8895	Last Foreva
+2828	8906	Nuclear War Aftermath
+2829	8907	Screen Glitch
+2830	8915	Quasi Permanence
+2831	8920	Trash It!
+2832	8938	Flucker Low
+2833	8944	Grrm. TAA TATATATAAAA, TA TAAA TA TAAAAAA...
+2834	8956	Blabberblabberwanamada.
+2835	8958	Leiki's Quest
+2836	8959	Lose ALL the spells
+2837	8960	Man Are You Lush
+2838	8961	Tout daau - daau - daau
+2839	8962	Wasteful Wither
+2840	8963	Mork More
+2841	8817	This Is So Funny
+2842	8818	Good Luck, You'll Need It
+2843	8821	Unplayable Game.
+2844	8823	Not So Secret Anymore
+2845	8831	Robbie's Weariness
+2846	8832	Tiny Visibility Window
+2847	8833	Make The Shroud Bigger
+2848	8834	See Even Less
+2849	8837	Hoho I Ate Your Input
+2850	8845	Arrgh He Comes For Us
+2851	8859	Waiting For Godot
+2852	8878	Better Put It All Away
+2853	8879	It Explodes!
+2854	8882	Who Needs Fairness Anyway
+2855	8793	Try It Out Longer
+2856	8759	Donot Work Atall
+2857	8760	There Is A Loud Clap
+2858	8762	Navigate This Mess
+2859	8769	Gremlin's Revenge
+2860	8988	Infernal Area
+2861	8772	Keep Stumbling
+2862	8773	Pure Aids
+2863	8774	Who Needs Items Anyway?
+2864	8755	Quaff That Sparkling Wine
+2865	8785	Live Fast, Die Young, Hae-iae
+2866	8746	Thats Derp
+2867	8753	Wallify Up!
+2868	8754	FUUUUUUUUCK!
+2869	321	Dweeeeeeeauweauw
+2870	2416	That Old Bug
+2871	1305	No Mind Decay
+2872	995	Go On A Survey Recreation
+2873	1061	Krasch Xtra
+2874	1455	floemmelfloemmelFloemmelfloemmel
+2875	801	Jederdi
+2876	801	Castomania
+2877	801	Everything Comes With A Cost
+2878	2067	Speechbreak
+2879	1513	Datlest Krann
+2880	1515	SuperheavyKlonk
+2881	4526	Trapburner
+2882	729	Death To Traps
+2883	203	Posso Continuare Laterale
+2884	2412	Curse The Time Shift
+2885	990	Stealth or Stealing
+2886	7120	Scribe What You Want To Scribe
+2887	7881	Pagan Poetry
+2888	2984	Arabella's Exchanger
+2889	95	Magdalena's Cuddleweapon
+2890	754	Duh Bewegeo Zisch
+2891	754	It Power Knoepp
+2892	754	Sevebreakyou, sevebreak!
+2893	478	Magistus
+2894	478	Trismagistus
+2895	62	Skull Sword
+2896	95	Violent Skull Sword
+2897	4476	Ultralaser
+2898	1607	XXXXXXXXXXXXXXXXXXXXX
+2899	55	Dramborleg
+2900	95	The Sword of Annihilation
+2901	95	Glamdring (chinese bootleg version)
+2902	311	The Staff of the Archmagigi
+2903	15	Shadowblade based on Stormbringer and Grimtooth
+2904	1450	Gauntlets of Purity
+2905	1615	Ashmar
+2906	707	How/As Crude Liver
+2907	749	Cold Protecti
+2908	749	Superheavy Garbo
+2909	749	Sartiro
+2910	178	Swing For The Fences
+2911	178	Fully On The Twelve
+2912	165	Fully On It
+2913	710	Lynn's Secludedness
+2914	710	Lynn's Elusion
+2915	710	Clanking Rattle
+2916	710	Lynn's Evervigilance
+2917	1571	Grounded Forever
+2918	1571	Little Protecter
+2919	1612	It Shimmers
+2920	1444	Unknowingness As A Weapon
+2921	1280	Kawa Jur Fes
+2922	1444	Krol-Gr
+2923	1677	Hoho-Dingo
+2924	95	Proofingness Poofs
+2925	464	Buck Shot
+2926	4550	For The Permablind Potato
+2927	4549	Hell Or High Water
+2928	1625	of Voiding
+2929	1625	of Nulling
+2930	478	DarthaDart
+2931	186	U-Tschelli
+2932	186	M! M! M!
+2933	95	Skoglo
+2934	3937	Lakitu Get Me Out
+2935	3928	Ore Deposit
+2936	3928	Clench Fist
+2937	3928	Hibernia Skirimi
+2938	754	Wegeo Acqua De Eisu Forte
+2939	232	Indoburdenia Virii
+2940	791	Altadoon Herma Mora
+2941	95	Kronsch Zadroer Woff
+2942	478	Just A Little Power
+2943	477	Arrow Of Slay Good
+2944	477	Egri Dueu
+2945	61	Eeep
+2946	463	Cowwer
+2947	463	Elegy Res
+2948	588	Rabbit Hunting
+2949	588	Snipesnipesnipe
+2950	2	Wu-Tschi!
+2951	1	Poepoepoepoeoeu!
+2952	402	Wummp
+2953	1248	Particularly Solid Skull
+2954	1248	Mini Computer
+2955	1280	Russet Enchantment
+2956	1444	Poison Hand
+2957	3891	Is Everywhere
+2958	987	Useful Base
+2959	987	Lightweightness
+2960	987	Behind Cuntingness
+2961	988	Forged of Steel
+2962	988	Mining for Fun and Profit
+2963	988	Corny Dood
+2964	990	Casteasy
+2965	990	Oh My God Spandex
+2966	990	No Metal Allowed
+2967	995	Unwerth
+2968	995	Fradle of Eg
+2969	995	But Shes Homeless
+2970	1249	Notonhead
+2971	1249	Rest The Case
+2972	1444	A Little Sugar
+2973	470	Measure Skilling
+2974	791	Monksterman
+2975	791	Tech It Up
+2976	791	Hoardit
+2977	791	Some Actual Armor
+2978	1625	Cremated
+2979	995	Doedoedoedoedoedoedoe-test
+2980	995	Bamsel In The Way
+2981	107	Iceblock Sword
+2982	131	Aval0n
+2983	251	Sonicboom Baby, let's do this thing.
+2984	4146	Stay Full For A Week
+2985	266	No Moon At All
+2986	382	Amanokuboko
+2987	114	Esshugo
+2988	186	One Strike
+2989	201	Schrongschrong
+2990	403	Mons Infernalis X2
+2991	1	Verygrimtooth
+2992	1	Now That's A Good Enchantment
+2993	1	The Typical Orc
+2994	18	Stabdab
+2995	37	Talonhide
+2996	61	Wendelder
+2997	61	Grrrrrrr!
+2998	131	Plltsch
+2999	131	HackNSlash
+3000	144	Tap Bouncer
+3001	144	Aintgetin
+3002	144	Hard Impact
+3003	153	Flll...sch
+3004	153	Clah
+3005	153	Ueh The Part Is +3
+3006	153	Slash The Undead
+3007	162	Blullglull
+3008	162	Solgol
+3009	203	Falco's Orb
+3010	203	Powcharge
+3011	212	Smart Cleaver
+3012	212	Dumber Cleaver
+3013	212	Krart-t-t-t-t
+3014	218	Inconspicuous Start
+3015	218	Kicksin Girl
+3016	218	Trapass (what a name)
+3017	218	ASS ASS in ASS
+3018	231	Boemm
+3019	231	A Siya
+3020	242	Pricktrick
+3021	242	Secanted
+3022	251	Clop-clop-clop
+3023	280	Very-specificness
+3024	350	Charr
+3025	354	Longloss
+3026	354	Garant of Uara
+3027	381	Storm On
+3028	381	Hey There
+3029	387	Fooch
+3030	387	hit a corner
+3031	388	+5 To All
+3032	388	PhysStatBoost
+3033	389	GlangGlang
+3034	389	Dongdodongdodong
+3035	401	Sorbitur
+3036	402	Gad Inaf
+3037	402	Infaspel
+3038	403	Miss Does It Real
+3039	403	Aeiaeaeaeaeaeae
+3040	403	Nosbado
+3041	403	dot line dot line dot line (and so on)
+3042	403	Underirdic!
+3043	426	Pointed Javelin
+3044	426	Goldstruck
+3045	426	Tropical Wood Selection
+3046	464	Just Fire Away
+3047	464	Sights Zoomed
+3048	486	Kreeso
+3049	486	Goodres Elven
+3050	488	Samski-err
+3051	496	Goliath Be Afraid
+3052	496	Snipegiant
+3053	496	Dole 'Em All Out
+3054	496	Flingpower!
+3055	602	Dotri
+3056	602	Flawwer
+3057	602	Muhish
+3058	613	Way Too Long
+3059	613	Seven's Good
+3060	613	Cutnerve
+3061	1703	Aeres Running Shoes
+3062	518	Say 'Chess'
+3063	518	Hyper-Intelligence
+3064	520	Enemy Dead At Close Range
+3065	521	Italy Si-Es
+3066	567	Spreadout
+3067	567	Bullpow
+3068	570	Klarnigur
+3069	522	Wattz Power
+3070	522	Skilled Throughload
+3071	523	Spew The Bow
+3072	544	Watertrooper
+3073	552	A Mile And A Half
+3074	561	Long Mile
+3075	562	Half Mile
+3076	566	Homing Beam
+3077	566	Eight Thousand
+3078	573	MRLS
+3079	530	Miss Launcher
+3080	218	Vihat Baguetten Bus Stop
+3081	218	Vilea's Secret
+3082	280	Emma's Sympathy
+3083	162	UT Ruler
+3084	162	Vorpal Ruler
+3085	212	Bread For The World
+3086	212	Blood-Smeared Saw
+3087	131	Pirattery
+3088	131	Blue Corsar Swimming
+3089	203	Manaboost
+3090	144	Nail Impact
+3091	144	Steel On Steel
+3092	588	FiveOnPin
+3093	588	Sigmund's Small Load
+3094	478	D---!
+3095	478	flai awei
+3096	496	Creamres
+3097	602	Be Conserved
+3098	602	Fliufliufliuuuuuuu!
+3099	613	Ninjingy
+3100	613	Capauer
+3101	947	Let It Stay
+3102	903	Ha-Monk
+3103	1636	It Is Complete Now
+3104	311	Drowsing Rod
+3105	3989	Mystic Eyes
+3106	232	Mortality Dial
+3107	311	The Staff of Rot
+3108	1976	Xanathar's Ring of Proof
+3109	287	Hammer of the Gods
+3110	1677	I Don't Particularly Like High Heels
+3111	95	This Trench War Has Been Fought
+3112	1444	Plus To Dam
+3113	1444	Plus To Hit
+3114	1444	strbonus
+3115	1444	dexbonus
+3116	1280	Quite Normal
+3117	1280	Steeler
+3118	1280	Havewings
+3119	1280	Cliervoyens
+3120	1681	Speeeeeed
+3121	1681	Slowing
+3122	1681	Ultra-P
+3123	1681	Oh Man Boring
+3124	1677	Flufiv
+3125	1677	Sterdynes
+3126	1677	Anti Slide
+3127	1677	Tscheinschform
+3128	706	Extra Latitude
+3129	706	And Longitude
+3130	705	Smiley Face
+3131	705	Redguard Appearance
+3132	707	Godly Protect
+3133	707	Full Spectrum
+3134	707	Dark-L
+3135	709	Feiljur
+3136	709	Floex
+3137	709	Hirr
+3138	1279	Winnnnng
+3139	1279	Flyyyyy
+3140	1441	Em-Si
+3141	1441	Not Below Nine
+3142	1676	White Loafers
+3143	1676	Whoa Look At Those
+3144	997	Fascend
+3145	997	At Arms Length
+3146	716	You Are Ugly
+3147	716	Dammit Pick Up
+3148	754	Stand you forwards, there would now the earl come
+3149	754	There Goes She To
+3150	1280	Ten Minutes Colder
+3151	717	Poisustain
+3152	717	Cannot be harmed bla-bla
+3153	723	Foking Tenk
+3154	723	Clangfriend
+3155	733	Yesexi
+3156	733	Isimoud
+3157	743	Seien Glou
+3158	743	Emsi Woers
+3159	743	Blaswon
+3160	743	Korholt
+3161	750	Duedueueueueue
+3162	750	Wu-Wu
+3163	750	Worschat
+3164	750	Klaer Ov
+3165	993	New Coat
+3166	993	Ramming Support Rippage
+3167	993	Detonations Mantle
+3168	986	Post Office Farmer Heng
+3169	986	Sithe Ded
+3170	986	Won Steschan
+3171	989	Very Good Fit
+3172	989	Denh Obvio
+3173	989	Klalter
+3174	996	Resist Boredom
+3175	1246	Protect From Heavy Rain
+3176	1246	Give The Bonus Stuff
+3177	1246	Metal Negater
+3178	1246	Douvoned
+3179	1256	Badly Dented
+3180	1256	Can't Be Damaged Further
+3181	1256	Be The Lite
+3182	1604	Yaggfalse
+3183	1604	Kluusch
+3184	1625	Tartsch
+3185	1625	Ronditsch
+3186	1605	Havener
+3187	1605	Spickar
+3188	1606	First Thirtel
+3189	1606	Second Thirtel
+3190	1606	Third Thirtel
+3191	1612	Angularity
+3192	1612	Yellow Status
+3193	1678	Spikemash
+3194	1678	Daroh No
+3195	1678	House Animal Warner
+3196	1678	Deepmine Safety
+3197	1678	Glitch In The Monitor
+3198	3940	Cure Good
+3199	58	Dig, of course
+3200	58	Eternale Delay
+3201	995	old person talk
+3202	95	Gallow Digs
+3203	3952	Griene Eidi
+3204	3954	Berserk Rage
+3205	3954	Fara Weapon
+3206	3954	Palace Terror
+3207	3953	Hah-Tschh
+3208	3953	Cannot Do Is Frozen
+3209	3955	Vintage Memory
+3210	3979	Fading From Memory
+3211	3980	Helf Me Nevertheless
+3212	3980	Black Mark
+3213	3981	Calf Cutlet Without Beod
+3214	3981	Smarted Diamond
+3215	4026	Kruruink
+3216	4026	Extended Durability
+3217	532	Dit Dit
+3218	532	Large Magazine
+3219	540	Seldom Price
+3220	540	Washington's Capper
+3221	506	Lincoln's Repeater
+3222	506	Fire Free
+3223	531	Actually Usable GL
+3224	531	Ping Em Away
+3225	504	Colt 1911
+3226	508	MP5
+3227	508	Loud Shitter
+3228	512	Winnetou's Friend
+3229	512	Ay-Pee Rifle
+3230	548	FTS
+3231	548	Evasion Break
+3232	514	Chinese Model
+3233	514	Xuanlong
+3234	556	Theo's Box
+3235	556	All Wasted
+3236	516	AK-2074
+3237	203	Gigantic Sun
+3238	575	Double Free Corruption
+3239	1677	Bugboots of Errorness
+3240	381	Fonlauschi
+3241	24	Twisted Turn
+3242	84	Mccauley's Intelligence
+3243	62	Mccauley's Argument
+3244	3940	Stab All Over
+3245	438	Unwieldytine
+3246	280	Turvang's Thunder
+3247	165	Kloeb
+3248	40	Nooby Bonus Style
+3249	403	Hakuna Maalum
+3250	116	Ashikaga's Revenge
+3251	631	Tschapsnap
+3252	9009	Raggo's Rock
+3253	982	glorkum 3 721 5
+3254	4219	svetochuvstvitel'nost'
+3255	1677	Space Shuttle
+3256	1677	Art Rockz
+3257	1677	Cover Up
+3258	720	Chest Tank
+3259	720	Is Only Owwe
+3260	731	Suit of Jane Mail
+3261	1625	Fettis Slot
+3262	746	Bobais
+3263	2938	Give It Me Your Will
+3264	746	Bulletstopper
+3265	746	Ranged Reducer
+3266	746	Slow Missiles
+3267	746	Internal View
+3268	95	Kopkiller
+3269	382	Silencer
+3270	754	Through The Motions
+3271	653	Cloudyband
+3272	653	Now You Made Her Sad
+3273	653	Ha ha ha ha...
+3274	653	Greentop
+3275	921	Arabella's Feminizer
+3276	95	Her Unreachable Brook
+3277	1278	Ignorance Is Bliss
+3278	1677	Marji Jana
+3279	1772	Fight With Platform-Ina
+3280	3967	De-Sid
+3281	8698	Jonadab's Extra Mode
+3282	9002	Shiny Brightness
+3283	4215	Gulp-Gulp-Gulp
+3284	1280	Reju Gluck Gluck Gluck Bug
+3285	581	Unidentified Hellcast
+3286	311	Why Does The Game Generate So Many Crossbows
+3287	4501	Rumple Rumple
+3288	4631	Block It Real
+3289	4496	Healaportation
+3290	4161	Damn Word Play
+3291	4473	Giv Smth Gud
+3292	4230	Max's Capsule
+3293	7120	Design Your Own
+3294	2948	Glen Hospital
+3295	2949	Rivers of Babylon
+3296	2950	Clean Ascension Run
+3297	2951	Food For Thought
+3298	2955	Niobe's Anger
+3299	2956	Foreboding
+3300	3002	Will's Sacrifice
+3301	3003	Dungeon Boss (with sharp ss)
+3302	232	Spacel-Swim
+3303	3954	Thaiforce
+3304	3954	Henriettenforce
+3305	775	Susa Mail
+3306	4224	Artigrade
+3307	754	Add The Missing Staircase
+3308	4571	Tunguska Event
+3309	995	Library Hiding
+3310	995	Find Me Nevertheless
+3311	95	Dat's God
+3312	1677	Ideal Base
+3313	1280	Suk Me Hahahahahah
+3314	1280	Wear Off The Damn RNG
+3315	754	Nothing But Filler
+3316	104	Olscratch
+3317	104	St-ickyness
+3318	754	Help With The Mine
+3319	754	Townie Dump
+3320	754	Tilling Fields
+3321	746	Sharp Smoky Stench
+3322	746	Throw Blostones
+3323	746	The Patrol's Orders
+3324	731	Chest in the bandit's lair
+3325	731	Oh no I saved, am I nevertheless so stupid!
+3326	720	Crypt Smell
+3327	722	A Roomful Will Be A Challenge
+3328	7120	Maps To Play
+3329	4467	Multipot
+3330	578	Zarl's Shot
+3331	403	Powervalk
+3332	354	Finally! A usable polearm.
+3333	354	Perfect Universe
+3334	396	Thunderfist
+3335	1677	Smile'z
+3336	1677	Secret Rainbow
+3337	1677	Yelly
+3338	1677	Dat Nigga's Got Da Bling
+3339	797	Powaspel
+3340	64	Total Parry Gauche
+3341	2414	Fastfuck
+3342	1499	The Fortune Is Good
+3343	1500	Like Grace
+3344	1044	Really Find Em
+3345	1045	Super Combo!
+3346	1046	Winter Age
+3347	1047	Identification Help
+3348	1048	Dang Armor
+3349	1996	Blachwartz
+3350	973	RNG Cessation
+3351	3935	Whackabit
+3352	1736	Frenchyposs
+3353	1597	Tschingfirm
+3354	671	Dimethyl Escutcheon
+3355	1480	Hogwild Wiz
+3356	2413	Finetuning
+3357	313	Heliopolis Mistake
+3358	2958	SaatusPlease
+3359	2961	Clear Catastrophe
+3360	2962	Yah, Yah
+3361	2963	Biuuu!
+3362	2964	They're Really After Me
+3363	2966	Throw My Life Away
+3364	2967	Stalwart Omm
+3365	2968	Do Not Want Sex
+3366	2970	Dear God, Help Me!
+3367	2971	Dingdoeng!
+3368	2972	I'm Gonna Crush Ya!
+3369	2973	Friend Of All The Animals
+3370	2974	Enterogaster Alto
+3371	2975	Higherholder
+3372	2976	Real Time Switching
+3373	2977	Charge-O-Mania
+3374	2999	SarreFree
+3375	3000	Tschhkrzkrz
+3376	2406	Nyehehehehe.
+3377	105	Lightbloom
+3378	105	Roofridge Class
+3379	1737	Don't Die While In There
+3380	2434	Fourth Chance
+3381	1847	Find The Combat Stance
+3382	1848	Sister's Acid
+3383	1849	Doubtly Poison
+3384	1850	Play The Game Yourself
+3385	1677	Katharina's Sigh
+3386	1677	Sassy Julia
+3387	1677	Pocahontas Home
+3388	653	They All Feel Fleecy
+3389	1625	Castle Crush Glitch
+3390	653	Tillmann's Target
+3391	1677	Highway Hunter
+3392	1677	Highway Fighter
+3393	3952	Atar-Atar
+3394	3953	Dablagra Wenn
+3395	1677	Flygel Boots
+3396	1280	rule-conforming Schwanzlut
+3397	731	Ammy's Complaint
+3398	720	Ammy's Band
+3399	686	Ammy's Retribution
+3400	754	Ammy's RNG Changer
+3401	746	Ammy's Easymode
+3402	754	Ammy's Wail
+3403	1696	First Pair
+3404	1677	Soft on the Cloud
+3405	1677	Sharp-Edged And Dangerous
+3406	1692	Cannot Walk With The Arianen
+3407	1677	Thick Platform Craze
+3408	2434	Dieamend
+3409	8689	NOOBNOOBNOOB
+3410	619	Fliumill
+3411	220	Baeff
+3412	497	Time For A Call
+3413	8015	Dontplode
+3414	56	Break Everything
+3415	3912	Tada
+3416	1734	Fergie's Glacier
+3417	7414	Lessee Dat
+3418	7329	Multiply Me
+3419	1625	Thats Enough Right There
+3420	3917	Fultra
+3421	1444	Spellsnipe
+3422	1693	Super Peep Toes
+3423	315	Jump-Hurries
+3424	197	Wild Oar
+3425	8630	Tripping
+3426	8774	All Is Lost
+3427	3868	Know of the Curse
+3428	9163	Venoreal
+3429	3905	Pfie Pfiepfie
+3430	438	Excalident
+3431	95	Winterhold's Keep
+3432	508	Drive-By
+3433	9086	yes,occifer
+3434	4151	Sunset Sasaparilla
+3435	3880	Benny's Chip
+3436	4572	Death Avert
+3437	7888	Your Lucky Day
+3438	3954	Charging Made Easy
+3439	8012	Cast AK
+3440	685	Heeeeeleeeeen
+3441	58	Mine Out
+3442	723	Cerny!
+3443	311	Psi Staff
+3444	1910	Elena's Epitome
+3445	1677	Elena's Competition
+3446	1820	Elena's Reward
+3447	995	Unbindall Cheat
+3448	995	Preim-oh
+3449	3928	Repair Your Brain
+3450	1677	Britta's Murder Story
+3451	84	Superdragonbane
+3452	95	Giantcrusher
+3453	280	Ogre Power
+3454	251	Haxortroll
+3455	1251	That Gives It Not
+3456	1251	Notknow Ey
+3457	1251	Xtraluck
+3458	1251	Third Car
+3459	1252	Dan The Mage
+3460	1252	All The Better Spelling
+3461	1254	Sudunsel
+3462	1254	Werkauf
+3463	730	Shit Happenz
+3464	1680	Beware of the Pitfall
+3465	1247	Worth Checking Out
+3466	1487	Idea in Headback
+3467	1626	Signum Argentum Polishium
+3468	3954	Light: 0 (stated)
+3469	3954	Owener
+3470	3958	Diplite
+3471	4197	Cure for Anorexia
+3472	2959	Arabella's Rectifier
+3473	2965	Canc...
+3474	2969	Doublebind
+3475	3001	Almost Tangible
+3476	3001	Octopoddy
+3477	4181	Shattering Elixir
+3478	95	gendergendergender
+3479	198	Ars Technica
+3480	8680	May-Britt's Click
+3481	4079	Moist Cherry
+3482	1677	ei ken wook wif dis
+3483	1279	Efgourd
+3484	278	Womanbeater
+3485	506	Bang The Head Away
+3486	3954	For Stygwyr!
+3487	2	Geb Me All Your Money
+3488	1256	Pourri(R)
+3489	8540	Magicrystal
+3490	232	Smashin
+3491	110	Haha Owned
+3492	77	Up-Down Stab
+3493	3928	Y-Sword
+3494	578	tschueuu
+3495	1692	Back Kick
+3496	1707	World Class Jump
+3497	24	Knife'Em
+3498	620	jumping flaming he tie-clip
+3499	218	Superstab
+3500	2012	First Exchange
+3501	2011	Second Exchange
+3502	496	fling in the dark
+3503	1395	Air-On-Hold
+3504	711	Britney's Deception
+3505	390	The Great Matron
+3506	287	Slam!
+3507	1625	Protection Set
+3508	1625	Alternate Spellweave
+3509	1280	Complete Sight
+3510	305	MELEE DAMMIT
+3511	915	Astra Mail
+3512	131	Eastern Clash
+3513	66	Goosch Hidari
+3514	454	dacha-dacha-dacha
+3515	1595	Excalishield
+3516	3981	Dessesga
+3517	3958	Blag-Lite
+3518	297	Larissa's Laughter
+3519	531	Bombersnee
+3520	1442	Go Up And Soar
+3521	1270	Hearing Ear
+3522	1677	Pectoral Heel
+3523	280	Slam Shut And Be Done
+3524	631	Needlessly Mean
+3525	426	Regrown Resource
+3526	169	Baeau
+3527	8693	Lucky Pack
+3528	1285	Hammer-Good Helm
+3529	8613	Miracle-Beautiful Noises
+3530	8615	Hardcore Addiction
+3531	1902	Slam-Into
+3532	311	Garbage Staff
+3533	266	Khalim's Femur
+3534	510	Browning
+3535	653	Menstruation Hurts
+3536	995	Give Us Today Our Daily Game Of Elona
+3537	426	Pewwwwwww
+3538	791	Special Robung
+3539	791	Eternal Bammeling
+3540	311	Mysteresis X
+3541	311	Hysteresis X
+3542	311	lyst-erg
+3543	746	Ooooooh
+3544	1048	That's Armor
+3545	1046	Just To Have It
+3546	1047	Absolute Antimagic
+3547	754	rand-arm
+3548	754	especiallyrandarm
+3549	754	Heart Infact
+3550	754	Chip Infact
+3551	108	Sama-kata
+3552	2	Ferrum D
+3553	203	Schwi Schwi
+3554	995	The Shroud
+3555	3928	Nothing For It
+3556	1280	Head-W
+3557	1692	Green Mystery
+3558	305	The Mr. of high heels
+3559	720	Ammy's Normalness
+3560	731	Teh Norm
+3561	714	Res Circle
+3562	686	Grant Especial
+3563	1280	Nutrition and Dietetics
+3564	1280	How Can One Please Look Like That
+3565	1702	Nancy's Assistance
+3566	995	Firm-Top
+3567	95	Grisgren
+3568	95	Eww That's Disgusting
+3569	754	Complete Armoring
+3570	1444	Melugas Rocket
+3571	602	Cob-Auto
+3572	1624	Git All De Arts No
+3573	311	Castor Boost
+3574	1677	Fanny's Brook That You Miss
+3575	1511	Wand Into Spell
+3576	1776	Endarken Everything
+3577	1109	Findeet
+3578	2058	Lookie-Lookie
+3579	2513	Nuclear Worth
+3580	727	Elros Eaerfalas
+3581	1246	Anden Drer
+3582	1249	Dlangout
+3583	723	Outmine of Metal
+3584	988	Deepfound
+3585	990	Pow-rer
+3586	1246	Caaaaast
+3587	653	All In One Eff
+3588	1604	Unusual Ench
+3589	8701	One-In-Four
+3590	8583	Doubleshell
+3591	8583	Not Gonna Contaminate
+3592	8701	Have It All But Not Get
+3593	62	Terror Drop
+3594	95	Gauge Reduce
+3595	165	Pulverize Em
+3596	400	Mana Slasher
+3597	464	Arrow Rain
+3598	1444	Ghand
+3599	7888	Diffusion Wave
+3600	2407	Bakuretu-Ken
+3601	4003	Zin-Ba
+3602	4003	Mount Bond
+3603	722	Full Dose Life
+3604	745	Res But Bad
+3605	744	And How She Is Cursed
+3606	754	Fortutiousness(sic)
+3607	746	Well Fuck
+3608	1707	Lite The Area
+3609	95	Skodit
+3610	7907	Whizzy Wiz
+3611	9011	Main Container
+3612	9011	Arti Lockbox
+3613	9011	Hoards of Treasure
+3614	9011	Emergency Cash
+3615	9010	Break-Into-Pieces
+3616	9010	Entrap The Unwary
+3617	9010	Signal Tone
+3618	9010	Cool Dumbbell
+3619	9010	Blohit
+3620	9086	This Is Useless
+3621	9086	Fire Is Good
+3622	9086	Do The Control
+3623	9012	Lucky Generation
+3624	9012	How Is The Car Rowed
+3625	9012	Useless Talk
+3626	9012	Arabella's Thinner
+3627	9086	Streeeeeam
+3628	9012	Klong-right
+3629	9086	Siyid
+3630	9086	Race Along The Highway
+3631	9012	Gormaler
+3632	63	BEEEEEEEP
+3633	992	Most Scrapped Person In Existence
+3634	1262	Rat Problem
+3635	721	They Somehow Have A Radar
+3636	657	The Tiny Thread
+3637	1443	Some Attraction
+3638	1575	Its No Good
+3639	1684	RollKabudd
+3640	1608	Gongde Ertal
+3641	4009	Ems Boost
+3642	4004	Death Squad Mobile
+3643	4012	Petcamera
+3644	4011	Infinite Range
+3645	4011	Annoying Pet Monitor
+3646	713	Con Hold
+3647	713	Stachel Satchel
+3648	713	Make It All Clothed
+3649	713	Fungiradar
+3650	713	Okay, you win.
+3651	4012	Go Gassi
+3652	229	Saber Tonfa
+3653	229	Sacrifice Tonfa
+3654	229	Shield Tonfa
+3655	229	Sonic Tonfa
+3656	229	Smash Tonfa
+3657	9086	Don't Go Away
+3658	9012	Dockem Good
+3659	9086	Hoho Re-Punish Me
+3660	3929	Clang Sound
+3661	489	Senshi no Bichiku
+3662	489	Bakuhatsu-sei Misairu
+3663	203	Mr. Ahlblow's Signage
+3664	62	Diablo's Fire New Facts
+3665	62	Diablo's Cold Smackage
+3666	62	Diablo's LBOD
+3667	3868	Gitta's Handbag
+3668	3868	Klarabella's Handbag
+3669	3853	Stashit
+3670	3854	Just Like That
+3671	3870	Giddem,fast!
+3672	2938	ND1, NND0D0, NDmD+-Dm D?D3/4ND0 D.D0D1ND, D2 D1/2D0NN IRC-NDmNN.
+3673	2938	ND2D3/4N NDmNN ND3/4NDmN ND>>DmD1/2, NND0D0, NND0ND1/2D, D1/4D0D1/4N.
+3674	8993	Heap From The Yard
+3675	8994	Coldcrab
+3676	8996	Electric Shock
+3677	8997	Gigabonk
+3678	4027	Industrial Lightning
+3679	4024	Godae Musul
+3680	3894	Quasimagical Shine
+3681	3938	Gonna Be Another Bloodbath
+3682	3945	Ffff err what am I typing there
+3683	3946	Atlus Heave
+3684	9108	On Top
+3685	9153	Frigid Cancer
+3686	9022	Block The Myst
+3687	9056	Plim plim
+3688	9035	Afterhall
+3689	9057	Hardened in the Forge
+3690	9073	Diljaned
+3691	9075	Snickersnack
+3692	9084	Acicorner
+3693	9119	Hei The Cold
+3694	9120	Everything-proof
+3695	9151	Crap Oxide
+3696	529	Experimental MIRV
+3697	574	Megaton Load
+3698	574	Little Boy
+3699	2003	Schatzki's ring
+3700	2938	Downdrive
+3701	1280	Efficient Sharing
+3702	1976	Maximum Shutlock
+3703	1579	Teh-Shock
+3704	995	Katherine's Beachwear
+3705	1481	Boxing Lesson
+3706	2032	Arabella's Nastyguard
+3707	2003	Jubilex's Code
+3708	751	Fackle There
+3709	751	Arms Level One
+3710	751	Arms Level Two
+3711	751	Arms Level Three
+3712	751	Arms Level Four
+3713	751	Arms Level Five
+3714	751	Arms Level Ten
+3715	751	Greyshade
+3716	4519	Overheal Me
+3717	4522	Full Of Mystic Power
+3718	4520	Saving For A Rainy Day
+3719	4523	Restore All Mana
+3720	4525	Superphasedoor
+3721	4524	Antitoxin In The System
+3722	4527	Identifai Regular
+3723	4521	Allysaver
+3724	4062	Whoa-Acid
+3725	4062	Burnup
+3726	4062	Somnus Mortus
+3727	4062	Ylva Blimp
+3728	4062	Veryfirm
+3729	4062	Goodshock
+3730	4062	Emergency Assistance
+3731	4062	Nymphism
+3732	4062	Tengu Shuffle
+3733	4062	Eyes Everywhere
+3734	4062	Radar Up!
+3735	4062	Let's Go On A Hunt
+3736	4062	Stalk-me
+3737	4062	found it.
+3738	4062	Lying Novel Cerium
+3739	4062	Not Gonna Die
+3740	4062	Mysteriumtart
+3741	4062	Feel The Living
+3742	4062	Dueueueueueuei
+3743	4062	Oh, well...
+3744	4062	You Badass Enough?
+3745	4062	Ice Snack
+3746	4062	Redeye
+3747	4062	Luke's Little Snack
+3748	4062	Mindbonuses For You
+3749	4062	Nose-Up
+3750	4062	Blue-blue-blue...
+3751	4062	The 'u' command
+3752	4062	MFer
+3753	4062	Wizardlunch
+3754	3858	Assload of Loot
+3755	3858	Rurihunt
+3756	3858	Demonseal
+3757	3859	Dollar Deposit
+3758	3859	Weaponmemory
+3759	3859	Armormemory
+3760	748	Gradiating Work
+3761	748	Actual Gradiating Work
+3762	748	Jefferson's Lookaround
+3763	748	Go-Under-Or-Up
+3764	748	Casserino
+3765	653	First There We Were
+3766	433	Blinkblinkblink, blinkblinkblink
+3767	442	Crabbomat
+3768	443	See The Rest Of The World
+3769	10	Schwiuquiek
+3770	11	Incorrect Healing Adjust
+3771	12	Point Dexter
+3772	13	Cloudcracker
+3773	29	Eldritchkruun
+3774	30	Struck-on
+3775	30	Necmeasure
+3776	31	On Cloud Seven
+3777	45	The Olympide
+3778	48	Freak Versus Banger
+3779	67	Obvious As Fuck
+3780	68	No Prisoners Taken
+3781	69	Screamout
+3782	70	Named After Itself
+3783	86	Skin Degree
+3784	86	Kimyo ni hikaru sonzai
+3785	87	Kosomusei
+3786	87	Kami sori no usui ha
+3787	121	Heavy Pole Skill
+3788	122	Ice Temple Background
+3789	329	Wierd Accent
+3790	329	Chrismiss
+3791	329	Megaforce
+3792	331	Lainchantment
+3793	332	Mambo Number Nine
+3794	334	Byebye Bones
+3795	335	P-wing
+3796	642	Woetschersmag
+3797	643	Insectmasher
+3798	644	Tankfriend
+3799	222	Streckout-and-Pull
+3800	223	Roarbear
+3801	225	Nadja's Broken Nail
+3802	226	Those Lazy Programmers
+3803	227	Milena's Misguiding
+3804	190	Rhalalalalalaaaar
+3805	525	Clackindra
+3806	509	UZ-I
+3807	515	AR-Armalyte
+3808	560	Middling Piddling
+3809	541	Shredshot
+3810	545	Duskshredder
+3811	557	Fuck the server
+3812	571	Shugshog
+3813	479	Megical Strike
+3814	154	Trap-Em-Long
+3815	156	Now Go And Climb
+3816	135	Uruk Taunt
+3817	135	Meat's Back On The Menu
+3818	136	Iron Reinforcement
+3819	100	yawnen
+3820	101	Always In It
+3821	102	Now Ascend Already
+3822	238	It Brings-s
+3823	239	Jean-Baptiste's Terminator
+3824	240	Coolshielding
+3825	240	Resole the woman's ass
+3826	260	Give Us A Name
+3827	261	Zuse's Comp
+3828	290	Donk O'Bonk
+3829	300	Silver on Black
+3830	300	Raidgood
+3831	309	Extreme Bitch
+3832	309	Inram
+3833	275	The Lord's Lash
+3834	276	Kraschde Gloman
+3835	472	ozyzevpdwtvp
+3836	147	For The Real Gaming Experience
+3837	171	Yet Another Useless Part
+3838	173	Cnuttel-em
+3839	173	Wamm-Bamm
+3840	174	Titanic Strike
+3841	175	Smash To Mush
+3842	209	Skystormer
+3843	210	Onchange Staff
+3844	214	Disappear Off The Map
+3845	215	Maercofog
+3846	368	HK Clear
+3847	369	Oxidized Alloy
+3848	370	The Meat Scraper
+3849	371	Flag Raised
+3850	372	Den Daer Tjejen Aer Din Undergang
+3851	373	Vores Horder Vil Lemlaeste Og Plyndre
+3852	410	Eva's Colorchange
+3853	411	From Nix Comes Nix
+3854	411	Wiunew
+3855	431	Dohlow
+3856	432	Gehenna Mode
+3857	455	Kabooooom!
+3858	500	Useful Bindle
+3859	582	Tact-Ebony-Glass
+3860	594	Long Strale
+3861	595	Supahit
+3862	595	Hvyhit
+3863	606	Hugestock
+3864	607	Annoyprick
+3865	617	Fjell Barb
+3866	626	Wellder Grant
+3867	377	Thundering Glaive
+3868	377	Soul Reaper
+3869	377	Frostbite Pike
+3870	377	Doomsday Halberd
+3871	450	Phoenix Lance
+3872	377	Void Scythe
+3873	3859	Electronic Lock
+3874	3858	Failprize
+3875	3983	Goodfilm
+3876	3983	Rapidclick
+3877	3983	Modern Digicam
+3878	3900	Loudness Amplifier
+3879	3900	Pet Come Here!
+3880	3900	Blammer of Doom
+3881	3921	Make Broken
+3882	3921	solvedbridge
+3883	3922	Hear Far And Wide
+3884	3922	Taetaeraetaeae-tae
+3885	3922	Invuni
+3886	3922	This Is Not A Drill
+3887	3865	Sack of Holding
+3888	3865	Feeldasag
+3889	3865	Oortocash
+3890	3851	Booty Case
+3891	3851	Ironit
+3892	3851	Snap-Too
+3893	3855	Pirate Treasure
+3894	3855	Cannotrap
+3895	3855	Fuck Off Thief
+3896	3860	Eatbonanza
+3897	3860	Cold-haha
+3898	3860	klueueueu
+3899	3866	Forty Four Is Luck
+3900	3866	seminarios kartoffles
+3901	3866	A Mage Did It
+3902	3869	Keep It Warm Inside
+3903	3873	Don't Run Out Of Halloween Material
+3904	3873	Spawn Da Killaz
+3905	3874	The Gauntlet Abbreviation
+3906	3874	Vladimir Be Afraid
+3907	3874	Unbrit-sov
+3908	3874	Vanulla Score
+3909	3874	Sysette's Thievingness
+3910	3877	Dithers Wuma
+3911	3877	Hold It Out
+3912	3877	Jastarti
+3913	3879	Silver Yendorian Express Card
+3914	3879	Tight Spot
+3915	3879	Strange Lilchen
+3916	3879	Getin on Vlads
+3917	3879	Crude Sensei
+3918	8509	Complete Bugnose
+3919	3881	Lorofem
+3920	3881	Widelite
+3921	3881	Mucho Talcum
+3922	3882	Couple-in-the-box
+3923	3882	Duratex
+3924	3882	Free From Strain
+3925	3895	Galadriel's Aid
+3926	3895	Everyglass is weird
+3927	3895	Out-oiled
+3928	3899	Kitzle The Wish Out
+3929	3899	Illumer The Great
+3930	3883	You Got Me
+3931	3883	Firering
+3932	3892	Halloween Fuel
+3933	3892	Jenny's Protecter
+3934	3892	Andy's Signweiser
+3935	3892	Leo Is Always High
+3936	3902	Leli Dab
+3937	3904	dbl play speed
+3938	3919	Hard String
+3939	3919	Change The Tune
+3940	3923	Bom Bom Bom
+3941	3923	Bobobobobom
+3942	3925	Motherfucking Bomb
+3943	3925	Precision Detonating Stuff
+3944	3925	Clickfield
+3945	3926	Webburound
+3946	3926	Place on top of snare
+3947	3926	field inited, sorry
+3948	3984	Make The Fog Away
+3949	3998	Sub-Etha
+3950	3998	Total Perspective Vortex
+3951	3995	Iustitia Bringer
+3952	3995	Seeing The Person Anyway
+3953	3989	Satan's Specific Enchantment
+3954	4019	Nutriroll
+3955	4019	Refill Properly
+3956	4021	Corona's Toll
+3957	4021	Sykes's Infinity
+3958	4021	Marvelous Function
+3959	4029	Sing's Stock
+3960	4029	Sing's Last Laugh
+3961	4029	Euro's Unwaste
+3962	4032	Beh, too easy
+3963	4032	Write The Unknown
+3964	4032	Seep Into The Soul
+3965	4048	End-Of-The-World Switch
+3966	4063	Peculiar Markings
+3967	4063	Manylings
+3968	4063	Fertilization Fail
+3969	4150	Nutri-Roulette
+3970	4150	There Will Be Revenge
+3971	4150	Half Crawls Back Out
+3972	1260	Crawl Into Life
+3973	1261	Magma Bringer
+3974	1307	In Balance
+3975	1308	Eeoyoo Eeoyoo
+3976	1309	Fesdebsi
+3977	1310	See The Total
+3978	693	Staer Waers March
+3979	695	Be Fat And Still Healthy
+3980	725	Completely Light
+3981	752	A Waste
+3982	752	Deeeeet
+3983	752	Wschie.
+3984	752	Dorl-Tsch
+3985	752	Go To The High Range
+3986	740	Goodnet
+3987	740	Resistant to Deadgoing
+3988	740	Swordhiltstop
+3989	740	Beepa Device
+3990	740	Rememberance - the burst time
+3991	719	Kwourstomal!
+3992	719	I Am Your Fall
+3993	719	Jeanetta's Revenge
+3994	719	Radar Fell Up
+3995	701	Eth-Ith
+3996	676	Cover The Sexy Butt
+3997	677	Friederike's Bundling
+3998	811	Glaringadernadir
+3999	791	Derandergraaa
+4000	1585	Da Pelta
+4001	1585	Why Is It Intelligent
+4002	1586	BlockBetter
+4003	1586	Inside-Out
+4004	1587	Higher Training
+4005	1590	Youth Unword
+4006	1590	Always Melee Cover
+4007	1591	Super Skellie
+4008	1591	Who cares about a little rust?
+4009	1591	Fitting Color
+4010	1594	Vitality Storm
+4011	1482	Healing Waters
+4012	1444	Wideforce Grip
+4013	1679	Gehnac
+4014	1679	Lagolwesh
+4015	1679	Dajusdubidaelv
+4016	1723	Natural Spring
+4017	1724	Stand Tall In The Storm
+4018	1677	The Heme Flow
+4019	754	gendergendergendergendergendergendergender
+4020	719	General Ta's Annoyance Factor
+4021	3866	Equifriend
+4022	3866	The Toolbox
+4023	3885	Burner Dream
+4024	3858	Fightebossit
+4025	3859	Legendary Battle
+4026	95	Itak Hone
+4027	280	Hamma Hamma
+4028	280	Having Hamma
+4029	754	enchanted, of defusing
+4030	303	Evil Mother Celine
+4031	913	Spellnotforget
+4032	95	Acidirge
+4033	311	The Cell
+4034	121	Good Game Zuang Li
+4035	653	Lise's Underwear
+4036	754	Kuse Muse
+4037	101	Claideamh
+4038	440	Nodensfork
+4039	397	Gaia's Fate
+4040	116	Atlantean Royal Sword
+4041	370	Jinja Naginata
+4042	95	Singing Sword
+4043	369	Green Dragon Crescent Blade
+4044	8522	The Pink Panther
+4045	400	Lifehunt Scythe
+4046	95	Holy Moonlight Sword
+4047	262	Bloodletter
+4048	442	Fallingstar Mandibles
+4049	106	Callandor
+4050	578	The Unstoppable
+4051	467	Epoch's Curve
+4052	989	Cloak of the Unheld One
+4053	989	Cloak of the Unheld Potato
+4054	696	Soulmirror
+4055	725	Scorpion Carapace
+4056	1585	The Golden Knight
+4057	1707	SevenLeagueBoots
+4058	1731	Frost Treads
+4059	1453	Grappler's Grasp
+4060	1501	Godhands
+4061	1502	Wrappings of the Sacred Fist
+4062	1397	Helm of Undeath
+4063	1382	Apotheosis Veil
+4064	1383	Enforced Mind
+4065	1977	Ring of Thror
+4066	1976	Narya
+4067	1976	Vilya
+4068	1976	Lomya
+4069	987	Mantle of Wrath
+4070	53	Heart of Shadow
+4071	1976	Shard from Morgoth's Crown
+4072	3956	Infinity's Mirrored Arc
+4073	339	Staff of Twelve Mirrors
+4074	95	Sesderiro
+4075	1306	The Mirrored Mask
+4076	67	Sansara Mirror
+4077	95	Gleldreral
+4078	986	The Spell-warded Wrappings of Nitocris
+4079	414	Blungnir
+4080	1704	Hermes's Sandals
+4081	438	Poseidon's Trident
+4082	1724	Feng Huo Lun
+4083	9086	Jin Gang Zuo
+4084	340	Ruyi Jingu Bang
+4085	397	Sickle of Thunderblasts
+4086	1309	The War-helm of the Dreaming
+4087	420	Spear of Peace
+4088	173	Ibite arm
+4089	1976	Star-emperor's Ring
+4090	4068	The Eye of the Oracle
+4091	176	The Macuahuitl of Quetzalcoatl
+4092	1280	The Mask of Tlaloc
+4093	2500	Ehecailacocozcatl
+4094	426	Amhimitl
+4095	8	The Tecpatl of Huhetotl
+4096	2476	The Star of Hypernotus
+4097	95	Avenger
+4098	3874	The Key of Erebor
+4099	416	The Death-Spear of Keptolo
+4100	128	Esscooahlipboourrr
+4101	791	The Robe of Closed Eyes
+4102	1444	The Red Cords of Ilmater
+4103	1384	The Crown of the Percipient
+4104	4542	Painting Fragment
+4105	392	The Profaned Greatscythe
+4106	394	Friede's Scythe
+4107	406	Yorshka's Spear
+4108	1664	Dragonhead Shield
+4109	382	Crucifix of the Mad King
+4110	748	Ringed Brass Armor
+4111	417	Ritual Ringed Spear
+4112	150	Velka's Rapier
+4113	9005	The Dragon's Heart-Stone
+4114	942	The Steel Scales of Kurtulmak
+4115	9007	The Glitterstone
+4116	1503	Great Claws of Urdlen
+4117	950	The Chromatic Dragon Scales
+4118	4068	The Eye of Vecna
+4119	149	Shadowlock
+4120	105	Ramithaine
+4121	649	Thorns
+4122	485	Arrow of Slaying
+4123	631	The Trusty Adventurer's Whip
+4124	165	The Log of the Curator
+4125	1251	The Fedora of the Investigator
+4126	454	The Force Pike of the Red Guard
+4127	1444	The Gauntlets of the Berserker
+4128	4495	The Declaration of the Apostate
+4129	3989	The Soul Lens
+4130	4565	The Seal of the Spirits
+4131	8009	The Torch of Origins
+4132	683	The Striped Shirt of the Murderer
+4133	683	The Striped Shirt of the Thief
+4134	683	The Striped Shirt of the Falsely Accused
+4135	37	The Scalpel of Life and Death
+4136	1444	The Gauntlets of the Healing Hand
+4137	2045	The Ring of Hygiene's Disciple
+4138	791	The Cope of the Eldritch Knight
+4139	1625	The Shield of the Paladin
+4140	4151	The Booze of the Drunken Master
+4141	339	The Khakkhara of the Monkey
+4142	684	The Ruffled Shirt of the Aristocrat
+4143	685	The Victorian Underwear of the Aristocrat
+4144	1976	The Mark of the Rightful Scion
+4145	1445	The Gauntlets of the Divine Disciple
+4146	232	The Mace of the Evangelist
+4147	602	The Dart of the Assassin
+4148	62	The Sword of the Kleptomaniac
+4149	1280	The Helm of the Arcane Archer
+4150	4031	The Figurine of Pygmalion
+4151	4031	The Figurine of Galatea
+4152	1282	The Helm of the Ninja
+4153	3998	The Towel of the Interstellar Hitchhiker
+4154	7881	The Encyclopedia Galactica
+4155	7949	The Twig of Yggdrasil
+4156	4003	The Saddle of Brynhildr
+4157	311	The Staff of Wild Magic
+4158	280	The Forge Hammer of the Artificer
+4159	1615	The Bulwark of the Dwarven Defender
+4160	1247	The Hat of the Giant Killer
+4161	903	The Prismatic Dragon Plate
+4162	95	Footprints in the Labyrinth
+4163	2410	The Trappings of the Grave
+4164	1677	The Bright Aurora
+4165	1503	Pu-Pu
+4166	1501	Get The Old Values Back
+4167	1382	Livin' It Up
+4168	1384	Cumbersome Desc
+4169	1704	Also Not Inert
+4170	740	Triangle Girl
+4171	4202	Cool Mug
+4172	4194	Most Hair-Raising Coffee Break Of All Time
+4173	4182	Seeyou,hon
+4174	4183	Kodo Bango
+4175	4184	Make You Actually Hidden
+4176	4185	Huggingvalk
+4177	4186	Porta-Shaft
+4178	4188	Plus One Line
+4179	4189	Plus Two Lines
+4180	4191	Full Recovery
+4181	4190	Opacity
+4182	4192	Elona Greeting
+4183	4193	Pregnancy Abort
+4184	4195	Restwell
+4185	4196	Huck - ...
+4186	4198	Energizer Drink
+4187	4199	Flush Particles Out
+4188	4200	Tamana's Secret Drink
+4189	4201	Burondo no on'nanoko no himitsu no nimotsu
+4190	4203	Coded Heroism
+4191	4204	Anata wa shishidesu ka?
+4192	4551	Lawfight
+4193	4552	Be careful. There everywhere.
+4194	4553	Kuroi fukei wa koryoto shite iru
+4195	4554	Fuck You Dude!
+4196	4556	Oh, while we're at it...
+4197	4558	Fuyo No Wandarando
+4198	4560	Fufufufufu, kekekekeke...
+4199	4596	Clonescroll of no use
+4200	4562	Bitches to you ese
+4201	4563	Pitch had.
+4202	4564	Hijo Ni Hayai Warui
+4203	190	hie huehei fluemei sglwln
+4204	1571	dnethackc noonishness
+4205	509	Nozzle Change
+4206	30	Does the stecking dose go?
+4207	101	Halt Shaman
+4208	631	The Magyar Idea
+4209	8008	Draining Arrow
+4210	1444	Real Force
+4211	1691	Kristin's Sachtness
+4212	1691	Lisa's Yellow Stripe
+4213	1691	Lexi's Powerkick
+4214	1691	Tanja's Martial Prowess
+4215	1689	Bright White
+4216	1693	Juen's Weakness
+4217	1693	Ute's Greenchange
+4218	1695	Fightboost
+4219	1695	Energeen's
+4220	1702	Giordana's Radiance
+4221	1702	Measurer Tip
+4222	1310	naQ QeH
+4223	1677	Iris's Hidden Allergy
+4224	1280	Iris's Secret Vulnerability
+4225	995	Iris's Unrevealed Love
+4226	1444	Iris's Favored Material
+4227	30	Really Wanna See Blood!
+4228	1689	Jana's Mud Obsession
+4229	1696	Jenny Supersoft
+4230	1280	People Dumbing
+4231	515	Bangbangbang
+4232	424	Anti-Animal Bar
+4233	2045	Fyryoni
+4234	4009	Dressing Em
+4235	1677	Irma's Choice
+4236	69	Antiluckblade
+4237	311	The Mage Staff of Eternity
+4238	95	The Long Sword of Eternity
+4239	578	The Heavy Crossbow of Eternity
+4240	4007	Spiked Barding
+4241	4007	Plated Barding
+4242	4007	Senator's Speed
+4243	95	GLAE
+4244	95	IGTOS Corp, Inc.
+4245	95	Postscheme M
+4246	1598	Angular Sign
+4247	1598	Angular Angularity
+4248	1598	The Shield of the Chevalier, who is not called Paladin regardless of what the type of ice block thinks
+4249	7352	BacklashProtect
+4250	4480	Ranofrit
+4251	744	Do stay a while!
+4252	1738	No Little Bit Of Wisdom
+4253	1475	Infection Chain Break
+4254	1476	Nightly Highway
+4255	2023	Mouths Cradle
+4256	2023	Kim's Color
+4257	2019	Two Ring
+4258	2019	Can't Find Me
+4259	2397	Nextmission
+4260	2397	Cashwad
+4261	2398	Not An Eye
+4262	2398	Halfet
+4263	2398	Woou-oeei
+4264	1440	Protector No. 23
+4265	1016	Double Plus Good
+4266	1016	Easify The Game
+4267	3928	MFFAP
+4268	8679	Inhale The Persian Vapors
+4269	8659	Pamela Rosan
+4270	8599	How deep can you sink?
+4271	8592	Feels Good Enough To Do It Again
+4272	8591	Mario and Luigi will fail.
+4273	8613	Quewuewue queueueuek!
+4274	8583	Non-Asian Woman With An Asian Butt
+4275	8609	Onion-Cake-Eat
+4276	8612	Airtight War Material
+4277	8606	On The Waterfront
+4278	8618	Disgusting Highly Three
+4279	8620	Greetlets!
+4280	8614	La Mademoiselle Regne Sur Toi
+4281	8622	Modded the dungeon definition to reach the inside part.
+4282	8633	Little Flask of Perfume
+4283	8623	Islam'a gececeksiniz.
+4284	8692	Fucking birds, man!
+4285	8628	Little Girl of Amber
+4286	8634	Bonus Cleaning Round
+4287	8608	Russian Karate Woman
+4288	8625	Silly, free like a bird... oh yeah...
+4289	8650	Odorant Socks
+4290	8601	Won't Ever Find Her
+4291	8649	Should smash you again.
+4292	8639	Darkness storm, sure.
+4293	8617	Gluttony is the most fun deadly sin :-)
+4294	8648	Live On The Land
+4295	8652	What if the cushion...
+4296	8647	Cleanputter's Win
+4297	8656	Pretty, but powerful!
+4298	8651	Skiers On The Bridge
+4299	8638	Absorb like a hole
+4300	8658	Searchanek? Missing display.
+4301	8660	Ona Ne Beret Vse
+4302	8663	She's Incredibly Sexy
+4303	8664	Prrrrrrrrrrrrrrrrrrrroooooooooooooooooooooooooooooo...
+4304	8665	Green is the color of Feminism
+4305	8669	Where has she gone?
+4306	8670	            (the spaces are the absence of sound)
+4307	8673	How could she fall for the erring wight?
+4308	8674	Klack! Klack!
+4309	8675	Face Disappears In Her Bundle
+4310	8677	Protect Her Blue Footwear
+4311	8680	The type of ice block's little sister is very cute! <3
+4312	8681	Swoonelnadine
+4313	8682	The sassy small one...
+4314	8684	Cute Facial Expression
+4315	8685	Nu aer du doed. I namn av Klimat, vaer Hoegste Gud, kommer jag att doeda dig.
+4316	8689	Send In The Horde
+4317	8691	You won't stop us, period!
+4318	8595	fleeeeeeecy
+4319	8596	Pretend That Some Guy Broke Your Sneakers
+4320	8597	En dan wis sing wis sing wis sing...
+4321	8598	Even the block heel is treaded!
+4322	702	You really have a total damage huhuhu
+4323	1762	Modern Slavery
+4324	1819	Soft Cow Dung
+4325	1358	Petri Has Left Us
+4326	720	Because You Lose
+4327	1280	Adorning Bundle
+4328	7893	Odina's Wand
+4329	7954	Cure of Eris
+4330	7956	Jua, Jure or whatever
+4331	7155	Healing Rain Obtained
+4332	4047	Yo Whazzah
+4333	3993	It Be Nite
+4334	1739	Fanny's Annoyance
+4335	1677	She's Not Forgotten
+4336	262	Serrabim
+4337	262	Feuburn
+4338	297	Julia's Kopwhacker
+4339	297	Sat24 Trashing
+4340	337	Dja-a-a-a-ueueuei
+4341	9099	Turningike
+4342	91	Come on, fight!
+4343	91	Stealthy Ear
+4344	21	vampdoaing
+4345	21	aeloe
+4346	3969	Superchant
+4347	3969	Specifi X3
+4348	304	Goote Ute
+4349	304	Rita's Diamogiggling
+4350	9110	110 Suicide
+4351	295	Larissa's Revenge
+4352	295	Mailie's Self-Centration
+4353	995	Whisperwind Cloak
+4354	392	Soulreaper Scythe
+4355	2506	Aetherial Shard
+4356	791	Chaosweaver Robes
+4357	3989	Eyes of the Oracle
+4358	3989	Many Dioptries
+4359	3989	Strike Over The Ears
+4360	293	Girlwhack
+4361	293	Love The Color Purple
+4362	294	Soothe.
+4363	294	Throw All The Cash Away
+4364	296	Damn Hard
+4365	302	Dueueueueu
+4366	302	Cute Japanese Feet
+4367	298	Bonus Versus Almost All
+4368	298	AP!
+4369	299	Bebe's Babe
+4370	300	Tona's Games
+4371	309	One Cathlette
+4372	303	Clotzy free
+4373	306	Devious Diljer
+4374	306	Red Tread
+4375	307	Eternal Longing
+4376	308	Ruined Antjen
+4377	308	Kati Gave You The English Flu
+4378	9012	Iced Out Computer On A Chain
+4379	8885	umeng flyer, umeng hider, umeng undeaddemon mindless.
+4380	1089	Wolloh Lengwitsch
+4381	2490	Every Other Amulet Is This
+4382	692	Tontank
+4383	995	Gunnem Down
+4384	995	Goodfood
+4385	2027	Kratschem Hard
+4386	8583	Minimal Mini-Me
+4387	578	Jonadab's Great Bash
+4388	464	Biblical Plague
+4389	578	Everconsuming Hellfire
+4390	346	FIRE L-E-A-D-E-R
+4391	496	Vitriol from the lab
+4392	346	ChatGPT's Freeze
+4393	346	ChockerShocker
+4394	3954	Darth's Voremuzzle
+4395	3954	Lord Sidious' Secret Weapon
+4396	3954	Rise of Ventress
+4397	1976	nix.
+4398	1976	Double Adorning
+4399	1483	Snipe Everything
+4400	1484	Eltra Enchantment
+4401	1444	Turn Into The Norm
+4402	1444	Turn Into Leather
+4403	514	The Post Office Course
+4404	1311	One-Free
+4405	330	The Daemel
+4406	191	Woman Up CJ
+4407	753	Natas Is Back
+4408	86	Issegada-ken
+4409	87	Fuhitsuyona Hametsu No Gara
+4410	2446	Atlas Weight Crunch
+4411	2447	Amulet of Ingwe
+4412	1725	Iris's Thunder
+4413	1726	Fleec-lie
+4414	1677	Heike's Bigotry
+4415	1677	Everlasting Heels
+4416	791	Upperweaver's Thread
+4417	814	Threads of Protection
+4418	814	Weaving Ward
+4419	814	Arcane Stitching
+4420	814	Threadweaver's Blessing
+4421	814	Cloak of Shadows
+4422	2448	DRMI
+4423	3957	Chris's Twit Apostroph
+4424	3957	Burn Faster
+4425	799	Pyroclastinate
+4426	1740	We are  trannies
+4427	785	This Demo Is Uninspired
+4428	1456	Nope Out Of Para
+4429	46	Long-Range Ballistics
+4430	1459	Resist Inertia
+4431	1750	Zero Suit
+4432	2034	Cerberus Band
+4433	2458	Doom For Everyone Else
+4434	2037	Bill's Chip
+4435	2463	Cigit
+4436	409	Nuke Option
+4437	409	Scudder
+4438	409	Floating Particle
+4439	409	Krista's Clear Mind
+4440	785	The Jack It Jacket
+4441	3895	Pseudo-Magic Lamp
+4442	1751	7K+fcJz1oeAL.I|Ne...p6oAmBO-OFFOxo1U
+4443	1751	Natalia's Great Luck
+4444	799	Fuxtrachag
+4445	1457	Tight Grip
+4446	1458	Whoa Double!!!
+4447	1458	Start With Everything
+4448	1444	Crush The Opposition
+4449	1444	Jure de Lo
+4450	995	Cheater's Prospering
+4451	995	Erea's Heritage
+4452	1280	Alien Mindwave
+4453	1677	Revelation 26 Verse 0
+4454	1677	Glencheck Eating
+4455	1677	Klocking Noise
+4456	1677	Sabrina's Freedom
+4457	1677	Evil Hairtear
+4458	1677	Sandra's Megapower
+4459	1677	Well, might as well wear them...
+4460	1461	Fartube
+4461	1461	Farertube
+4462	1464	Stalky
+4463	1030	Field mars-resounds
+4464	1031	Kilo Mega Giga Tera Peta ey that's an animal rights group
+4465	1032	Excitement of Hax
+4466	1034	Brother's Cavalry
+4467	1385	The Cap of Thengel
+4468	1386	MutationPrevent
+4469	1387	B-a-l-l-a-s
+4470	1741	Sexy Pumps of Ragnarok
+4471	1742	Dontneed, hah
+4472	1743	Full Protection From Water
+4473	1744	Longspike
+4474	1745	Standardrese
+4475	1746	9000 Degrees
+4476	1747	Sylvie's Yawn
+4477	1748	Superior My Ass
+4478	1749	Johanetta's Title
+4479	1697	Hispana's Murmur
+4480	1697	Help People And Yourself
+4481	1697	Asiakick
+4482	1699	Kristin's Cheap Edge
+4483	1699	Jennifer's Fleece
+4484	1699	Meltem's Feeling
+4485	1699	Mariya's Sexycharm
+4486	1700	Claudia's Girl Kick
+4487	1700	Softwood
+4488	1700	Singheta
+4489	776	Vengeance of Eternity
+4490	688	Enchanted Superspandex
+4491	1580	Plank of Carneades
+4492	1581	Modifiers of Might
+4493	1582	Enirhs Mod
+4494	393	ChatGPT's Generation
+4495	393	Soulscollecting
+4496	399	Threepoint Prong
+4497	317	Chris's Spiggl
+4498	318	PlusPlusPlus ... eh, just eat your stone soup, man
+4499	2033	Bright Overwhelming
+4500	2035	Gandalf's Boost
+4501	2036	Godly Eschutcheon
+4502	2038	The God Stat
+4503	2038	Ring of Extra Attacks
+4504	2038	That's Such A Bug
+4505	2460	Gray Enprotection
+4506	2461	Gibe De Myst
+4507	2462	Magical Spelling
+4508	927	Either Intelligent Or Fair
+4509	1661	Missing Letter D
+4510	1010	Heracles Prize
+4511	966	Don't Take No Shit
+4512	815	Agilitate
+4513	1191	Fluffy Padding
+4514	1375	Rainbow Cap
+4515	1531	Soft To The Touch
+4516	1921	Nutimpale
+4517	2095	Get Engaged
+4518	2442	Git De Pro
+4519	1677	Deathhead
+4520	1677	Mask Off
+4521	1677	Sparkling Gold
+4522	1677	Purple Sandstorm
+4523	1677	Square Zone
+4524	1677	Cute Jeans
+4525	1677	Lovely Cornflower
+4526	1677	Ghetto Rockz
+4527	1677	Last Unicorn
+4528	1677	Jungle Love
+4529	1677	Fresh Pink
+4530	1677	Blue Blossom
+4531	1677	Sixx Paxx
+4532	1677	Next Level
+4533	1677	Patchwork
+4534	1677	Magic Butterfly
+4535	1677	Toxic Pink
+4536	1444	Vulturehandler
+4537	1444	Tech-of-X
+4538	789	Very Hot In Here
+4539	1462	The Eltra Bauble
+4540	1463	Ennui Stoicism
+4541	3908	Mefan's Frustration
+4542	3988	Caeauwaesh!
+4543	3907	SacMaterial
+4544	468	Frantic Hella
+4545	468	Hectic Oh Yeah
+4546	464	Krascheep
+4547	2005	Luma's Luv
+4548	2405	The Real Genomold
+4549	1465	Wildfire Fists
+4550	1444	Mountain Fists
+4551	1460	Tsunami Fists
+4552	1444	Storming Fists
+4553	3986	PwnzorChant
+4554	3906	Back Notation
+4555	4085	Face The Thing That Should Not Be
+4556	4086	Birth Help
+4557	2	Fire Dagger
+4558	40	Firebiter
+4559	161	The Holy Sword
+4560	162	Veneration Sabre
+4561	3907	Snatches of Song
+4562	3987	Savos' Sagery
+4563	3906	Feetsern
+4564	3906	Wholz Waltz
+4565	653	Pleinly
+4566	1280	Foneuzik
+4567	4089	Keisertown Garden
+4568	281	Umbire's Micery
+4569	281	Squirtemin
+4570	393	Burgled Night Scythe
+4571	4005	Rules Make Sense
+4572	4005	Car Safety
+4573	3867	Implantology
+4574	3867	Venostash
+4575	3867	Spellibrary
+4576	3867	Make-Ace
+4577	907	Gayified
+4578	906	They're Into Some Kinky Stuff
+4579	963	Doublegreen Ward
+4580	1653	Blingeye
+4581	949	They smoked pot!
+4582	903	Visibility Inverted
+4583	1637	Omg uber imba!!!
+4584	985	Hoho We R Teh L33t Programm0rZ!!!!!111
+4585	1634	Make It Easy
+4586	946	Like A Rock In The Wave
+4587	953	They won't see me...
+4588	912	Very Sexual
+4589	1651	Ogrotic Chant
+4590	924	Well at least the AC is good...
+4591	1663	Porksta's Chance
+4592	976	Duranium
+4593	978	Glieiearoun
+4594	1668	Pump Too Late
+4595	983	Whoa that's the one.
+4596	940	Death is overrated anyway
+4597	903	Cuddle Challenge
+4598	947	Ice from the North
+4599	1636	From Mashhad to Ahvaz
+4600	36	Cauterizer
+4601	438	Loggers's Overkill
+4602	3945	z-k-a-c
+4603	3945	zgkgagc
+4604	3945	Was tippt das denn immer doppelt
+4605	3945	effecterf
+4606	754	Belly-W
+4607	1732	Mayhem
+4608	1677	Grave Rouse
+4609	96	Load Brand
+4610	95	Nerf Brand
+4611	96	Not At All OP
+4612	3989	Lenses of Truth
+4613	95	The Silver Sky
+4614	95	The Christian Sky
+4615	84	The Sky Reflected
+4616	84	The Potato Sky
+4617	116	The Amalgamated Skies
+4618	116	Absurd Overpoweredness
+4619	116	The Dark Claymore
+4620	765	The Web of Hohoth
+4621	1440	Ensnared Mind
+4622	1440	SUPERpathy
+4623	765	For Once Moving Swiftly
+4624	754	Go Mieftly Then Queue (daedaedae)
+4625	1698	campercampercampercampercamper
+4626	1698	John's Redblock
+4627	1698	Catalin's Robbery
+4628	712	Dread Pelt
+4629	712	165 Dur
+4630	712	Kamakura-bori
+4631	8978	DND No One Is Getting
+4632	8979	Everything Is Shot Two Shit
+4633	8987	Satan's Special Conduct
+4634	1077	Read Up On It
+4635	2069	Cherrytapper
+4636	697	Backoblok
+4637	1078	Nutknu Kolas
+4638	1488	Dochgograp
+4639	1588	Doubleblank
+4640	1325	Drehturn
+4641	2070	Wildfist
+4642	2488	Wildwest Law
+4643	578	Pin Em Once
+4644	8583	How long lasts it?
+4645	1444	Elara's Agility
+4646	1636	Poffgo
+4647	903	ProtPow
+4648	947	Krah Hooooo
+4649	995	Get The Buc(k)
+4650	575	Fright Prawn
+4651	116	Brutish Claymore
+4652	95	Pure Black Diablo
+4653	108	Hiryu-To
+4654	95	Flying Dragon Sword
+4655	95	Mournblade
+4656	95	Sword That Ends All
+4657	108	Shining Silver Katana
+4658	95	Zantetsu
+4659	130	Dragon Slayer
+4660	116	Two-Edged Great Sword
+4661	40	Axe of Destruction
+4662	311	Frisia's Tail
+4663	346	Cat's Tail
+4664	394	Kumiromi Scythe
+4665	400	Scythe of Void
+4666	393	Scythe that sings death
+4667	165	Blood Moon
+4668	232	Bloody Mace
+4669	280	Gaia Hammer
+4670	450	Holy Lance
+4671	450	Holy Rance
+4672	382	Cursed Halberd
+4673	382	Rankis
+4674	311	Elemental Staff
+4675	311	Shivering Staff
+4676	311	Staff of Insanity
+4677	2	Ether Dagger
+4678	2	dagger surrounded by wind
+4679	9	Lucky Dagger
+4680	2	Thin Dagger
+4681	473	Bow of Vinderre
+4682	464	Shaking Bow
+4683	467	Unique Wind Bow
+4684	464	bow surrounded by wind
+4685	3943	Kill Kill Piano
+4686	464	Shena's Panty
+4687	464	Scentful Panty
+4688	9009	Vanilla Rock
+4689	9009	Shining Rock
+4690	504	Mauser C96 Custom
+4691	527	Gun of Genocide
+4692	518	Winchester Premium
+4693	40	Sea angeranchor
+4694	40	Fune no ikari
+4695	1280	Five Horned Helm
+4696	1280	Sage's Helm
+4697	2398	Purple Arbalest
+4698	2398	Begger's Pendant
+4699	2398	Twin Edge
+4700	2398	Unknown Shell
+4701	1625	Al'ud
+4702	1625	Shield of Thorn
+4703	1976	Palmia Pride
+4704	1976	Ring of Steel Dragon
+4705	1444	Gloves of Vesda
+4706	653	Crimson Plate
+4707	1677	Light Dal-i-thalion
+4708	1686	Jennifer's Freedom
+4709	1686	Sarah's Replacement
+4710	791	Zura's Dresscode
+4711	1280	Tejus' Vacancy
+4712	1718	Daphne's Boredom
+4713	1317	Jabone's Color Change
+4714	1512	Sirine's Mellow Look
+4715	2417	Arviat's Load
+4716	9086	Axelle's Chain
+4717	2049	Croque Ford
+4718	2049	Wedding Wasted
+4719	2049	Have Full Sway
+4720	2010	Hitpoint Booster
+4721	2011	Near Overlook
+4722	2013	But You Must
+4723	2409	Soko Busta
+4724	2409	Reggie's Pointstep
+4725	2409	No Such Thing As Better Amulets
+4726	2409	Console Trophy
+4727	3871	HoldyMany
+4728	3871	kilililili kili
+4729	3871	MegakitRoofTM
+4730	2404	Spread-And-Soar
+4731	2423	Fun.all
+4732	2427	Hiba Chiba
+4733	1173	Clancy's Furtiveness
+4734	1184	Name Rescue
+4735	1183	East Party
+4736	1630	Cayleen's Blush
+4737	995	Ishita's Overwhelming
+4738	1677	Lois's Chill
+4739	1690	Ronika's Norm
+4740	1730	Army Camo
+4741	4603	Drip drop... Drip drop...
+4742	7990	*dideldideldideldideldidel*
+4743	8564	Sheerfrost
+4744	9028	Maeve's Opulence
+4745	1351	Clelia's Tongue Breaker
+4746	4087	Leyawiin, swampy
+4747	3949	Slambash
+4748	3949	fook yoo for draining me
+4749	218	Claw of Gierzahn
+4750	4088	Deformed Swamp Tentacle
+4751	14	Sting-little
+4752	103	Suisse-slay
+4753	356	Eorlingas
+4754	155	Stab-very-hard
+4755	138	Witchfire
+4756	123	Boemmelboemmel oooar
+4757	584	Long Firemissile
+4758	480	Ammo-galore
+4759	592	Homer Ammo
+4760	32	Smear Perma
+4761	285	Little Grond
+4762	408	Doubleclash
+4763	271	Deeai-deeai-deeai-deeai-deeai...
+4764	47	Chop Shop
+4765	3942	Marc's Wrong Spell
+4766	88	Darkgod's Minuses
+4767	52	Mill Shovel
+4768	628	Dom dom Dom dom Dom dom!
+4769	80	Gray Matters
+4770	172	Cruelty of Evisceration
+4771	224	Plantar-No
+4772	236	Excalimace
+4773	257	Above It All
+4774	333	Gordon's Smashing
+4775	635	Simon's Ultralongness
+4776	3960	Jade Talon
+4777	3960	Lastdark
+4778	4493	Phogo Power
+4779	8995	Crustacea Venge
+4780	9098	Neolithic Accessory
+4781	9164	Dainditscheff
+4782	9164	Hittem!
+4783	1677	Mysteria
+4784	1462	Bracers of the First Circle
+4785	90	Dichotomy
+4786	710	Armor of Retribution
+4787	4007	Ithilmar
+4788	385	Tempest
+4789	4004	Stabitegrity
+4790	602	Golden Spirit Gel
+4791	95	Damon's Shock
+4792	1040	Adila's Pinnacle
+4793	1250	Jolene's Zeal
+4794	1995	Jolie's Jolly
+4795	2467	Isra's Angle
+4796	95	Vorpality Temptation
+4797	4103	Cryo Pancake
+4798	1166	F the Bulletator Squad
+4799	908	Umbranox
+4800	952	THUNDER!
+4801	1641	Why Is It Always Raining
+4802	1050	Fleecy Corn
+4803	1312	Shrew Wind
+4804	1997	Keep funky.
+4805	1280	Who can drive best?
+4806	995	Feather Light
+4807	3851	Sportivox
+4808	3855	The Chest Within
+4809	1342	vigeriun!
+4810	2398	Cursing Brooch
+4811	2398	Cursing Scarab
+4812	2398	Cursing Charm
+4813	2398	Cursing Pendant
+4814	4144	Hagel Cutter
+4815	707	Sylvie's Harmony
+4816	4071	Dlim-Dlim fieieieieie
+4817	4074	Normality Food
+4818	4075	Good For Your Eyes
+4819	4076	Compare To An Apple
+4820	4077	Two Fruits Crossing
+4821	4078	IBM Computer System
+4822	4079	Popped Once, Popped Forever
+4823	4080	With Someone's Cream In It
+4824	4081	Glacial-Tropic Garden
+4825	4083	Squeeze The Juice Out
+4826	4098	Bang-Yo Bang
+4827	4098	dmmmmmmmmmmmm
+4828	4098	Can you double up like this?
+4829	4141	Creosote's Giant Stomach
+4830	1276	Charlene's Corona
+4831	8511	Endgame Damage
+4832	8512	Dead In Your Tanks
+4833	8516	Dwerlgereto
+4834	8517	Ahrthering
+4835	8518	Cold Weather Damage
+4836	8519	Perfect Endarkening
+4837	8539	Backhit
+4838	8521	Shalespike
+4839	8523	Sparkle Deedle
+4840	8524	Pay For The Toilet
+4841	8525	Accuracity
+4842	8526	Say The E-Word
+4843	8527	Side Gate
+4844	8528	Stay Underwater
+4845	8529	Energy Leech
+4846	8530	Suffocation Breath
+4847	8531	Watsles hm
+4848	8532	Warrior Woman
+4849	8533	Blockel'em
+4850	8536	Innocuous Mouse
+4851	8535	Electro Shock
+4852	8534	Barb Strength
+4853	8537	Kon The Magic
+4854	8538	Shhhhhhh
+4855	8541	Some of Form
+4856	8542	Rondonombo
+4857	8543	Copricid
+4858	8544	Dreen Damage
+4859	8545	False Green
+4860	8546	Flow Basin
+4861	8547	Pomme Grenade
+4862	8548	Hinz and...
+4863	8549	Druscohol
+4864	8550	Dice Nine Sides Two
+4865	8551	Capsulith
+4866	8553	Tidy Charge Flog
+4867	8554	Damn Procuration
+4868	8555	Sylvie's Neckband
+4869	8557	Shatter-In-Two
+4870	8558	Waterstrain
+4871	8559	Hoh-Level Greenity
+4872	8560	Asa Lehibe
+4873	8561	Normal Blue
+4874	8562	Too Valuable To Be Common
+4875	8563	Slow Diffusion
+4876	8565	Pickprick
+4877	8566	Madball
+4878	8568	Greene Solute
+4879	9009	Well Mixed
+4880	9009	Lesser Mix
+4881	9009	Ammoform
+4882	9009	One-To Damage
+4883	9009	Flamblow
+4884	9009	Slow Chill
+4885	9009	Dissolve Style
+4886	9009	Lithbane
+4887	9009	Snipoblow
+4888	9009	Drain Brand
+4889	9009	Gernit-h
+4890	9009	Tschenereyt da schainys
+4891	9009	Some Sinister Difficulty
+4892	9009	Sylvie's Inadvertent Glitch
+4893	3991	Sylvie's Eyerolling
+4894	3992	Meaningful Challenge
+4895	3995	Just Give Em The Trinsic
+4896	3995	Arabella's See-No-Evil Monkey
+4897	3996	Good To See Nothing
+4898	3997	Totally The Spectrum
+4899	3984	Gurknook
+4900	3927	SPOOOOOOOOOON!
+4901	3855	Blacksmith's Forge
+4902	3851	Lamemaker
+4903	3865	Giant's Container
+4904	3865	It's Too Heavy For Your
+4905	3865	It's Too Greit For You
+4906	3855	Eltra Greetings
+4907	3867	Wield-Heavy
+4908	3874	Bown Make
+4909	3874	Hakapers Quality
+4910	3877	Theevers Pik
+4911	3877	Hit Like A Boss
+4912	3879	Inserted Screw
+4913	3879	Master In Another Language
+4914	4017	Doctor's Assistant
+4915	4017	Sarina's Exam
+4916	4019	Holy Conserve
+4917	4019	Spoil Your Stomach
+4918	4055	Super Vonk
+4919	4056	Michael's Starter Set
+4920	4056	Christian's Advance
+4921	4056	Thomas's Breakthrough
+4922	1702	Almis Manicia
+4923	4049	Not At All Shock
+4924	4050	Operator Knowledge
+4925	4051	Levelup Your Char
+4926	4043	Wolderhooh
+4927	4042	The Prima Donna
+4928	4160	Mexboost
+4929	4160	Quick Use Stunt
+4930	4161	Bill's Special Brew
+4931	4215	What's In A Name
+4932	4212	Turn-On Booster
+4933	4479	SLEX Anthem
+4934	4476	Torche-Lighte-vrything
+4935	4488	Ironhard
+4936	4489	Steelwall
+4937	4512	Curse Everything
+4938	4500	Big Boom
+4939	4477	Satisfying Gruel
+4940	4478	Planewalker
+4941	4487	Invofear
+4942	4516	Ease Yourself
+4943	4471	Horde Summonation
+4944	4528	The Better The Power
+4945	4531	Bigball Player
+4946	4533	Cthulhu's Deliquence
+4947	4152	Apple Juice
+4948	4152	Carrot Juice
+4949	4152	Pear Juice
+4950	4152	Melon Juice
+4951	4152	Lemon Juice
+4952	4152	Cherry Juice
+4953	4152	Banana Juice
+4954	4152	Orange Juice
+4955	4153	The Extra Sensor
+4956	4153	Red Glass Alike
+4957	4153	Slotless Lantern
+4958	4153	Friend on the Plane
+4959	4154	What doesn't kill you...
+4960	4164	Medium Call
+4961	4158	Baggle Vilely
+4962	4159	All Is Good Fun
+4963	4155	Bundlewing
+4964	4163	Methyl Spirit
+4965	4165	Greater Distillation
+4966	4210	Power Of The One
+4967	4211	Level Dependant
+4968	4213	Tome Definition
+4969	4216	Flight Potion
+4970	4220	Pretty Tangy
+4971	4221	Yendorian Resource
+4972	4226	Fuck Twit The Dirt Part
+4973	2098	Kupa Stability
+4974	2048	Bring The Annoyance
+4975	8694	Crash Recovery
+4976	4102	Chinese Wisdom
+4977	4070	Underwater Vermultifold
+4978	4099	Womanmade
+4979	4073	Bizarre White Milk
+4980	4585	Implied Effect
+4981	4157	Clear The Voyance
+4982	4166	Tempting Fate Will Work
+4983	4169	Go To The Resist Cold
+4984	4170	Warmth Within
+4985	4171	Seven of Middle
+4986	4172	Daennaennaennaennaennaennae
+4987	4173	Achieve The Impossible
+4988	4174	Voided Mind
+4989	4176	Mira's Cure
+4990	4177	Goddammit
+4991	4178	Hal's Clear View
+4992	4179	Gambling Prize
+4993	4205	High-Tech Work
+4994	4222	Ions Emerging
+4995	4225	GOI
+4996	4227	Haaaaaaarrr
+4997	4228	D---d-dbb!
+4998	4229	Tarning Cap
+4999	4231	Gerard's Trap
+5000	4232	Hacker Drink
+5001	4233	Zaphod's Barman
+5002	4468	Thick Essence
+5003	4469	Undead Coagulation
+5004	4470	Explore Like Never Before
+5005	4474	Ghoulcloud
+5006	4481	Find Out What The Hell This Is
+5007	4482	Discoveryyyyyy...
+5008	4484	Loggers's Dirty Cheating
+5009	4485	Kwullpkwullpkwullp
+5010	4490	Megastar
+5011	4491	Bonzorbon
+5012	4494	The Random Number Game
+5013	4497	So Long Suckers
+5014	4498	False Exit
+5015	4499	Greta's Interference
+5016	4502	Hightime, Right?
+5017	4503	Teenage Nutant Ninja Turtle
+5018	4504	Mariya's Bar Stage
+5019	4505	Lord Dimwit's Grin
+5020	4506	Grunt's Bad Breakup
+5021	4507	FleeceYay
+5022	4508	Gnallbuy
+5023	4509	Chengorm
+5024	4510	Kurpgurp
+5025	4514	Wilde Birge
+5026	4515	Taeteteterate-diedae-dae
+5027	4518	Bluuuuuuuuuuh...
+5028	4518	BUEUEUEUEUEUEP
+5029	4535	Linley's Help
+5030	4538	Oremor Is Back
+5031	4540	Heptahex
+5032	4541	Toustefna
+5033	4545	What's in the new changelog?
+5034	4546	Super-Mega-Double-Jackpot
+5035	4547	We're In This Together
+5036	4566	Giant Growth
+5037	4584	Universe Center
+5038	4570	Free Time Camp
+5039	4573	Boocastle
+5040	4574	Bigger Spacer
+5041	4575	Arabella's Filler
+5042	4576	Mac Bastard
+5043	4577	Bandar-AMC
+5044	4579	Fuck Crap Swear Grawlix
+5045	4580	Trash from the Street
+5046	4581	Full Deck Shuffle
+5047	4582	Buried Knee Deep
+5048	4583	Also Still Undertow
+5049	4586	ghwypyapgbuhwhwnzerzh
+5050	4587	Lust Envy Pride Wrath Gluttony Sloth Greed
+5051	4588	Arabella's Screwer
+5052	4589	Holyboah Sprite
+5053	4590	Do Not Believe
+5054	4591	Terrabelle
+5055	4593	Huelf Mie
+5056	4594	BUEUEUEUEUEUEI!
+5057	4561	Deep Down
+5058	4595	Play with the erogenous Antje
+5059	4597	A pentagram and another pentagram!
+5060	4598	Useful Feature
+5061	4599	drivingdrivingdrive
+5062	4600	Tidy Classroom
+5063	4601	Graundwork Camp
+5064	4602	Mine Bottom
+5065	4604	Warm Massage
+5066	4632	Scram Semicolon H2SO4
+5067	4635	Multi-Fill
+5068	4636	Gutnacht!
+5069	4637	The Infernal Part
+5070	4638	Heute Getarrarr
+5071	4639	Wanna Fight The Next Teacher
+5072	4640	Red Tears
+5073	4641	Inescapable Stench
+5074	4643	Arabella's Instawin Button
+5075	4644	Smothersand
+5076	4645	Unfair Gaia
+5077	4646	G-e-a-l-*clap*
+5078	4605	Dissonance Music
+5079	4607	Tata, tata taaaaaa!
+5080	4608	Cuckooland Woohoo
+5081	4609	Walt's Megacorp
+5082	4610	Ndergrund Tunnel
+5083	4611	Sythe for Rent
+5084	4612	Antis-Wedix
+5085	4613	Protected Coral Reef
+5086	4614	Morton's Winter
+5087	4615	Chickocalypse
+5088	4616	Bssssssssssssssssss--------.....
+5089	4617	Thai's Forcepush
+5090	4618	Hey! Here's Jason!
+5091	4619	Leang's Origin
+5092	4620	Mehrunes' Big Plan
+5093	4621	Barning Desert
+5094	4622	Green Crossroads WHOA
+5095	4623	Infinitesimal Distance
+5096	4624	Spying in the war
+5097	4625	Go Thru Hell
+5098	4626	Sunnchi
+5099	4627	Robin's Forgettal
+5100	4628	Of because of 'happy'!
+5101	4629	When does the pain release!
+5102	4630	Charey's Lock
+5103	4532	Ace-Deuce
+5104	8990	Sherper Noise
+5105	8695	Doctor Energy Steal
+5106	8696	Amateurhour's Extra Prize
+5107	8700	Beruehrski-Nixi
+5108	1980	Clemhoft
+5109	1981	SHL Theme
+5110	1983	2x Prot!
+5111	1983	Oba Werient
+5112	1985	Goooooooot
+5113	1987	Fuw tenk
+5114	1989	foll deck
+5115	1990	Grava-See
+5116	1991	Payn-Hu
+5117	1992	Firmblock
+5118	1993	Continuous Juice
+5119	1996	Baha-Hard
+5120	2002	Get Up Around Eight
+5121	2002	Versoom Day
+5122	2004	Metal Gear Nethack
+5123	2004	Poised Strike
+5124	2005	Higher Lock
+5125	2006	Red Infra
+5126	2006	Nitevis
+5127	2006	Clotobble
+5128	2007	Secca
+5129	2007	set defparm
+5130	2008	Arctic Expedite
+5131	2008	Frester
+5132	2008	In(t)er Reducter
+5133	2009	I'm Not Afraid!
+5134	2013	Atlas Globe
+5135	2013	Buffist
+5136	2011	Hextrose
+5137	2012	Speller Out
+5138	2012	Combine Hold
+5139	2010	Stalwart Vitality
+5140	2010	Impervious System
+5141	2014	Super Wise
+5142	2014	Preezer
+5143	2014	Clericast
+5144	2016	MengerDenger
+5145	2016	Kondre
+5146	2017	Fisfis
+5147	2018	Hontrino
+5148	2018	Wempen-lo
+5149	2018	Grishuh
+5150	2019	Wingel around
+5151	2020	Mahpty
+5152	2021	Fubble
+5153	2021	Grentamarn
+5154	2021	Red Yellow Orange
+5155	2022	Soil Reality
+5156	2022	Abovecloud
+5157	2024	Exchange Soul For Skill
+5158	2025	Illusory Help
+5159	2026	Suckdisuck
+5160	2029	It's Not Bedtime Yet
+5161	2029	Bothway Spell
+5162	2031	Debble-Trebble
+5163	2040	Movery Gan
+5164	2041	Thousander
+5165	2041	Plastoretic
+5166	2042	Mendafinder
+5167	2042	Piswiju
+5168	2042	Second Stomach
+5169	2043	Tie-Light
+5170	2044	Reffel
+5171	2044	Hoh unne
+5172	2044	Multiplicator Four
+5173	2046	Iks Up
+5174	2046	foll gud
+5175	2047	Oltrobwooi
+5176	2048	Hero Echo
+5177	2048	Megoheal
+5178	2092	Wellbewondo
+5179	2093	Covrule
+5180	2097	Dikkin's Emergence
+5181	2097	Fraidlose
+5182	2394	Windlisten
+5183	2394	Dereligion
+5184	2395	Helen's Activity
+5185	2397	Misplaced Gleam
+5186	2400	What The Fuss Is About
+5187	2404	Blueground
+5188	2404	Emptysnap
+5189	2405	Divenhoug
+5190	2407	Completely Pumped
+5191	2407	Ocean Gear
+5192	2407	Extraneous Protector
+5193	2410	Narcotic Trade
+5194	2411	Spiritom
+5195	2415	Plantit
+5196	2415	Unpolyverse
+5197	2416	Outta Luck
+5198	2416	Rick's Weight System
+5199	2419	Super-Tec
+5200	2421	Stay At The Target
+5201	2421	Myster-deep!
+5202	2422	Red Aura
+5203	2422	Attorney's Badge
+5204	2422	The Medi Leash
+5205	2422	Improved Sign
+5206	2423	Hall Hall! Hall!
+5207	2423	dumdumdum, dumdumdum
+5208	2424	Artwork
+5209	2425	17000 Score
+5210	2426	Bodypurge
+5211	2428	Permanently Black
+5212	2431	Wedding Engagement
+5213	2432	Humble Stumble
+5214	2433	Everybody Gets It
+5215	2436	Pexper drrltrrt
+5216	2437	Space Baby
+5217	2438	Haven't Eaten In A Week
+5218	2439	Christian's Long Lash
+5219	2440	Pitchcover
+5220	2445	Former Value
+5221	2449	Named Nuka Cola
+5222	2451	taaaaaaaaaaa.
+5223	2455	Ethereal Gate
+5224	2457	Contro Move
+5225	2459	Don't Worry
+5226	2466	Lara's Lavawalk
+5227	2468	Bomber Delivery
+5228	2469	Playing Quake
+5229	2470	Only The Wolf
+5230	2472	Super Memory
+5231	2474	Roller Rocks
+5232	2478	Extreme Heat Screen
+5233	2499	Stomach Up-And-Down
+5234	2519	Bleed Mode
+5235	2846	wo-wo-wo-wo-wo
+5236	652	Incredibly Good Armor
+5237	652	Aloha Print
+5238	652	Nightlife Sense
+5239	652	Angry Tommy!
+5240	652	Cap The Collector
+5241	653	Yellow Sympose
+5242	653	Modelwalk
+5243	653	Little Padding
+5244	653	Metalhold
+5245	662	Conman's Mistrust
+5246	663	Seth's Error
+5247	666	Radiolan
+5248	670	Elite Fan
+5249	673	Every Eventuality
+5250	680	Doubleplug
+5251	682	Gant's Hobby
+5252	690	Timona's Inner Bicker
+5253	691	Hloval's Problem
+5254	694	Femsense
+5255	699	Famplate
+5256	700	Turbulent Time
+5257	703	Fuck Ugghh That's Heavy!
+5258	704	Helen's Reveal
+5259	708	Darken Wallow
+5260	724	Kurain View
+5261	726	Destructo's Coat
+5262	726	Life Drop
+5263	728	Wood Huntering
+5264	730	Mallnom
+5265	730	Colored Other
+5266	734	Armor Pierce
+5267	734	PlatFlat
+5268	734	Trackspur
+5269	735	Self-Enchant
+5270	735	Bastle Back Up
+5271	738	Siveglide
+5272	739	Spearpoint Hold
+5273	741	Mire Mire
+5274	741	Eletlight
+5275	742	Dark Minddrill
+5276	747	Sem Boost
+5277	755	Atlantean Push
+5278	755	Swapschwap
+5279	756	Skrollan's Rubbing
+5280	756	Emse-trade
+5281	757	Locked Twenny
+5282	758	Nona's Nono
+5283	758	Rostine's Overcast
+5284	759	Ondons
+5285	766	Swerdel OneHa
+5286	769	Green Dress Nurse
+5287	770	Name Honor
+5288	774	Venter Gut Sap
+5289	777	Sail in the Wind
+5290	790	Gumshoe's Trenchcoat
+5291	790	Hidden Operation
+5292	793	Paua for me.
+5293	794	Fire Away
+5294	795	Fehliron
+5295	796	Mindmend
+5296	798	Upper Pu
+5297	802	Lightning Aura
+5298	804	MendaPau
+5299	805	Spamresist
+5300	806	Figger Four
+5301	807	AltDetector
+5302	808	Finished Become Want
+5303	810	There are too many damn artifacts!
+5304	813	Stalwart Costume
+5305	818	DeadComm
+5306	1631	Attractor
+5307	943	Levifly
+5308	900	Silvery Fluid
+5309	1633	Waterglide
+5310	945	Neon Surrounding
+5311	901	Geodene Cave
+5312	902	How do you come up with 300 artifacts
+5313	1635	CancProtect
+5314	947	Sing's Stunning Beauty
+5315	1636	Heatstand
+5316	904	Rouse Me Not
+5317	1638	Wide Eye Bubble
+5318	951	Let's Do It Already
+5319	1640	Colors Together
+5320	909	Boahmm
+5321	1642	Tlarkmer
+5322	954	Fungotide
+5323	910	Orange AC
+5324	1644	Heave-field
+5325	911	FinickyMag
+5326	956	Modded Caster
+5327	1645	Worker Metal
+5328	957	Purple Socket
+5329	1646	Ms. Place
+5330	958	Siainswurb
+5331	959	Everlasting Gemstone
+5332	1648	Permostand
+5333	960	Sondomag
+5334	916	Dig-em-out
+5335	917	Disappeared Gemstone
+5336	1650	Cold Mana
+5337	918	Aleit Givesitnot
+5338	962	Ogrehealth
+5339	919	Cough Cloud
+5340	1652	Florense's Gebloomel
+5341	964	Ultraviolet Rainbow
+5342	920	Great Tome
+5343	965	Speedstersuit
+5344	1654	Nomein Dergobla
+5345	922	Prenty Tweteen
+5346	1655	FiveFly
+5347	968	Negocurse
+5348	1657	Nexto-ler
+5349	969	*bauns*
+5350	1658	Heck Govah
+5351	970	Oberturt
+5352	1659	Rival Low
+5353	971	Boarmossbrook
+5354	1660	You Gotta Separate
+5355	972	Enchantempt
+5356	928	Franziska's Shoulder Pads
+5357	929	Reality Secret
+5358	1662	Just x2 it
+5359	974	Moccasyl
+5360	930	Porkman's Old Version
+5361	975	Pentray
+5362	931	Rockpoke
+5363	932	Sokoban Thwarted
+5364	1665	Intogroup
+5365	977	Jede-blade hold
+5366	933	Sablol
+5367	934	Efheck
+5368	1667	The Shep O'Glo
+5369	979	Fibrefix
+5370	935	Menstrate For Me
+5371	980	Fleecelgirl From The Old Times
+5372	1669	Kavya's Hasple
+5373	981	Metalpull
+5374	1670	Kungheaven
+5375	938	Drehn Pipe
+5376	1671	Sealife Reveal
+5377	939	The Fucking Wall
+5378	1672	Indewalbe
+5379	984	Sidemonde
+5380	1673	Weng's Maht
+5381	941	El Gerboblane
+5382	1674	End of List
+5383	996	Bertille's Mousy Attitude
+5384	996	Last Thing We Need
+5385	1011	Elfgown
+5386	1011	Ench+X
+5387	1011	Plum Aura
+5388	1014	Widergo
+5389	1014	Laten De
+5390	1014	Abde Schrtsch
+5391	1017	Plaschtyx
+5392	1018	Des Mirren
+5393	1020	Lightnespell
+5394	1021	Wintern
+5395	1022	Writer's Block
+5396	1023	Dellen
+5397	1024	Schwuuuuuuuuuuh
+5398	1027	Maya's Channeling Costume
+5399	1029	CowSeeker
+5400	1033	Blacker Quiver
+5401	1035	Getout Quick
+5402	1036	Powerstink
+5403	1038	Wakestay
+5404	1039	Disqualification Ward
+5405	1041	Bleble...
+5406	1042	Te Cleaner
+5407	1043	Flection inna bed
+5408	1046	Iden Talut
+5409	1049	Extro Boost
+5410	1052	Wisdom of the Ancestral
+5411	1053	Out Of The Rain
+5412	1057	Payne's Sweating
+5413	1060	Every Condition Suit
+5414	1062	Finderando
+5415	1122	Deep Rejuve
+5416	1126	Supatect
+5417	1127	Woah freeze!
+5418	1127	That Pixel Shape!
+5419	1130	Orted Shape
+5420	1133	Voltshock
+5421	1134	Terminally Beyond Help
+5422	1135	Blackdrip
+5423	1139	Extremefluid
+5424	1140	Bad Comes To Worse
+5425	1141	Megge LYK LYK LYK
+5426	1142	Noctem
+5427	1144	Fend For Yourself
+5428	1147	din den
+5429	1148	Fell Garb
+5430	1150	Silvery Lines
+5431	1151	Lycia's Wush
+5432	1152	Hemo goblin bobbin
+5433	1153	Phewhaunch
+5434	1155	HalluPimmle
+5435	1156	Kwull Gong
+5436	1157	Full-Auto
+5437	1160	Implanted Knowledge
+5438	1161	Stealpell
+5439	1162	BLOBLO
+5440	1163	Blame Director
+5441	1165	Fourth Sense
+5442	1167	Vinto Mobile
+5443	1168	that's just fucked.
+5444	1169	Argaga
+5445	1170	Hazmat Gear
+5446	1171	Ina's Apprenticeship
+5447	1176	Shrinkback
+5448	1177	Trinser Smiley
+5449	1178	Face Up To It
+5450	1181	Internal Clear
+5451	1185	Hop Quicker
+5452	1186	Fast Aurora
+5453	1187	Astro Labyrinth
+5454	1245	Desired Ascendance
+5455	1245	Mant Pendle
+5456	1248	The Purple Orc
+5457	1248	Rutak
+5458	1249	Coindimm
+5459	1249	Simple Effect
+5460	1257	Grovecraft
+5461	1259	Dark Ombria
+5462	1259	The Memory Commander
+5463	1281	Pex
+5464	1281	Plusmind
+5465	1291	Seekdestruct
+5466	1295	Lorskel's Backcuss
+5467	1280	Iceblock's Filler
+5468	1304	Spring Breeze
+5469	1373	Burn Into The Mind
+5470	1373	RNG daeoloeoloeoloeoloeoloe
+5471	1379	You Understand
+5472	1381	Lianni's Height
+5473	1388	Arabella's Beauty Bird
+5474	1392	PsyStryke
+5475	1393	Aller Mome
+5476	1394	track stopid
+5477	1399	Greenswim
+5478	1400	Great Learning Amateur
+5479	1402	More Specificer
+5480	1403	Full Grunt
+5481	1444	Longhand
+5482	1453	Water Wings
+5483	1453	Deadman's Trick
+5484	1454	Bleg Ejection
+5485	1498	Interminter
+5486	1529	Loud DUFF!
+5487	1529	Drrdrrdrr! Drrdrrdrr!
+5488	1571	Exterious Pelt
+5489	1571	Crimson Jackal
+5490	1572	That Is So Sus
+5491	1574	The Black Tower
+5492	1576	Void Chant
+5493	1576	Null0
+5494	1577	spacel-thing
+5495	1583	wue wue zap wueu
+5496	1589	Tschingkling
+5497	1592	Come on, bounce it back
+5498	1593	Even More Superer
+5499	1601	Hostro
+5500	1611	Teh Gameplay
+5501	1612	Rust-Ok
+5502	1621	Accelerotor Panel
+5503	1622	Moveret
+5504	1625	Flierhach
+5505	1625	Boengschrack
+5506	1625	Incaputible
+5507	1625	Easy Hold
+5508	1675	Perseus' Gamble
+5509	1675	Offbow
+5510	1680	Gnome Queen's Slippers
+5511	1703	WW of some
+5512	1703	Tickskip
+5513	1706	Sever Saver
+5514	1706	Lava Tread
+5515	1707	Hek Book
+5516	1710	Gueldre's Coin Cling
+5517	1710	Hidden Warp Tech
+5518	1710	Mishandle Me!
+5519	1710	Who is hiding there?
+5520	1710	Entygreb
+5521	1711	Watch Your Opponent's Move
+5522	1711	Weakness Exploiting
+5523	1711	Marleen's Softness
+5524	1712	Stumble Quietly
+5525	1712	Comploud
+5526	1715	Air Blister
+5527	1722	Filmer Grab
+5528	1728	Spellboots
+5529	1733	All The Way North
+5530	1752	chrrrrrrr
+5531	1919	Kerstin's Little Help
+5532	1919	Blood Brand
+5533	1975	Wingle Boots
+5534	1975	Flotated Desk
+5535	1975	Out of Reach
+5536	1975	Trapavoider
+5537	631	Franziska's Compensator
+5538	1450	Alpha Gloves
+5539	1677	Tango Heels
+5540	1280	Bravo Helmet
+5541	1450	Offenduff
+5542	1570	Pentecoste
+5543	1570	Body Composure
+5544	9011	Trapperafic
+5545	9011	Satan's Clicklock
+5546	9003	Spark Ignition
+5547	9008	Medium User
+5548	9008	Low Heap
+5549	9008	Exfling
+5550	9008	Wasgorae
+5551	8993	Last Like Forever
+5552	8693	Flingengamb
+5553	8693	Prettyblond
+5554	8694	Meefmeef
+5555	8694	Wrong Green
+5556	8700	Whoopwhoop
+5557	8700	Merely Sooth
+5558	4100	Slightly Better Snack
+5559	4082	Huahahahaha
+5560	4084	Luscious Nightshade
+5561	4090	Strong Planescent
+5562	4091	Lashitup
+5563	4092	Rabe's Punch
+5564	4093	Ruma's Taunt
+5565	4094	Fruitstock
+5566	4094	Xtra Delicious
+5567	4094	AntiBedop
+5568	4101	Oldie Savat
+5569	4102	Grody Time
+5570	4102	Bigturn
+5571	4104	Doofo-open
+5572	4140	Angry Burger Ingredient
+5573	4147	Go With The Jolt
+5574	4148	Emergency Fill
+5575	4149	Planebane
+5576	4061	Dog Fodder
+5577	4061	Apportage Treat
+5578	4061	Tamer's Tool
+5579	4061	Winggiver
+5580	4061	Working Field Effect
+5581	4064	Doggotrainer
+5582	4065	Wedelage
+5583	4066	Constipitate
+5584	4067	Hung - er?
+5585	4069	Level Minus Three
+5586	4074	Endless Treefall
+5587	4075	Horsefood!
+5588	4057	Sykes's Multiuse
+5589	4058	Thick Red Sap
+5590	3884	Easterga
+5591	3886	Superlite
+5592	3888	Fell The Ag
+5593	3889	Septo-end
+5594	3890	Brightlight
+5595	4142	Laster-ever
+5596	4142	Garawork
+5597	4142	Fillpill
+5598	438	Thunderdome Bar
+5599	40	Forest Fire
+5600	311	Magihex
+5601	2	En garde... Touche.
+5602	653	Jede Size Hize
+5603	2398	Kuno's Transceiver
+5604	990	ski-can-cerium-form
+5605	653	Guah Avert Sueue
+5606	4057	Sykes's Bottomless Supply
+5607	4057	Robin's Emergency
+5608	4057	Handaid
+5609	4057	Viruzide
+5610	4058	Glasses Collection
+5611	4058	Multial
+5612	4058	Skillogup
+5613	4058	Lightblue Elven Color
+5614	1067	Jennelle's Immediativity
+5615	1083	Corona Time
+5616	1084	Batter-Monkey
+5617	1085	Leshthorn
+5618	1086	Selverfend
+5619	1087	Surveillance Theme
+5620	1088	Kinley's Wideness
+5621	1091	of the Ethereal Eye
+5622	1095	Ha is even sum
+5623	1097	Florice's Peace Power
+5624	1098	All Colors Combined
+5625	1099	Back To Halfgray?
+5626	1101	The SI
+5627	1106	Tex schhhhh
+5628	1107	Danoise's Leak
+5629	1108	Vente Modeste
+5630	1110	Ulfric High King
+5631	1114	Uuu lost turn
+5632	1119	Arabella's Fear
+5633	1314	Verchange Child
+5634	1315	Big Rear End
+5635	1323	Wummersound
+5636	1359	Fit The Fat Schwelles
+5637	1362	Niamh Penh
+5638	1364	Hiden Off
+5639	1365	Emre with the t...
+5640	1370	The Eternal Eye
+5641	1371	Spellspellspell...
+5642	1486	Lucien's Invitation
+5643	1489	Illness Heal
+5644	1514	No Parking
+5645	1517	Limit+
+5646	1520	Gaster Fil
+5647	1524	Million Hit Point
+5648	1525	At least the display doesn't lie...
+5649	1526	LUUUUUUUUUUUD
+5650	1527	Iris's Super Stealth
+5651	1528	Meryn's Peak
+5652	1773	Amy's Mispurchase
+5653	1784	Eeh that's irrelevant.
+5654	1781	Suschel Kuna
+5655	1791	Analis Virginalis
+5656	1797	Kristin's Inner Feel
+5657	1803	OltroHoevy
+5658	1804	Camisha the Inconspicuous
+5659	1805	Lusty Giggle
+5660	2054	Findbold
+5661	2078	Better Get Rid Quickly
+5662	2082	Actual Cave Dwelling
+5663	2083	Senselblue
+5664	2084	Winder speccer
+5665	2085	Yeeeeeeah! EXP shrine.
+5666	2086	Palmiest safe
+5667	2087	Longhand Jedi
+5668	2088	It makes eh what it wants
+5669	2089	Duewuepi hahaha
+5670	2091	Blue Skull
+5671	2480	Soil Maintenance
+5672	2493	Control Portal
+5673	2502	Lateral Improvement
+5674	2508	Rochelle's Sey
+5675	2512	Who cares, gimme the power.
+5676	2514	Greetings from Evi
+5677	2515	Sunshine's Wake
+5678	2517	Zubrit's Hotness
+5679	2039	Four Dragons Table
+5680	9013	Gorthrak's Shacklebane
+5681	9014	Dravok's Sundering
+5682	9015	BummerWummer
+5683	9016	Orrath's Eventide
+5684	9017	Prickenwick
+5685	9018	Morvak's Grindstone
+5686	9019	Morningstar of Dawn
+5687	9020	Fenrir's Fang
+5688	9023	Lysarith's Tidebreaker
+5689	9024	Kravenloch's Maw
+5690	9025	Corina's Bitchslap
+5691	9026	Gilded Executioner
+5692	9027	Hecate's Orbit
+5693	9029	Envy Rock Work
+5694	9030	P-P-P-Plas
+5695	9032	Spingerbloepp
+5696	9033	Tidebinder
+5697	9034	Aegir's Anchor
+5698	9037	Eryndrel's Eclipse
+5699	9038	Soulbreaker
+5700	9040	Vorgath's Graviton
+5701	9042	Tiamat's Maw
+5702	9043	Seraph's Orbit
+5703	9044	Judgment's Orbit
+5704	9045	Blood Moon Anchor
+5705	9046	Radiant Warden
+5706	9047	The Skullbinder
+5707	9049	Black Sun Orb
+5708	9050	The Warden's Embrace
+5709	9051	Crimson Gravity
+5710	9052	The Unchained Doom
+5711	9055	Hellforge Meteor
+5712	9058	Downlift
+5713	9059	All-Clear Signal
+5714	9061	Maisie's Delight
+5715	9062	Nuculate
+5716	9063	Sisyphus' Burden
+5717	9064	Marea's Exaltitude
+5718	9065	High Affix
+5719	9066	Kyra's Oddness
+5720	9067	Gliden Wide
+5721	9068	The Widowmaker
+5722	9069	Molten Orbit
+5723	9071	Soul Anchor
+5724	9072	Buffball
+5725	9076	Astoni's Stout Embankment
+5726	9077	Sunspike
+5727	9078	FluffleDraout
+5728	9079	Hephaestus' Meteor
+5729	9082	Eclipse Maw
+5730	9083	Kali's Orbit
+5731	9085	rollrollroll...
+5732	9087	Shyrra's Lament
+5733	9088	Baba Yaga's Tether
+5734	9089	Spetzfhhhhhhh
+5735	9090	Gale Fang
+5736	9092	Motorcycle Drive
+5737	9093	Persephone's Chain
+5738	9094	Tempest's Grasp
+5739	9095	The Eternal Swing
+5740	9096	Hermes' Snare
+5741	9097	Halo of Judgment
+5742	9101	Re-Cycle
+5743	9102	Oni Crusher
+5744	9103	Can Totally Eat (but lack the enzyme)
+5745	9104	Amorina's Chain
+5746	9105	Bright Chamber
+5747	9106	Multirainbow Node
+5748	9109	Bleerglang
+5749	9112	Bonecradle
+5750	9113	Venomlash
+5751	9114	Blackthorn Crusher
+5752	9117	Anansi's Web
+5753	9118	Himmelie's Strawberry
+5754	9121	Iron Serpent
+5755	9122	Chains of the Abyss
+5756	9123	Stonebreaker
+5757	9125	MechineFell
+5758	9127	Sanctifier's Chain
+5759	9128	Shatterstar
+5760	9129	Desplesir
+5761	9130	Stormlash
+5762	9131	The Laughing Anvil
+5763	9132	Iron Lotus
+5764	9133	Izquxxisquid's Research
+5765	9135	Jormungandr's Coil
+5766	9136	Feyndral's Hourglass
+5767	9137	The Shackler
+5768	9138	Vaelgrom's Spine
+5769	9139	Zerathul's Comet
+5770	9140	Django's Chain
+5771	9141	Thassira's Heartbind
+5772	9142	Earntrare
+5773	9144	Cuchulainn's Whirl
+5774	9145	Ashen Orbit
+5775	9146	Linten ga
+5776	9147	Helicopter Chain
+5777	9148	Morrigan's Embrace
+5778	9149	Chains of Absolution
+5779	9152	Klasch Whap
+5780	9155	Nyssandra's Whisper
+5781	9157	Chains of the Damned
+5782	9158	Krythra's Bloom
+5783	9159	Olea Pretiosa
+5784	1677	Suna's Controversy Matter
+5785	1677	Ingrid's Secretary Office
+5786	1444	Followbsssss
+5787	400	Circum-Scythe
+5788	791	The Curvature of the Set
+5789	1280	Sing and Julietta's Joint Venture
+5790	1677	Darkflect
+5791	1677	My Dear Slave
+5792	1677	Jonace's Tallness
+5793	1677	Abrasive Rupika
+5794	995	Nude Punam
+5795	995	Edna's Calm
+5796	1677	Dorika's Colorblock
+5797	995	Zuni's Iridescence
+5798	1444	Hobart The Golden
+5799	7230	Delia's Tenderchunk
+5800	4175	Blegh Potion
+5801	1280	DISINT beam
+5802	1677	Commander's Recipient
+5803	4539	Blessful Return
+5804	7471	Zi-u-u-u-u-u-uuuuu
+5805	7421	Leyde Hir Mi Tonight
+5806	7276	Beat My Lover
+5807	7225	Mayonaise Should Have Been More Wise
+5808	7343	Sweet Dreams Are Made Of Steel
+5809	7403	Sommerden Want To Be Used By You
+5810	7405	Oh What A Good Same Me Through
+5811	7442	Warp Core Open
+5812	7400	hundreds of wooden palisades
+5813	7373	High-Scoring Trick
+5814	7401	That's So Mira
+5815	7178	Klaristo!
+5816	7120	Clingle Sound
+5817	7120	Baperpack
+5818	4467	Illogical Glow
+5819	7881	Autowinthegame
+5820	7881	set to HIMEM
+5821	3953	Luke's Good Vow
+5822	7316	I Want It Dead Away
+5823	7273	Team Pride
+5824	7210	Sui Sui
+5825	995	Team Bride
+5826	7233	A lot of Enyas in the castle
+5827	7404	Is there a girlcott?
+5828	7418	To Shit
+5829	7364	Too Late To Pull A Child
+5830	7179	Wuffian Radio
+5831	7462	K-or-ea-sy
+5832	7887	Castle Chamber
+5833	7890	Blue Ball Fill
+5834	7891	Shiva Uba
+5835	7892	Doctoral Care
+5836	7894	Slam Shut!
+5837	7896	Know All, See All
+5838	7897	Figgeritout
+5839	7898	Heavylockbreak
+5840	7899	Infeeble Flailing
+5841	7901	A.N.A.L.
+5842	7904	Suffocating Gas Implemented
+5843	7905	Illiterate Fun
+5844	7906	Brutzle Away
+5845	7908	Get One Free Action
+5846	7910	Close By Whoa
+5847	7911	chaeaetchaeaetchaeaetchaeaetchaeaetchaeaetchaeaetchaeaet
+5848	7912	Un-lite
+5849	7913	Full Mappage
+5850	7914	Dmmmmmmmmm!
+5851	7915	Phoenix's Special Move
+5852	7916	Blanus-
+5853	7917	Speed up you! Dammit!
+5854	7918	Tobi's Favorite
+5855	7920	You know which an experiencing!
+5856	7921	Longfield
+5857	7922	folldesta
+5858	7924	Aura Damage
+5859	7925	Rattleout
+5860	7926	HP-UP
+5861	7927	sparklesparklesparkle
+5862	7928	F o d d e r
+5863	7929	Fammywhere
+5864	7930	real bad, man.
+5865	7931	Black-Red String
+5866	7933	U.U.
+5867	7934	Niiiiiiiiiieaum...
+5868	7935	Fatal Rad Poisoning
+5869	7936	Aspen Leaf
+5870	7937	Amelie's Ragequit
+5871	7938	Melt! Everything must melt!
+5872	7939	Fumble for the rest of all time
+5873	7940	Ina's Therapy
+5874	7941	Exconf
+5875	7942	Gummen
+5876	7943	wolvle, wolvle
+5877	7946	Blowstorm
+5878	7948	Muuuuuu-ta
+5879	7950	Blink All Around
+5880	7953	Jonadab's Wordplay
+5881	7955	Actually Full
+5882	7957	Nose Away
+5883	7958	Yvonne's Comfy Sitting
+5884	7959	Energy Fluctuation
+5885	7961	watch the pain
+5886	7962	Extremegreen
+5887	7963	Mega-Overkill
+5888	7964	Doublewham
+5889	7965	Tribble3
+5890	7966	Megatremble
+5891	7967	Nature Catastrophe
+5892	7968	From The Street
+5893	7969	Empty Blue Orb
+5894	7970	Flapping The Sea
+5895	7971	Rob-Bear
+5896	7972	Meego-is-too-big
+5897	7973	oh you are such a sinner...
+5898	7974	Stop in the track
+5899	7975	Back To Before Youth
+5900	7976	The Nine Head Abomination
+5901	7977	Arabella's Fast Equipper
+5902	7978	Big Chaotic Inside
+5903	7979	Cuddleragnar
+5904	7980	Laughter of Insanity
+5905	7981	Hmm, there's a weird light...
+5906	7982	Error Feeling
+5907	7984	Linley's Warp
+5908	7986	ULTRADLAENG
+5909	7987	Oldentime Rehearsal
+5910	7988	Profusi
+5911	7989	Porks Shank
+5912	7991	ManaManaManaManaMana!
+5913	7992	I don't wanna sex
+5914	7995	Titanic Stomp
+5915	7996	Never Wake Up Again
+5916	7997	Unhealthy Drowning
+5917	7998	Gutnacht! Gutnacht!
+5918	7999	Hot Flame (as opposed to a cold one)
+5919	8000	Sheer Cold
+5920	8001	Brew Of Storms Churn It Up
+5921	8002	Absolute Shutdown
+5922	8004	wummingen
+5923	8005	BAWU MIXING FUCK!
+5924	8007	Rattlestar
+5925	8010	The Mario's Saying
+5926	8013	Flashen often
+5927	8014	Wang-doaaaaah
+5928	8016	Sun Comes Out For You
+5929	8017	Kloengloengloengloengloeng-doeoeoeoei
+5930	7474	There Ain't No Doubt For You
+5931	7192	Sunlight Only One More
+5932	7444	Kay-or-stau-ne
+5933	7134	Radio Bla-Bla
+5934	717	Ninjutsu
+5935	7142	The Amusinge Boozer
+5936	7365	DAMDAMDAM DAMDAMDAM DAMDAMDAMDAMDAMDAM
+5937	7140	Hippocrates' Aid
+5938	7257	Adrianen Woman
+5939	7130	Provinzkaja Bitching
+5940	7262	Firefirm
+5941	7419	Rainzone
+5942	7453	Heavy Thunderhall
+5943	7459	Rare Pokespawnage
+5944	7428	15 Minutes Without WLAN
+5945	7392	Wendsday, Wendsday, We
+5946	7170	Possible Bio Reading
+5947	7132	Appreten Immediately Terminal Force
+5948	7189	GS GF XM Tanja
+5949	7348	Devils Sound Like Mosquitoes
+5950	7171	A Little Bittle Jumex
+5951	7245	The drum! The drum!
+5952	7315	Extraordinary Metronome
+5953	7184	I have spep time
+5954	7174	God In The Heaven
+5955	7198	There come those wueu wueus
+5956	7175	Go To The Fast Train
+5957	7322	Metrotechen
+5958	4003	Jock's Specplace
+5959	7186	Flashback Jippiejeyo
+5960	7228	Babyabo Phogo
+5961	7185	Memorable Read
+5962	7128	Attack with all cannon pipes and shells!
+5963	7356	Morgan's Studies
+5964	7300	Eddy's Uncontrollability
+5965	7457	Laura's Bedbook
+5966	7361	Darth Maul's Teachings
+5967	7253	Sue Throwaway Commentary
+5968	7231	Meditate, dude!
+5969	7354	Wherever you go, there you are
+5970	7436	Whoa, there are loud wands!
+5971	7441	The ice belongs in the ice
+5972	7398	Like Gemolt
+5973	7153	Sueyue Saa-a
+5974	7340	Ninety-Nate Chi
+5975	7332	Swean, you know
+5976	7342	Less Must Must
+5977	7327	You are stop unable
+5978	7148	Schub Schub
+5979	7238	Fidedede de dedede dedede
+5980	7166	Forgetten easy
+5981	7305	FRA-NOAN
+5982	7338	floepfloepfloepfloepfloepfloepfloep Ha-ha
+5983	7289	Maternity
+5984	7187	You as stupid as Orpheus are not
+5985	7445	Downcome in the years
+5986	7385	Mira's Refreshing Bath
+5987	7307	Horrendous Experience
+5988	7129	totally the erogenous Katia
+5989	7248	Colorful Lovenails
+5990	7279	Why? Therefore!
+5991	511	Aircraft Missile
+5992	511	Precision Strike
+5993	9165	Soviet Winter
+5994	9165	Free, asshole!
+5995	7430	Dn dn dn! Dn dn dn!
+5996	7207	Not Much Battery Remaining
+5997	7182	Socketed Angular Sign
+5998	7244	find me nevertheless, you old hole
+5999	7313	Full Monte Hall
+6000	7301	i eppere
+6001	7258	MORPHOGENETIC FIELD
+6002	7366	Dieaudieaudieaudieaudieaudieaudiiiiiiiiiiieauw!
+6003	7449	Ty - glupaya ledyanaya glyba, yego marionetka ili rab!
+6004	7378	in halt cpehman halti est keh baes mishod bazi ra bebazid. tazmini.
+6005	7358	Secret Advice's Badfill
+6006	7323	Shoepocalypse
+6007	7402	Fontomat
+6008	7308	Wyny
+6009	7176	Upper Smarto
+6010	7271	Faeauapart suun
+6011	7469	Heliokopis's Short Reappearance
+6012	7125	We got a 10-34 in Central Ramalla
+6013	7466	Unit Nine in nate of the systems
+6014	7475	All units to the billity respand
+6015	7259	Armed Forces Arm-Real
+6016	7411	South-West Mosambik
+6017	4517	Instanalater
+6018	4209	Demo's Specialty
+6019	4218	Ether Changer
+6020	7468	Actual Cone Form
+6021	7473	SpritzWhoosh
+6022	7455	Amy's Childhood Fear
+6023	7446	Yavanna's Placitude
+6024	7427	Patricia's Ability
+6025	7406	Attention, let op!
+6026	7410	AAAAAAAAAAAAAAAAaaaaaaaa
+6027	7382	Mafia Boss Method
+6028	7383	Elif's Asian Butt
+6029	7379	Not obvious in one hundred years
+6030	7380	Not just a little imba
+6031	7369	Potato44's Fortune
+6032	7319	Tschiingdiae
+6033	7256	Mutagen Container
+6034	7247	The shade ignores you.
+6035	7191	Lorilore
+6036	7423	You and your welding feet!
+6037	4578	RAAAAAAAAAH! RAAAAAAAAAH! RAAAAAAAAAH! RAAAAAAAAAH! RAAAAAAAAAH!
+6038	4511	Wandenwaster
+6039	4214	Minterglobe
+6040	7387	null in brackets null
+6041	7349	Golemequipment
+6042	7290	myheart magigi
+6043	7283	Harenwah
+6044	7251	Enraaaaaaaage
+6045	7254	Nopefluid
+6046	7249	Cruelty Proof
+6047	7246	Salting The Water
+6048	7240	Goffic Coolness
+6049	7239	dueueueueuei accelerotor!
+6050	7236	Punybody
+6051	7221	percentes spell
+6052	7214	Smell The Coffee
+6053	7209	Deepwood Venom Seekout
+6054	7203	X-Treme Firebranding
+6055	7183	Let Rhea help you
+6056	7165	Like a candle in the wind
+6057	7162	Now level up at once!
+6058	7160	Yearly Wonder
+6059	7158	Find The Useful Way
+6060	7154	bad lsd trip, hahahahah
+6061	7151	Turn On The Ice
+6062	7288	Alla dann!
+6063	7205	Sporksta Pane
+6064	7206	Hopes and Dreams
+6065	7180	What for a t-sprecher
+6066	7386	Ute's Challenge
+6067	7448	Hub One's Fooling
+6068	7336	Gotsym
+6069	7314	We would love to wear high heels!
+6070	7435	Feminist Cent RAL
+6071	7127	Mariari's Crazy Playstyle
+6072	7312	Malor's Viewhide
+6073	7309	Malor's Removal Failure
+6074	7139	a sound that sounds like Rumble!
+6075	7232	Fully Adamant
+6076	7460	Tri-Delay Lightning
+6077	7399	Rhea's Aura
+6078	7121	Fartomat
+6079	7122	only mm haha
+6080	7126	Know how to do it?
+6081	7150	findst mer
+6082	7136	Paranormal
+6083	7429	Pictures and Drawings
+6084	7295	1=eJohm+V,Y2eJohm+V,Y2eJohm+V,Y2
+6085	1280	Doggersee
+6086	1343	Senobia's Crown
+6087	8968	Anastasia's Insurance
+6088	7440	Sudden Memory Failure
+6089	1280	Baby Joyn Me In There
+6090	995	Double Arrow Nose
+6091	995	Messen Ples
+6092	7131	Tome of Endless Hunger
+6093	7133	Pocket Herbal Grimoire
+6094	7135	The Healer's Handbook
+6095	7144	The Novice's Companion
+6096	7172	The Wayfarer's Almanac
+6097	7177	The Candlelight Codex
+6098	7194	The Quiet Notebook
+6099	7208	The Fractured Codex
+6100	7200	Beginner's Compendium of Charms
+6101	7217	The Apprentice's Lexicon
+6102	7227	Solomon's Key of Wisdom
+6103	7264	Libram of Sparks
+6104	7250	Codex of Feathered Words
+6105	7284	The Trickster's Manual
+6106	7274	Tome of Morgana
+6107	7275	The Tome of 1000 Tongues
+6108	7292	Liber Arcanum of Merlin
+6109	7293	The Grimoire of Circe
+6110	7296	The Book of Scientology
+6111	7325	Child's Book of Fairy Tales
+6112	7326	The Book of Baba Yaga
+6113	7328	Travelogue of the Wandering Mage
+6114	7299	Morgana's Mirror Script
+6115	7302	The Atlas of Forgotten Worlds
+6116	7310	Tablet of Circe
+6117	7331	The Lantern Lexicon
+6118	7337	Liber Umbrae
+6119	7381	Grimoire of the Black Sun
+6120	7384	The Beginner's Primer
+6121	7389	Field Guide to Familiar Spirits
+6122	7393	Songbook of the Meadow
+6123	7394	The Pocket Almanac
+6124	7339	Libram of the Living Word
+6125	7311	The Mirrorbinder's Journal
+6126	7317	The Book of Thoth
+6127	7367	The Dreamweaver's Journal
+6128	7368	The Unwritten Gospel
+6129	7372	The Null Script
+6130	7374	The Clockwork Grimoire
+6131	7376	The Black Chronicle
+6132	7318	The Necronomicon of Abdul Alhazred
+6133	7347	Just and Joseph looking for a mangel
+6134	7350	Merlin's Testament
+6135	7353	The Sefer Raziel
+6136	7422	The Flickering Palimpsest
+6137	7426	The Grimoire of Thassilon
+6138	7432	The Blooming Scripture
+6139	7433	The Elementalist's Codex
+6140	7458	Chronicle of the Last Dawn
+6141	7461	The Runic Lexicon of Eldamir
+6142	7463	The Codex of Echoes
+6143	7464	The Aurora Codex
+6144	7467	Chronicle of Thoth
+6145	7434	Book of the Ashen Star
+6146	7437	Manual of the Thousand Hands
+6147	7439	Entropy's Ledger
+6148	7443	The Celestial Codex
+6149	7396	Primer of Sparks
+6150	7450	Scripture of the Silent Choir
+6151	7451	The Weeping Codex
+6152	7452	The Spiral Manuscript
+6153	7409	The Book of Mormon
+6154	7147	Expensive Physician Fees
+6155	7413	The Book of Jehova
+6156	7416	Notebook of Errant Sparks
+6157	7357	Codex of Medea
+6158	7360	Codex of the Endless Labyrinth
+6159	7320	Daedaedaedaedaedaeueueueueuei
+6160	7321	Codex Pandemonium
+6161	7156	I see no reason because there's no reason
+6162	7181	What if I need to know?
+6163	8589	The Name Says It All
+6164	1823	Sexehsquirt
+6165	1677	Hanh's Unexpected Power
+6166	1677	Elizah's Sinker
+6167	4180	Spork Intensifies
+6168	4156	Hanife's Godly Power
+6169	4168	Flametard
+6170	4206	Lu-nu-sev
+6171	4207	Onten Gainen
+6172	4208	Stats, too!
+6173	4492	Working Undo Button
+6174	4529	Xtreme Chargor
+6175	4536	Complete The Lock
+6176	4537	Rules are made to be broken
+6177	4567	Purple Blendind
+6178	4568	Coatshine proficient
+6179	4642	Imperishable Part-Time Reroll
+6180	7268	That's so medieval!
+6181	7215	You sir are a lo-sir
+6182	7237	Invtoofull
+6183	7193	Hey, I adore you, okay?
+6184	7285	Bini-Piensi
+6185	7431	Spray the mon out!
+6186	7456	Morton's Icecave Prickle
+6187	7465	One Before Last
+6188	7390	High Above The Clouds
+6189	7391	kwuksplash
+6190	7395	The grain farming *click*
+6191	7341	Stayheel
+6192	7346	Nevernonmove Bossfight
+6193	7351	krt-desert tub
+6194	7362	Seventh game, dedede!
+6195	7333	Northhome
+6196	7287	ER EN DE
+6197	7294	Fully Chaotic Monte
+6198	7223	Your butt has a track closure!
+6199	7242	Rodin thinks critical hits are beautiful!
+6200	7265	Es Two To Ek
+6201	7202	More Commercial Goes Really Not
+6202	7188	Asking Telnet Plesche
+6203	7159	Sabine's Stubbornness
+6204	7161	I Discovered Equalmuch
+6205	7163	Doesmujete
+6206	7164	Celebration Evening
+6207	7152	I'm Gonna Tell My Heart
+6208	7145	Sylvie's Yawning History
+6209	7137	Read Out Eke
+6210	7146	amusinger Banksky
+6211	7234	Radius request timed out
+6212	7371	Conundral Playback
+6213	7454	You look like you have seen a spirit!
+6214	7190	Rodneybane
+6215	7213	Amy, what the hell is a bee badass?
+6216	7216	Q100wha boys
+6217	7157	Greene Bliege
+6218	7243	STD Identify
+6219	7201	Angel-lack boway
+6220	7204	Stretcher Capacity
+6221	7397	And I Love The Baur
+6222	7173	Amy, you don't need to add all those artifacts, because all of them suck anyway.
+6223	7212	Wa wa! Wa wa! Wa wa!
+6224	7388	I wear what I want! Basta!
+6225	7355	Four on the floor, I will show you!
+6226	7282	cama cama cama maybe
+6227	7324	Live in the sense of your studies
+6228	7330	Cancellatoion
+6229	7266	nicht Speer werfen
+6230	7334	And then the tester came
+6231	7420	Est Fuenf nach Plattformingen
+6232	7219	Daily Freshe Bread
+6233	7278	Part Pizza
+6234	7335	Nuka Roll
+6235	7412	Thirst Holes
+6236	7141	Free of Weed
+6237	7196	Slowung Field
+6238	7218	Pallyhack
+6239	7222	Blue Rouge Drop
+6240	7224	UncurseOne
+6241	7261	Ben Mn'a
+6242	7263	Frostfield
+6243	7267	Yeah homie fix it up
+6244	7277	Painkiller Thing
+6245	7280	Vitaback
+6246	7281	LockEmOut
+6247	7291	Gary's Mega Contro
+6248	7345	Reinforce...
+6249	7363	Shuffle O Matic
+6250	7377	Danger-bygone
+6251	7415	Rrrrrrrrrrrrhhh! Rrrrrrrrrrrrhhh!
+6252	7417	Matplas-olge
+6253	7424	Moe's Collection
+6254	7447	Clinical Cleanlinesses
+6255	7169	Building-M Work
+6256	7169	Orani is somebody
+6257	791	Hardup
+6258	791	Antocont
+6259	791	Smallist
+6260	791	Mystiosity
+6261	791	Tanksta's Suit
+6262	791	Satan's Reverence
+6263	791	Mota Rola
+6264	791	Woohoo amateurhour!
+6265	791	identifying
+6266	791	Handsome Threesome
+6267	791	Yeta's Bear Being
+6268	791	Telestaffen
+6269	791	Polyfitted
+6270	791	Robun Number
+6271	791	Robxor-zsch
+6272	791	Come on Ammy
+6273	791	Inkscover
+6274	7169	O saccado
+6275	2993	Torsten's Feminineness
+6276	2913	Covid does not exist
+6277	2922	Marian's Purple Likeness
+6278	2945	Flickering of Ozone
+6279	2923	Horrible Lategame
+6280	2933	At Your Service
+6281	2998	Nienna's Feeling
+6282	2957	Haxor-and-Slash
+6283	2979	Eyesight of the 'e'
+6284	2981	Phoenix's Clean Streak
+6285	2985	Dynamohack When
+6286	2986	Fake Bonus Room
+6287	2934	Genderequalness
+6288	2929	Buggedness of the company
+6289	2940	Live at Reading
+6290	2946	Great Harbor Wave
+6291	2952	It's everything in the city
+6292	2904	Feelbribe
+6293	2907	Three Field Economy
+6294	2894	Ancourageous
+6295	2898	Kop Station Time
+6296	2850	Meldam-percs
+6297	2856	Thorne of Quilt
+6298	2857	Gwen's Trauma
+6299	2859	Abraded Fully
+6300	2860	Sexual Pleasure
+6301	2879	Useless Stat
+6302	2885	Payback to them
+6303	2887	is lightningen
+6304	2848	FullPower
+6305	2878	Multifunctional Cell
+6306	2849	Inglas Range
+6307	2871	Autoaim Hand
+6308	2873	Jane's Body Size
+6309	2925	Didi's Leg Painting
+6310	2861	Breahna's Garble
+6311	2919	Imani's Point
+6312	7169	I ponser to make stinger boots.
+6313	7169	Scars etched by flame
+6314	2858	Omen Eye of Selora the Seer
+6315	2862	Vein Coil of Kain
+6316	2863	Grav Node of Seraphis Vale
+6317	2864	Synapse Crown of Gandalf
+6318	2867	Live long, if you can
+6319	2870	Corelink of Cu Chulainn
+6320	2875	Heartshard of Aragorn
+6321	2877	Tendon Coil of Draxun the Betrayer
+6322	2886	Happy Ignorance
+6323	2888	What... Barcuff he would...
+6324	2892	Luck Weave of Ardent Solwyn
+6325	2893	Lung Infuser of Link
+6326	2895	Neural Graft of Vaelric the Bound
+6327	2899	Nerve Hook of Conan
+6328	2901	Bone Plug of Morvane the Hollow
+6329	2903	Cranial Prism of Merlin
+6330	2906	Temporal Lobe of Zorath the Trickbinder
+6331	2908	Earclip of Beowulf
+6332	2910	Focus Gem of Kaedra Moonveil
+6333	2911	Memory Chip of Red Sonja
+6334	2912	Neural Thread of Galadriel
+6335	2915	Solar Ring of Lysira Dawnflame
+6336	2917	Bloodpump of Harkon Bloodreaver
+6337	2924	Optic Coil of Elric
+6338	2927	Shadow Spine of Velan Duskheart
+6339	2928	Combat Node of Tharion Bladewind
+6340	2930	Blizzguy Idea
+6341	2931	Core Halo of Aurelion the Eternal
+6342	2935	Vitaelitaet
+6343	2937	Bone Lattice of Lancelot
+6344	2942	Giuly Ah
+6345	2953	You have gecritted
+6346	2954	Pulse Node of Geralt
+6347	2960	Mindframe of Nyssara the Thousandfold
+6348	2980	Viral Core of Iskar the Pale
+6349	2983	Ocular Lens of Drizzt
+6350	2987	Wendlewood
+6351	2989	Laurena's Alternative
+6352	2992	Too Much Health
+6353	2995	Spinal Matrix of Raistlin
+6354	2997	Santana's Chicanery
+6355	2997	I'll give you a gender star!
+6356	2997	choose ematiscrace and eleasgender
+6357	1677	Zero Sugar
+6358	1677	Juen's Rollover
+6359	1677	Aster-IX booklet
+6360	1677	Maria's Fleecle-Flops
+6361	1677	Anastasia's Playtime
+6362	1444	le mouvement de la bouche m'agace
+6363	1444	Nia's Near Miss
+6364	1677	Nina's Noncooperation
+6365	1444	Up Up Up ad nauseam
+6366	1280	Count Down From 10
+6367	1280	Lehobaum
+6368	1280	Alejandra's Education
+6369	1280	shit.
+6370	995	Orna's Double
+6371	995	Drivechair of Eternity
+6372	4003	Marlowe's Camel
+6373	1069	The KING says where it goes
+6374	714	Henrietta's Bomb Suit
+6375	686	Cursed Apache
+6376	1444	tollegal wright
+6377	1677	Ena Wuseley
+6378	251	Ogre-and-Giantslayer
+6379	995	The German Chancellor Says:
+6380	95	Guilded Misdirection
+6381	1677	Offzeeh Brun
+6382	1677	Porystone
+6383	1677	Marc's Somewhat Equip
+6384	1677	wingelwingelwingel
+6385	1677	ADHS Diagnosis
+6386	1677	Don't Run In Fear
+6387	1677	Very Warm Type
+6388	1677	All-Weather Heels
+6389	1677	Know The Rules
+6390	1677	Elefsoh
+6391	1677	Roughgravel Master
+6392	1677	Kuugruu! Kuugruu!
+6393	1677	Train Hard!
+6394	1677	Fungus Eradication
+6395	1677	Poi-Sen-Sux
+6396	1677	Do Not Fear Death
+6397	1677	Backplayshild
+6398	1677	Coldclink
+6399	1677	Wanna Be The Best
+6400	1677	Ride Control
+6401	1677	Turboshrine
+6402	1677	Toad's Control Button
+6403	1677	Sprungung Game
+6404	1677	woot woot
+6405	1677	Tank Sole Pair
+6406	1677	Ringfighter's Guard
+6407	1677	Strongest Stomp
+6408	1444	Nose Finder
+6409	1444	Powerorb Boosting
+6410	1444	Failmaster's Boredom
+6411	1444	Fillgers of Arcane
+6412	1280	Nothal smiley
+6413	1280	Ekolot L
+6414	1444	Lightspygel
+6415	1280	Justkit Part
+6416	1280	Laddersorry Tears
+6417	1280	THE GAME IS NOW FULL OF BUGS
+6418	1280	Enwahster
+6419	1280	Deeperbreath
+6420	1280	SeenBC
+6421	1280	more resistant to drain life
+6422	1280	Ghoster Visor
+6423	1280	Controglare
+6424	1280	Song Rememberance
+6425	995	Natalia's Protector Power
+6426	995	klauung
+6427	995	X2 Token
+6428	995	Panzer Mantle
+6429	995	Hunting Time Hint
+6430	995	Lifehold Value
+6431	995	See The Mono World
+6432	995	Sven's Laughing
+6433	995	Piercelight
+6434	995	Winder Wander
+6435	995	Curie's Whole Life
+6436	995	is the not so very mysterious?
+6437	995	Invisogown
+6438	995	Gray Doesn't Change Anymore
+6439	995	Hard Chest Grin
+6440	995	Earring Stolen
+6441	995	Chargeup Cell
+6442	995	Blond Anticliche
+6443	995	Antiblack Aura
+6444	995	Diss Place
+6445	995	Stead-fast
+6446	995	Marc's Manafill
+6447	995	Someday's Useness
+6448	995	Merry's Help
+6449	995	Arabella's Safety Equipment
+6450	995	Extrashock
+6451	995	Seth's Flying Cape
+6452	995	Mantle of Conflict
+6453	382	Jenseman's Luck
+6454	438	Animo Eater
+6455	4467	Emergency Water
+6456	116	Extreme Enchantment
+6457	62	play figut eight
+6458	1692	Karin's Sharp Edge
+6459	1924	Jessica's Rainbow
+6460	1688	Gudrun's Surprise
+6461	1693	Solvejg's Squeeze-In
+6462	218	Stop The Script Nonsense
+6463	4003	Rhine Crossing
+6464	4003	Wi-o-wi-o-wackiwe!
+6465	4003	Kerstin's Clearsound
+6466	3912	a hohes U
+6467	3912	Turn To Eleven
+6468	3912	Mama Lauda
+6469	947	Jacinta's Precious
+6470	903	Donnica's Superlative
+6471	1636	Ediva's See-Through
+6472	2001	Devine's Prayer
+6473	3999	I'll Be Next To Twinea
+6474	3999	Headhorn
+6475	3999	No Cups
+6476	4036	Ammy's Temptation
+6477	4036	Outradiate
+6478	3878	50 Deetreks
+6479	3878	Sabine's Unbundling
+6480	3878	Super Squeak Noise
+6481	4034	Such a cute asian girl!
+6482	4034	Red- green!
+6483	4052	Easyread File
+6484	4052	Emergency Boot Disk
+6485	4037	INT Boost
+6486	4037	TwoHa
+6487	4043	Holyge Aura
+6488	4043	Meh-Altadoon
+6489	403	Sylvie's Easy Mode
+6490	1810	Massivity Cuteblock
+6491	1677	Janet's Detachment
+6492	995	Sofia's Cloak of the Moonlit Path
+6493	995	Liliane's Glamour Veil
+6494	995	Clara's Windcloak
+6495	995	Verena's Cloak of Blooming Seasons
+6496	995	Lydia's Veil of Secrets
+6497	995	Viktor's Travelerscape
+6498	995	Emil's Mantle of Resolve
+6499	995	Ingrid's Weathered Shroud
+6500	995	Tobias' Ironweave Drape
+6501	995	Helena's Mantle of Warmth
+6502	995	Roland's Tempest Cloak
+6503	995	Matthias' Cloak of Ten Shadows
+6504	1280	Silvia's Dreamband
+6505	1280	Frederik's Combat Helmet
+6506	1280	Gregor's Sentinel Helm
+6507	1280	Henrietta's Crystal Hood
+6508	1280	Dante's Ashen Visor
+6509	1280	Gisela's Trick
+6510	1280	Renee's Feathered Hood
+6511	1280	Anton's Crown of Echoes
+6512	1280	Friedrich's Battle Visor
+6513	1280	Kaspar's Helm of the Horned Dawn
+6514	1280	Clara's Whisperhelm
+6515	1280	Amara's Mindguard Helm
+6516	1444	Corvin's Grip of Persistence
+6517	1444	Beatrix's Shadowgrasp
+6518	1444	Otto's Steelweave Gloves
+6519	1444	Clara's Gloves of the Tides
+6520	1444	Leon's Gauntlets of Embergrip
+6521	1444	Nadia's Gloves of Shifting Threads
+6522	1444	Erasmus' Scripted Gauntlets
+6523	1444	Brigitte's Safety Mittens
+6524	1444	Nali The Bnali
+6525	1444	Matthias's Gauntlets of Faith
+6526	1444	Sabrina's Utility Gloves
+6527	1444	Nadia's Frostbind Gloves
+6528	1444	Helene's Embertouch Gloves
+6529	1677	Lars's Ironstride Boots
+6530	1677	Erik's Marching Boots
+6531	1677	Rowan's Silent Path Boots
+6532	1677	Dieter's Boots of the Deep Stride
+6533	1677	Eva's Stormwalkers
+6534	1677	Darius's Stormwalkers
+6535	1677	Ingrid's Ironhoof Boots
+6536	1677	Alric's Marching Boots
+6537	1677	Liora's Boots of Mirage Steps
+6538	1677	Otmar's Phantom Steps
+6539	1677	Maren's Gale Boots
+6540	791	Robe of Elarion, the Dreamtide Sage
+6541	791	Aveline's Robe of the First Flame
+6542	3989	Leandra's Word
+6543	3999	Milary's Daily Sigh
+6544	4000	The girlfriend doesn't wanna climb
+6545	4000	Lameza's Equality
+6546	3996	Monique's Nonsense
+6547	1677	Vera's Embertrail Boots
+6548	791	Evelyn's Robe of Reversal
+6549	791	Gregor's Starlit Vestments
+6550	1814	Success-less Saving
+6551	1677	Hannah's Innocence
+6552	8666	Horrible Scratching Wounds
+6553	1741	Arvogenia's Freestyle Scratching
+6554	1976	To Judithbis
+6555	1976	Laisha Deal
+6556	2439	Rayvon's Beam
+6557	2439	Adelaide's Racing
+6558	3989	Sylbe's Lack
+6559	3989	The Divine Seer
+6560	3989	Berit's Sage
+6561	3989	truly awesomelig
+6562	653	Damago Klara
+6563	7169	W-w-w-w-w-w-w-w-w-w-w!
+6564	4467	John Caleb's Ingeniosity
+6565	4055	Irina's Glass Supply
+6566	4055	Havana Bodega
+6567	4055	Uranium Glass
+6568	4055	Darker Than Opaque
+6569	4055	Waterhole No 5
+6570	4055	Watergetting
+6571	1815	Rue Scent
+6572	1816	No Girlfriends
+6573	1677	Sigrun's Wedding Shoes
+6574	1677	Chloe's Exaggeration
+6575	8654	Stay away from the shit
+6576	311	Pippa's Urge
+6577	8583	All The Fragrant Girls
+6578	8604	Analeah's Continuity
+6579	1896	See by Lake
+6580	1677	The Legendary Jessica
+6581	994	Flammato Daedra Automatosumono
+6582	994	Boringpad
+6583	994	Hella Good
+6584	3896	Supergrab
+6585	3896	Extraneous Sight
+6586	3896	flickerflicker
+6587	3897	Frodo's Hope
+6588	3897	Gimli's Secret Tool
+6589	3898	suk it :-)
+6590	3893	Gloin's Boom
+6591	3893	Thorin's Eternal Oak
+6592	4008	Luzie's Therapy
+6593	4008	Jimena's Scratch
+6594	4008	Marco's Surprise
+6595	4008	Kerstin's Projection Lead
+6596	4006	Complete Triage
+6597	4006	History of Survived Colics
+6598	4006	Againchewer
+6599	4013	Steelneck Band
+6600	4011	Confowap
+6601	4011	Minesweeper Additor
+6602	4011	Schmidt's Catze
+6603	4011	Nutrialpo
+6604	3869	Flicked Hull
+6605	3901	Inviso Plus Value
+6606	3930	Stonesmash
+6607	3985	Peer Clear
+6608	3985	Saruman's Always Vision
+6609	3985	The Palantir of Orthanc
+6610	3985	Absolute Clarity
+6611	4025	Karate Learner
+6612	4041	Turbocurarine Needle
+6613	4041	Soporil Shot
+6614	4042	It's in the eye of the beholder
+6615	4044	Raimund's Rarity
+6616	4044	Through The Heat
+6617	4045	Wrong Cigarette Brand
+6618	4045	Marlsuit of the dangerous right securer whose name may not be spoken
+6619	4047	Blubblegarble
+6620	4047	Dnn dnn dnn, dndndndnnnnnn!
+6621	3855	holier than thou
+6622	3855	Self Similarity
+6623	3855	Several Dungeons Worth Of Ascension
+6624	3855	Three of Charm
+6625	3855	No Stopping The Courier
+6626	3855	Tinplague
+6627	3855	Bestanding in the weather
+6628	3855	Clone Dyke Treasure
+6629	3855	Refractura
+6630	3855	OMMMMMMMG WISH GET
+6631	3874	Gallus' Trinket
+6632	3874	Karliah's Nuka Break
+6633	3874	Brass Closel
+6634	3874	Rimsky's Hand Star
+6635	3882	Overpowerement Radii
+6636	3882	A Yard Is Not A Meter
+6637	3882	Xaw Munnats pfout
+6638	3882	clirr
+6639	3882	Hole in the tree
+6640	3882	D N H! D N H!
+6641	791	less protected glass cannon
+6642	1886	Everything A Princess Needs To Know
+6643	1886	Most Erotic Air Current Noises
+6644	1677	Ready To Go
+6645	762	Colonel Bastard's Hidden Armor
+6646	1265	Colonel Bastard's Ballistic Helmet
+6647	762	Ayzah's Hurdle
+6648	762	Greenhue
+6649	761	Owyn's Shiny Armor
+6650	1264	Owyn's War Helmet
+6651	761	Bexley's Cutesy
+6652	761	Seweric Outlookpost
+6653	760	Casdin's Tank Suit
+6654	1263	Casdin's Steel Visor
+6655	760	Emrys Backscale
+6656	760	Redhot Gleam
+6657	763	Medical Power Armor Prototype
+6658	764	Electro Coil
+6659	1265	Janelle's Betrayal
+6660	1265	Badguy Visier
+6661	1263	Hilma's Age
+6662	1263	Hill Scout
+6663	1264	Jaba From The Off
+6664	1264	Dusk Sensual
+6665	1267	Spirehead
+6666	1266	Sarah's Awe Invitation
+6667	995	Anchorage Battlecoat
+6668	1677	Neima's Gate
+6669	232	looks like a dildo
+6670	95	Perfect Harmony
+6671	3858	Get Rich Fast
+6672	3859	Make Mucho Money
+6673	1444	Entropi Contact
+6674	995	Sovngarde Tum Da Sal
+6675	464	Decreo talam la noster!
+6676	382	Alabalam en vacuo magicka!
+6677	754	Odra abilio briarium da manta!
+6678	995	daennae daennae schnaeddae doe
+6679	7169	Armando's Driving Force
+6680	1677	Godot's Suit Shoes
+6681	1280	Godot's Infrared Mask
+6682	995	Godot's Coffee Supply
+6683	1444	Godot's Desk Slam
+6684	8694	Stone of Health
+6685	8694	Stone of Rotting
+6686	995	Adria's Mimicking
+6687	578	Barana's Miss
+6688	995	Nimer again
+6689	1444	Glennis Downs
+6690	2972	Janone's Canone
+6691	1677	Rowallan's Balling
+6692	1280	Samira's Expression
+6693	653	Stockton Brand
+6694	8978	Albie's Whiteout
+6695	1976	Adelisa's Hiding Game
+6696	3941	Lenny's Music Maker
+6697	4003	Milagros Curve
+6698	995	Lignes Enzymes
+6699	952	Rhiannon's Raincloud
+6700	280	Leryn's Hammer
+6701	4003	Yara's Handle
+6702	4003	Jafaro On Tour
+6703	4000	Sorelie's Rope
+6704	1677	Jabine's Orthography
+6705	1627	Sidonie's Mirror
+6706	667	Soline's Ruffle
+6707	1444	gamblegamblegamblegamble-dbb-dbb
+6708	1493	Extremoplas
+6709	8740	Breakcrash Pilot
+6710	2398	Rosine's Raise
+6711	272	Bertone's autoservice
+6712	272	Highwayman's Friend
+6713	192	Carambolage
+6714	192	The Break
+6715	193	Millicent's Revenge
+6716	193	Janet's Wrath
+6717	246	Corrosen canal
+6718	246	Bloodgifted Venom
+6719	291	Grun's Swan
+6720	7169	Levala Sting Love
+6721	7169	When The City Sweeps
+6722	7169	You Smell Geesh Mama
+6723	710	Heliokopis's Ragequit
+6724	158	Sword of Spite
+6725	7169	I, gonna suck up the sun...
+6726	7169	In the bed gewicked
+6727	7169	Bad Bey
+6728	7169	My Crude Distortion
+6729	7169	change change change change liebea to 6 20 20 20 20
+6730	7169	Love is a great story, loven is two more
+6731	7169	Purple rain, purple rain...
+6732	8667	Gronja's Falsification
+6733	4003	Kerstin's Wild Ride
+6734	790	Regulator Duster
+6735	745	Raider Blastmaster Armor
+6736	731	Talon Combat Coat
+6737	4040	Trip! Trip!
+6738	744	Poett Roeodoer Choengoe
+6739	382	Arabella's Leverage
+6740	995	Rita's Cute Cheat
+6741	280	Dremer Hammer
+6742	992	Bolwing's Rags
+6743	1677	Ina's Tears
+6744	1865	Ella's Vengeance
+6745	720	Oar super graphics card bug!
+6746	162	Guroshivetu!
+6747	8600	Thilo's Assholery
+6748	1978	Tango Alpha Bravo
+6749	1677	Ronja's Z-Push
+6750	4139	Cassle Height Storm
+6751	8641	Climxian Worship
+6752	711	They come from Mecklenburg-Vorpommern
+6753	7323	The world will be redone by a *woman*
+6754	7133	Tele Fantastic
+6755	7133	Demo has bogus number of directory entries: 0
+6756	775	The David has a trousers made of plastic
+6757	7133	Wonnene stars above us
+6758	1982	Premature Radio Transmission
+6759	903	Important Design
+6760	947	Hanging Thread
+6761	1636	Mysterious Symbol
+6762	3994	Till's Exception
+6763	3994	They come from Holland
+6764	1699	Martina's Superfleece
+6765	947	Clear First
+6766	903	Strong Second
+6767	1636	Distant Third
+6768	7169	And a sword takes me iii-aah!
+6769	3874	Antidoorbane
+6770	3874	Brick Closel
+6771	3855	Armervault
+6772	3855	Marc's Weapon Memory
+6773	3855	Flatgirl
+6774	3855	Dimstorage
+6775	3855	Titodesc
+6776	3855	Forth Toolbox
+6777	4044	Doctor's Supply
+6778	4045	Church See
+6779	4042	Sexysole
+6780	4037	High Smartness
+6781	4041	Victoria's Other Secret
+6782	4041	Skill-O-Gamble
+6783	4041	Vitality Tower
+6784	3882	Never Stop Nop
+6785	3882	completely quiet...
+6786	4055	Absolute Garant
+6787	3995	Justin's Light
+6788	3995	French Verdict
+6789	3995	Pleogolbe
+6790	3995	Polintotah
+6791	4051	The Total Gamble
+6792	4054	Swappenwap
+6793	4049	Verticality Change
+6794	4050	Dicebowl
+6795	947	Mengheta-matic
+6796	903	Paradox Puzzle
+6797	1636	Low Surprise
+6798	3912	Feeldrawerload
+6799	3912	Daleto
+6800	3912	Spilbomate
+6801	24	Unfair Shears of the Prostate
+6802	4061	Erroneous Velocity
+6803	3857	Enclave Coffer
+6804	3914	Hyperload
+6805	3915	Diedaedodiedae!
+6806	3916	Versuperpoisoned
+6807	3909	Soul Exchange
+6808	3909	Music Therapy
+6809	3910	Like in Italy!
+6810	3920	Pompous Ingeniate Art
+6811	3920	something about an ice block
+6812	3924	World Reshaped
+6813	8704	Dissolvotek
+6814	8813	Arcticer Winter
+6815	8863	Roy's Manliness
+6816	8864	Marlena's Forest
+6817	8870	Mourndressing
+6818	8871	No Gleamshine
+6819	8873	Dark Cellar Housing
+6820	8875	Color of Sexuality
+6821	8892	Ina's Brightness
+6822	8893	Katrin's Thrill
+6823	8898	Butt Output
+6824	8900	Shining Menu
+6825	8941	Beholden in the name
+6826	8949	Iris Flax Sharp
+6827	8950	Muxxerhead
+6828	8951	Fortunefeet
+6829	8781	Heidenei
+6830	8783	Perplex Perspective
+6831	7169	Amy why do you add all those artifacts? They're stupid!
+6832	4003	Kersie Persie
+6833	24	Firstacke
+6834	116	Black Maw
+6835	116	Death Maw
+6836	165	Bangsprang
+6837	251	Wee Hour Effect
+6838	232	Warboemmen
+6839	266	Feebility
+6840	84	Broadwpn Head
+6841	62	Narrownesscape
+6842	95	Most is not a good term
+6843	95	All in all is the best back
+6844	95	Ball Shot!
+6845	464	Shotte Raight
+6846	578	P u e u u u
+6847	602	Fliufliufliufliufliuuuuu!
+6848	3940	unicr0n
+6849	382	Powlbowl
+6850	382	Shards Bring Luck
+6851	4046	Da Great Gamble
+6852	4046	AWESOME!
+6853	4046	Sam's Luckless Streak
+6854	7169	No! They may not do this!
+6855	4046	Luck with the money, pitch with the love
+6856	4003	Yet Another, Just Watch
+6857	4003	Autora
+6858	3980	Whilehold
+6859	3980	Suckstrike
+6860	7120	scribbeln
+6861	4467	Alchem Load
+6862	1694	Daisy's Princess Boots
+6863	8594	Kick Art
+6864	8610	Peepshow
+6865	4003	Marike's Wall Butt
+6866	4003	Vance's Tax
+6867	7169	looking for a cure for madness
+6868	8816	Jan's Grumblebumble
+6869	8764	Curvedratch
+6870	8776	Parasitic Growth
+6871	4011	Melanie's Animotalk
+6872	4011	Melanie's Snyffysound
+6873	7169	Yeah, yeah, on barakto'n girl
+6874	7181	Detecting the monsters, a que rerde...
+6875	4036	Selfblood Transfer
+6876	4036	Overstack from Kalahari
+6877	4052	Dschueueueueueue...
+6878	4052	Rarityprogram
+6879	669	Nasty LAD
+6880	4228	Modernest Healing Method
+6881	4014	Charlotte's Big Victory
+6882	4011	Lucy's Confetti Shower
+6883	4011	Stefan's Eternal Grin
+6884	4015	Eulogy's Slave Collar
+6885	4011	Elijah's Might
+6886	4011	Interminable Dilemma
+6887	3984	Decoud It
+6888	8569	White Dust
+6889	8570	Zoolithe
+6890	8571	Firebrick
+6891	8572	Organomuck
+6892	8573	Sleep Powder
+6893	8574	Orthoglass
+6894	8575	Black Tar
+6895	8576	Hinzite
+6896	8577	Aquamad
+6897	8578	BING!
+6898	8579	Jerkystone
+6899	8580	Divellin
+6900	8581	Drunkrock
+6901	8582	Glaustock
+6902	8624	Her Brooklaughter Voice
+6903	8584	Safer Shin
+6904	8588	Eroge Cheek
+6905	8590	Ascendance Ability
+6906	8593	Legendarium Percentage
+6907	8603	Grifted Capability
+6908	8605	Buttcharm
+6909	8607	Heightboost
+6910	8611	Narnia's Classity
+6911	8616	Chaundra Poka
+6912	8619	Maywon Month
+6913	8621	Orderly Proper
+6914	8627	Hemepheele
+6915	8629	Colorful Clothing
+6916	8631	Sexy Dyke Bitch
+6917	8632	Hopscotch Cup
+6918	8635	Hugkick
+6919	8636	Decadence In Doses
+6920	8637	Sunny Honeydew
+6921	8642	Irregular Radiance
+6922	8644	Pantyshine
+6923	8645	Less-stick-chew
+6924	8657	Stilettos of Northern Russia
+6925	8661	Bought the Red Room
+6926	8662	Parasym Acceptance
+6927	8668	Backhistory Rememberance
+6928	8671	Undead Become Have
+6929	8672	Learning by Doing
+6930	8676	Learn The Model Handicraft
+6931	8678	Not a very strong poison
+6932	8683	Adwaodith's Herecome
+6933	8686	Pas Superop!
+6934	8688	Headcrunch Kick
+6935	8690	Classrace Invitation
+6936	1701	Trisha's Abilities
+6937	8701	Leaste see ol
+6938	8702	Blue-elp
+6939	8703	Surround View
+6940	8705	Khor's Bomb
+6941	8706	Hunger for the res
+6942	8707	Ugghen
+6943	8708	Emgeshot
+6944	8709	Two Activates Rage
+6945	8711	Poisonous Ive
+6946	8715	Completely at the bottom
+6947	8716	Not Accurately Masochistic
+6948	8722	Caloryburn
+6949	8723	Coolhead Keeper
+6950	8724	Unstoppable Runner
+6951	8727	Rick's Secret
+6952	8730	Sirian's Complaint
+6953	8733	Fillup Like Crazy
+6954	8734	Are you so unable?
+6955	8735	Ghosterchurch
+6956	8736	On The Rebatates
+6957	8741	nixbringing
+6958	8743	Miriam's Feeling
+6959	8747	Teaseling!
+6960	8748	finished anyway
+6961	8758	Smileysee
+6962	8761	Exclamation Mark!
+6963	8768	Sphingen Eyes
+6964	8770	Sharpblade Sect
+6965	8775	cashago
+6966	8780	Greenface
+6967	8788	Blink here, walk there
+6968	8790	Sportal Fighter
+6969	8791	Enygsign
+6970	8792	Hardibia
+6971	8796	Stay awake...
+6972	8797	Tealgleam
+6973	8799	Gonna kick your ass
+6974	8800	Heliokopis's Annoyance
+6975	8808	Bing - back.
+6976	8809	Frabulous Famish
+6977	8810	Jugibap
+6978	8812	It's Magic!!!
+6979	8814	made of stone
+6980	8815	Dolores' Crazyplay
+6981	8819	up goes the poly
+6982	8822	Fibribalm
+6983	8824	Hack Activated
+6984	8825	SKRIIIIIIIIIIIIIE!
+6985	8826	In Separation
+6986	8829	I'll murder everyone!
+6987	8830	Field Click Radio
+6988	8835	Tick Tock Trauma
+6989	8836	For me it always goes forward
+6990	8838	Darkderes
+6991	8839	Desiree's Mmmmm-Worthiness
+6992	8840	Earthspark
+6993	8842	Stronger Stomach
+6994	8843	Tristrehold
+6995	8844	Ralf's Highway
+6996	8846	Plos-Moh!
+6997	8847	Where The Sun Doesn't Shine
+6998	8848	Perfectly Defendable Position
+6999	8855	DITAECT MAENNSTERS
+7000	8856	Complex Builded
+7001	8857	Boh the shout!
+7002	8858	schwilili-cutoff
+7003	8860	Sylvie's See
+7004	8862	Sylvie's Open Secret
+7005	8865	The Last Part
+7006	8872	CastlePsyche
+7007	8874	GTWCTTWW
+7008	8876	Linkin Park Listenin
+7009	8877	Antiwrap
+7010	8880	hahaha now you need to be smart
+7011	8881	Formfall
+7012	8883	Freeswing
+7013	8884	Bullgarb
+7014	8886	Strangely Huggensoft
+7015	8887	Marc's Definitive Break
+7016	8888	Are you man enough?
+7017	8889	Addercounter
+7018	8891	Cinceloblo
+7019	8894	Enjoy the message fleet...
+7020	8896	Wheresit
+7021	8897	Quantum Brain
+7022	8899	Us Stays No Selection
+7023	8903	Adwarce Bluered
+7024	8904	Da Area Sole
+7025	8905	Fliwiteerer
+7026	8908	Eloportal
+7027	8909	Matterkeeper
+7028	8910	Bluedaypaper becomes shitty
+7029	8911	Nutty Bits
+7030	8912	Elena's Celebration
+7031	8913	Person In The Veil
+7032	8914	Gold For Everyone
+7033	8916	Gracious Swan
+7034	8917	Ruggeluu!
+7035	8918	Your Black Hand
+7036	8919	Hang With The Mind
+7037	8921	Wikked Neighborhood
+7038	8922	Luke's Blue Lumen
+7039	8923	& Other Baddies
+7040	8924	Today hue, tomorrow hott
+7041	8928	Burnglass Prism
+7042	8930	Such a cuddle
+7043	8931	can you bookstaffeer
+7044	8933	Blackthrust
+7045	8939	It's Her Disease
+7046	8942	Badass Man of Steel
+7047	8948	Depth Survive
+7048	8955	Firrrrrrrr... GA!
+7049	8957	Somkon Desteration
+7050	8964	Full Volume!!!
+7051	8967	Antsyveal
+7052	8969	Flit Around Like Crazy
+7053	8970	Rhaaaaaaaaaaaaar!
+7054	8971	ZIM Sound
+7055	8973	ue - ue - ue
+7056	8975	Reprehendation Outta Nowhere
+7057	8976	they make kill kill kill now
+7058	8980	Longbattle
+7059	8981	they keep missing each other
+7060	8982	barksters
+7061	8983	BoostToWaste
+7062	8985	scriben slowly
+7063	8986	Red Button Flash
+7064	40	Trever Axe
+7065	382	Trever Pole
+7066	1625	Scutum!
+7067	1677	Anastasia's Surprise
+7068	1695	Jessica's Unfair Mode
+7069	1692	Maurah's Absolute Heart Shoes
+7070	1696	Juen's Pride and Joy
+7071	1677	Almut's Nocare
+7072	1691	Arabella's Soft Gray
+7073	4145	Country Spaket
+7074	4145	Turning Packet
+7075	7165	Aisha, e cu te moir
+7076	7165	Double-U Baeibae
+7077	7165	My Sight Is Vital
+7078	7165	Abisimibaala!
+7079	1677	Verena's Through-Broguedness
+7080	496	Pingpower +2
+7081	496	Ancient Bible Verse
+7082	8626	Onyx of Veiled Grace
+7083	8585	Ruby of Gentle Embers
+7084	8586	Moonlit Opal
+7085	8587	Emerald of Quiet Growth
+7086	8602	Sapphire of Clear Thoughts
+7087	8640	Amethyst of Faint Premonitions
+7088	8643	Pearl of Serene Beauty
+7089	8646	Diamond of Poised Radiance
+7090	8653	Ever-Glowing Gemstone
+7091	8655	Rose Quartz of Tender Bonds
+7092	8687	Topaz of Lingering Warmth
+7093	8777	The Worldheart Fragment of Ragnarok
+7094	8787	Ashen Stone of Silent Hunger
+7095	8766	Grimstone of the Twisted Hour
+7096	8717	Stone of the Unwanted Omen
+7097	8940	Azrakar's Split-Mind Fragment
+7098	8866	Nyxara's Whispering Shard
+7099	8925	Gravel of the Hollow Pact
+7100	8828	Shard of Thamior the Envious
+7101	8850	Stone of Lingering Misfortune
+7102	8803	Vermillion Pebble of Paranoia
+7103	8804	Malachor's Withering Pebble
+7104	8725	Morgath's Dull Catalyst
+7105	8749	Obsidian Fleck of Withheld Fortune
+7106	8779	Stone of Borrowed Time
+7107	8784	Soulglass Fragment of Ithranel
+7108	8798	Runebound Cataclysm Pebble
+7109	8805	Catastrophe Prism
+7110	8849	Witchstone of Morienna
+7111	8945	Oblation Stone of the Crimson Circle
+7112	8742	Stone of the Final Mercy
+7113	8720	Heartstone of Vhalzor the Bargainer
+7114	8721	Nightcore of the Abyssal Pact
+7115	8867	Shard of the Eclipse Rite
+7116	8729	Gloamheart of the Veiled Queen
+7117	8765	Gravestone of the Last Breath
+7118	8820	Grim Pebble of Last Chances
+7119	8841	Iron-Dusted Omen Rock
+7120	8852	Ashgray Token of Quiet Resolve
+7121	8868	Veinstone of Quiet Pulse
+7122	8737	Stone of Faint Fortune
+7123	8752	Dull Amber of Lingering Warmth
+7124	8782	Clouded Geode of Uncertain Mercy
+7125	8943	Granite Shard of Patient Steps
+7126	8966	Sootstone of Dim Vision
+7127	8794	Pebble of Reluctant Insight
+7128	8853	Dicecarved Shale of Impulse
+7129	8854	Entropy Chip of the Unfocused Archmage
+7130	8901	Wobblecore of Spatial Indifference
+7131	8778	Schroedinger's Pocket Stone
+7132	8726	Paradox Pebble of Tuesday
+7133	8750	Quantum Gravel of Almost
+7134	8789	Glitchstone of Minor Reality Errors
+7135	8801	Moonphase Gravel
+7136	8811	Laughing Basalt Fragment
+7137	8929	Stutterstone of Delayed Consequences
+7138	8827	Catastrophe Seed of the Amateur Sorcerer
+7139	8965	Inverted Omen Rock
+7140	9010	Wendyhole
+7141	98	The Red Sword
+7142	588	Siegfried's Deathbolt
+7143	95	Thiefbane
+7144	898	Scales of the Dragon Lord
+7145	3874	The Key Of Access
+7146	3940	Nighthorn
+7147	3874	The Key of Law
+7148	4068	The Eye of the Beholder
+7149	3874	The Key of Neutrality
+7150	4069	The Hand of Vecna
+7151	3874	The Key of Chaos
+7152	3874	The Gauntlet Key
+7153	791	Motherfucker Trophy
+7154	516	Kal
+7155	282	Stahngnir's Bashhunk
+7156	95	Fire Swing
+7157	95	Frost Swing
+7158	95	Shock Swing
+7159	655	ProComfort Super
+7160	1440	The Helm of Knowledge
+7161	1703	Boots of the Machine
+7162	8693	The Arkenstone of Thrain
+7163	4048	Bizarro Orgasmatron
+7164	679	Katia's Soft Cotton
+7165	3985	The Orb of Detection
+7166	3985	The Ball of Light
+7167	8693	The Heart of Ahriman
+7168	8693	The Heart of Other Ahriman
+7169	8513	The Arkenstone
+7170	232	The Sceptre of Might
+7171	9161	Mysterious Spikes
+7172	9012	The Iron Ball of Liberation
+7173	84	Pitch Blade
+7174	3985	The Palantir of Westernesse
+7175	496	Rocker Sling
+7176	631	Liontamer
+7177	108	Dragonclan Sword
+7178	108	Killing Edge
+7179	382	Black Death
+7180	61	Slow Blade
+7181	650	Fire-Brigade Reel
+7182	3883	The Candle of Eternal Flame
+7183	4052	The Nethack Sources
+7184	4052	Master Boot Disk
+7185	3919	The Lyre of Orpheus
+7186	37	Operational Scalpel
+7187	311	The Staff of Aesculapius
+7188	311	The Tentacle Staff
+7189	3902	The Storm Whistle
+7190	3902	The Thunder Whistle
+7191	3903	Whistle of Protection
+7192	112	Blade of Gothmog
+7193	653	Beam Multiplier
+7194	95	Elli's Pseudoband of Pos
+7195	2023	Immunity Ring
+7196	3920	Blackharp
+7197	3984	The Magic Mirror of Merlin
+7198	3984	The Magic Mirror of Arthubert
+7199	3984	Magic Mirror of Jason
+7200	504	Chekhov's Gun
+7201	504	Shiny Magnum
+7202	504	Withered Nine Millimeter
+7203	508	Training SMG
+7204	188	Charged USB stick
+7205	77	Verbal Blade
+7206	92	Tome Dark Sword
+7207	311	The Elder Staff
+7208	1570	Gauntlets of Illusion
+7209	1692	Lovely Pink Pumps
+7210	1694	Kiss Boots
+7211	1693	Golden High Heels
+7212	177	Unobtainable Beauties
+7213	186	Activist Stick
+7214	3989	The Eyes of the Overworld
+7215	3989	The Eyes of the Half-Baked World
+7216	1450	Gauntlets of Offense
+7217	15	the Pen of the Void
+7218	297	Bloody Beauty
+7219	3865	Goffic Backpack
+7220	995	The Mantle of Heaven
+7221	995	The Vestment of Hell
+7222	995	The Cloak of Neutrality
+7223	22	The Great Dagger of Glaurgnaa
+7224	1281	The Mitre of Holiness
+7225	639	Painkiller
+7226	631	Dragon Whip
+7227	90	Rupturer
+7228	24	Blood Marker
+7229	38	Cutthroat Blade
+7230	22	Sharpened Toothpick
+7231	24	Kitchen Cutter
+7232	337	Archon Staff
+7233	337	Shillelagh
+7234	15	Altar Carver
+7235	9099	Mirage Tail
+7236	3927	Game Disc
+7237	3928	Modified Z-Sword
+7238	3928	The Pick of Flandal Steelskin
+7239	653	Prime Minister's Tuxedo
+7240	652	Slowness Shirt
+7241	790	Coat of Style
+7242	754	Carbon Nanotube Suit
+7243	127	Brutal Chainsaw
+7244	3855	The Treasury of Proteus
+7245	3855	Portchest
+7246	8510	Saint Something Four Crystal
+7247	9036	Master Ball
+7248	2019	The One Ring
+7249	1251	Imperial Token
+7250	1251	The Pearl of Wisdom
+7251	3939	Maui's Fishhook
+7252	1280	Helm of Storms
+7253	2397	Amulet of Kings
+7254	464	The Longbow of Diana
+7255	464	Heffer's Bow
+7256	464	Gunbow
+7257	3874	The Master Key of Thievery
+7258	3874	Nocturnal Key
+7259	126	The Tsurugi of Muramasa
+7260	126	Vivec Blade
+7261	91	Summoned Sword
+7262	470	Bow of Vines
+7263	897	Ambassador Robe
+7264	91	N'wah Killer
+7265	116	Supreme Justice Keeper
+7266	15	The Holydirk
+7267	17	The Charmpoint
+7268	8510	The Silver Crystal
+7269	8515	The Red Stone of Eigia
+7270	62	The Fortune Sword
+7271	3879	The Platinum Yendorian Express Card
+7272	3879	Credex Gold
+7273	21	The Stake of Van Helsing
+7274	631	Vampire Killer
+7275	5	Itchalaquiaque
+7276	3985	The Orb of Fate
+7277	3985	The Orb of Weight
+7278	3985	The Orb of Resistance
+7279	2398	The Eye of the Aethiopica
+7280	2398	The Medallion of Shifters
+7281	1282	The King's Stolen Crown
+7282	1677	Highest Feeling
+7283	1677	Lorskel's Integrity
+7284	1284	The Slime Crown
+7285	633	Gender-Inspecific Whip
+7286	7991	Extra Control
+7287	1285	Meteoric AC
+7288	402	Nuclear Spear
+7289	81	Sword of Gilgamesh
+7290	1440	The Crown of Saint Edward
+7291	3954	The Lightsaber Prototype
+7292	3978	Gammasaber
+7293	3969	Definite Lightsaber
+7294	104	The Elder Cerebral Fluid
+7295	304	Cerulean Smash
+7296	58	The Ultimate Pick
+7297	681	Pediatric Gawking Gangs
+7298	3922	Message Megaphone
+7299	531	Team Fortress GL
+7300	4032	Marker of Safe Speech
+7301	184	Stahngnir's Giant Crusher
+7302	266	Flailmouse
+7303	9110	Rotating Through
+7304	194	Superclean Awaywiper
+7305	183	Pin Racket
+7306	327	Thunderstrike
+7307	3995	Eyehander
+7308	178	World League Hitter
+7309	516	Psigun
+7310	1440	Controller Hat
+7311	201	Red Pin
+7312	9166	Bus Error
+7313	784	Rocket Impulse
+7314	57	Gaysect
+7315	287	Voiceshutter
+7316	651	Snakelash
+7317	3879	The Holographic Void Lily
+7318	233	Sharur
+7319	1016	Scooba Cooba
+7320	4056	Too Late Prize
+7321	326	Meancane
+7322	423	Clean Mauler
+7323	168	Nobreak
+7324	4020	Fertilizator
+7325	4048	Hungerhealer
+7326	641	Flagellator
+7327	1471	Major Presence
+7328	1496	Gropestroker
+7329	1811	Softstep
+7330	292	Hammer of Hellforge
+7331	3984	Downsize Glass
+7332	7951	Ass Deaf Auger
+7333	1818	Katharina's Loveliness
+7334	4002	Clickpass
+7335	8514	Spectrum Pling
+7336	295	Sabrina's Rescue
+7337	1976	Corona of the Element
+7338	2439	Huuuuuge Power
+7339	450	Penumbral Lasso

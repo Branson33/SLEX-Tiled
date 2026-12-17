@@ -1,0 +1,12 @@
+SLEX Tiled 1.2   /   Continue a Phase 5.0 character
+
+Save, close and back up the whole 5.0 SLEX folder. Make a second, working
+copy of that folder and copy all the files from Compatibility into the
+working copy. Include the three new keyboard DLLs. Leave the backup intact.
+In the copy, run Continue Tiled.exe and enter the same character name.
+
+This build translates the old display numbers for the map, inventory and
+ground list. It retains the old engine tables, save names and gameplay
+quirks. Three randomized sky slots receive a neutral sky tile. Never move
+a save between different save layouts. Use the main build in its own
+folder for new characters.

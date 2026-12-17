@@ -1,0 +1,161 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>SLEX · Tile Workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101516;color:#eeeade;font:15px system-ui,sans-serif}main{width:min(1480px,96%);margin:0 auto;padding:24px 0 48px}header,nav,.flex,.pages{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #394443;padding-bottom:18px}h1,h2{font:normal 32px Georgia;margin:0}h2{font-size:26px;overflow-wrap:anywhere}small,.label,code{color:#8ccfb9;font:12px monospace;letter-spacing:.06em}small{display:block;margin:4px 0 9px}button,select,input,.file{background:#1d2728;border:1px solid #435251;color:inherit;border-radius:5px;font:14px system-ui;padding:10px 12px;cursor:pointer;min-width:0}button:hover,.file:hover{border-color:#ffce77}button:disabled{opacity:.4;cursor:auto}input[type=search]{flex:1;min-width:180px;cursor:text}.primary,button.active{background:#f1c880;border-color:#f1c880;color:#161a19;font-weight:600}.push{margin-left:auto}nav{margin:20px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;align-items:start;gap:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}.card{background:#192123;text-align:left;overflow:hidden;border:1px solid #2c393a;min-height:152px;padding:10px}.card b,.card span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.selected{border-color:#edc885;background:#293233}.card span{color:#a5bab7;font:12px monospace;margin-top:5px}.card canvas{display:block;width:80px;margin:0 auto 12px}.card .blank{font:48px/80px Georgia;text-align:center;color:#708381;margin:0 0 12px}canvas{image-rendering:pixelated}aside{background:#192123;border:1px solid #344141;padding:19px;border-radius:8px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}p,.note,footer{color:#acbdbb;line-height:1.55;font-size:14px;overflow-wrap:anywhere}p{margin:9px 0}.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:15px;gap:10px}.stats div{border-left:2px solid #47796d;padding:3px 12px;color:#aec0be;font-size:13px}.stats b{display:block;color:#efeadf;font:26px Georgia}.pages{margin:12px 0}.pages button{padding:5px 11px}#board{width:100%;max-width:288px;display:block;margin:14px auto;touch-action:none;cursor:crosshair;background:#476c6c}#palette{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:14px}#palette button{height:28px;padding:0;border-color:#718080}#palette .chosen{outline:2px solid #ffce77;outline-offset:1px}.actions button{font-size:13px;padding:8px 10px}summary{cursor:pointer;color:#efc780}details{padding:12px 0}#msg{color:#f1c880;margin:10px 0;min-height:18px}#detail{font:13px/1.6 monospace;color:#9fb4b0;overflow-wrap:anywhere}#thumb{width:48px;margin-left:auto}#result{font:13px monospace;color:#b0c2bd}footer{margin-top:28px;border-top:1px solid #344643;padding:14px 0}#similar{display:flex;flex-wrap:wrap;gap:4px}#similar button{padding:4px}#similar canvas{display:block;width:48px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none;overflow:visible}.stats{grid-template-columns:repeat(3,1fr)}.stats b{font-size:21px}.grid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr));max-height:410px;overflow:auto}main{width:93%}.card{min-height:133px}.card canvas{width:64px}.push{margin-left:0}#prev{margin-left:auto}nav>*{max-width:100%}}
+#notice{color:#f1c880;overflow-wrap:anywhere}#notice:empty{display:none}#tag{overflow-wrap:anywhere}
+@media(max-width:440px){.stats{grid-template-columns:repeat(2,1fr)}.stats div{min-width:0}.layout{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<header><div><small>SLEX &nbsp; / &nbsp; TILED 1.2</small><h1>Tile Workshop</h1></div><div class="flex push"><label class=file>Load decisions<input type=file id=file hidden accept=".json"></label><button class=primary id=exporter>Export decisions (0)</button></div></header><p id=notice role=status></p>
+<div class=stats id=stats></div>
+<details><summary>How the catalog works</summary><p>Slots count entries in the source. Several objects can share one visible appearance. The catalog lists true names for research, so it contains spoilers. The game selects art by appearance. A dash means a visible cell uses a neutral marker.</p><p>Item means a generated visible appearance. Edits apply to an entire appearance group and replace its named variants. Recipe means a new layered design. Legacy marks a terrain or trap mapping. Candidates are provisional name matches. Ambiguous entries have competing matches. Exact duplicates share every pixel. Palette variants share a pattern. Neither is automatically an error.</p><p>Pick a card, choose a color and draw. Right-click to sample. Keep a design to mark it reviewed, or choose Marker to block a bad match. All entries sharing its appearance key change together. Decisions are held in this tab until exported. Loading a file replaces the staged set. A pending drawing stays in the editor while browsing until you keep it or revert it. Frozen and Preserved mark retained artwork. Generated marks a new design. Unresolved means the mapping needs review. The initial view highlights generated items when available. Typing clears this initial filter. Filters you choose stay active until reset. Choose Browse all to see the full index. To apply, replace tiles/decisions.json in the source package and rebuild. New art must have a distinct pattern. Changed source records require a fresh review.</p></details>
+<div class=layout><section>
+<nav><input id=q type=search placeholder="Search by name, appearance, key or #slot" aria-label="Search"><select id=kind aria-label="Category"><option value="">All categories</option></select><select id=fam aria-label="Family"></select><select id=state aria-label="Status"></select><button id=clear>Browse all</button></nav>
+<div class=pages><span id=result></span><button id=prev class=push aria-label="Previous page">←</button><span id=page></span><button id=next aria-label="Next page">→</button></div>
+<div class=grid id=cards></div>
+</section>
+<aside id=editor><small id=tag></small><div class=flex><h2 id=name></h2><canvas width=16 height=16 id=thumb></canvas></div><p id=detail></p>
+<canvas id=board width=512 height=512 aria-label="16 by 16 pixel editor"></canvas>
+<div id=palette></div>
+<div class="flex actions"><button id=undo>Undo</button><button id=reset>Revert canvas</button><button id=grid>Grid on</button></div>
+<p id=sharing></p><div class="flex actions"><button class=primary id=keep>Keep design</button><button id=block>Use marker</button><button id=discard>Unstage</button></div>
+<div id=msg role=status></div><div id=similar></div><div class=note id=legend></div></aside>
+</div>
+<footer>Offline catalog · Original tiles credited to Warwick Allison · See tile.doc and license in the game archive. New designs and review tools through SLEX Tiled 1.2.</footer></main>
+<script>
+'use strict';
+const [rows,art,dups,report]=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US'),make=t=>document.createElement(t),pal='000000 00b6ff ff6c00 ff0000 0000ff 009100 6cff00 ffff00 ff00ff 914700 b64700 ffb691 476c6c ffffff dadab6 6c91b6 999999 494955 542078 9850ee fc79ae 007674 35ebca e7ab28 941b34 baf5ff'.split(' ').map(v=>'#'+v),keys=new Map(rows.map(r=>[r[5],r])),blank='M'.repeat(256);
+const flags=Object.create(null);
+for(const [type,sets] of Object.entries(dups))for(const group of sets)for(const id of group)(flags[id]??=Object.create(null))[type]=group;
+let selected,matched=[],page=0,ink='A',drawing=null,grid=true,pixels,historyStack=[],pending=Object.create(null),dirty=false,changed=false;
+const limit=36;
+const pattern=p=>{const map=new Map();return [...p].map(c=>{if(!map.has(c))map.set(c,String.fromCharCode(65+map.size));return map.get(c)}).join('')};
+const valid=p=>typeof p==='string'&&p.length===256&&/^[A-Z]+$/.test(p)&&new Set(p).size>1;
+const patterns=new Set(art.slice(1).filter(v=>valid(v?.[1])).map(v=>pattern(v[1])));
+const original=r=>r?.[7]&&valid(art[r[7]]?.[1])?art[r[7]][1]:null,current=r=>Object.hasOwn(pending,r[5])?pending[r[5]].pixels:original(r);
+// Previously exported decisions belong in the next export too.
+for(const r of rows)if(r[8]==='Reviewed'||r[8]==='Blocked')
+ pending[r[5]]={signature:r[6],pixels:r[8]==='Blocked'?null:original(r)};
+const title=r=>r[2]||r[3]||'Unnamed',desc=r=>r[0]+' #'+r[1]+' · '+r[4];
+function stats(){for(const [n,label] of [[rows.length,'Source slots'],[report.keys,'Appearance keys'],[report.distinct,'Distinct sprites'],[dups.exact.length,'Exact groups'],[dups.palette.length,'Palette groups']]){let div=make('div'),b=make('b');b.textContent=num(n);div.append(b,label);$('stats').append(div)}}
+function opts(id,label,list){$(id).replaceChildren(new Option(label,''),...list.map(s=>new Option(s,s)))}
+function families(){opts('fam','All families',[...new Set(rows.filter(r=>!$('kind').value||r[0]==$('kind').value).map(r=>r[4]))].sort())}
+function draw(c,s,lines=false){const ctx=c.getContext('2d'),u=c.width/16;ctx.clearRect(0,0,c.width,c.height);if(!s)return;for(let i=0;i<256;i++){ctx.fillStyle=pal[s.charCodeAt(i)-65];ctx.fillRect(i%16*u,(i>>4)*u,u,u)}if(lines){ctx.fillStyle='#10151655';for(let i=1;i<16;i++){ctx.fillRect(i*u,0,1,c.height);ctx.fillRect(0,i*u,c.width,1)}}}
+function card(r){let b=make('button'),s=current(r),n=make('b'),meta=make('span'),pic=make(s?'canvas':'span');if(s){pic.width=pic.height=16;draw(pic,s)}else{pic.className='blank';pic.textContent='–'}n.textContent=title(r);meta.textContent='#'+r[1]+' · '+(pending[r[5]]?'Staged':r[8]);b.title=desc(r)+' · '+title(r)+(r[3]?' / '+r[3]:'');b.className='card'+(r===selected?' selected':'');b.append(pic,n,meta);b.onclick=()=>{if(r!==selected){if(dirty&&!confirm('Discard unkept pixels?'))return;select(r)}document.querySelectorAll('.card').forEach(v=>v.classList.toggle('selected',v===b));if(innerWidth<=850)$('editor').scrollIntoView()};return b}
+function list(resetScroll=true){const last=Math.max(0,Math.ceil(matched.length/limit)-1);page=Math.min(last,Math.max(0,page));$('result').textContent=num(matched.length)+' matching slots';$('prev').disabled=!page;$('next').disabled=page===last;$('page').textContent=(page+1)+' / '+num(last+1);const slice=matched.slice(page*limit,(page+1)*limit),top=$('cards').scrollTop;
+if(!dirty&&!slice.includes(selected))select(slice[0]);
+$('cards').replaceChildren(...slice.map(card));if(!matched.length)$('cards').textContent='No matches. Reset the filters to search all entries.';$('cards').scrollTop=resetScroll?0:top;$('exporter').textContent='Export decisions ('+Object.keys(pending).length+')'}
+const searchIndex=rows.map(r=>[r[2],r[3],r[4],r[5],art[r[7]]?.[0]].join(' ').toLowerCase());
+function filter(reset=true){const q=$('q').value.toLowerCase().trim(),k=$('kind').value,f=$('fam').value,s=$('state').value;matched=rows.filter((r,i)=>(!k||k==r[0])&&(!f||f==r[4])&&(!q||(q[0]=='#'?q=='#'+r[1]:searchIndex[i].includes(q)))&&(!s||r[8]==s||s=='Staged'&&pending[r[5]]||s=='Shared'&&r[9]>1||s=='Exact duplicates'&&flags[r[7]]?.exact||s=='Palette variants'&&flags[r[7]]?.palette));if(reset){page=0;if(!dirty)select(matched[0])}list(reset)}
+function redraw(){draw($('board'),pixels,grid);draw($('thumb'),pixels);$('undo').disabled=!historyStack.length;dirty=pixels!==(current(selected)||blank);$('msg').textContent=dirty?'Unkept drawing · '+desc(selected):pending[selected[5]]?(pending[selected[5]].pixels?'Design staged':'Marker staged'):'';}
+function select(r){
+ drawing=null;historyStack=[];$('editor').hidden=!r;
+ if(!r){selected=null;pixels=null;dirty=false;return}
+ if(selected!==r)$('editor').scrollTop=0;
+ selected=r;pixels=current(r)||blank;$('tag').textContent=desc(r).toUpperCase();$('name').textContent=title(r);$('detail').textContent=(r[3]?'Appearance · '+r[3]+' / ':'')+r[8]+(original(r)?' · '+art[r[7]][0]:' · Marker')+(r[0]=='monster'?' / Level '+r[12]+' · Speed '+r[13]:'');$('sharing').textContent=r[9]>1?'Shared appearance. A decision affects all '+r[9]+' slots.':'This decision affects one slot.';$('discard').disabled=!pending[r[5]];$('msg').textContent=pending[r[5]]?(pending[r[5]].pixels?'Design staged':'Marker staged'):'';$('legend').textContent='Key '+r[5];$('similar').replaceChildren();
+for(const type of ['exact','palette']){let group=flags[r[7]]?.[type];if(!group)continue;let label=make('small');label.style.width='100%';label.textContent=type.toUpperCase()+' · '+group.length+' SPRITES';$('similar').append(label);for(const i of group){if(!art[i])continue;let v=make('button'),c=make('canvas');c.width=c.height=16;draw(c,art[i][1]);v.title='#'+i+' '+art[i][0];v.onclick=()=>{$('msg').textContent=v.title};v.append(c);$('similar').append(v)}}redraw()}
+function color(p){ink=p;[...$('palette').children].forEach(b=>b.classList.toggle('chosen',b.title[0]===p))}
+pal.forEach((v,i)=>{let b=make('button'),c=String.fromCharCode(65+i);b.style.background=v;b.title=c+' '+v+(i===12?' · background':'');b.onclick=()=>color(c);$('palette').append(b)});
+function point(e){
+ const box=$('board').getBoundingClientRect();
+ return [Math.floor(16*(e.clientX-box.left)/box.width),Math.floor(16*(e.clientY-box.top)/box.height)]
+}
+function paint(e){
+ if(!drawing||e.pointerId!==drawing.id)return;
+ const [x,y]=point(e);
+ if(x<0||y<0||x>=16||y>=16){drawing.last=null;return}
+ // Fill every cell along the segment even if pointer events are coalesced.
+ const [a,b]=drawing.last||[x,y],steps=Math.max(1,Math.abs(x-a),Math.abs(y-b));
+ const p=[...pixels];
+ for(let i=0;i<=steps;i++)p[16*Math.round(b+(y-b)*i/steps)+Math.round(a+(x-a)*i/steps)]=drawing.ink;
+ drawing.last=[x,y];pixels=p.join('');redraw()
+}
+$('board').oncontextmenu=e=>e.preventDefault();
+$('board').onpointerdown=e=>{
+ if(!selected||drawing||!e.isPrimary)return;
+ if(e.button===2){const [x,y]=point(e);if(x>=0&&x<16&&y>=0&&y<16)color(pixels[y*16+x]);return}
+ if(e.button!==0)return;
+ historyStack.push(pixels);drawing={id:e.pointerId,ink};
+ $('board').setPointerCapture(e.pointerId);paint(e)
+};
+$('board').onpointermove=paint;
+$('board').onlostpointercapture=$('board').onpointercancel=$('board').onpointerup=e=>{
+ if(e.pointerId!==drawing?.id)return;
+ if(e.type==='pointerup')paint(e);
+ drawing=null;
+ if(historyStack.at(-1)===pixels)historyStack.pop();
+ redraw()
+};
+$('undo').onclick=()=>{if(historyStack.length)pixels=historyStack.pop();redraw()};
+$('grid').onclick=()=>{grid=!grid;$('grid').textContent=grid?'Grid on':'Grid off';redraw()};
+$('reset').onclick=()=>{select(selected);list(false)};
+function validate(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Invalid decision file');
+ const seen=new Set(patterns);
+ for(const [key,e] of Object.entries(obj)){
+  const r=keys.get(key);
+  if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).length!==2||
+     !Object.hasOwn(e,'signature')||!Object.hasOwn(e,'pixels'))throw Error('Each decision needs only signature and pixels.');
+  if(!r||r[6]!==e.signature)throw Error('Unknown or outdated key');
+  const p=e.pixels;
+  if(p===null)continue;
+  if(!valid(p))throw Error('Design must contain 256 pixels A–Z and at least two colors.');
+  if(p!==original(r)){
+   const v=pattern(p);
+   if(seen.has(v))throw Error('Duplicate pattern or recolor. Change the drawing.');
+   seen.add(v)
+  }
+ }
+}
+function parseDecisions(text){
+ const obj=JSON.parse(text);
+ validate(obj);
+ // JSON.parse keeps only the last occurrence. Every valid record has a
+ // single outer key plus signature and pixels, with no nested structures.
+ if((text.match(/"(?:[^"\\]|\\.)*"\s*:/g)||[]).length!==3*Object.keys(obj).length)
+  throw Error('Duplicate decision key or field.');
+ return obj
+}
+function stage(p){
+ if(!selected)return;
+ const obj=Object.assign(Object.create(null),pending),k=selected[5];
+ if(p===undefined)delete obj[k];else obj[k]={signature:selected[6],pixels:p};
+ try{validate(obj)}catch(e){$('msg').textContent=e.message;return}
+ if(dirty&&p!==pixels&&!confirm('Discard unkept pixels?'))return;
+ pending=obj;changed=true;$('notice').textContent='';select(selected);filter(false)
+}
+$('keep').onclick=()=>stage(pixels);$('block').onclick=()=>stage(null);$('discard').onclick=()=>stage();
+$('exporter').onclick=()=>{
+ if(dirty){$('notice').textContent=$('msg').textContent='Keep or revert the current design first.';return}
+ let a=make('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pending,null,2)],{type:'application/json'}));
+ a.download='decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);changed=false;
+ $('notice').textContent='Decisions exported'
+};
+$('file').onchange=async e=>{
+ try{
+  if(!e.target.files.length)return;
+  const v=parseDecisions(await e.target.files[0].text());
+  if((dirty||changed||Object.keys(pending).length)&&!confirm('Replace current edits?'))return;
+  pending=v;changed=false;select(selected);filter(false);
+  $('notice').textContent=$('msg').textContent='Decisions loaded'
+ }catch(err){$('notice').textContent=$('msg').textContent=err.message}finally{e.target.value=''}
+};
+window.onbeforeunload=e=>{if(dirty||changed){e.preventDefault();e.returnValue=''}};
+let initialFilter=true,timeout;
+function search(){
+ clearTimeout(timeout);
+ if(initialFilter)$('state').value='';
+ initialFilter=false;filter()
+}
+$('clear').onclick=()=>{$('q').value=$('kind').value=$('state').value='';families();search()};
+$('next').onclick=()=>{page++;list()};$('prev').onclick=()=>{page--;list()};
+$('kind').onchange=()=>{families();search()};
+$('state').onchange=()=>{initialFilter=false;search()};
+$('fam').onchange=search;
+$('q').oninput=()=>{clearTimeout(timeout);timeout=setTimeout(search,100)};
+stats();opts('kind','All categories',[...new Set(rows.map(r=>r[0]))].sort());families();
+opts('state','All statuses',[...new Set(['Item','Terrain','Recipe','Legacy','Candidate','Missing','Ambiguous','Frozen','Generated','Unresolved','Preserved','Shared','Exact duplicates','Palette variants','Changed','Reviewed','Blocked','Staged',...rows.map(r=>r[8])])]);
+if(rows.some(r=>r[8]==='Item'))$('state').value='Item';
+color('A');filter()
+</script></html>
