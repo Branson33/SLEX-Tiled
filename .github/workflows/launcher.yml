@@ -61,7 +61,8 @@ jobs:
           name: client-tests
           path: tests
       - name: Run native Windows tests
-        run: ./tests/client-tests.exe -test.v
+        shell: cmd
+        run: tests\client-tests.exe -test.v
       - name: Test both channel switches, the public updater and Play
         shell: powershell
         env:
