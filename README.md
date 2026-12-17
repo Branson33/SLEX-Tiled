@@ -5,7 +5,7 @@ SLEX with a tile for every single entity in the game. Self updating launcher and
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher uses the built-in Windows PowerShell client for update operations.
 
-**Private development stage.** Public downloads are disabled until the owner reviews the package and approves publication. The private release page requires GitHub access. No credentials are embedded in the player build. The anonymous client needs a public channel before it can install hosted updates.
+
 
 ### For players
 
