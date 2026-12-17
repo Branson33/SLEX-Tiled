@@ -1,4 +1,4 @@
-"""Select new ordinary SLEX monsters with the 6.8 drawing and scoring tools.
+"""Select new SLEX monsters with the 6.8 drawing and scoring tools.
 
 The caller supplies guide.enrich() records that need art. A result with
 pixels=None belongs in the review queue, never in the permanent gallery.
@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 import csv
 import re
+import math
 
 from . import frontier, review68, senses
 from .silhouette import Index
@@ -51,19 +52,73 @@ def protected(m):
     return ''
 
 
-def _hold(m):
-    reason = protected(m)
-    if reason:
-        return reason
-    if m.get('tile') or m.get('status') not in (None, 'Missing', 'Changed', 'Unassigned'):
-        return 'Already assigned or ambiguous'
-    if m['sound'] == 'MS_SPOILER':
-        return 'Needs in-game reveal review'
-    if m.get('misplaced_flags') or any('_0x' in x for x in m['flags']):
-        return 'Unrecognized anatomy flags'
-    if not m['name'].strip() or not m['form']['shape'] or m['form']['shape'] == 'special slot':
-        return 'Missing identity or body plan'
-    return ''
+def _herald(m, index):
+    """Use the species artist first, then a trait-shaped heraldic portrait.
+    Vary the outline as well as the interior, even for namesakes."""
+    from .guide import FAMILY
+    from random import Random
+    family = {'archfiend':'demon','nemese':'human','worm_tail':'worm'}.get(m['family'],m['family'])
+    phase = FAMILY.get(family, 6)
+    plan = dict(m, family=family, phase=phase, status=LAYERS[phase])
+    inks = list(dict.fromkeys(m['design']['inks']+[review68.ANSI[m['color']]]))
+    primary = inks[0]
+    accent = next((c for c in inks if c != primary), 'X')
+    magic = any(a[0] in ('AT_MAGC','AT_BREA','AT_BEAM') for a in m['attacks'])
+    wing = 'M1_FLY' in m['flags'] or family in ('angel','dragon','bat')
+    royal = m['phase']==7 or m['sound'] in ('MS_BOSS','MS_LEADER','MS_NEMESIS') or BOSS.search(m['name'])
+    for j in range(256):
+        rng = Random(m['key'] + ':crest:' + str(j))
+        body = None
+        if j < 24 and m['sound']!='MS_SPOILER':
+            try:
+                if phase<=3:
+                    raw,desc=review68.artist(plan['status']).draw(plan,j)
+                    raw=review68.finish(raw,plan)
+                else:
+                    raw,desc=frontier.paint(plan,j)
+                if review68.ink(m,raw):
+                    body=list(raw)
+            except (ValueError, KeyError, IndexError, AssertionError):
+                pass
+        if body is None:
+            body=list('M'*256)
+            desc='Segmented crest' if family=='worm' else 'Armored effigy'
+            width=rng.randint(2,4)+int(m['size']>=4)
+            for y in range(4,15):
+                cx=7+(round(2*math.sin(y*.6)) if family in ('worm','eel','snake','naga') else 0)
+                span=max(1,width-abs(y-8)//3 + rng.choice((0,0,1)))
+                for dx in range(-span,span+1):
+                    body[y*16+cx+dx]='A' if abs(dx)==span else ('R' if dx>1 else primary)
+                if y==7 and 'M1_NOEYES' not in m['flags']:
+                    for x in (cx-1,cx+1):body[y*16+x]='N'
+                if y>8:body[y*16+cx]=accent if y%2 else 'X'
+        def mark(x,y,c):
+            i=y*16+x
+            if body[i]=='M':body[i]=c
+        # Crest, wing feathers, spell sparks or a mantle. Leave the face intact.
+        for x in range(5,11):
+            height=rng.randrange(1,5) if royal else rng.randrange(1,3)
+            for h in range(height):
+                mark(x,4-h,('X' if royal else accent) if h==height-1 else 'R')
+        for side in (-1,1):
+            anchor=rng.randint(6,10)
+            for t in range(2,8):
+                y=anchor-(t//2 if wing else 0)+rng.choice((-1,0,1))
+                x=(7 if side<0 else 8)+side*t
+                for k in range(rng.randint(1,4)):
+                    mark(x,y+k,('Z' if magic else 'X') if k==0 else primary)
+        solid=[i for i,c in enumerate(body) if c not in 'MA']
+        rng.shuffle(solid)
+        for c,i in zip(inks,solid):body[i]=c
+        p=''.join(body)
+        if not review68.ink(m,p):continue
+        outline=review68.clean_mask(p)
+        overlap=max((s for _,s in index.scores(outline,811)),default=0)
+        if overlap>=920:continue
+        index.add(m['key'],outline)
+        motif='gold diadem' if royal else 'feathered mantle' if wing else 'arcane sparks' if magic else 'split crest'
+        return dict(pixels=p,note=desc+' / '+motif,reason='',attempt=j,overlap=overlap or None)
+    raise ValueError('No distinct outline for '+m['name'])
 
 
 def _defer(reason):
@@ -153,7 +208,8 @@ def generate(rows, art):
     for m in sorted(rows, key=lambda r: r['key']):
         if m['key'] in results:
             raise ValueError('Ambiguous monster art key ' + m['key'])
-        reason = _hold(m)
+        reason = ('Already assigned' if m.get('tile') else
+                  'Missing identity' if not m['name'].strip() else '')
         results[m['key']] = _defer(reason)
         if not reason:
             todo.append(m)
@@ -166,5 +222,8 @@ def generate(rows, art):
             if mask:
                 index.add(i, mask)
         for m in todo:
-            results[m['key']] = _select(m, index)
+            special = (protected(m) or m['sound']=='MS_SPOILER' or m.get('misplaced_flags')
+                       or any('_0x' in f for f in m['flags']))
+            result = None if special else _select(m,index)
+            results[m['key']] = result if result and result['pixels'] else _herald(m,index)
     return results

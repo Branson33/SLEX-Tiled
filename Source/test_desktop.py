@@ -187,6 +187,7 @@ typedef unsigned long DWORD;
 #define MB_ICONWARNING 48
 #define IDYES 6
 #define IDNO 7
+int tiled_discard(void){return 1;}
 void tile_close_request(HWND);
 static int clicks, confirmed, killed, choice, pages;
 static size_t delivered;

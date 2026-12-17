@@ -50,8 +50,7 @@ static void desktop_abort(const char *reason)
 }
 
 /* Runs exclusively on the UI thread. MessageBox runs a nested message
-   loop, so guard against a repeated WM_CLOSE. Never inject a save key
-   into an unknown prompt, run hangup(), or touch live game structures. */
+   loop, so guard against a repeated WM_CLOSE. Discard only an owned, idle session. Never inject a key into a prompt. */
 void tile_close_request(HWND win)
 {
     static int asking;
@@ -59,14 +58,20 @@ void tile_close_request(HWND win)
     if (asking) return;
     asking = 1;
     choice = MessageBoxW(win,
-        L"Force close SLEX Tiled without saving?\n\n"
+        L"Close without saving your latest progress?\n\n"
         L"Choose No to return to the game. To save and exit, finish any "
         L"prompt, then press Shift+S on your turn and confirm the save.\n\n"
-        L"Choose Yes only to force an exit. You may permanently lose your "
-        L"character or leave a session lock. Never force close during a save.",
+        L"Yes returns a loaded character to the last save. A new, unsaved "
+        L"character will be lost.",
         L"SLEX Tiled 1.3", MB_YESNO | MB_DEFBUTTON2 | MB_ICONWARNING);
     if (choice == IDYES) {
-        slex_trace("Force close explicitly confirmed at tile window");
+        extern int tiled_discard(void);
+        if (!tiled_discard()) {
+            MessageBoxW(win,L"Close cancelled. A save or restore is active, or the previous save could not be put back. Finish the current action and use Shift+S.",L"SLEX Tiled 1.3",MB_OK|MB_ICONINFORMATION);
+            asking=0;
+            return;
+        }
+        slex_trace("Close explicitly confirmed at tile window");
         TerminateProcess(GetCurrentProcess(), 0);
     }
     asking = 0;
@@ -162,4 +167,7 @@ patch(tty, '\tnttty_check_stdio();\n\txputs(buf);', '''    if (desktop_mode() &&
 patch(tty, '\tmsmsg("%s", buf);\n\treally_move_cursor();', '''    if (desktop_mode()) slex_trace(buf);
     msmsg("%s", buf);
     really_move_cursor();''')
+import resume
+resume.apply(patch)
+resume.test()
 changes.write()
