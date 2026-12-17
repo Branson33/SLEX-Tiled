@@ -232,7 +232,13 @@ public static class SlexSmoke {
             var channel = File.ReadAllText(Path.Combine(root, @"Games\original\SLEX\Channel.txt")).TrimEnd('\r','\n');
             Require(channel == "stable" || channel == "experimental", "Missing launch channel.");
             var startup = Stopwatch.StartNew();
-            while (!IsWindowEnabled(GetDlgItem(panel, Update)) && startup.ElapsedMilliseconds < 90000) Thread.Sleep(100);
+            var startupPath = Path.Combine(root, "Update.log");
+            while (startup.ElapsedMilliseconds < 90000) {
+                Require(!hub.HasExited, "Launcher exited during startup.");
+                if (File.Exists(startupPath) && new FileInfo(startupPath).Length > 0 && IsWindowEnabled(GetDlgItem(panel, Update))) break;
+                Thread.Sleep(100);
+            }
+            Require(File.Exists(startupPath), "Startup log missing. " + ReadControl(panel, Log));
             Require(IsWindowEnabled(GetDlgItem(panel, Update)), "Startup check timed out.");
             var startupLog = File.ReadAllText(Path.Combine(root, "Update.log"));
             Require(startupLog.Contains("Checking launcher updates") || startupLog.Contains("Offline mode."), "Automatic launcher check missing. " + startupLog);

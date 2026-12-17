@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/launcher.yml']
   workflow_dispatch:
+  # Verify startup completion before reading the automatic update log.
 permissions:
   contents: read
 concurrency:
