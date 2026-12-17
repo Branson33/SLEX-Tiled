@@ -11,9 +11,9 @@ First-launch recovery now follows an untested build across retries, rollbacks an
 
 **Already running 1.3 or 1.3.1?** Close the game and launcher. Download the [launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.2/SLEX-Tiled-1.3.2-Launcher-Patch.zip). Extract it into the folder containing the top-level **SLEX Tiled.exe** and the **Games** and **Client** folders. Replace that launcher and merge the Client folder. If you prefer to keep the old launcher as a backup, rename it first. The patch contains no game files or saves. Windows script policies can stay unchanged.
 
-**New installation?** Choose the [1.3.2 full Windows download](https://github.com/Branson33/SLEX-Tiled/releases/tag/launcher-1.3.2) for Stable or Experimental. Both contain the original tested 1.3 game data.
+**New installation?** Download [SLEX-Tiled-1.3.2-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.2/SLEX-Tiled-1.3.2-Stable-Windows-x64.zip). Extract the whole ZIP into a fresh writable folder and start **SLEX Tiled.exe**. This includes the 1.3.2 launcher and the approved 2.99 renderer with high-zoom targeting and shortcut fixes. The same launcher can install Experimental.
 
-For later game releases, from [Releases](https://github.com/Branson33/SLEX-Tiled/releases), open the desired build and download **SLEX-Tiled-Windows-x64.zip**. Extract everything to a fresh writable folder. Start **SLEX Tiled.exe** in the top folder. See [START-HERE.txt](START-HERE.txt) for saves and recovery. Use a launcher patch or full ZIP to upgrade the launcher itself.
+**Already on 1.3.2?** Select **Stable** and press **Update** to install the latest approved game and renderer. Opening the launcher alone does not install updates. To try Experimental, change the channel, confirm, then press **Update**. For launcher upgrades, use a launcher patch or a fresh full ZIP. See [START-HERE.txt](START-HERE.txt) for saves and recovery.
 
 | Channel | Game source | When a build is selected |
 | --- | --- | --- |
