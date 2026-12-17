@@ -1,19 +1,19 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## 1.3.2 launcher for Windows x64
+## 1.4.0 launcher for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher saves your channel preference offline. A bundled native helper handles updates, rollback and recovery.
 
 ### Play
 
-First-launch recovery now follows an untested build across retries, rollbacks and channel changes until the game exits successfully. The launcher stays open during this check.
+**New installation** — Download [SLEX-Tiled-1.4.0-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.0/SLEX-Tiled-1.4.0-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 with the high-zoom targeting and keyboard fixes.
 
-**Already running 1.3 or 1.3.1?** Close the game and launcher. Download the [launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.2/SLEX-Tiled-1.3.2-Launcher-Patch.zip). Extract it into the folder containing the top-level **SLEX Tiled.exe** and the **Games** and **Client** folders. Replace that launcher and merge the Client folder. If you prefer to keep the old launcher as a backup, rename it first. The patch contains no game files or saves. Windows script policies can stay unchanged.
+**Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.4.0 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.0/SLEX-Tiled-1.4.0-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
 
-**New installation?** Download [SLEX-Tiled-1.3.2-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.3.2/SLEX-Tiled-1.3.2-Stable-Windows-x64.zip). Extract the whole ZIP into a fresh writable folder and start **SLEX Tiled.exe**. This includes the 1.3.2 launcher and the approved 2.99 renderer with high-zoom targeting and shortcut fixes. The same launcher can install Experimental.
+**Open SLEX Tiled.exe** to check for launcher and game updates. Wait for the check to finish, then choose Play. If a check fails, your installed copy remains available offline. Set the environment variable `SLEX_OFFLINE=1` to skip startup checks.
 
-**Already on 1.3.2?** Select **Stable** and press **Update** to install the latest approved game and renderer. Opening the launcher alone does not install updates. To try Experimental, change the channel, confirm, then press **Update**. For launcher upgrades, use a launcher patch or a fresh full ZIP. See [START-HERE.txt](START-HERE.txt) for saves and recovery.
+Rollback and automatic first-launch recovery pause automatic game changes. Press **Update** to resume. See [START-HERE.txt](START-HERE.txt) for save locations and recovery.
 
 | Channel | Game source | When a build is selected |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Use [SLEX Tiled releases](https://github.com/Branson33/SLEX-Tiled/actions/workfl
 4. **promote** selects a tested official candidate by build ID after checking the tag, review counts and all three asset digests. Copy the exact ID following `tiled-` in its release tag. The project owner authorized the first 2.99 approval on the 1.3 migration push only, contingent on both tracks passing. Future candidates require manual approval.
 5. **withdraw** revokes a known ID in the catalog before attempting to remove its release. Affected clients learn of the change on their next update check. If deletion fails, review the release page. Keep repository permissions configured for the publisher to update the catalog branch and release assets.
 
-The launcher verifies Client/Update.exe against a digest compiled into the executable. The client checks TLS, package size and SHA-256 against the selected repository catalog. Publisher account integrity remains part of the trust model. Only the game is updated in place as a new version folder. Client upgrades use a compatible launcher patch or complete archive.
+The launcher verifies Client/Update.exe against a digest compiled into the executable. The client checks TLS, package size and SHA-256 against the selected repository catalog. Publisher account integrity remains part of the trust model. Game updates go into separate folders. The original launcher checks [launcher.json](https://github.com/Branson33/SLEX-Tiled/blob/launcher-feed/launcher.json) at startup. It verifies the patch and both executables, installs newer launcher pairs under Client, and starts the selected launcher. Keep the original top-level executable and Client folder together.
 
 ### Local build and QA
 
