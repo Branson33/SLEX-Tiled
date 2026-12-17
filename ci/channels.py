@@ -242,6 +242,8 @@ def main():
     a.add_argument('--mode',default='check')
     a.add_argument('--initial-pair',default=None)
     args=a.parse_args()
+    if os.environ.get('GITHUB_ACTIONS')=='true':
+        upstream.CI_API_TOKEN=os.environ.get('GH_TOKEN')
     index,old=get()
     track=os.environ.get('SLEX_TRACK','experimental')
     tag=os.environ.get('SLEX_TAG','')

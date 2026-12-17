@@ -30,7 +30,8 @@ permissions:
   contents: read
 concurrency:
   group: slex-release
-  cancel-in-progress: false
+  # Supersede just the incomplete launch run affected by anonymous API limits.
+  cancel-in-progress: ${{ github.event_name == 'push' && github.event.before == '62fd645dbe87e907d97d77f92363fbc35c0cee0f' }}
 jobs:
   plan_official:
     if: >-
@@ -243,7 +244,7 @@ jobs:
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.repository == 'Branson33/SLEX-Tiled' &&
-      github.event.before == '005f1e35c5a5726ffa9167dc0561175331b59faa' &&
+      github.event.before == '62fd645dbe87e907d97d77f92363fbc35c0cee0f' &&
       needs.plan_official.outputs.tag == 'slex-2.9.9' &&
       needs.plan_official.outputs.revision == '38f00bd54ca0430f66db76891b8ad61960282806'
     permissions:

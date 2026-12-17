@@ -1,4 +1,4 @@
-"""Read the public SLEX master branch. No credentials or configurable URLs.
+"""Read the public SLEX master branch. Uses fixed URLs and defaults to anonymous access.
 
 A check resolves master exactly once. All subsequent requests, including
 comparison pages, use the resolved commit ID. Only the source ZIP endpoint
@@ -21,6 +21,8 @@ from sourcezip import LIMIT, ensure, scan
 
 REPOSITORY = 'SLASHEM-Extended/SLASHEM-Extended'
 API = 'api.github.com'
+# Only the GitHub Actions controller may set this in memory. Never persisted.
+CI_API_TOKEN = None
 DOWNLOAD = 'codeload.github.com'
 PREFIX = '/repos/' + REPOSITORY
 HEAD = PREFIX + '/commits?sha=master&per_page=1'
@@ -50,11 +52,13 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def _open(host, path):
     # Use system TLS roots and the user's standard HTTPS proxy settings.
-    # No cookies, GitHub tokens, HTTP authentication or automatic redirects.
+    # Never forward an API credential to codeload or a redirected request.
     headers = {'User-Agent': 'SLEX-Tiled/1.3', 'Accept-Encoding': 'identity'}
     if host == API:
         headers.update({'Accept': 'application/vnd.github+json',
                         'X-GitHub-Api-Version': '2026-03-10'})
+        if CI_API_TOKEN and path.startswith(PREFIX + '/') and not path.startswith(PREFIX + '/zipball/'):
+            headers['Authorization'] = 'Bearer ' + CI_API_TOKEN
     req = urllib.request.Request(f'https://{host}{path}', headers=headers)
     opener = urllib.request.build_opener(_NoRedirect)
     try:

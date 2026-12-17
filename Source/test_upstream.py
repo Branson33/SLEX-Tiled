@@ -102,6 +102,17 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.dest.read_bytes(), data)
         self.assertEqual(len(self.log), 4)
 
+    def test_actions_metadata_auth_is_scoped(self):
+        with patch.object(gh,'CI_API_TOKEN','disposable'), patch.object(gh.urllib.request,'build_opener') as op:
+            for host,path,allowed in [(gh.API,gh.HEAD,True),
+                                      (gh.API,gh.PREFIX+'/releases/latest',True),
+                                      (gh.API,'/repos/other/repo/tags',False),
+                                      (gh.API,gh.PREFIX+'/zipball/'+HEAD,False),
+                                      (gh.DOWNLOAD,'/'+REPO+'/zip/'+HEAD,False)]:
+                gh._open(host,path)
+                req=op.return_value.open.call_args[0][0]
+                self.assertEqual(req.get_header('Authorization'),'Bearer disposable' if allowed else None)
+
     def test_redirected_metadata_never_followed(self):
         for dest in [LOCATION, TIP, 'https://example.org']:
             with self.subTest(destination=dest), self.assertRaisesRegex(gh.GithubError,'redirect'):
