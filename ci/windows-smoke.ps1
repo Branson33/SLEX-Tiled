@@ -57,6 +57,7 @@ public static class SlexSmoke {
     [DllImport("kernel32.dll", SetLastError=true)] static extern bool AttachConsole(int id);
     [DllImport("kernel32.dll")] static extern bool FreeConsole();
     [DllImport("kernel32.dll")] static extern IntPtr GetConsoleWindow();
+    [DllImport("user32.dll", EntryPoint="GetWindowLongW")] static extern int WindowStyle(IntPtr hwnd, int index);
     static void Require(bool ok, string why) {
         if (!ok) throw new InvalidOperationException(why);
     }
@@ -244,7 +245,19 @@ public static class SlexSmoke {
                     }
                 } finally { FreeConsole(); }
                 Send(panel, 0, 0);
+                // Exercise the real message loop without advancing the game.
+                const uint KeyDown = 0x100;
+                const int Caption = 0x00C00000;
+                Require((WindowStyle(map, -16) & Caption) == Caption, "Expected windowed renderer.");
+                Send(map, KeyDown, 0x71); // F2 help
+                Send(map, KeyDown, 0x7A); // F11 while help is open
+                Require((WindowStyle(map, -16) & Caption) == 0, "Fullscreen failed.");
+                Send(map, KeyDown, 27);
+                Send(map, KeyDown, 0x7A);
+                Require((WindowStyle(map, -16) & Caption) == Caption, "Window restoration failed.");
+                foreach (int key in new int[] {0x72, 0x73, 0x74}) Send(map, KeyDown, key);
                 Send(map, 0, 0);
+                Require(!game.HasExited && IsWindowVisible(map), "Renderer closed during control checks.");
             }
             return 0;
         } catch (Exception error) {

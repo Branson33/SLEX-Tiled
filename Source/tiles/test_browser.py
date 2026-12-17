@@ -140,7 +140,11 @@ def upload(p,data,accept=True):
     p.wait_for_function("document.querySelector('#file').value===''")
 
 
-def workshop_test(p,root):
+def workshop_test(p,root,audit):
+    rows=tables(audit)
+    special=sum(r['kind']=='monster' and r['status']=='Special' for r in rows)
+    traps=sum(r['kind']=='trap' for r in rows)
+    assert special and traps
     open_page(p,root,'Workshop')
     p.click('#clear')
     p.select_option('#kind','object')
@@ -156,13 +160,13 @@ def workshop_test(p,root):
     p.click('#clear')
     p.select_option('#kind','monster')
     p.select_option('#state','Special')
-    assert p.evaluate("matched.length===95 && matched.every(r=>current(r))")
+    assert p.evaluate("n => matched.length===n && matched.every(r=>current(r))",special)
     p.select_option('#state','Missing')
     expect(p.locator('.card')).to_have_count(0)
     p.select_option('#kind','trap')
     expect(p.locator('.card')).to_have_count(0)
     p.select_option('#state','')
-    assert p.evaluate('matched.length===808 && matched.every(r=>current(r))')
+    assert p.evaluate('n => matched.length===n && matched.every(r=>current(r))',traps)
     p.locator('.card').first.click()
     p.click('#block')
     assert p.evaluate("pixels===blank")
@@ -301,7 +305,7 @@ def main():
         errors=[]
         p.on('pageerror',lambda err:errors.append(str(err)))
         item_test(p,root,audit)
-        workshop_test(p,root)
+        workshop_test(p,root,audit)
         other_test(p,root,audit)
         special=Path(tmp)/'special'
         special.mkdir()

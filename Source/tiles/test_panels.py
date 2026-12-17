@@ -40,7 +40,7 @@ typedef int PAINTSTRUCT;
 typedef struct {int bKeyDown,wRepeatCount;WORD wVirtualKeyCode,wVirtualScanCode;
  DWORD dwControlKeyState;union {WCHAR UnicodeChar;}uChar;} KEY_EVENT_RECORD;
 typedef struct {int EventType;struct {KEY_EVENT_RECORD KeyEvent;} Event;} INPUT_RECORD;
-enum {WM_ERASEBKGND=1,WM_TIMER,WM_SIZE,WM_PAINT,WM_GETMINMAXINFO,WM_MOUSEWHEEL,WM_SYSKEYDOWN,WM_KEYDOWN,WM_DESTROY,WM_CLOSE};
+enum {WM_ERASEBKGND=1,WM_TIMER,WM_SIZE,WM_PAINT,WM_GETMINMAXINFO,WM_MOUSEWHEEL,WM_SYSKEYDOWN,WM_KEYDOWN,WM_DESTROY,WM_CLOSE,WM_KILLFOCUS};
 static int closes;void tile_close_request(HWND w){closes++;}
 enum {VK_SHIFT=16,VK_CONTROL,VK_MENU,VK_CAPITAL,VK_NUMLOCK,VK_SCROLL,VK_LWIN,VK_RWIN,
  VK_LCONTROL,VK_RCONTROL,VK_LMENU,VK_RMENU,VK_LEFT=37,VK_UP,VK_RIGHT,VK_DOWN,VK_F2=113,VK_F3,VK_F4,VK_F5,VK_F11=122};
@@ -71,7 +71,8 @@ enum {SHIFT_PRESSED=1,RIGHT_CTRL_PRESSED=2,LEFT_CTRL_PRESSED=4,RIGHT_ALT_PRESSED
 #define StretchBlt(...) scaled++
 #define SetDCBrushColor(...)
 #define FillRect(...)
-#define FrameRect(...)
+static int edges;
+#define FrameRect(...) edges++
 #define CreateFontW(...) 1
 #define StretchDIBits(dc,x,y,n,...) sprite(x,y,n)
 #define GetWindowPlacement(...) 1
@@ -393,10 +394,29 @@ static void sheets_check(void){
  assert(sample()&&!sheet_count&&!shown.open);
  proc(0,WM_CLOSE,0,0);assert(closes==1);
 }
+static void targeting(void){
+ int x,y;
+ memset(&shown,0,sizeof shown);memset(frame,0,sizeof frame);
+ memset(maptext,0,sizeof maptext);world=1;menus=0;ox=oy=0;
+ width=704;height=461;zoom=6;frame[10][39]=(Cell){1,64,1,0};
+ for(y=1;y<=H;y++)for(x=0;x<W;x++){
+  cur=(COORD){x,y};edges=0;draw();
+  assert(edges>=1);
+  if(x==0||x==W-1||y==1||y==H)assert(sprites==0);
+ }
+ ox=1;edges=0;draw();assert(sprites==1&&edges==1);
+ ox=0;cur=(COORD){0,0};draw();assert(sprites==1);
+}
 static void controls(void){
  long repeat=1L<<30;
  int i;
  zoom=2;limit=0;console_scroll=-1;
+ proc(0,WM_KEYDOWN,VK_F2,0);assert(guide);
+ proc(0,WM_KEYDOWN,'A',0);proc(0,WM_KEYDOWN,27,0);
+ proc(0,WM_KEYDOWN,27,repeat);proc(0,WM_KEYDOWN,'A',repeat);
+ assert(!guide&&!keystrokes);
+ proc(0,WM_KEYDOWN,27,0);assert(keystrokes==1);keystrokes=0;
+ WHEEL(90);proc(0,WM_KILLFOCUS,0,0);assert(!wheel_rest);
  WHEEL(30);WHEEL(60);assert(zoom==2);WHEEL(30);assert(zoom==3);
  WHEEL(360);assert(zoom==6);WHEEL(-1200);assert(zoom==1);
  limit=40;scroll=2;WHEEL(-240);assert(scroll==8&&zoom==1);WHEEL(480);assert(scroll==0);
@@ -412,14 +432,14 @@ static void controls(void){
  proc(0,WM_KEYDOWN,'S',31L<<16);proc(0,WM_KEYDOWN,'S',31L<<16);
  assert(keystrokes==2&&lastkeys[0].Event.KeyEvent.bKeyDown&&!lastkeys[1].Event.KeyEvent.bKeyDown);
  assert(lastkeys[0].Event.KeyEvent.wVirtualScanCode==31);
- assert(lastkeys[0].Event.KeyEvent.dwControlKeyState==(SHIFT_PRESSED|RIGHT_ALT_PRESSED|RIGHT_CTRL_PRESSED));
+ assert(lastkeys[0].Event.KeyEvent.dwControlKeyState==SHIFT_PRESSED);
  pending=0;proc(0,WM_KEYDOWN,VK_UP,repeat|(1L<<24)|(72L<<16));assert(keystrokes==3);
  assert(lastkeys[0].Event.KeyEvent.dwControlKeyState&ENHANCED_KEY);
  keyboard_ok=0;proc(0,WM_KEYDOWN,'Q',0);assert(errors==1&&keystrokes==3);
 }
 int main(void){
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();controls();
- puts("PASS: 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();
+ puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''
 with tempfile.TemporaryDirectory() as d:

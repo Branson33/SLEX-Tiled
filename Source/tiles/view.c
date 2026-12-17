@@ -39,6 +39,9 @@ enum { ITEMS_CARRIED=1, ITEMS_PICKUP=2, MENU_PAGE=3, TEXT_PAGE=4, SHEET_MAX=32 }
 static Panels live,shown,sheets[SHEET_MAX];
 static unsigned sheet_count,sheet_stamp,display_depth;
 static int guide,world;
+/* Keys consumed by the card must stay consumed through auto-repeat.
+   A fresh down event clears the latch even after a lost key-up. */
+static BYTE guide_key[256];
 extern void tile_close_request(HWND);
 static int scroll,limit,console_scroll=-1,wheel_rest,fit_step=1;
 static CHAR_INFO maptext[H][W],status[4][CW];
@@ -245,7 +248,7 @@ static void controls_card(HDC dc,int w,int h){
 }
 static void paint(HWND win,HDC target){
  static Span messages[TEXTCAP],items[PILECAP];
- int panel=shown.open,mapw,offset=0,pane=0;
+ int hero_visible=0,panel=shown.open,mapw,offset=0,pane=0;
  RECT r;int w,h,x,y,i,j,n,sx,sy,mw,mh,tw,th,welcome,count=0,tail=25,used=80,top=39,bottom=31;
  HDC dc;HBITMAP bmp,oldbmp;HFONT bar,base,body;char caption[128];
  limit=0;
@@ -262,7 +265,7 @@ static void paint(HWND win,HDC target){
  bar=font(0,16);base=SelectObject(dc,bar);
  for(j=0;j<H;j++)for(i=0;i<W;i++){
   Cell a=frame[j][i];if(a.id>0||a.ch>32)count++;
-  if(a.hero){px=i;py=j;}
+  if(a.hero){px=i;py=j;hero_visible=1;}
  }
  /* Once a dungeon exists, an empty transition, a stray cursor or a
     text window can never select a terminal view of the playing field. */
@@ -400,6 +403,13 @@ static void paint(HWND win,HDC target){
   label(dc,w-210,10,RGB(186,199,198),caption);
   mw=clamp((mapw-12)/n,1,W);mh=clamp((end-start-4)/n,1,H);
   sx=clamp(px+ox-mw/2,0,W-mw);sy=clamp(py+oy-mh/2,0,H-mh);
+  /* Keep a distant look/target cursor visible at manual zoom. Only
+     move the axes that need it. Explicit panning takes priority. */
+  if(hero_visible && !menus && !panel && !ox && !oy &&
+     cur.X>=0 && cur.X<W && cur.Y>shown.last && cur.Y<=H){
+   sx=clamp(sx,cur.X-mw+1,cur.X);
+   sy=clamp(sy,cur.Y-mh,cur.Y-1);
+  }
   body=font(0,max(n-2,1));SelectObject(dc,body);
   for(j=sy;j<sy+mh;j++)for(i=sx;i<sx+mw;i++){
    Cell a=frame[j][i];int covered=menus||panel||j<shown.last;
@@ -454,6 +464,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
  case WM_TIMER:if(!IsIconic(win)&&sample())InvalidateRect(win,NULL,FALSE);return 0;
  case WM_PAINT:{PAINTSTRUCT ps;HDC dc=BeginPaint(win,&ps);if(dc)paint(win,dc);EndPaint(win,&ps);return 0;}
  case WM_GETMINMAXINFO:((MINMAXINFO*)lp)->ptMinTrackSize=(POINT){720,500};return 0;
+ case WM_KILLFOCUS:wheel_rest=0;break;
  case WM_MOUSEWHEEL:{
   int steps;
   if(guide)return 0;
@@ -468,6 +479,11 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
  }
  case WM_SYSKEYDOWN:case WM_KEYDOWN:
  if((wp==VK_F4||wp==32)&&(lp&(1L<<29)))return DefWindowProcW(win,msg,wp,lp);
+ if(wp<256){
+  if(!(lp&(1L<<30)))guide_key[wp]=0;
+  if(guide_key[wp])return 0;
+  if(guide && wp!=VK_F11)guide_key[wp]=1;
+ }
  if((wp==VK_F2||wp==VK_F11)&&(lp&(1L<<30)))return 0;
  if(wp==VK_F2||(guide&&wp==27)){guide=!guide;wheel_rest=0;}
  else if(guide&&wp!=VK_F11)return 0;

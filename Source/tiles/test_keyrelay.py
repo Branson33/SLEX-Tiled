@@ -158,6 +158,8 @@ TEST = r'''
 static int mode,num,seen[256];
 static void press(UINT vk, int mods, LPARAM lp){
  memset(physical,0,sizeof physical);
+ if(mods&256)physical[VK_LWIN]=128;
+ if(mods&512)physical[VK_RWIN]=128;
  if(mods&SHIFT)physical[VK_SHIFT]=128;
  if(mods&(CTRL|ALTGR))physical[VK_CONTROL]=physical[VK_LCONTROL]=128;
  if(mods&RCTRL)physical[VK_CONTROL]=physical[VK_RCONTROL]=128;
@@ -208,7 +210,10 @@ static void alphabet(void){
  one(27,0,0,27);one(13,0,0,10);one(13,0,1L<<24,10);
  one(9,0,0,9);one(8,0,0,8);one(0x6a,0,0,'*');one(0x6f,0,0,'/');
  for(ch=32;ch<=126;ch++)one(0xe7,0,(LPARAM)ch<<16,ch);
- layout=1;one('Q',ALTGR,0,'@');one('7',CTRL|ALT,0,'{');
+ for(ch='A';ch<='Z';ch++){
+  press(ch,256|SHIFT,0);press(ch,512,0);press(ch,RCTRL|ALT,0);drain();
+ }
+ layout=1;one('7',RCTRL|ALT,0,'{');one('Q',ALTGR,0,'@');one('7',CTRL|ALT,0,'{');
  press('S',ALTGR,0);drain(); /* no mapping, never Meta+S */
  layout=0;press('Q',ALTGR,0);drain(); /* no unintended quit */
  layout=2;press(0xdd,0,0);drain();

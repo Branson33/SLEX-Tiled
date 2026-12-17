@@ -50,6 +50,8 @@ static void sendkey(UINT vk,LPARAM lp){
   * always two distinct commands, even when generating a level. */
  if((lp&(1L<<30))&&GetNumberOfConsoleInputEvents(in,&num)&&num)return;
  if(!GetKeyboardState(keys)){slex_trace("keyboard state unavailable");return;}
+ /* System shortcuts (e.g. Win+Shift+S) must never send a game command. */
+ if((keys[VK_LWIN]|keys[VK_RWIN])&128)return;
  if(keys[VK_SHIFT]&128)state|=SHIFT_PRESSED;
  if(keys[VK_RCONTROL]&128)state|=RIGHT_CTRL_PRESSED;
  if((keys[VK_LCONTROL]&128)||((keys[VK_CONTROL]&128)&&!(keys[VK_RCONTROL]&128)))state|=LEFT_CTRL_PRESSED;
@@ -76,7 +78,7 @@ static void sendkey(UINT vk,LPARAM lp){
   }
   count=ToUnicode(vk,scan,keys,chars,8,0);
   if(count<0)return; /* Dead key. The next call performs composition. */
-  if(meta && (state&LEFT_CTRL_PRESSED)){
+  if(meta && ctrl){
    /* AltGr (also Ctrl+Alt on many layouts) is for literal text.
     * An unmapped chord must not accidentally invoke a Meta command. */
    if(!count || chars[0]<32)return;
