@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.2 desktop hub. Play is offline. Only a user action or
+/* SLEX Tiled 1.3 desktop hub. Play is offline. Only a user action or
  * a confirmed first-run failure starts the pinned update client.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
@@ -9,7 +9,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.2"
+#define TITLE L"SLEX Tiled 1.3"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -18,6 +18,7 @@
 #define CURRENT L"Releases\\CURRENT"
 #define PENDING L"Releases\\PENDING"
 #define CHANNELFILE L"Releases\\CHANNEL"
+#define BUNDLED_CHANNEL L"Games\\original\\SLEX\\Channel.txt"
 #define WITHDRAWN L"Releases\\WITHDRAWN"
 #define BASE_ID L"Games\\original\\SLEX\\BuildId.txt"
 #define CLIENT L"Client\\Update.ps1"
@@ -46,6 +47,7 @@ static HICON hero;
 static HANDLE worker, writer=INVALID_HANDLE_VALUE, script=INVALID_HANDLE_VALUE;
 static WCHAR selected[42], build_label[60], state[96]=L"Ready to play";
 static int busy, valid, blocked, trial, experimental=-2;
+static int active_source=-1;
 static WCHAR playing[42];
 static COLORREF accent=MINT;
 static LONGLONG last_size=-1;
@@ -102,6 +104,28 @@ static int game_path(const WCHAR *id)
     wcscpy(application,cwd);wcscat(application,L"\\SLEX Tiled.exe");return 1;
 }
 
+/* The selected update channel and the build Play opens are independent.
+ * A tagged package may still be awaiting Stable approval. */
+static int channel_file(const WCHAR *path, int absent)
+{
+    char data[40];DWORD n=0;
+    int found=smallfile(path,data,sizeof data,&n);
+    if(found<0)return -1;
+    if(!found)return absent;
+    if(n && data[n-1]=='\n'){
+        --n;
+        if(n && data[n-1]=='\r')--n;
+    }
+    if(n==6 && !memcmp(data,"stable",6))return 0;
+    return n==12 && !memcmp(data,"experimental",12) ? 1 : -1;
+}
+
+static int channel(void)
+{
+    int preference=channel_file(CHANNELFILE,-2);
+    return preference==-2?channel_file(BUNDLED_CHANNEL,0):preference;
+}
+
 /* Revision.txt is display metadata. Navigation always uses the separately
  * validated release ID, never text taken from a commit or a log. */
 static void release_label(void)
@@ -109,8 +133,11 @@ static void release_label(void)
     WCHAR revision[13], path[96];
     char data[48];DWORD i,n=0;
     int original=!wcscmp(selected,L"original");
-    wcscpy(build_label,original?L"Original  /  1.2":selected);
+    wcscpy(build_label,original?L"Original  /  1.3":selected);
+    active_source=-1;
     if(!valid)return;
+    swprintf(path,COUNT(path),L"Games\\%ls\\SLEX\\Channel.txt",selected);
+    active_source=channel_file(path,-1);
     swprintf(path,COUNT(path),L"Games\\%ls\\SLEX\\Revision.txt",selected);
     if(smallfile(path,data,sizeof data,&n)!=1)return;
     if(n && data[n-1]=='\n'){
@@ -126,18 +153,6 @@ static void release_label(void)
     if(original)swprintf(build_label,COUNT(build_label),L"Original  /  %ls",revision);
     else swprintf(build_label,COUNT(build_label),L"%.4ls-%.2ls-%.2ls %.2ls:%.2ls UTC  /  %ls",
                   selected,selected+4,selected+6,selected+9,selected+11,revision);
-}
-
-static int channel(void)
-{
-    char data[40];DWORD n=0;
-    int found=smallfile(CHANNELFILE,data,sizeof data,&n);
-    if(found<0)return -1;
-    if(!found)return 0;
-    if(n && data[n-1]=='\n')n--;
-    if(n && data[n-1]=='\r')n--;
-    if(n==6 && !memcmp(data,"stable",6))return 0;
-    return n==12 && !memcmp(data,"experimental",12) ? 1 : -1;
 }
 
 /* A standalone download is "original" on disk but has a real release ID.
@@ -327,7 +342,7 @@ static void action(int kind)
     if(kind==ONLINE && (!valid||experimental<0))return;
     if(kind==RECOVER && (!valid || wcscmp(playing,selected) || !pending(playing)))return;
     if(kind==CHANNEL && !experimental &&
-       MessageBoxW(hub,L"Switch to Experimental?\n\nThis channel may include builds that have not yet been promoted to Stable. Press Update after switching to install the selected channel.",
+       MessageBoxW(hub,L"Switch to Experimental?\n\nThis channel follows development commits and may contain bugs. Press Update after switching to install it. Each build keeps separate saves.",
            TITLE,MB_ICONWARNING|MB_YESNO|MB_DEFBUTTON2)!=IDYES)return;
     len=GetSystemDirectoryW(application,COUNT(application));
     if(!len || len+COUNT(HOST)>COUNT(application)){
@@ -441,8 +456,10 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.2   /   WINDOWS x64",DT_LEFT);
-    label(dc,336,17,341,20,mono,SOFT,L"ACTIVE BUILD",DT_RIGHT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.3   /   WINDOWS x64",DT_LEFT);
+    label(dc,336,17,341,20,mono,SOFT,
+          active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
+          active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
     label(dc,327,40,350,28,mono,valid?MINT:BAD,build_label,DT_RIGHT);
     label(dc,26,164,350,25,small,SOFT,L"Play the selected build offline",DT_LEFT);
     label(dc,381,164,297,25,small,SOFT,L"Check the selected release channel",DT_RIGHT);
@@ -458,7 +475,9 @@ static void paint(HWND win)
     }
     box(dc,26,257,652,115,LINE);box(dc,27,258,650,113,SLAB);
     label(dc,26,439,652,31,small,SOFT,
-      L"Press the channel button to switch between Stable and Experimental.",DT_LEFT);
+      experimental==1?L"Experimental follows development commits. Each build has its own saves.":
+      experimental==0?L"Stable receives approved releases from official tags. Each build has its own saves.":
+      L"Check the channel files before updating. You can still play offline.",DT_LEFT);
     EndPaint(win,&ps);
 }
 static void button(DRAWITEMSTRUCT *item)
@@ -491,7 +510,7 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
         addbutton(CHANNEL,26,390,264,42,L"Channel: Stable");
         addbutton(ROLLBACK,302,390,187,42,L"Rollback");
         addbutton(VIEWLOG,501,390,177,42,L"View log");
-        view=CreateWindowExW(0,L"EDIT",L"Use Play to start. Update installs each verified build in its own folder. Previous games and saves stay in place.\r\n\r\nRollback returns to the preceding installation and its own character saves.",
+        view=CreateWindowExW(0,L"EDIT",L"Play opens the active build. Pick a channel below and press Update to install its latest release.\r\n\r\nRollback returns to the previous game and its saves.",
                  WS_CHILD|WS_VISIBLE|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,
                  37,269,630,95,win,(HMENU)(INT_PTR)110,GetModuleHandleW(NULL),NULL);
         if(!view || !GetDlgItem(win,PLAY) || !GetDlgItem(win,ONLINE) ||
@@ -546,7 +565,7 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
     small=face(L"Segoe UI",15,FW_NORMAL);normal=face(L"Segoe UI",17,FW_SEMIBOLD);
     titlefont=face(L"Segoe UI",30,FW_BOLD);keyfont=face(L"Segoe UI",21,FW_BOLD);
     mono=face(L"Consolas",15,FW_NORMAL);paper=CreateSolidBrush(SLAB);
-    wc.hInstance=app;wc.lpfnWndProc=window;wc.lpszClassName=L"SlexTiledLauncher12";
+    wc.hInstance=app;wc.lpfnWndProc=window;wc.lpszClassName=L"SlexTiledLauncher13";
     wc.hCursor=LoadCursorW(NULL,MAKEINTRESOURCEW(32512));wc.hIcon=hero;
     if(!RegisterClassW(&wc) || !AdjustWindowRect(&r,style,FALSE))goto start_failed;
     hub=CreateWindowW(wc.lpszClassName,TITLE,style,CW_USEDEFAULT,CW_USEDEFAULT,

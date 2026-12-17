@@ -82,6 +82,7 @@ def build():
     subprocess.run(['gcc', *objects, '-l:libtinfo.so.6','-o','live'], cwd=work, check=True)
     for name in ['nhdat','license']:
         shutil.copyfile(native/'dat'/name,work/name)
+    shutil.copyfile(native/'include/verinfo.h',work/'verinfo.h')
     (work/'save').mkdir()
     for name in ['record','perm','logfile','xlogfile','livelog']:
         (work/name).touch()
@@ -141,7 +142,7 @@ def play(restore=False):
             assert int(row['expected']) and row['expected']==row['actual'],row
         current = {r['test']:r['actual'] for r in restored}
         prior = {r['test']:r['actual'] for r in csv.DictReader(read('new-qa.tsv').splitlines(),delimiter='\t')}
-        for label in ('coin','wand-unknown','wand-stout','wand-wrapped','wand-uncovered'):
+        for label in ('coin','wand-unknown','wand-stout','wand-wrapped','wand-last'):
             assert current[label]==prior[label] and int(current[label])>0
         print('PASS restored companion save, preserved gold and four wand cases, then saved again.')
 
@@ -162,13 +163,15 @@ def check():
         return int(next(r['slot'] for r in catalog if r['family']==family and r[key]==value))
     mail=find('scroll','name','mail')
     slots={'coin':find('coin','name','gold piece')}
-    for label in ('stout','wrapped','uncovered'):
+    slots['wand-last']=max(int(r['slot']) for r in catalog if r['family']=='wand')
+    assert slots['wand-last']==slots['coin']-1
+    for label in ('stout','wrapped'):
         slots['wand-'+label]=find('wand','appearance',label)
     for test,slot in slots.items():
         row=next(r for r in rows if r['test']==test)
         assert int(row['desc'])==slot-int(args.old and slot>mail)
         assert ids[test]==idx[str(slot)]['visible']['tile']
-    assert len({ids[n] for n in ['coin','wand-uncovered','wand-stout','wand-wrapped']})==4
+    assert len({ids[n] for n in ['coin','wand-last','wand-stout','wand-wrapped']})==4
     assert ids['gray-unknown-A']==ids['gray-unknown-B']
     assert len({v for k,v in ids.items() if k.startswith('gray-')})==3
     assert any(r['desc']!=r['type'] for r in rows)

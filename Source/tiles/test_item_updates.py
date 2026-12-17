@@ -2,7 +2,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from items import build_items
-from relics import build_relics
+from relics import build_relics,emblem
+from item_fallback import signature
 
 def row(i,f,name,desc='',color=7):
     return ('object',i,name,desc,f,'11',str(color),'0','0')
@@ -45,14 +46,48 @@ def main():
     assert i[2]['visible']['review'] and i[2]['visible']['tile'] and r[1]['tile']
     assert i[7]['visible']['review']
     assert all(c in a[i[4]['visible']['tile']][1] for c in 'QD')
-    for m in (i[1]['visible'],i[5]['visible'],r[3],r[4]):
-        assert m['review'] and not m['tile']
+    for m in (i[1]['visible'],i[5]['visible'],r[3]):
+        assert m['review'] and m['tile']
+    assert i[1]['visible']['form']=='sealed parcel'
+    assert i[5]['visible']['form']=='jointed device'
+    assert r[4]['review'] and not r[4]['tile']
     _,i,r=build([sword],[(1,name)],cache,changed=[1])
     assert not i[1]['visible']['tile'] and not i[1]['known'] and not r[1]['tile']
     _,i,r=build([sword],[(1,name)],cache,edits=[key(sword)])
     assert not i[1]['known']
+    _,i,_=build([row(1,'tool','wax candle','candle'),row(2,'tool','magic candle','candle')],[],{})
+    assert i[1]['visible']==i[2]['visible'] and i[1]['known'] is i[2]['known'] is None
     _,i,r=build([row(1,'weapon',sword[2],'yellow sword')],[(1,name)],cache)
     assert r[1]['tile'] and 'appearance changed' in r[1]['review']
-    print('PASS item and artifact slot shifts, concealed appearances, stale definitions, new colors, shapes and ASCII fallbacks.')
+    # Official 2.99 and master differ in this object's true name. Its
+    # appearance and registered artifacts must be identical after a reorder.
+    gloves=row(2,'armor','robust gauntlets','odd pair of gloves',3)
+    alias=row(17,'armor','gauntlets',gloves[3],3)
+    title='Gauntlets of Slaying'
+    art,items,relics=build([gloves],[(2,title)],{})
+    old={('visible','armor',gloves[3],''):save(items[2]['visible']),
+         ('artifact','armor',title,gloves[2]):dict(save(relics[1]),appearance=gloves[3])}
+    a,i,r=build([alias],[(17,title)],old,changed=[17])
+    assert a[i[17]['visible']['tile']][1]==art[items[2]['visible']['tile']][1]
+    assert a[r[1]['tile']][1]==art[relics[1]['tile']][1]
+    _,i,r=build([row(17,'armor','gauntlets',gloves[3],4)],[(17,title)],old,changed=[17])
+    assert not i[17]['visible']['tile'] and not r[1]['tile']
+    # A future item class and exotic supplies are visibly distinct even
+    # after normalizing the palette. No use of hidden identity or slot ID.
+    group=[row(n+1,'tool','secret '+str(n),'grey and red whatsit '+str(n)) for n in range(48)]
+    a,i,r=build(group,[(n+1,'Mystery '+str(n)) for n in range(48)],{})
+    b,j,_=build([row(500-x[1],x[4],'second identity',x[3]) for x in reversed(group)],[],{})
+    assert len(a)==97 and len(set(signature(p) for _,p in a[1:]))==len(a)-1
+    for n,m in i.items():
+        p=a[m['visible']['tile']][1]
+        assert m['known'] is None and m['visible']['review']
+        assert min(p.count(c) for c in 'QD')>=2
+        assert p==b[j[500-n]['visible']['tile']][1]
+    assert all(x['review'] for x in r[1:])
+    for name,sign in (('Walking',''),('Kingfisher',''),('King of Time','spiral'),
+                      ('Royal Jewel','crown'),('AntiShockRock','thunder'),
+                      ('Watchdog',''),('Temporal Shard','hourglass'),('Mirrorshard','mirror')):
+        assert (emblem(name) or '')==sign,(name,emblem(name))
+    print('PASS item and artifact slot shifts, concealed appearances, stale definitions, 2.99 rename, color and motif rules, and 96 distinct provisional objects and artifacts.')
 
 if __name__=='__main__':main()

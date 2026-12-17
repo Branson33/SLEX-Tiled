@@ -13,6 +13,7 @@ def dump(data):
 def catalog(folder):
     """One record per appearance key. Preserve actual member names and slots."""
     index=read(folder/'items.json')
+    arrivals=read(folder/'arrival-art.json') if (folder/'arrival-art.json').exists() else {}
     records={}
     objects={}
     with (folder/'catalog.tsv').open(encoding='utf8',newline='') as f:
@@ -27,6 +28,10 @@ def catalog(folder):
                     traits=tuple(r[t] for t in ['size_or_material','color','level','speed']))
             rec=records[k]
             rec['slots'].append(slot)
+            if r['kind']=='monster' and k in arrivals:
+                arrival=arrivals[k]
+                if arrival['reason']:rec['review'].append(arrival['reason'])
+                elif arrival['note']:rec['notes'].append('Generated · '+arrival['note'])
             if r['kind']=='object':
                 objects[slot]=(r['family'],r['name'] or label,label)
                 meta=index[str(slot)]
@@ -190,6 +195,7 @@ def main(prior,current,manifest,out):
     html=PAGE.replace('HASH',script_hash)+'<script type="application/json" id="data">'+payload+'</script><script>'+SCRIPT+'</script></body></html>'
     (out/'Report.html').write_bytes(html.encode('utf8'))
     print(dump(report['counts']))
+    return report['counts']
 
 PAGE="""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -218,7 +224,7 @@ aside canvas{width:112px;max-width:100%;margin:8px 0}figure{margin:3px 0}figcapt
 section,footer{padding-top:15px;margin-top:18px;border-top:1px solid var(--line)}
 @media(max-width:850px){#stats{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}aside{position:static;grid-row:1;max-height:300px}#cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}#cards button{display:block}#cards canvas{margin-bottom:8px}.samples canvas{width:40px}}
 </style></head><body>
-<header><b>SLEX</b>TILED 1.2 &nbsp; / &nbsp; 16 × 16 <span id="version"></span></header>
+<header><b>SLEX</b>TILED 1.3 &nbsp; / &nbsp; 16 × 16 <span id="version"></span></header>
 <div class="hero"><div><h1>Update report</h1><p id="intro"></p></div><div id="samples" class="samples"></div></div>
 <div id="stats"></div><p id="overview"></p>
 <details><summary>How the counts work</summary><p>Totals group identical appearances within each family. One shared picture can cover several slots. A move changes the slot while the definition stays the same. A new gap is a new appearance without a tile or a previously drawn appearance that lost its tile. The backlog includes older gaps and ambiguous matches.</p>
@@ -312,7 +318,7 @@ $('clear').onclick=()=>{kind.value='all';filters.value='all';query.value='';sear
 function detail(title,lines){
  const t=el('details');t.append(el('summary',title),el('pre',lines.join('\n')||'None'));$('build').append(t)
 }
-detail('Source revision',['Build  '+m.id,'Parent  '+m.parent,'Revision  '+m.revision,'Tree  '+m.tree,'Tag  '+m.tag]);
+detail('Source revision',['Build  '+m.id,'Parent  '+m.parent,'Revision  '+m.revision,'Tree  '+m.tree,'Source  '+(m.upstream_tag||m.track||'bundled'),'Save group  '+m.tag]);
 const files=Object.entries(m.files||{}).flatMap(([k,v])=>v.map(s=>k+'  '+s));
 detail('Source files · '+num(files.length),files);
 detail('Checks · '+num(m.tests.length),m.tests);

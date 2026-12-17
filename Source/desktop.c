@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.2. Windows GUI launcher. The console engine needs a private
+/* SLEX Tiled 1.3. Windows GUI launcher. The console engine needs a private
    console for its screen buffer and INPUT_RECORD queue, but no terminal UI. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -6,7 +6,7 @@
 #include <wchar.h>
 #include <string.h>
 
-#define TITLE L"SLEX Tiled 1.2"
+#define TITLE L"SLEX Tiled 1.3"
 #ifdef SLEX_V50
 #define ENGINE L"Continue-5.0.exe"
 #else

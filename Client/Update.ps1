@@ -1,4 +1,4 @@
-# SLEX Tiled 1.2. Player operations are limited to verified binary packages.
+# SLEX Tiled 1.3. Player operations are limited to verified binary packages.
 # The launcher and these scripts are never replaced by a downloaded game.
 [CmdletBinding()]
 param(
@@ -66,9 +66,25 @@ function Read-Ids([string]$Name) {
     }
 }
 function Read-Channel {
-    $s=Read-Small (Join-Path $state 'CHANNEL') 'stable' 32
+    # An explicit preference survives switching versions and rolling back.
+    # Older launchers had no bundled preference and defaulted to stable.
+    $path=Join-Path $state 'CHANNEL'
+    if (!(Test-Entry $path)) { $path=Join-Path (Get-Game 'original') 'Channel.txt' }
+    $s=Read-Small $path 'stable' 32
     Confirm-Condition ($s -cin @('stable','experimental')) 'Invalid update channel.'
     return $s
+}
+function Get-BuildChannel($Build) {
+    # A 1.2 catalog may be cached or mixed with new releases. Its metadata
+    # remains useful for withdrawals and rollback, never a 1.3 update target.
+    if (!$Build.PSObject.Properties['track']) { return 'legacy' }
+    Confirm-Condition ($Build.track -is [string] -and $Build.track -cin @('official','experimental')) 'Unknown release source.'
+    if ($Build.track -ceq 'official') { return 'stable' }
+    return 'experimental'
+}
+function Confirm-BuildChannel([string]$Game,$Build) {
+    $expected=Get-BuildChannel $Build
+    Confirm-Condition ($expected -cne 'legacy' -and (Read-Small (Join-Path $Game 'Channel.txt') '' 32) -ceq $expected) 'Unexpected package channel.'
 }
 function Get-Digest([string]$Path) {
     Confirm-Condition (Test-Entry $Path) "Missing runtime file at $Path"
@@ -97,7 +113,7 @@ function Receive-GitHubFile([uri]$Url,[string]$Path,[long]$Limit) {
         Confirm-Condition ($Url.Scheme -ceq 'https' -and $Url.IsDefaultPort -and !$Url.UserInfo -and
             $Url.Host -cin @('github.com','raw.githubusercontent.com','release-assets.githubusercontent.com','objects.githubusercontent.com')) 'Unexpected download location.'
         $req=[Net.HttpWebRequest]::Create($Url)
-        $req.UserAgent='SLEX-Tiled/1.2'
+        $req.UserAgent='SLEX-Tiled/1.3'
         $req.Timeout=30000
         $req.ReadWriteTimeout=30000
         $req.AllowAutoRedirect=$false
@@ -138,10 +154,22 @@ function Read-Catalog([string]$Path) {
             $b.port -is [string] -and $b.port -cmatch '\A[a-f0-9]{40}\z' -and
             $b.subject -is [string]) 'Malformed release metadata.'
     }
-    foreach ($id in @($index.stable,$index.experimental)) {
+    foreach ($channel in @('stable','experimental')) {
+        $id=$index.$channel
         if ($null -ne $id) {
             Confirm-Condition ((Test-Id $id) -and $index.builds.PSObject.Properties[$id] -and
                 $index.withdrawn -cnotcontains $id) 'Broken channel selection.'
+            $build=$index.builds.$id
+            $track=Get-BuildChannel $build
+            if ($track -ceq 'legacy') { continue }
+            Confirm-Condition ($track -ceq $channel) 'The catalog points to a build from another channel.'
+            Confirm-Condition ((Test-Integer $build.missing) -and $build.missing -ge 0 -and
+                (Test-Integer $build.review) -and $build.review -ge 0) 'Invalid artwork report.'
+            if ($channel -ceq 'stable') {
+                Confirm-Condition ($index.promotions -is [array] -and $index.promotions -ccontains $id -and
+                    $build.upstream_tag -is [string] -and $build.upstream_tag -cmatch '^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$' -and
+                    $build.missing -eq 0 -and $build.review -eq 0) 'Stable release approval or artwork review is incomplete.'
+            }
         }
     }
     return $index
@@ -160,6 +188,7 @@ function Test-Installed([string]$Id,$Build=$null) {
     Confirm-Condition ((Test-Id $actual) -and ($Id -ceq 'original' -or $actual -ceq $Id)) 'Invalid installed build ID.'
     if ($null -ne $Build) {
         Confirm-Condition ((Read-Small (Join-Path $game 'Revision.txt') '' 64) -ceq $Build.revision) 'Game revision changed.'
+        Confirm-BuildChannel $game $Build
     }
     if ($Id -ceq 'original') {
         foreach ($name in $runtimeNames) { Confirm-Condition (Test-Entry (Join-Path $game $name)) "Missing original $name" }
@@ -168,6 +197,9 @@ function Test-Installed([string]$Id,$Build=$null) {
         if ($null -ne $Build) { Confirm-Condition ($receipt.sha256 -ceq $Build.sha256) 'Installed release checksum changed.' }
         foreach ($name in $runtimeNames) {
             Confirm-Condition ((Get-Digest (Join-Path $game $name)) -ceq $receipt.hashes.$name) "Changed runtime file $name. Back up your saves before repair."
+        }
+        if ($receipt.hashes.PSObject.Properties['Channel.txt']) {
+            Confirm-Condition ((Get-Digest (Join-Path $game 'Channel.txt')) -ceq $receipt.hashes.'Channel.txt') 'Changed runtime file Channel.txt.'
         }
     }
 }
@@ -214,8 +246,9 @@ function Expand-Game([string]$Path,[string]$Dest,[string]$Id,$Build) {
     [void][IO.Directory]::CreateDirectory((Join-Path $game 'save'))
     Confirm-Condition ((Read-Small (Join-Path $game 'BuildId.txt') '' 64) -ceq $Id -and
         (Read-Small (Join-Path $game 'Revision.txt') '' 64) -ceq $Build.revision) 'Unexpected game identity.'
+    Confirm-BuildChannel $game $Build
     $hashes=@{}
-    foreach ($name in $runtimeNames) {
+    foreach ($name in ($runtimeNames+@('Channel.txt'))) {
         $f=Join-Path $game $name
         Confirm-Condition ([IO.FileInfo]::new($f).Length -gt 0) "Missing game file $name"
         $hashes[$name]=Get-Digest $f
@@ -277,8 +310,19 @@ function Install-Channel([string]$CurrentId,[string]$Ring,[string]$Stage,[string
         catch { [Console]::WriteLine('No previous build available. Checking for a replacement.') }
     }
     $target=$index.$Ring
-    Confirm-Condition ($null -ne $target) "No approved $Ring release yet. Check again later."
+    if ($null -eq $target) {
+        if ($Ring -ceq 'stable') { throw 'No approved stable release yet. Official candidates require manual approval. Check again later.' }
+        throw 'No experimental build is available. Check again later.'
+    }
     $build=$index.builds.$target
+    $track=Get-BuildChannel $build
+    Confirm-Condition ($track -cne 'legacy') "No 1.3 $Ring update yet. Older packages cannot replace this build."
+    if ($Ring -ceq 'stable') {
+        [Console]::WriteLine("Approved official release "+$build.upstream_tag)
+    }
+    if ($Ring -ceq 'experimental' -and ($build.review -or $build.missing)) {
+        [Console]::WriteLine("Experimental artwork pending review: $($build.review). Missing designs: $($build.missing).")
+    }
     $subject=($build.subject -replace '[\p{C}]',' ').Trim()
     [Console]::WriteLine("Upstream "+$build.revision.Substring(0,12)+"  "+$subject.Substring(0,[Math]::Min(200,$subject.Length)))
     if ($target -ceq $original) { $target='original' }

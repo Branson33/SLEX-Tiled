@@ -1,11 +1,11 @@
-SLEX Tiled 1.2    /    Windows x64    /    17 December 2026
-Based on Sadistic Levels of Endless X-Citement 3.0.0
+SLEX Tiled 1.3    /    Windows x64    /    17 December 2026
+See Release.txt for the source revision.
 
 Getting started
 Start the top-level SLEX Tiled.exe. Play works offline. Update downloads
 a tested package when the publisher has enabled a release channel. The
-launcher does not compile source or require WSL. A private test build
-can be played offline even when no public update channel is available.
+launcher does not compile source or require WSL. The Stable channel follows approved official releases.
+Experimental follows tested development builds.
 
 Keep the complete installation, including Games and Releases. Choose
 Rollback to return to your prior installed game. Save on your turn and
@@ -39,9 +39,8 @@ The Windows executable is unsigned. The game contains mature material.
 Existing characters
 Save and quit, then back up the whole game folder. Play this release in
 a new folder. Keep older characters with the version that created them.
-The bundled source has the 5.1 layout and ordinary save filenames.
-An updated source tree gets a separate save group. This is not a save
-converter. Very long names may get shorter filenames from 5.2 onward.
+Each update has its own folder. A different source tree also has its
+own save group. Keep your original installation to resume a game. Very long names may get shorter filenames from 5.2 onward.
 
 Picking up items
 Press , while standing over a pile. The PICK UP panel shows the game’s
@@ -62,7 +61,7 @@ the arrow keys to step through changes. Switch to silhouettes to compare
 the outer shapes without color. The Filters and search controls work with
 names, #slot numbers and source traits. The guide includes spoilers.
 
-The 6.8 artwork covers all 49,673 monster records. That pass reviewed 22,077 ordinary
+The original 6.8 gallery covered 49,673 monster records. That pass reviewed 22,077 ordinary
 drawings from 6.1 to 6.3, including the following decisions.
 
     Original group         Updated      Retained      Reviewed
@@ -130,7 +129,7 @@ Item art
 All 9,167 object slots in the bundled snapshot have a 16 by 16 drawing.
 They use 8,584 distinct visible designs. 422 slots also have an alternate
 for an identified item. Some alternates reuse a suitable existing drawing.
-The 7,339 named artifact designs combine their base type with a small
+The named artifact designs combine their base type with a small
 emblem. These are original, rule-generated drawings. Related items can
 share shapes or differ in palette. Abstract names require interpretation.
 Inscription strokes suggest tiny writing. They do not reproduce legible
@@ -183,23 +182,22 @@ decisions.json goes to the next source rebuild. Edits require rebuilding the exe
 alternates for its whole group. Artifact variants are generated separately.
 SLEX-Tile-Preview.html is the earlier two-turn Phase 2 replay.
 
-Bundled snapshot assignments
-49,673 monster slots including special display entries
-9,167 object slots and 7,339 conditional artifact variants
-75 dungeon symbols, 808 trap symbols and 34 effect symbols
-102 additional effect, warning and visibility frames
+Artwork in this release
+See Artwork.json for the counts in this release.
+The offline update report lists changes from the original tile catalog.
+Art-review.json records new monster art and any remaining review requests.
 
 See SLEX-Hazards.html for the hazard and effect gallery. The engine
 chooses which symbols to reveal. Unseen creatures get an anonymous
 marker. Hidden spaces stay blank. A visible slot with blocked or missing
-art uses a small teal marker. The hero and corpse have special handling.
+art uses a provisional icon based only on the visible symbol and tint. The hero and corpse have special handling.
 Commands, dialogue, descriptions, lists and status lines remain text.
 SLEX-Tile-Preview.html includes a historical comparison of the old
 two-turn capture. Its text-mode switch applies only to that web page.
 Counts refer to the bundled source. Custom builds can differ.
 
-The x64 build was cross-compiled. Native Windows play remains untested.
-See Checks.txt for the game, static, Linux and browser checks.
+The x64 game is cross-compiled. See Checks.txt for gameplay checks.
+GitHub also tests Windows startup before publishing a release.
 The renderer observes room entry, visibility, object identity and glyphs.
 The renderer does not add content to the upstream dungeon generator.
 Original artwork credited to Warwick Allison. Original notices are in

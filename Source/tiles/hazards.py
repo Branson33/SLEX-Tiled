@@ -75,7 +75,7 @@ def collect(workshop):
 
 PAGE = r"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trap &amp; FX Guide · SLEX Tiled 1.2</title>
+<title>Trap &amp; FX Guide · SLEX Tiled 1.3</title>
 <style>
 :root{color-scheme:dark;--ink:#efe9d6;--dim:#a6beb9;--mint:#94e7c8;--gold:#f1bf74;--rule:#304c4b;--bg:#0d191b;--card:#142626;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;font-si
 @media(max-width:690px){main{padding-top:16px}.intro{padding:20px 0}#examples{display:none}.bar{display:grid;grid-template-columns:1fr auto}nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:9px 5px;font-size:13px}header>.label{font-size:10px}small{margin-left:3px}#query{width:100%}select{width:120px;font-size:13px;padding-inline:8px}.layout{display:flex;flex-direction:column}aside{order:-1;width:100%;display:grid;grid-template-columns:99px 1fr;gap:13px;z-index:2;top:0;padding:10px;align-items:center;border-color:#52766f}aside h2{font-size:22px;margin:3px 0}aside p{font-size:13px}#big{width:96px}#symbol,#tile{font-size:11px;line-height:1.35;margin-top:5px}#swatches{display:none}.stage{padding:0;margin:0}.items{width:100%}#gallery{grid-template-columns:repeat(auto-fill,minmax(97px,1fr));gap:5px}#gallery button{font-size:12px;padding-inline:4px;min-height:129px}#gallery .field{width:88px;height:88px}}
 </style>
 <main>
-<header><div><strong>SLEX</strong><small>Tiled 1.2</small></div><div class="label">Field notes &nbsp; / &nbsp; 16 × 16</div></header>
+<header><div><strong>SLEX</strong><small>Tiled 1.3</small></div><div class="label">Field notes &nbsp; / &nbsp; 16 × 16</div></header>
 <section class="intro"><div><h1>Trap &amp; FX Guide</h1><p>Choose a tile to see its details. Search by name, symbol, artwork or tile number.</p></div><div id="examples"></div></section>
 <div class="bar"><nav id="filters" aria-label="Categories"></nav>
 <input id="query" type="search" autocomplete="off" aria-label="Search traps and effects" placeholder="Search the guide…" maxlength="160">

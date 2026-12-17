@@ -1,4 +1,4 @@
-# SLEX Tiled 1.2
+# SLEX Tiled 1.3
 
 This unofficial Windows port builds on Sadistic Levels of Endless X-Citement by Amy and its NetHack and Slash'EM predecessors. The original game, catalog text and artwork retain their existing credits and notices. The legacy tiles are credited to Warwick Allison. The game includes the license, tile.doc, and the original tile data. The game contains mature material.
 

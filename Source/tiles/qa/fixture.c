@@ -145,8 +145,11 @@ found:
       qa_floor(x,y,w,0,"wand-stout");
       objects[w].oc_descr_idx=qa_wand("wrapped");
       qa_floor(x,y,w,0,"wand-wrapped");
-      objects[w].oc_descr_idx=qa_wand("uncovered");
-      qa_floor(x,y,w,0,"wand-uncovered");
+      /* The final wand before gold is humming in 2.99 and uncovered
+         in 3.00. Exercise the actual boundary in each generated table. */
+      if(c<=w || objects[c-1].oc_class!=WAND_CLASS)abort();
+      objects[w].oc_descr_idx=c-1;
+      qa_floor(x,y,w,0,"wand-last");
       objects[w].oc_descr_idx=prev;
     }
     qa_floor(x,y,DAGGER,1,"dagger");

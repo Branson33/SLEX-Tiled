@@ -47,7 +47,7 @@ def scan(rows,art):
         bymask[min(masks[i])].append(i)
         bypattern[min(variants0)].append(i)
         exact[p].append(i)
-    protected={i for i,m in seen.items() if m['status'] in ('Study','Reviewed','Fauna','People','Undead','Myth','Element','Oddity','Portrait','Special','Heritage')}
+    protected={i for i,m in seen.items() if m['status'] in ('Study','Reviewed','Fauna','People','Undead','Myth','Element','Oddity','Portrait','Special','Heritage','Generated')}
     def register(index,label,strict=False):
         groups=[g for g in index.values() if len(g)>1]
         for group in groups:

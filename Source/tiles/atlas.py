@@ -179,6 +179,8 @@ def emit(root,tsv,dest,base,edits,registry=None):
  (dest/"rooms.json").write_text(json.dumps(rooms,indent=2))
  from monster.collection import apply
  apply(rows,art,mapping,sigs,registry,key)
+ from monster.prepare13 import assign
+ assign(root,dest,rows,art,mapping,sigs,registry,key)
  # Keep every existing tile number stable. Resolve hazards by the symbol
  # from rm.h so upstream insertions cannot shift an adjacent picture.
  import trapart,effects

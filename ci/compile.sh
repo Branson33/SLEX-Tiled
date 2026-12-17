@@ -13,3 +13,5 @@ test -x "$lab/live"
 python3 -u -B Source/tiles/qa/test_actions.py "$lab" | tee "$SLEX_STAGE/actions.log"
 python3 -B Source/tiles/test_hooks.py
 python3 -B Source/test_upstream.py
+python3 -B Source/tiles/monster/test_auto13.py Source/Audit/art.json
+python3 -B Source/tiles/test_item_updates.py

@@ -12,6 +12,12 @@ MORE='--More--'
 END='(end)'
 
 
+def release299(work):
+    # The compound options span an extra page in 2.99. Read the
+    # generated game version so tests use the corresponding selectors.
+    return '#define VERSION_STRING "2.9.9"' in (work/'verinfo.h').read_text('latin1')
+
+
 def _run(work, run, mode):
     env=dict(TERM='xterm',HOME=str(run),NETHACKDIR=str(run),
              PATH=os.environ['PATH'],TILE_QA_SHEETS='1')
@@ -129,11 +135,11 @@ def _run(work, run, mode):
         step('O','number pad','[yn]')
         step('n','[yn]')
         step('n','Set what options?', '(1 of ')
-        step('>','autopickup','(2 of ')
-        step('|','menustyle','number_pad')
+        step('>','hilite_pet' if release299(work) else 'autopickup','(2 of ')
+        step('|<' if release299(work) else '|','menustyle','number_pad')
         step('^','Set what options?', '(1 of ')
-        step('|','menustyle','number_pad')
-        step('b\r','Select menustyle:',END)
+        step('|<' if release299(work) else '|','menustyle','number_pad')
+        step('d\r' if release299(work) else 'b\r','Select menustyle:',END)
         step(ESC)
         step('\\','Discoveries','(1 of ')
         step('>','(2 of ')

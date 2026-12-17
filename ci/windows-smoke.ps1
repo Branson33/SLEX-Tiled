@@ -22,6 +22,7 @@ using System.Threading;
 public static class SlexSmoke {
     delegate bool Enumerate(IntPtr hwnd, IntPtr param);
     [DllImport("user32.dll")] static extern bool EnumWindows(Enumerate proc, IntPtr param);
+    [DllImport("user32.dll")] static extern IntPtr GetDlgItem(IntPtr parent, int child);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out int id);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder buffer, int length);
@@ -84,7 +85,7 @@ public static class SlexSmoke {
                 bool prompt = text.ToString() == "#32770";
                 if (!prompt && text.ToString() != cls) return true;
                 GetWindowText(w, text, text.Capacity);
-                if (text.ToString() != "SLEX Tiled 1.2") return true;
+                if (text.ToString() != "SLEX Tiled 1.3") return true;
                 int id; GetWindowThreadProcessId(w, out id);
                 try {
                     using (var p = Process.GetProcessById(id)) {
@@ -127,8 +128,16 @@ public static class SlexSmoke {
             assigned = AssignProcessToJobObject(job, hub.Handle);
             Require(assigned, "Could not isolate the test processes.");
             int id;
-            var panel = WaitFor(job, hub, "SlexTiledLauncher12", launcher, out id);
+            var panel = WaitFor(job, hub, "SlexTiledLauncher13", launcher, out id);
             Require(id == hub.Id, "Unexpected launcher.");
+            var channel = File.ReadAllText(Path.Combine(root, @"Games\original\SLEX\Channel.txt")).TrimEnd('\r','\n');
+            Require(channel == "stable" || channel == "experimental", "Missing launch channel.");
+            var caption = new StringBuilder(64);
+            IntPtr result;
+            Require(ReadText(GetDlgItem(panel,103),13,new IntPtr(caption.Capacity),caption,2,2000,out result) != IntPtr.Zero,
+                    "The launcher channel button did not respond.");
+            Require(caption.ToString() == (channel == "stable" ? "Channel: Stable" : "Channel: Experimental"),
+                    "Incorrect launch channel.");
             Send(panel, 0x0111, 101); // WM_COMMAND / PLAY, BN_CLICKED
             var map = WaitFor(job, hub, "SlexTiled10", engine, out id);
             using (var game = Process.GetProcessById(id)) {
@@ -165,6 +174,37 @@ New-Item -ItemType Directory -Path $work | Out-Null
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $work)
+    # The publishing jobs include both archives. Stage the actual update on
+    # Windows with the trusted checkout's client and compare it to the full ZIP.
+    # A manual startup-only retest may have checked out just ci/.
+    $clientSource = Join-Path (Split-Path $PSScriptRoot -Parent) 'Client\Update.ps1'
+    if ($env:SLEX_TRACK -in @('official','experimental') -and (Test-Path -LiteralPath $clientSource)) {
+        & {
+            . $clientSource
+            $full = Join-Path $work 'SLEX-Tiled'
+            $bundle = Join-Path $full 'Games\original\SLEX'
+            $payload = Join-Path $work 'update-test'
+            $package = Join-Path (Split-Path $zip -Parent) 'SLEX-Game.zip'
+            Confirm-Condition ((Get-Digest $clientSource) -ceq (Get-Digest (Join-Path $full 'Client\Update.ps1'))) 'Bundled client mismatch.'
+            $key = Read-Small (Join-Path $bundle 'BuildId.txt') '' 64
+            Confirm-Condition (Test-Id $key) 'Invalid bundled release ID.'
+            $meta = [pscustomobject]@{
+                track = $env:SLEX_TRACK
+                bytes = [IO.FileInfo]::new($package).Length
+                sha256 = Get-Digest $package
+                revision = Read-Small (Join-Path $bundle 'Revision.txt') '' 64
+            }
+            Expand-Game $package $payload $key $meta
+            $expanded = Join-Path $payload 'SLEX'
+            $files = [IO.Directory]::GetFiles($expanded)
+            Confirm-Condition ($files.Length -eq [IO.Directory]::GetFiles($bundle).Length) 'Update file count mismatch.'
+            foreach ($item in $files) {
+                $other = Join-Path $bundle ([IO.Path]::GetFileName($item))
+                Confirm-Condition ((Get-Digest $item) -ceq (Get-Digest $other)) 'Update files differ from Windows release.'
+            }
+            Write-Output 'PASS real Windows update staging, source channel and parity with the full game.'
+        }
+    }
     $exe = Join-Path $work 'SlexSmoke.exe'
     Add-Type -TypeDefinition $probe -OutputAssembly $exe -OutputType WindowsApplication
     $test = Start-Process -FilePath $exe -WorkingDirectory $work -PassThru
@@ -177,7 +217,7 @@ try {
         if (Test-Path -LiteralPath $log) { throw [IO.File]::ReadAllText($log) }
         throw "Windows startup probe exited with code $($test.ExitCode)."
     }
-    Write-Output 'PASS native Windows launcher, Play command, responsive tile window and hidden game console.'
+    Write-Output 'PASS native Windows launcher, bundled channel, Play command, responsive tile window and hidden game console.'
 } finally {
     for ($n = 0; $n -lt 10; $n++) {
         try { Remove-Item -LiteralPath $work -Recurse -Force; break }

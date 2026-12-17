@@ -5,11 +5,20 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Check master, force a rebuild, promote a tested build, or revoke a build
+        description: Check for changes, rebuild, approve an official candidate, or revoke a build
         type: choice
         required: true
         default: check
         options: [check, rebuild, promote, withdraw]
+      track:
+        description: Sources for check and rebuild
+        type: choice
+        default: both
+        options: [both, official, experimental]
+      upstream_tag:
+        description: Optional official release tag. Leave blank for the latest official release.
+        type: string
+        required: false
       build_id:
         description: Exact build ID for promote or withdraw
         type: string
@@ -23,11 +32,11 @@ concurrency:
   group: slex-release
   cancel-in-progress: false
 jobs:
-  plan:
+  plan_official:
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name != 'schedule' || vars.SLEX_AUTOBUILD == 'true') &&
-      (github.event.repository.private || vars.SLEX_PUBLIC_RELEASES == 'true') &&
+      (github.event_name != 'schedule' || (!github.event.repository.private && github.repository == 'Branson33/SLEX-Tiled' && vars.SLEX_AUTOBUILD != 'false')) &&
+      (github.event_name != 'workflow_dispatch' || inputs.track == 'both' || inputs.track == 'official') &&
       (inputs.operation == 'check' || inputs.operation == 'rebuild' || github.event_name != 'workflow_dispatch')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -35,7 +44,11 @@ jobs:
       build: ${{ steps.poll.outputs.build }}
       revision: ${{ steps.poll.outputs.revision }}
       id: ${{ steps.poll.outputs.id }}
-    steps:
+      tag: ${{ steps.poll.outputs.tag }}
+    env:
+      SLEX_TRACK: official
+      SLEX_TAG: ${{ inputs.upstream_tag }}
+    steps: &plan_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -49,16 +62,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.operation }}
         run: python3 -B ci/channels.py plan --mode "$MODE"
-  build:
-    needs: plan
-    if: needs.plan.outputs.build == 'yes'
+  plan_experimental:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'schedule' || (!github.event.repository.private && github.repository == 'Branson33/SLEX-Tiled' && vars.SLEX_AUTOBUILD != 'false')) &&
+      (github.event_name != 'workflow_dispatch' || inputs.track == 'both' || inputs.track == 'experimental') &&
+      (inputs.operation == 'check' || inputs.operation == 'rebuild' || github.event_name != 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.poll.outputs.build }}
+      revision: ${{ steps.poll.outputs.revision }}
+      id: ${{ steps.poll.outputs.id }}
+      tag: ${{ steps.poll.outputs.tag }}
+    env:
+      SLEX_TRACK: experimental
+      SLEX_TAG: ''
+    steps: *plan_steps
+  build_official:
+    needs: plan_official
+    if: needs.plan_official.outputs.build == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      REV: ${{ needs.plan.outputs.revision }}
-      TARGET: ${{ needs.plan.outputs.id }}
+      SLEX_TRACK: official
+      SLEX_TAG: ${{ needs.plan_official.outputs.tag }}
+      SLEX_FULL_ART: '0'
+      REV: ${{ needs.plan_official.outputs.revision }}
+      TARGET: ${{ needs.plan_official.outputs.id }}
       PYTHONDONTWRITEBYTECODE: '1'
-    steps:
+    steps: &build_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -86,21 +119,38 @@ jobs:
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: failed-build-log
+          name: failed-build-log-${{ env.SLEX_TRACK }}
           path: ${{ runner.temp }}/build.log
           retention-days: 5
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: windows-candidate
-          path: dist/*.zip
+          name: windows-${{ env.SLEX_TRACK }}
+          path: |
+            dist/*.zip
+            dist/quality.json
           compression-level: 0
           if-no-files-found: error
           retention-days: 1
-  windows:
-    needs: build
+  build_experimental:
+    needs: plan_experimental
+    if: needs.plan_experimental.outputs.build == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SLEX_TRACK: experimental
+      SLEX_TAG: ''
+      SLEX_FULL_ART: '0'
+      REV: ${{ needs.plan_experimental.outputs.revision }}
+      TARGET: ${{ needs.plan_experimental.outputs.id }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps: *build_steps
+  windows_official:
+    needs: build_official
+    env:
+      SLEX_TRACK: official
     runs-on: windows-2025
     timeout-minutes: 12
-    steps:
+    steps: &windows_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -109,7 +159,7 @@ jobs:
             Client
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: windows-candidate
+          name: windows-${{ env.SLEX_TRACK }}
           path: dist
       - name: Exercise Windows PowerShell, launcher and game
         shell: powershell
@@ -117,30 +167,59 @@ jobs:
           & powershell.exe -NoProfile -NonInteractive -File Client/test-update.ps1
           if ($LASTEXITCODE -ne 0) { throw 'Client tests failed' }
           ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-Windows-x64.zip
-  publish:
-    needs: [plan, windows]
+  windows_experimental:
+    needs: build_experimental
+    env:
+      SLEX_TRACK: experimental
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps: *windows_steps
+  publish_official:
+    needs: [plan_official, windows_official]
+    # Each publisher reads the current catalog only after acquiring this lock.
+    concurrency:
+      group: slex-catalog-writer
+      cancel-in-progress: false
+    env:
+      SLEX_TRACK: official
+      SLEX_TAG: ${{ needs.plan_official.outputs.tag }}
+      REV: ${{ needs.plan_official.outputs.revision }}
+      TARGET: ${{ needs.plan_official.outputs.id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
-    steps:
+    steps: &publish_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: windows-candidate
+          name: windows-${{ env.SLEX_TRACK }}
           path: dist
-      - name: Publish experimental only after both test jobs pass
+      - name: Publish only the tested track
         env:
           GH_TOKEN: ${{ github.token }}
-          REV: ${{ needs.plan.outputs.revision }}
-          TARGET: ${{ needs.plan.outputs.id }}
         run: python3 -B ci/channels.py publish --key "$TARGET" --revision "$REV"
+  publish_experimental:
+    needs: [plan_experimental, windows_experimental]
+    # Each publisher reads the current catalog only after acquiring this lock.
+    concurrency:
+      group: slex-catalog-writer
+      cancel-in-progress: false
+    env:
+      SLEX_TRACK: experimental
+      SLEX_TAG: ''
+      REV: ${{ needs.plan_experimental.outputs.revision }}
+      TARGET: ${{ needs.plan_experimental.outputs.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps: *publish_steps
   manage:
     if: >-
       github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' &&
-      (github.event.repository.private || vars.SLEX_PUBLIC_RELEASES == 'true') &&
       (inputs.operation == 'promote' || inputs.operation == 'withdraw')
     permissions:
       contents: write
@@ -156,3 +235,28 @@ jobs:
           MODE: ${{ inputs.operation }}
           TARGET: ${{ inputs.build_id }}
         run: python3 -B ci/channels.py "$MODE" --key "$TARGET"
+
+  approve_first_stable:
+    # Owner's one-time 2.99 approval is tied to this migration push. A later
+    # push, a scheduled check or a manual rebuild cannot trigger this grant.
+    needs: [plan_official, plan_experimental, publish_official, publish_experimental]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'Branson33/SLEX-Tiled' &&
+      github.event.before == '005f1e35c5a5726ffa9167dc0561175331b59faa' &&
+      needs.plan_official.outputs.tag == 'slex-2.9.9' &&
+      needs.plan_official.outputs.revision == '38f00bd54ca0430f66db76891b8ad61960282806'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Approve the tested 2.99 build after both Windows publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ needs.plan_official.outputs.id }}
+          EXPERIMENT: ${{ needs.plan_experimental.outputs.id }}
+        run: python3 -B ci/channels.py promote --key "$TARGET" --initial-pair "$EXPERIMENT"

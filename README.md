@@ -1,24 +1,38 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## 1.2 release project
+## 1.3 for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher uses the built-in Windows PowerShell client for update operations.
 
+### Play
 
+From [Releases](https://github.com/Branson33/SLEX-Tiled/releases), open the desired build and download **SLEX-Tiled-Windows-x64.zip**. Extract everything to a fresh writable folder. Start **SLEX Tiled.exe** in the top folder. See [START-HERE.txt](START-HERE.txt) for saves and recovery. A full ZIP is required to upgrade the launcher itself.
 
-### For players
+| Channel | Game source | When a build is selected |
+| --- | --- | --- |
+| [Stable](https://github.com/Branson33/SLEX-Tiled/releases/latest) | An official release tag from Amy | After automated tests, complete artwork and maintainer approval |
+| Experimental | A specific commit on Amy's master branch | After automated tests pass |
 
-Download the complete Windows archive from a release, extract it into a fresh folder and double-click the top-level SLEX Tiled.exe. See [START-HERE.txt](START-HERE.txt) for saves, rollback, channels and script policy. The source checkout is for maintainers. Keep 1.0 and 1.1 installations intact for previous characters.
+Use the channel button to change your preference, then **Update** to install. **Play** works offline. A switch never transfers a character. Each installation keeps its own saves, settings and scores. Keep all earlier folders, especially if you have a game in progress. Back up the entire folder before changing versions.
 
-### For maintainers
+### How new tiles work
 
-1. In **Actions → SLEX Tiled releases**, run **check** on main. Changes to the release workflow, client, CI or source on main also request a build. Scheduled checks are opt-in. Set the repository Actions variable `SLEX_AUTOBUILD` to `true` for checks at minutes 17 and 47 UTC. Check account limits first. Private runs can use Actions minutes and artifact storage. Scheduled runs can be delayed or skipped.
-2. An unchanged game revision and port commit skip the build. A new revision has to descend from the recorded upstream history. Every build uses the exact pinned archive. A force-push, incompatible port change or failed test stops the release. Inspect the failed job and any uploaded build log.
-3. Linux compiles the data, engine and renderer, tests the game and produces three archives. A separate Windows job checks the update client and launches the application. Only a successful candidate goes to the isolated publisher job with write access. Compiling upstream runs third-party code. Use disposable GitHub-hosted runners and keep credentials out of build and Windows jobs.
-4. Test the Experimental package yourself. Run **promote** with the exact build ID to mark it Stable. The ID is printed in the job output and in the tag after `tiled-`. **withdraw** removes a known build from channel selection and attempts to remove its published release. The channel revocation is written first. If release deletion fails, review the release manually. **rebuild** issues a new ID for unchanged source. A withdrawn ID cannot be reused.
-5. The separate `channels` branch contains the release catalog. A failed build leaves the previous selections alone. Keep the same repository name and protect main and the publisher workflow. Repository rules must permit the Actions token to publish assets and update the catalog. Use the GitHub Releases page for manual downloads. Validate the Stable channel before public launch.
-6. Keep this project private pending distribution review. If the owner later chooses to make the repository public, review licensing, source notices, game content and release history first. Enable `SLEX_PUBLIC_RELEASES=true` only after deciding to publish. Public visibility exposes existing repository contents and releases independently of this flag.
+The build compares actual compiled records with a preserved catalog. It binds by family, appearance, name and definition checks. A changed slot alone never determines the picture. Entries missing from a release stay out of its active game tables. The reference artwork remains in the project.
+
+For new ordinary monsters the builder reads anatomy, attacks, names, size, behavior and color. It compares candidate silhouettes with the existing gallery, including mirrored and translated shapes. Named, unique and boss candidates or uncertain matches can require original artwork. Items are drawn from the visible description until identified. A missing visible map tile gets a provisional icon from its displayed symbol and tint. Hidden identities remain hidden.
+
+The game folder includes **Update-report.html**, **Artwork.json** and **Art-review.json**. The report compares against the bundled artwork baseline. A missing tile or pending review prevents Stable approval. A source or layout incompatibility can stop a build until someone updates the port.
+
+### Maintain releases
+
+Use [SLEX Tiled releases](https://github.com/Branson33/SLEX-Tiled/actions/workflows/release.yml) on main. The [catalog](https://github.com/Branson33/SLEX-Tiled/blob/channels/channels.json) lists the two current selections, any pending official candidate, withdrawals, build IDs and checksums.
+
+1. **check** looks for changes to the selected sources. The public project requests checks at minutes 17 and 47 of each hour UTC. GitHub may delay or skip runs. Set the repository Actions variable `SLEX_AUTOBUILD` to `false` to pause scheduled checks. Manual runs remain available. Changes to the port, client, CI or release workflow on main also request builds.
+2. **rebuild** always gives a build a fresh ID. Choose **official** to pin an optional published release tag, or leave the tag blank for the latest official release. **experimental** follows master and checks ancestry independently. A changed tag or rewritten master history requires investigation.
+3. Linux builds the game and checks its mappings and gameplay. Windows tests the real launcher, update payload, channel and game window. Separate jobs publish successful builds. A failure in one track leaves the other independent. Keep third-party code in disposable, read-only runners.
+4. **promote** selects a tested official candidate by build ID after checking the tag, review counts and all three asset digests. Copy the exact ID following `tiled-` in its release tag. The project owner authorized the first 2.99 approval on the 1.3 migration push only, contingent on both tracks passing. Future candidates require manual approval.
+5. **withdraw** revokes a known ID in the catalog before attempting to remove its release. Affected clients learn of the change on their next update check. If deletion fails, review the release page. Keep repository permissions configured for the publisher to update the catalog branch and release assets.
 
 The launcher verifies the client script against a digest compiled into the executable. The client checks TLS, package size and SHA-256 against the selected repository catalog. Publisher account integrity remains part of the trust model. Only the game is updated in place as a new version folder. Client upgrades use a complete archive.
 
@@ -29,7 +43,8 @@ Use a fresh x64 Ubuntu environment with GCC, binutils, make, Python 3.10 or late
 ```bash
 python3 -B ci/restore.py
 python3 -B ci/test_channels.py
-export SLEX_INPUT="$PWD/Source/SLASHEM-Extended-master.zip"
+export SLEX_INPUT="$PWD/upstream.zip"
+if [ ! -f "$SLEX_INPUT" ]; then export SLEX_INPUT="$PWD/Source/SLASHEM-Extended-master.zip"; fi
 export SLEX_STAGE="$(mktemp -d)/game"
 bash ci/compile.sh
 ```

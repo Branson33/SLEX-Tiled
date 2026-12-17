@@ -64,6 +64,12 @@ CURATED={
  'acid tschelli':'Acid jelly','fog dog':'Mist hound','lich lichen':'Lichen lich',
  'almost empty perfume dispenser':'Low reservoir','perfume dispenser':'Perfume pump','fungobot':'Mushroom robot',
  'radio plant':'Radio plant','pinball newt':'Spring newt','boot goblin':'Marching goblin','goblin smith':'Hammer smith'}
+# Only the 48 exact alternate sound records in the reviewed 2.99 roster.
+SOUND299=json.loads((HERE/'tag299.json').read_text('ascii'))
+def sound_only(m):
+    approved=SOUND299.get(m['key'])
+    return bool(approved and approved[0]==m['traits_hash'])
+
 def cues(m):
     return set(m['flags'])
 def phase(m):
@@ -124,7 +130,8 @@ def enrich(m,kit,refs,drawings,art):
     if m['status'] in ('Fauna','People','Undead','Myth','Element','Oddity','Portrait','Special','Heritage'):
         src=drawings[m['key']]
         p=src['pixels']
-        require(m['phase']==src.get('phase',1)=={'Fauna':1,'People':2,'Undead':3,'Myth':4,'Element':5,'Oddity':6,'Portrait':m['phase'],'Heritage':m['phase'],'Special':8}[m['status']] and all(m[k]==src[k] for k in ('family','name','signature','traits_hash')),
+        require(m['phase']==src.get('phase',1)=={'Fauna':1,'People':2,'Undead':3,'Myth':4,'Element':5,'Oddity':6,'Portrait':m['phase'],'Heritage':m['phase'],'Special':8}[m['status']] and all(m[k]==src[k] for k in ('family','name','signature')) and
+                (src['traits_hash']==m['traits_hash'] or sound_only(m)),
                 'Review changed monster definition for '+m['name'])
         require(p==art[m['tile']][1] and all(c in p for c in design['inks']+[ANSI[m['color']]]),
                 'Monster palette or binding mismatch for '+m['name'])
@@ -134,6 +141,15 @@ def enrich(m,kit,refs,drawings,art):
             m['review68']=review
             tags.append({'heritage':'heritage68','special':'special68'}.get(review['decision'],review['decision']))
         if shape['method']!='name':tags.append('interpretation')
+    if m['status']=='Generated':
+        src=drawings[m['key']]
+        pixels=art[m['tile']][1]
+        require(all(m[k]==src[k] for k in ('family','name','signature','traits_hash','phase'))
+                and src['digest']==code(pixels) and src['note'] and not src['reason']
+                and all(c in pixels for c in design['inks']+[ANSI[m['color']]]),
+                'Generated design or palette mismatch for '+m['name'])
+        m['artist']=src['note']
+        tags.append('generated')
     if m['status']=='Portrait':
         m['portrait_reasons']=src['reasons']
         tags.append('portrait')
@@ -210,7 +226,7 @@ def protect(rows,prior):
             if 'changed' not in m['tags']:m['tags'].append('changed')
             # Five legacy fields can be identical when the bite becomes a
             # gaze. Never rebind a drawing automatically in that case.
-            require(not m['tile'] or previous[1]!=now[1],
+            require(not m['tile'] or previous[1]!=now[1] or sound_only(m),
                  f"Monster anatomy or behavior changed for {m['name']} despite an unchanged catalog signature. Review the tile before updating.")
         index[m['key']]=now
     return index,changed
@@ -250,10 +266,15 @@ def main(stage):
     pictures.update(collection.expansion(3))
     pictures.update(collection.edition())
     pictures.update(collection.upgrades())
+    arrivals=load(root/'arrival-art.json')
+    pictures.update({k:v for k,v in arrivals.items() if v.get('digest')})
     rows=[]
     for m in facts.load(native,windows,root/'catalog.tsv'):
         require(m['slot']==len(rows),'Duplicate monster slot')
         enrich(m,kit,refs,pictures,art)
+        if m['key'] in arrivals and arrivals[m['key']]['reason']:
+            m['review_reason']=arrivals[m['key']]['reason']
+            m['tags'].append('review')
         rows.append(m)
     require(len(rows)==sum(load(root/'summary.json')['summary']['monster'].values()),'Incomplete roster')
     groups=match(rows)

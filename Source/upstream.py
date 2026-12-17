@@ -51,7 +51,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def _open(host, path):
     # Use system TLS roots and the user's standard HTTPS proxy settings.
     # No cookies, GitHub tokens, HTTP authentication or automatic redirects.
-    headers = {'User-Agent': 'SLEX-Tiled/1.2', 'Accept-Encoding': 'identity'}
+    headers = {'User-Agent': 'SLEX-Tiled/1.3', 'Accept-Encoding': 'identity'}
     if host == API:
         headers.update({'Accept': 'application/vnd.github+json',
                         'X-GitHub-Api-Version': '2026-03-10'})

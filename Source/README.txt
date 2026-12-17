@@ -1,4 +1,4 @@
-SLEX Tiled 1.2 developer files
+SLEX Tiled 1.3 developer files
 See ../README.md for the build, tests and deployment steps.
 The baseline is the uploaded SLEX master snapshot. Unmodified upstream
 files are packed separately from the Windows port and artwork additions.

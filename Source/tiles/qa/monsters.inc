@@ -13,6 +13,9 @@ static void qa_mon_view(struct monst *m,int x,int y,int direct,FILE *trace){
     if(m->data->msound!=MS_GRAKA)return;
     flush_screen(1);
     g=glyph_at(x,y);
+    /* In 2.99 MS_GRAKA can still display the actual pet or species.
+       QA_FRAME checks the normal path when the glyph was unmodified. */
+    if(g==direct)return;
     if(glyph_is_normal_monster(g)){
         t=glyph_to_mon(g);
         if(QA_SHIFT&&t>=PM_MAIL_DAEMON)t++;

@@ -42,7 +42,7 @@ def validate(root):
                     occupied+=1
                     require(art[m['tile']][1]==meta['art'][str(m['tile'])],'Mismatched pixels in guide')
                     if sample is None:sample=m
-                if m['status'] in ('Study','Fauna','People','Undead','Myth','Element','Oddity','Portrait','Special','Heritage'):require(m['artist'] and not m.get('similar_art'),'New drawing needs silhouette review')
+                if m['status'] in ('Study','Fauna','People','Undead','Myth','Element','Oddity','Portrait','Special','Heritage','Generated'):require(m['artist'] and not m.get('similar_art'),'New drawing needs silhouette review')
                 checks+=1
         require(not next(src,None) and not next(keys,None),'Truncated guide')
     require(stats['illustrated']==occupied and checks==len(entries),'Incomplete guide')

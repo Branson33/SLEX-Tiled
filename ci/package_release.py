@@ -22,6 +22,13 @@ def package(stage,source,out,key,revision,port,repo):
     ensure((game/'save').is_dir() and not list((game/'save').iterdir()),'Saves present')
     details=dict(id=key,revision=revision,parent='1.1 artwork baseline',tree=raw['tree'],port=port,
                  tag=(stage/'storage-tag').read_text().strip() or '51')
+    track=os.environ.get('SLEX_TRACK','experimental')
+    tag=os.environ.get('SLEX_TAG','')
+    ensure((track=='official' and re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}',tag)) or
+           (track=='experimental' and not tag),'Invalid release source')
+    channel='stable' if track=='official' else 'experimental'
+    (game/'Channel.txt').write_text(channel+'\n',encoding='ascii')
+    details.update(track=track,upstream_tag=tag)
     logs=[]
     for filename in ('character.log','actions.log'):
         rows=(stage/filename).read_text().splitlines()
@@ -31,12 +38,32 @@ def package(stage,source,out,key,revision,port,repo):
     details.update(tests=logs,files=delta(scan(BUNDLED),raw))
     meta=stage/'release.json'
     meta.write_text(json.dumps(details))
-    report.main(src/'Audit',stage/'Workshop',meta,stage/'comparison')
+    counts=report.main(src/'Audit',stage/'Workshop',meta,stage/'comparison')
+    issue_count=sum(counts[k] for k in ('missing','missing_artifacts','missing_rooms'))
+    review=counts['review']
+    plans=json.loads((stage/'Workshop'/'arrival-art.json').read_bytes())
+    quality=dict(id=key,revision=revision,port=port,track=track,upstream_tag=tag,missing=issue_count,
+                 review=review,generated_monsters=sum('digest' in v for v in plans.values()),
+                 sprites=counts['sprites'],artifacts=counts['artifacts'])
+    summary=json.loads((stage/'Workshop'/'summary.json').read_bytes())['summary']
+    quality.update({k:sum(summary[k].values()) for k in ('monster','object','trap')})
+    out.mkdir(parents=True,exist_ok=True)
+    (out/'quality.json').write_text(json.dumps(quality,sort_keys=True)+'\n')
+    (game/'Artwork.json').write_text(json.dumps(quality,sort_keys=True,indent=2)+'\n')
+    (game/'Art-review.json').write_text(json.dumps(plans,sort_keys=True,indent=2)+'\n')
+    label='Official release '+tag if tag else 'Experimental master'
+    logs.append(f"Source  {label}  /  {revision}")
+    logs.append(f"Sprites  {counts['sprites']}   Missing artwork  {issue_count}   Pending reviews  {review}")
+    (game/'README.txt').write_text((src/'PLAYER.txt').read_text(encoding='utf8').replace(
+        'See Release.txt for the source revision.',label+'  /  '+revision).replace(
+        'See Artwork.json for the counts in this release.',
+        f"{quality['monster']:,} monster slots, {quality['object']:,} object slots, "
+        f"{quality['artifacts']:,} artifact variants and {quality['trap']:,} traps."),encoding='utf8')
     shutil.copyfile(stage/'comparison'/'Report.html',game/'Update-report.html')
-    (game/'Checks.txt').write_text('SLEX Tiled 1.2  /  Linux companion with production game hooks\n'+'\n'.join(logs)+'\n')
+    (game/'Checks.txt').write_text('SLEX Tiled 1.3  /  Linux companion with production game hooks\n'+'\n'.join(logs)+'\n')
     (game/'BuildId.txt').write_text(key+'\n')
     (game/'Revision.txt').write_text(revision+'\n')
-    (game/'Release.txt').write_text('SLEX Tiled 1.2\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
+    (game/'Release.txt').write_text('SLEX Tiled 1.3\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
     out.mkdir(parents=True,exist_ok=True)
     client=ROOT/'Client'/'Update.ps1'
     zig=os.environ.get('ZIG','zig')
@@ -70,6 +97,8 @@ def package(stage,source,out,key,revision,port,repo):
         if digest(source)!=digest(BUNDLED):
             member(z,source,'SLEX-Tiled/upstream.zip')
         member(z,meta,'SLEX-Tiled/release.json')
+        member(z,out/'quality.json','SLEX-Tiled/quality.json')
+        member(z,game/'Art-review.json','SLEX-Tiled/Art-review.json')
     for file in sorted(out.glob('*.zip')):
         with zipfile.ZipFile(file) as z:
             ensure(z.testzip() is None and len(set(n.casefold() for n in z.namelist()))==len(z.namelist()),'Broken package')

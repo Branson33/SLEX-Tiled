@@ -126,7 +126,7 @@ static void TextOutA(int dc,int x,int y,const char*s,int len){
  if(!strcmp(s,"MENU")||!strcmp(s,"JOURNAL"))generic_title++;
  if(!strcmp(s,"INVENTORY"))inv_title++;
  if(!strcmp(s,"PICK UP")){inv_title++;pick_title++;}
- if(!strcmp(s,"TILED  1.2"))tiled++;
+ if(!strcmp(s,"TILED  1.3"))tiled++;
  assert(strcmp(s,"CONSOLE")&&strcmp(s,"ASCII")); if(!strcmp(s,"ADVENTURER"))mode_text++;
 }
 static void TextOutW(int dc,int x,int y,WCHAR *s,int len){
@@ -373,7 +373,20 @@ static void sheets_check(void){
  tile_sheet(3,NULL,NULL,0,NULL,0);tile_menu(-1);assert(sample());draw();
  assert(sprites==W*H&&!sheet_count&&!menu_depth&&!shown.open);
  tile_cell(0,0,' ',4,0,0);tile_cell(1,0,' ',0,0,0);tile_cell(2,0,'?',0,0,0);
- assert(sample());draw();assert(sprites==W*H-2&&!mode_text&&!fallback);
+ assert(sample());draw();/* One empty space, one missing appearance with a rescue icon. */
+ assert(sprites==W*H-1&&!mode_text&&!fallback);
+ {
+  DWORD ref[256];unsigned char kind[]="!)/=$?k#";int m,n;
+  for(m=0;kind[m];m++){
+   memcpy(ref,rescue_icon(kind[m],6),sizeof ref);
+   for(n=m+1;kind[n];n++)assert(memcmp(ref,rescue_icon(kind[n],6),sizeof ref));
+   assert(!memcmp(ref,rescue_icon(kind[m],6),sizeof ref));
+  }
+  for(m=0;m<256;m++)for(n=0;n<=17;n++){
+   const DWORD *out=rescue_icon(m,n);
+   assert(out[0]==pal[12]&&out[255]==pal[12]);
+  }
+ }
  for(i=0;i<40;i++)tile_sheet(4,NULL,NULL,-1,NULL,0);
  assert(sample());draw();assert(sprites&&!mode_text);
  for(i=0;i<40;i++)tile_sheet(4,NULL,NULL,0,NULL,0);

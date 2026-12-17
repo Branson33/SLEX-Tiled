@@ -3,6 +3,7 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import hashlib,importlib,re,functools
 from pigment import colors,color_words,SWATCH,HEX
+from item_fallback import provisional,detailing,signature
 modules={'weapon':'gear','chain':'gear','ball':'gear','armor':'equipment','scroll':'bindery','spbook':'bindery','amulet':'jewels','implant':'jewels','ring':'jewels','wand':'alchemy','gem':'alchemy','potion':'alchemy'}
 def family_module(f):return modules.get(f,'supplies')
 def draw(f,name,pa,seed):
@@ -96,7 +97,7 @@ _RENDER_ERRORS=(ValueError,KeyError,IndexError)
 def related_shape(f,label):
  if f not in _SUPPLIES:return ''
  from supplies import FOOD,TOOLS
- names=set(FOOD if f=='food' else TOOLS)
+ names=set(FOOD if f=='food' else TOOLS if f=='tool' else ())
  synonyms={'tool':{'sack':'bag','bag':'bag','key':'key','box':'wooden box','container':'wooden container',
                    'kit':'wooden box','chest':'chest','horn':'horn','pick':'pick-axe','pickaxe':'pick-axe',
                    'goggles':'night vision goggles','camera':'expensive camera','fist':'powerfist'},
@@ -132,6 +133,15 @@ def _review(f,label,form):
   return 'Estimated shape from item family'
  return ''
 
+def glove_alias(r):
+ # The official 2.99 release and current master use different true names
+ # for this one physical item. Never extend a rename to unrelated gloves
+ # or to a changed material, color, appearance or item class.
+ if r[2:] not in (('gauntlets','odd pair of gloves','armor','11','3','0','0'),
+                  ('robust gauntlets','odd pair of gloves','armor','11','3','0','0')):
+  return ''
+ return 'robust gauntlets' if r[2]=='gauntlets' else 'gauntlets'
+
 def build_items(rows,art,mapping,binding,edits,frozen=None):
  groups=defaultdict(list)
  for r in rows:
@@ -141,14 +151,20 @@ def build_items(rows,art,mapping,binding,edits,frozen=None):
  # Reserve all existing designs first, even if a new appearance sorts before
  # one. Then emit in the original ordering so unchanged builds are identical.
  saved={};reserved=set()
+ patterns={signature(p) for _,p in art[1:]} if frozen else set()
  def reserve(key,kind,f,label,other=''):
   old=frozen_art(frozen,kind,f,label,other)
   if old:
    saved[key]=old
    reserved.add(old[0])
+   patterns.add(signature(old[0]))
  ordered=sorted((r for r in rows if r[0]=='object'),key=lambda r:(r[4],r[2],r[3]))
  for k,g in groups.items():
   r=g[0]
+  if (len(g)==1 and mapping[k][1]=='Changed' and glove_alias(r) and k not in edits
+      and frozen and frozen('visible',r[4],r[3],'') and
+      frozen('artifact',r[4],'Gauntlets of Slaying',glove_alias(r))):
+   mapping[k]=(0,'Item',1)
   if mapping[k][1]!='Changed':reserve(('visible',k),'visible',r[4],r[3] or r[2])
  alts={}
  for r in ordered:
@@ -166,7 +182,6 @@ def build_items(rows,art,mapping,binding,edits,frozen=None):
    cache=('saved',f,label,p)
   else:
    if not label.strip():return _missing(label,'Missing appearance and name')
-   if f not in _FAMILIES:return _missing(label,'Unsupported item class '+f)
    pa,why,src,mat=describe(f,label,group)
    if key[0]=='known' and f in ('armor','weapon','tool'):
     # Identifying an item does not discard its visible physical color.
@@ -179,18 +194,39 @@ def build_items(rows,art,mapping,binding,edits,frozen=None):
   if not old:
    model=label
    review='Unrecognized source color' if why=='estimated' else ''
-   for trial in range(20):
-    try:p,form=candidate(f,model,pa,why,trial)
-    except _RENDER_ERRORS:
-     noun=related_shape(f,label)
-     if not noun or noun==model:return _missing(label,'No matching '+f+' design')
-     model=noun;review='Estimated shape from '+noun
+   # Never pass a future class into the supplies dictionary. A noun in a
+   # different family must not select an unrelated object of the same name.
+   estimated=f not in _FAMILIES
+   if estimated:review='Unknown item class '+f
+   for trial in range(64):
+    seed=code(key_for(f,label)+'\0detail'+str(trial))
+    if not estimated:
      try:p,form=candidate(f,model,pa,why,trial)
-     except _RENDER_ERRORS:return _missing(label,'No matching '+f+' design')
-    if p not in seen and p not in reserved:break
-   if frozen is not None:
-    review=review or _review(f,label,form)
-    if p in seen or p in reserved:review=review or 'Shares another design'
+     except _RENDER_ERRORS:
+      noun=related_shape(f,label)
+      if noun and noun!=model:
+       model=noun;review='Estimated shape from '+noun
+       continue
+      estimated=True
+      review='Estimated shape from '+f+' class'
+    if estimated:p,form=provisional(f,pa,seed)
+    # Some fixed props have only one pose. Add a real surface detail if
+    # that drawing already belongs to another appearance, never a recolor.
+    if estimated or trial>=12:p=detailing(p,seed)
+    if why=='label' and (estimated or trial>=12):
+     p=repair(p,pa)
+     if min(p.count(c) for c in pa)<2:continue
+    # A physical candle, leash, etc. can look exactly the same once
+    # identified. Do not carve an artificial mark to distinguish its effect.
+    if key[0]=='known' and p==art[metadata[binding(group[0])]['tile']][1]:
+     return None
+    if p in seen or p in reserved:continue
+    if frozen and signature(p) in patterns:continue
+    break
+   else:
+    return _missing(label,'No distinct matching '+f+' design')
+   if frozen is not None:review=review or _review(f,label,form)
+   patterns.add(signature(p))
    ans=dict(form=form,label=label,inks=painted_inks(p,pa),basis=why,extent=size(p),scale=details(f,label))
    if review:ans['review']=review
   if p in seen:

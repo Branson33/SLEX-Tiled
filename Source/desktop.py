@@ -64,7 +64,7 @@ void tile_close_request(HWND win)
         L"prompt, then press Shift+S on your turn and confirm the save.\n\n"
         L"Choose Yes only to force an exit. You may permanently lose your "
         L"character or leave a session lock. Never force close during a save.",
-        L"SLEX Tiled 1.2", MB_YESNO | MB_DEFBUTTON2 | MB_ICONWARNING);
+        L"SLEX Tiled 1.3", MB_YESNO | MB_DEFBUTTON2 | MB_ICONWARNING);
     if (choice == IDYES) {
         slex_trace("Force close explicitly confirmed at tile window");
         TerminateProcess(GetCurrentProcess(), 0);
@@ -81,7 +81,7 @@ static void desktop_flush(void)
     /* done_stopprint can emit two trailing empty lines after the final
        score window. Do not open a blank dialog on the way out. */
     if (desktop_page[strspn(desktop_page, " \t\r\n")]) {
-        MessageBoxA(NULL, desktop_page, "SLEX Tiled 1.2", MB_OK | MB_ICONINFORMATION);
+        MessageBoxA(NULL, desktop_page, "SLEX Tiled 1.3", MB_OK | MB_ICONINFORMATION);
     }
     desktop_page[0] = 0;
 }

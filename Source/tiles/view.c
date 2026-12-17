@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.2. Only the game thread looks at game data. Published
+/* SLEX Tiled 1.3. Only the game thread looks at game data. Published
    map cells stay separate from the private text and input buffer. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -95,6 +95,7 @@ static BITMAPINFO bmi;
 static DWORD pix[sizeof artwork/sizeof artwork[0]][256];
 static const DWORD pal[]={0x000000,0x00b6ff,0xff6c00,0xff0000,0x0000ff,0x009100,0x6cff00,0xffff00,0xff00ff,0x914700,0xb64700,0xffb691,0x476c6c,0xffffff,0xdadab6,0x6c91b6,0x999999,0x494955,0x542078,0x9850ee,0xfc79ae,0x007674,0x35ebca,0xe7ab28,0x941b34,0xbaf5ff};
 static const COLORREF ansi[]={RGB(0,0,0),RGB(82,117,221),RGB(38,170,91),RGB(31,173,173),RGB(212,65,61),RGB(175,91,190),RGB(200,151,66),RGB(204,211,213),RGB(122,137,148),RGB(112,151,255),RGB(81,235,133),RGB(105,238,249),RGB(255,100,88),RGB(243,123,255),RGB(255,221,89),RGB(255,255,255)};
+#include "rescue.h"
 void tile_cell(int x,int y,int ch,int id,int hero,unsigned flags){
  if((unsigned)x>=W||(unsigned)y>=H)return;
  AcquireSRWLockExclusive(&gate);
@@ -271,7 +272,7 @@ static void paint(HWND win,HDC target){
   used=max(used,i+1);tail=max(tail,j+1);
  }
  fill(dc,0,0,w,top,RGB(19,30,34));fill(dc,0,top-1,w,1,RGB(52,74,78));
- label(dc,16,10,GOLD,"S L E X");label(dc,106,10,MINT,"TILED  1.2");
+ label(dc,16,10,GOLD,"S L E X");label(dc,106,10,MINT,"TILED  1.3");
  if(!nr)label(dc,20,66,GOLD,"Preparing the dungeon...");
  else if(welcome){
   int available,first;
@@ -407,12 +408,8 @@ static void paint(HWND win,HDC target){
    if(a.id>0&&a.id<(int)(sizeof pix/sizeof pix[0])){
     StretchDIBits(dc,x,y,n,n,0,0,16,16,shaded(a),&bmi,DIB_RGB_COLORS,SRCCOPY);
    }else if(a.ch>32){
-    /* Neutral marker for an undisclosed appearance or future unassigned
-       symbol. Never reconstruct an entity from what lies underneath. */
-    int d=max(1,n/6);
-    fill(dc,x,y,n,n,RGB(29,42,46));
-    fill(dc,x+(n-d)/2,y+n/4,d,max(1,n/2),MINT);
-    fill(dc,x+n/4,y+(n-d)/2,max(1,n/2),d,MINT);
+    const DWORD *fallback_pixels=rescue_icon((unsigned)a.ch,a.flags>>16);
+    StretchDIBits(dc,x,y,n,n,0,0,16,16,fallback_pixels,&bmi,DIB_RGB_COLORS,SRCCOPY);
    }else{
     if(!covered&&cur.X==i&&cur.Y==j+1&&n>2)edge(dc,x+1,y+1,n-2,MINT);
     continue;
@@ -491,7 +488,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
 }
 static void window_failure(const char *reason){
  slex_trace(reason);
- MessageBoxA(NULL,reason,"SLEX Tiled 1.2",MB_ICONERROR|MB_OK);
+ MessageBoxA(NULL,reason,"SLEX Tiled 1.3",MB_ICONERROR|MB_OK);
  ExitProcess(2);
 }
 static unsigned __stdcall run(void *unused){
@@ -501,9 +498,9 @@ static unsigned __stdcall run(void *unused){
  wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.hIcon=LoadIconW(wc.hInstance,MAKEINTRESOURCEW(101));wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.lpszClassName=L"SlexTiled10";
  if(!RegisterClassW(&wc)){window_failure("tile window registration failed");return 1;}
 #ifdef SLEX_V50
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.2   /   5.0 save compatibility"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.3   /   5.0 save compatibility"
 #else
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.2"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.3"
 #endif
  win=CreateWindowW(wc.lpszClassName,SLEX_WINDOW_TITLE,WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1320,780,NULL,NULL,wc.hInstance,NULL);
  if(!win){window_failure("tile window creation failed");return 1;}

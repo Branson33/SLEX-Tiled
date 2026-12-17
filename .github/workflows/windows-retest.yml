@@ -2,8 +2,13 @@ name: Retest Windows candidate
 on:
   workflow_dispatch:
     inputs:
+      track:
+        description: SLEX Tiled 1.3 artifact track
+        type: choice
+        default: official
+        options: [official, experimental]
       source_run:
-        description: Actions run ID of a candidate in this private repository
+        description: Actions run ID of a candidate in this repository
         type: string
         required: true
 permissions:
@@ -11,7 +16,9 @@ permissions:
   contents: read
 jobs:
   probe:
-    if: github.event.repository.private
+    if: github.ref == 'refs/heads/main'
+    env:
+      SLEX_TRACK: ${{ inputs.track }}
     runs-on: windows-2025
     timeout-minutes: 5
     steps:
@@ -22,7 +29,7 @@ jobs:
             ci
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: windows-candidate
+          name: windows-${{ inputs.track }}
           run-id: ${{ inputs.source_run }}
           github-token: ${{ github.token }}
           path: dist

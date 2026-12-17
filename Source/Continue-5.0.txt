@@ -1,4 +1,4 @@
-SLEX Tiled 1.2   /   Continue a Phase 5.0 character
+SLEX Tiled 1.3   /   Continue a Phase 5.0 character
 
 Save, close and back up the whole 5.0 SLEX folder. Make a second, working
 copy of that folder and copy all the files from Compatibility into the

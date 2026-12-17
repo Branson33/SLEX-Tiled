@@ -1,4 +1,4 @@
-"""Test the 1.2 hub without running downloaded software or a Windows VM.
+"""Test the 1.3 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -53,7 +53,7 @@ enum { GENERIC_READ=1,GENERIC_WRITE=2, FILE_SHARE_READ=1,FILE_SHARE_WRITE=2,
 #define GetCommandLineW() L"\"C:\\Game & Ω\\SLEX Tiled.exe\" -u \"Player One\""
 static int files[20],deny,reply,consents,alerts,online,starts,collision,problem,wait,result;
 #define ID "20261217-080749-b7a8d895-bd1aba"
-static char *pointer,*trialfile,*withdrawals,*baseid,*chan,sha[64],output[32768];
+static char *pointer,*trialfile,*withdrawals,*baseid,*chan,*basechan,*instchan,sha[64],output[32768];
 static int corrupt,invalidquery;
 static wchar_t nextcmd[128];
 #define ID2 "20261218-080749-b7a8d895-bd1aba"
@@ -73,6 +73,8 @@ static HANDLE CreateFileW(const WCHAR *path,DWORD access,DWORD share,
  else if(!wcscmp(path,L"Releases\\WITHDRAWN"))content=withdrawals;
  else if(!wcscmp(path,L"Games\\original\\SLEX\\BuildId.txt"))content=baseid;
  else if(!wcscmp(path,L"Releases\\CHANNEL"))content=chan;
+ else if(!wcscmp(path,L"Games\\original\\SLEX\\Channel.txt"))content=basechan;
+ else if(wcsstr(path,L"\\Channel.txt"))content=instchan;
  else if(!wcscmp(path,L"Client\\Update.ps1")){
   assert(access==GENERIC_READ&&share==FILE_SHARE_READ&&style==OPEN_EXISTING);
   content="client";
@@ -163,12 +165,20 @@ int main(void){
   }
   damaged[i]=saved;
  }
+ assert(channel()==0);
+ basechan="stable\n";assert(channel()==0);
+ basechan="experimental\r\n";assert(channel()==1);
+ chan="stable\n";assert(channel()==0);
+ chan="stable\n\n";assert(channel()<0);
+ chan=NULL;basechan="unknown";assert(channel()<0);
+ basechan="experimental\n";instchan="stable\n";
  refresh();assert(valid&&!blocked&&!wcscmp(build_label,L"Original  /  13efc660e717"));
+ assert(experimental==1&&active_source==1);
  play();play();action(ONLINE);assert(busy==PLAY&&starts==1&&!online&&!consents);
  poll();assert(!busy);
  deny=1;play();action(ONLINE);assert(!valid&&!busy&&starts==1&&!consents);deny=0;
  pointer="../other";play();assert(!valid&&starts==1);
- pointer=ID "\r\n";play();assert(starts==2&&valid);
+ pointer=ID "\r\n";play();assert(starts==2&&valid&&experimental==1&&active_source==0);
  assert(!wcscmp(build_label,L"2026-12-17 08:07 UTC  /  13efc660e717"));poll();
  wcscpy(nextcmd,L"Update");action(ONLINE);assert(online==1 && busy==ONLINE);
  action(ONLINE);play();assert(online==1&&starts==2);
@@ -186,7 +196,8 @@ int main(void){
  assert(files[3]==4 && files[4]==4 && files[5]==5 && files[6]==5);
  show_log();assert(!wcscmp(openedpath,L"C:\\Game & Ω\\Update.log"));
 
- /* Stable by default. Opt in to Experimental, return to Stable, reject malformed. */
+ /* Official package defaults to Stable. Opt in, return, reject malformed. */
+ basechan="stable\n";
  wcscpy(nextcmd,L"Channel");action(CHANNEL);assert(consents==1&&!busy&&online==4);
  reply=IDYES;action(CHANNEL);assert(consents==2&&busy==CHANNEL);
  chan="experimental\r\n";poll();assert(experimental==1&&!busy);
@@ -237,10 +248,11 @@ def verify(path):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.2','-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned',
+    for term in ['SLEX Tiled 1.3','-NoProfile -NonInteractive -ExecutionPolicy RemoteSigned',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.ps1','SLEX Tiled.exe','Revision.txt',
-                 'Recover -FailedId','Releases\\WITHDRAWN','BuildId.txt']:
+                 'Recover -FailedId','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
+                 'ACTIVE BUILD   /   EXPERIMENTAL','ACTIVE BUILD   /   OFFICIAL TAG']:
         assert term.encode('utf-16le') in data,term
     for name in [b'.rsrc',b'CreateProcessW',b'GetSystemDirectoryW',b'ShellExecuteW',b'DrawIconEx',b'CryptHashCertificate2']:
         assert name in data,name

@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.2. Included by view.c on the thread that owns the window.
+/* SLEX Tiled 1.3. Included by view.c on the thread that owns the window.
  * Translate exactly once, using that thread's keyboard layout. The matching
  * nhdefkey.c hook accepts VK_PACKET text without invoking ToAscii again.
  * The game still owns number_pad, counts, menu input and command bindings.

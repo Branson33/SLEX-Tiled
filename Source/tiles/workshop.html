@@ -6,7 +6,7 @@
 @media(max-width:440px){.stats{grid-template-columns:repeat(2,1fr)}.stats div{min-width:0}.layout{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<header><div><small>SLEX &nbsp; / &nbsp; TILED 1.2</small><h1>Tile Workshop</h1></div><div class="flex push"><label class=file>Load decisions<input type=file id=file hidden accept=".json"></label><button class=primary id=exporter>Export decisions (0)</button></div></header><p id=notice role=status></p>
+<header><div><small>SLEX &nbsp; / &nbsp; TILED 1.3</small><h1>Tile Workshop</h1></div><div class="flex push"><label class=file>Load decisions<input type=file id=file hidden accept=".json"></label><button class=primary id=exporter>Export decisions (0)</button></div></header><p id=notice role=status></p>
 <div class=stats id=stats></div>
 <details><summary>How the catalog works</summary><p>Slots count entries in the source. Several objects can share one visible appearance. The catalog lists true names for research, so it contains spoilers. The game selects art by appearance. A dash means a visible cell uses a neutral marker.</p><p>Item means a generated visible appearance. Edits apply to an entire appearance group and replace its named variants. Recipe means a new layered design. Legacy marks a terrain or trap mapping. Candidates are provisional name matches. Ambiguous entries have competing matches. Exact duplicates share every pixel. Palette variants share a pattern. Neither is automatically an error.</p><p>Pick a card, choose a color and draw. Right-click to sample. Keep a design to mark it reviewed, or choose Marker to block a bad match. All entries sharing its appearance key change together. Decisions are held in this tab until exported. Loading a file replaces the staged set. A pending drawing stays in the editor while browsing until you keep it or revert it. Frozen and Preserved mark retained artwork. Generated marks a new design. Unresolved means the mapping needs review. The initial view highlights generated items when available. Typing clears this initial filter. Filters you choose stay active until reset. Choose Browse all to see the full index. To apply, replace tiles/decisions.json in the source package and rebuild. New art must have a distinct pattern. Changed source records require a fresh review.</p></details>
 <div class=layout><section>
@@ -21,7 +21,7 @@
 <p id=sharing></p><div class="flex actions"><button class=primary id=keep>Keep design</button><button id=block>Use marker</button><button id=discard>Unstage</button></div>
 <div id=msg role=status></div><div id=similar></div><div class=note id=legend></div></aside>
 </div>
-<footer>Offline catalog · Original tiles credited to Warwick Allison · See tile.doc and license in the game archive. New designs and review tools through SLEX Tiled 1.2.</footer></main>
+<footer>Offline catalog · Original tiles credited to Warwick Allison · See tile.doc and license in the game archive. New designs and review tools through SLEX Tiled 1.3.</footer></main>
 <script>
 'use strict';
 const [rows,art,dups,report]=/*PAYLOAD*/;

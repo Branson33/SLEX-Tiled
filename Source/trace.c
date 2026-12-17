@@ -28,9 +28,9 @@ void slex_trace(const char *stage){
  loghandle=CreateFileA("SLEX-startup.log",GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_WRITE,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
  SetUnhandledExceptionFilter(failure);
 #ifdef SLEX_V50
- line("SLEX Tiled 1.2 x64 / 5.0 save compatibility - entered main");
+ line("SLEX Tiled 1.3 x64 / 5.0 save compatibility - entered main");
 #else
- line("SLEX Tiled 1.2 x64 - entered main");
+ line("SLEX Tiled 1.3 x64 - entered main");
 #endif
  }else line(stage);
  errno=saved_errno;

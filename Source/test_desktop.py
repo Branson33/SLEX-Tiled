@@ -134,7 +134,7 @@ static void CloseHandle(HANDLE h) {
     assert((h==2 && !closed) || (h==3 && closed==1 && waited));closed++;
 }
 static void MessageBoxW(void *wnd,const WCHAR *text,const WCHAR *title,DWORD flags) {
-    assert(!wnd && !wcscmp(title,L"SLEX Tiled 1.2") && flags==MB_ICONERROR);
+    assert(!wnd && !wcscmp(title,L"SLEX Tiled 1.3") && flags==MB_ICONERROR);
     assert(wcsstr(text,L"SLEX-startup.log"));
     if (scenario==NONZERO) assert(wcsstr(text,L"-1073741795 (0xC000001D)"));
     notified++;
@@ -200,7 +200,7 @@ static void TerminateProcess(int handle,int rc) {
     killed++;
 }
 static int MessageBoxW(HWND win, const wchar_t *text,const wchar_t *title,int flags) {
-    assert(win==17 && !wcscmp(title,L"SLEX Tiled 1.2"));
+    assert(win==17 && !wcscmp(title,L"SLEX Tiled 1.3"));
     assert(wcsstr(text,L"Shift+S") && wcsstr(text,L"without saving"));
     assert(flags==(MB_YESNO|MB_DEFBUTTON2|MB_ICONWARNING));
     clicks++;
@@ -208,7 +208,7 @@ static int MessageBoxW(HWND win, const wchar_t *text,const wchar_t *title,int fl
     return choice;
 }
 static void MessageBoxA(void *win,const char *text,const char *title,int flags) {
-    assert(!win && !strcmp(title,"SLEX Tiled 1.2") && flags==MB_ICONINFORMATION);
+    assert(!win && !strcmp(title,"SLEX Tiled 1.3") && flags==MB_ICONINFORMATION);
     pages++;
     delivered+=strlen(text);
 }
