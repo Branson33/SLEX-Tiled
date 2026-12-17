@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, zipfile
 from pathlib import Path
 from channels import ROOT, SHA, ID, digest, ensure
-from sourcezip import scan, BUNDLED
+from sourcezip import scan, BUNDLED, delta
 import report
 
 
@@ -22,20 +22,21 @@ def package(stage,source,out,key,revision,port,repo):
     ensure((game/'save').is_dir() and not list((game/'save').iterdir()),'Saves present')
     details=dict(id=key,revision=revision,parent='1.1 artwork baseline',tree=raw['tree'],port=port,
                  tag=(stage/'storage-tag').read_text().strip() or '51')
-    meta=stage/'release.json'
-    meta.write_text(json.dumps(details))
-    report.main(src/'Audit',stage/'Workshop',meta,stage/'comparison')
-    shutil.copyfile(stage/'comparison'/'Report.html',game/'Update-report.html')
     logs=[]
     for filename in ('character.log','actions.log'):
         rows=(stage/filename).read_text().splitlines()
         checks=[s for s in rows if 'PASS' in s]
         ensure(len(checks)>=(7 if filename=='character.log' else 3),'Missing gameplay checks')
         logs.extend(checks)
+    details.update(tests=logs,files=delta(scan(BUNDLED),raw))
+    meta=stage/'release.json'
+    meta.write_text(json.dumps(details))
+    report.main(src/'Audit',stage/'Workshop',meta,stage/'comparison')
+    shutil.copyfile(stage/'comparison'/'Report.html',game/'Update-report.html')
     (game/'Checks.txt').write_text('SLEX Tiled 1.2  /  Linux companion with production game hooks\n'+'\n'.join(logs)+'\n')
     (game/'BuildId.txt').write_text(key+'\n')
     (game/'Revision.txt').write_text(revision+'\n')
-    (game/'Release.txt').write_text('SLEX Tiled 1.2\n'+'\n'.join(k+'  '+v for k,v in details.items())+'\n')
+    (game/'Release.txt').write_text('SLEX Tiled 1.2\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
     out.mkdir(parents=True,exist_ok=True)
     client=ROOT/'Client'/'Update.ps1'
     zig=os.environ.get('ZIG','zig')
@@ -61,11 +62,12 @@ def package(stage,source,out,key,revision,port,repo):
     with zipfile.ZipFile(out/'SLEX-Source.zip','w',zipfile.ZIP_DEFLATED) as z:
         for name in ('Source','Client','ci','.github'):
             for file in sorted((ROOT/name).rglob('*')):
+                if file in (BUNDLED,src/'Audit'/'art.json',src/'Audit'/'registry.json.gz'):continue
                 if file.is_file() and '__pycache__' not in file.parts and file.suffix!='.pyc':
                     member(z,file,'SLEX-Tiled/'+file.relative_to(ROOT).as_posix())
         for name in ('README.md','START-HERE.txt','LICENSE','NOTICE.md','.gitattributes','.gitignore'):
             member(z,ROOT/name,'SLEX-Tiled/'+name)
-        if source.resolve()!=BUNDLED.resolve():
+        if digest(source)!=digest(BUNDLED):
             member(z,source,'SLEX-Tiled/upstream.zip')
         member(z,meta,'SLEX-Tiled/release.json')
     for file in sorted(out.glob('*.zip')):

@@ -16,7 +16,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths: ['.github/workflows/release.yml']
+    paths: ['.github/workflows/release.yml', 'ci/**', 'Source/**', 'Client/**']
 permissions:
   contents: read
 concurrency:
