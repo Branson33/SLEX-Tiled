@@ -238,16 +238,20 @@ jobs:
           TARGET: ${{ inputs.build_id }}
         run: python3 -B ci/channels.py "$MODE" --key "$TARGET"
 
-  approve_first_stable:
-    # Owner's one-time 2.99 approval is tied to this migration push. A later
-    # push, a scheduled check or a manual rebuild cannot trigger this grant.
-    needs: [plan_official, plan_experimental, publish_official, publish_experimental]
+  promote_stable:
+    # A scheduled poll also retries a tested candidate after a transient promotion failure.
+    needs: [plan_official, publish_official]
     if: >-
-      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      !cancelled() && github.ref == 'refs/heads/main' &&
       github.repository == 'Branson33/SLEX-Tiled' &&
-      github.event.before == '62fd645dbe87e907d97d77f92363fbc35c0cee0f' &&
-      needs.plan_official.outputs.tag == 'slex-2.9.9' &&
-      needs.plan_official.outputs.revision == '38f00bd54ca0430f66db76891b8ad61960282806'
+      needs.plan_official.result == 'success' &&
+      needs.plan_official.outputs.id != '' &&
+      (github.event_name != 'workflow_dispatch' || inputs.upstream_tag == '') &&
+      (needs.publish_official.result == 'success' ||
+       (needs.plan_official.outputs.build == 'no' && needs.publish_official.result == 'skipped'))
+    concurrency:
+      group: slex-catalog-writer
+      cancel-in-progress: false
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -256,9 +260,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Approve the tested 2.99 build after both Windows publications
+      - name: Check release policy and verify official tag and assets before promotion
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ needs.plan_official.outputs.id }}
-          EXPERIMENT: ${{ needs.plan_experimental.outputs.id }}
-        run: python3 -B ci/channels.py promote --key "$TARGET" --initial-pair "$EXPERIMENT"
+        run: |
+          python3 -B ci/test_channels.py
+          python3 -B ci/channels.py promote --key "$TARGET" --automatic
