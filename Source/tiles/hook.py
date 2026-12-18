@@ -47,6 +47,28 @@ def install():
 #include "zone.h"
 #include "itemgate.h"
 #include "inventory.h"
+extern void tile_equipment(int,int,int);
+static int held_icon(struct obj *o,int shield,int *fallback){
+    int t,row,visible;
+    if(!o||o->where!=OBJ_INVENT||!o->dknown||o->oinvis||o->oinvisreal)return 0;
+    t=o->otyp;
+    if(t<0||t>=NUM_OBJECTS)return 0;
+    if(shield ? !is_shield(o) : (o->oclass!=WEAPON_CLASS&&!is_weptool(o)))return 0;
+    row=tile_object_row(objects[t].oc_descr_idx);
+    if(row<0)return 0;
+    visible=tileObj[row];
+    *fallback=visible;
+    return tile_identified(visible,o,t);
+}
+static void publish_gear(void){
+    int w=0,s=0,base=0,unused=0;
+    if(!program_state.gameover && !restoring && !zone_obscured() &&
+       !UninformationXtra && !Upolyd && !nohands(youmonst.data)){
+        w=held_icon(uwep,0,&base);
+        s=held_icon(uarms,1,&unused);
+    }
+    tile_equipment(w,s,base);
+}
 static int pile_window = -1;
 static int tile_pending_clear;
 static int tile_menu_redraw;
@@ -55,6 +77,7 @@ static int tile_menu_redraw;
  * and clear it at the game's next glyph flush without generating extra
  * glyphs or advancing its RNG. Non-menu resets still happen at once. */
 void tile_before_flush(void){
+    publish_gear();
     if(tile_pending_clear){
         tile_pending_clear=0;
         zone_blank();

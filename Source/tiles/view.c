@@ -94,11 +94,40 @@ static HANDLE out,in;
 static CHAR_INFO screen[CH*CW],temp[CH*CW];
 static COORD cur;
 static WINDOWPLACEMENT placement={sizeof(WINDOWPLACEMENT)};
-static BITMAPINFO bmi;
+static BITMAPINFO bmi,gear_bitmap;
 static DWORD pix[sizeof artwork/sizeof artwork[0]][256];
 static const DWORD pal[]={0x000000,0x00b6ff,0xff6c00,0xff0000,0x0000ff,0x009100,0x6cff00,0xffff00,0xff00ff,0x914700,0xb64700,0xffb691,0x476c6c,0xffffff,0xdadab6,0x6c91b6,0x999999,0x494955,0x542078,0x9850ee,0xfc79ae,0x007674,0x35ebca,0xe7ab28,0x941b34,0xbaf5ff};
 static const COLORREF ansi[]={RGB(0,0,0),RGB(82,117,221),RGB(38,170,91),RGB(31,173,173),RGB(212,65,61),RGB(175,91,190),RGB(200,151,66),RGB(204,211,213),RGB(122,137,148),RGB(112,151,255),RGB(81,235,133),RGB(105,238,249),RGB(255,100,88),RGB(243,123,255),RGB(255,221,89),RGB(255,255,255)};
 #include "rescue.h"
+#include "held.h"
+typedef struct {int weapon,shield,base;} HeldPair;
+static HeldPair pending_gear,frame_gear;
+void tile_equipment(int w,int s,int base){
+ int count=(int)(sizeof artwork/sizeof artwork[0]);
+ if(w<0||w>=count)w=0;
+ if(s<0||s>=count)s=0;
+ if(base<0||base>=count)base=0;
+ AcquireSRWLockExclusive(&gate);
+ if(pending_gear.weapon!=w||pending_gear.shield!=s||pending_gear.base!=base){
+  pending_gear=(HeldPair){w,s,base};revision++;
+ }
+ ReleaseSRWLockExclusive(&gate);
+}
+static const DWORD *equipped(void){
+ static DWORD result[1024];
+ static HeldPair cache={-1,-1,-1};
+ int w=frame_gear.weapon,s=frame_gear.shield,b=frame_gear.base;
+ if(cache.weapon!=w||cache.shield!=s||cache.base!=b){
+  char layer[1024];
+  int kind=heroGrip[w]?heroGrip[w]:heroGrip[b];
+  compose(layer,artwork[HERO_TILE],w?artwork[w]:NULL,w?(kind?kind:GRIP_TOOL):0,
+          s?artwork[s]:NULL,s?(heroGrip[s]==GRIP_BUCKLER?GRIP_BUCKLER:GRIP_SHIELD):0);
+  for(int i=0;i<1024;i++)result[i]=pal[layer[i]-'A'];
+  cache=frame_gear;
+ }
+ return result;
+}
+
 void tile_cell(int x,int y,int ch,int id,int hero,unsigned flags){
  if((unsigned)x>=W||(unsigned)y>=H)return;
  AcquireSRWLockExclusive(&gate);
@@ -171,7 +200,7 @@ static int sample(void){
   generation=map_generation;px=W/2;py=H/2;
   memset(maptext,0,sizeof maptext);memset(status,0,sizeof status);
  }
- memcpy(frame,cells,sizeof frame);
+ memcpy(frame,cells,sizeof frame);frame_gear=pending_gear;
  for(y=0;y<H;y++)for(x=0;x<W;x++){
   Cell *dest=&frame[y][x];
   dest->id=apply_inlay(dest->id,inlays[y*W+x]);
@@ -416,7 +445,9 @@ static void paint(HWND win,HDC target){
    int bg=(maptext[j][i].Attributes>>4)&15;
    x=(mapw-mw*n)/2+(i-sx)*n;y=start+(end-start-mh*n)/2+(j-sy)*n;
    if(a.id>0&&a.id<(int)(sizeof pix/sizeof pix[0])){
-    StretchDIBits(dc,x,y,n,n,0,0,16,16,shaded(a),&bmi,DIB_RGB_COLORS,SRCCOPY);
+    if(a.hero&&a.id==HERO_TILE&&(frame_gear.weapon||frame_gear.shield)){
+     StretchDIBits(dc,x,y,n,n,0,0,32,32,equipped(),&gear_bitmap,DIB_RGB_COLORS,SRCCOPY);
+    }else StretchDIBits(dc,x,y,n,n,0,0,16,16,shaded(a),&bmi,DIB_RGB_COLORS,SRCCOPY);
    }else if(a.ch>32){
     const DWORD *fallback_pixels=rescue_icon((unsigned)a.ch,a.flags>>16);
     StretchDIBits(dc,x,y,n,n,0,0,16,16,fallback_pixels,&bmi,DIB_RGB_COLORS,SRCCOPY);
@@ -510,6 +541,7 @@ static void window_failure(const char *reason){
 static unsigned __stdcall run(void *unused){
  WNDCLASSW wc={0};MSG msg;HWND win;int i,j;
  for(i=1;i<(int)(sizeof artwork/sizeof artwork[0]);i++)for(j=0;j<256;j++)pix[i][j]=pal[artwork[i][j]-'A'];
+ gear_bitmap.bmiHeader=(BITMAPINFOHEADER){sizeof(BITMAPINFOHEADER),32,-32,1,32,BI_RGB};
  bmi.bmiHeader=(BITMAPINFOHEADER){sizeof(BITMAPINFOHEADER),16,-16,1,32,BI_RGB};
  wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.hIcon=LoadIconW(wc.hInstance,MAKEINTRESOURCEW(101));wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.lpszClassName=L"SlexTiled10";
  if(!RegisterClassW(&wc)){window_failure("tile window registration failed");return 1;}
