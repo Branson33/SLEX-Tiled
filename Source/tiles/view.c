@@ -118,11 +118,11 @@ static const DWORD *equipped(void){
  static HeldPair cache={-1,-1,-1};
  int w=frame_gear.weapon,s=frame_gear.shield,b=frame_gear.base;
  if(cache.weapon!=w||cache.shield!=s||cache.base!=b){
-  char layer[1024];
+  char layer[1024];int i;
   int kind=heroGrip[w]?heroGrip[w]:heroGrip[b];
   compose(layer,artwork[HERO_TILE],w?artwork[w]:NULL,w?(kind?kind:GRIP_TOOL):0,
           s?artwork[s]:NULL,s?(heroGrip[s]==GRIP_BUCKLER?GRIP_BUCKLER:GRIP_SHIELD):0);
-  for(int i=0;i<1024;i++)result[i]=pal[layer[i]-'A'];
+  for(i=0;i<1024;i++)result[i]=pal[layer[i]-'A'];
   cache=frame_gear;
  }
  return result;
