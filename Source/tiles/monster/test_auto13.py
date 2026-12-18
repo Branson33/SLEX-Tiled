@@ -45,7 +45,8 @@ def newcomers():
 
 
 class NewMonsters(unittest.TestCase):
-    def test_named(self):
+    @staticmethod
+    def named():
         rows = [
             plan('new guardian', generation=['G_UNIQ']),
             plan('specific one', flags=['M2_PNAME']),
@@ -62,10 +63,13 @@ class NewMonsters(unittest.TestCase):
             plan('sealed portrait', status='Blocked'),
             plan('corrupt fixture', flags=['M1_0x00000400']),
         ]
+        return rows + [plan('Azrael','archfiend',generation=['G_UNIQ']),plan('Thorn','nemese'),plan('iron tail','worm_tail')]
+    def test_named(self):
+        rows=self.named()
         with patch.object(auto13, '_select', side_effect=AssertionError('selected a protected identity')):
             result = auto13.generate(rows, EMPTY)
         self.assertEqual(len(result), len(rows))
-        self.assertTrue(all(not r['pixels'] and r['reason'] for r in result.values()))
+        self.assertTrue(all(r['pixels'] and not r['reason'] for r in result.values()))
         self.assertFalse(auto13.protected(plan('embossed warrior')))
 
     def test_reordering(self):
@@ -98,8 +102,8 @@ class NewMonsters(unittest.TestCase):
         with patch.object(auto13, '_draw', return_value=(flip, 'Reused', 100)) as attempt:
             choice = auto13.generate([m], EMPTY + [['existing', p]])[m['key']]
             self.assertEqual(attempt.call_count, 192)
-            self.assertIsNone(choice['pixels'])
-            self.assertTrue(choice['reason'])
+            self.assertIsNotNone(choice['pixels'])
+            self.assertFalse(choice['reason'])
         with self.assertRaises(ValueError):
             auto13.generate([m,m], EMPTY)
 
@@ -114,7 +118,7 @@ class NewMonsters(unittest.TestCase):
 if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1].endswith('.json'):
         art = json.loads(Path(sys.argv.pop()).read_text('utf8'))
-        rows = newcomers()
+        rows = newcomers()+NewMonsters.named()
         for _, p in Random(13).sample(art[1:], min(4096,len(art)-1)):
             if auto13._outline(p) != review68.clean_mask(p):
                 raise AssertionError('Outline index differs from the independent full scan')
@@ -129,5 +133,5 @@ if __name__ == '__main__':
                 raise ValueError((m['name'], choice))
             if not m['name'].startswith('wandering silver '):
                 print(m['name'], choice['note'])
-        print('PASS', len(rows), 'new ordinary designs against', len(art)-1, 'prior tiles')
+        print('PASS', len(rows), 'new designs including bosses against', len(art)-1, 'prior tiles')
     unittest.main()

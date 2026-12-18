@@ -1,4 +1,4 @@
-"""Bind only newly unassigned ordinary species, using compiled gameplay data."""
+"""Bind only newly unassigned species, using compiled gameplay data."""
 import csv, json, re, subprocess
 from pathlib import Path
 
@@ -47,7 +47,7 @@ def assign(root, dest, rows, art, mapping, signatures, registry, key):
             results[k]=dict(result,name=m['name'],family=m['family'],signature=m['signature'],
                             traits_hash=m['traits_hash'],phase=m['phase'])
             if pixels:
-                if not re.fullmatch('[A-Z]{256}',pixels) or auto13.protected(m):
+                if not re.fullmatch('[A-Z]{256}',pixels) or not auto13.review68.ink(m,pixels):
                     raise ValueError('Invalid generated plate for '+m['name'])
                 mapping[k]=(len(art),'Generated',1)
                 art.append([m['name'],pixels])
