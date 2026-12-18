@@ -150,7 +150,8 @@ def same_game(old,port):
     if not old or not SHA.fullmatch(old) or not SHA.fullmatch(port):return False
     diff=subprocess.run(['git','diff','--quiet','--no-ext-diff',old,port,'--',
                          'Source','ci/compile.sh','ci/fetch.py',
-                         ':(exclude)Source/launcher.c',':(exclude)Source/test_launcher.py'],
+                         ':(exclude)Source/launcher.c',':(exclude)Source/test_launcher.py',
+                         ':(exclude)Source/tiles/qa/raster.py'],
                          cwd=ROOT)
     ensure(diff.returncode in (0,1),'Cannot compare game sources. Check out full history before planning.')
     return diff.returncode==0
