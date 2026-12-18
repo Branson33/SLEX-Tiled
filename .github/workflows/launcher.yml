@@ -1,4 +1,4 @@
-name: SLEX Tiled launcher 1.4.0
+name: SLEX Tiled launcher 1.4.1
 on:
   push:
     branches: [main]
@@ -33,7 +33,7 @@ jobs:
           python3 -B ci/launcher_patch.py "$RUNNER_TEMP/hotfix"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: launcher-140
+          name: launcher-141
           path: ${{ runner.temp }}/hotfix/release/*
           compression-level: 0
           retention-days: 2
@@ -55,7 +55,7 @@ jobs:
           sparse-checkout: ci
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: launcher-140
+          name: launcher-141
           path: dist
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -70,7 +70,7 @@ jobs:
           SLEX_LIVE_TEST: '1'
         run: |
           $env:SLEX_TRACK='official'
-          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.4.0-Stable-Windows-x64.zip
+          ./ci/windows-smoke.ps1 -Archive dist/SLEX-Tiled-1.4.1-Stable-Windows-x64.zip
   publish:
     needs: windows
     runs-on: ubuntu-24.04
@@ -80,7 +80,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: launcher-140
+          name: launcher-141
           path: dist
       - name: Publish only the tested downloads, without modifying the game catalog
         env:
@@ -90,16 +90,18 @@ jobs:
           sha256sum --check SHA256SUMS.txt
           export GH_REPO="$GITHUB_REPOSITORY"
           cat > ../notes.md <<'NOTES'
-          **Already installed?** Close the game and launcher. Extract **SLEX-Tiled-1.4.0-Launcher-Patch.zip** into the folder containing SLEX Tiled.exe. Replace the executable and merge Client. Keep Games and Releases. Open SLEX Tiled.exe to update the game.
+          Launcher 1.4.0 installs this patch automatically. Cancellations no longer show a crash message, and startup restores Play focus when no control has focus. Startup also checks for the latest game fixes.
 
-          **New installation** — Extract **SLEX-Tiled-1.4.0-Stable-Windows-x64.zip** into a new writable folder. Includes [Stable 2.99 with renderer fixes](https://github.com/Branson33/SLEX-Tiled/releases/tag/tiled-20261217-223729-38f00bd5-0ff812).
+          **Upgrading from 1.3.x?** Close the game and launcher. Extract **SLEX-Tiled-1.4.1-Launcher-Patch.zip** into the folder containing SLEX Tiled.exe. Replace the executable and merge Client. Keep Games and Releases. Open SLEX Tiled.exe to update the game.
+
+          **New installation** — Extract **SLEX-Tiled-1.4.1-Stable-Windows-x64.zip** into a new writable folder. Includes [Stable 2.99 with renderer fixes](https://github.com/Branson33/SLEX-Tiled/releases/tag/tiled-20261218-013340-38f00bd5-391ceb).
 
           Launching checks for verified launcher updates and installs game updates for your selected channel. Experimental is available inside the same launcher. Rollback pauses automatic game updates until you press Update. Each game build keeps separate saves. Offline play remains available after a failed check.
           NOTES
-          tag=launcher-1.4.0
-          patch=SLEX-Tiled-1.4.0-Launcher-Patch.zip
-          stable=SLEX-Tiled-1.4.0-Stable-Windows-x64.zip
-          gh release create "$tag" --target "$GITHUB_SHA" --latest --title 'SLEX Tiled 1.4.0 · Automatic launcher and renderer updates' --notes-file ../notes.md "$patch" "$stable" SHA256SUMS.txt
+          tag=launcher-1.4.1
+          patch=SLEX-Tiled-1.4.1-Launcher-Patch.zip
+          stable=SLEX-Tiled-1.4.1-Stable-Windows-x64.zip
+          gh release create "$tag" --target "$GITHUB_SHA" --latest --title 'SLEX Tiled 1.4.1 · Automatic launcher and renderer updates' --notes-file ../notes.md "$patch" "$stable" SHA256SUMS.txt
           for file in "$patch" "$stable"; do
             gh release view "$tag" --json assets | jq -e --arg n "$file" --arg h "sha256:$(sha256sum "$file" | cut -d' ' -f1)" 'any(.assets[]; .name==$n and .digest==$h)'
           done
@@ -108,13 +110,13 @@ jobs:
           p=next(pathlib.Path('.').glob('*-Launcher-Patch.zip'))
           def digest(b):return hashlib.sha256(b).hexdigest()
           with zipfile.ZipFile(p) as z:
-              data=dict(Build=10400,Patch=digest(p.read_bytes()),Hub=digest(z.read('SLEX Tiled.exe')),Helper=digest(z.read('Client/Update.exe')))
+              data=dict(Build=10401,Patch=digest(p.read_bytes()),Hub=digest(z.read('SLEX Tiled.exe')),Helper=digest(z.read('Client/Update.exe')))
           pathlib.Path('launcher.json').write_text(json.dumps(data)+'\n')
           PY
           api="repos/$GH_REPO"
           if gh api "$api/git/ref/heads/launcher-feed" --silent 2>/dev/null; then
             prev=$(gh api "$api/contents/launcher.json?ref=launcher-feed" --jq .sha)
-            gh api "$api/contents/launcher.json?ref=launcher-feed" --jq .content | base64 -d | jq -e '.Build < 10400'
+            gh api "$api/contents/launcher.json?ref=launcher-feed" --jq .content | base64 -d | jq -e '.Build < 10401'
             gh api -X PUT "$api/contents/launcher.json" -f branch=launcher-feed -f sha="$prev" -f message="Publish $tag" -f content="$(base64 -w0 launcher.json)" --silent
           else
             tree=$(jq -n --rawfile c launcher.json '{tree:[{path:"launcher.json",mode:"100644",type:"blob",content:$c}]}' | gh api "$api/git/trees" --input - --jq .sha)
