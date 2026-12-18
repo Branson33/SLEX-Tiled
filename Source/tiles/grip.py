@@ -5,7 +5,7 @@ def classify(m):
         return 8 if m.get('scale')=='small' else 7
     if form in ('Sword','Crescent sword','Rapier','Broadsword'):
         return 12 if 'short' in m['label'].lower() else 1
-    return {'Dagger':2,'Tapered stake':2,'Flared axe':3,'Crescent pole axe':3,
+    return {'Linked weight':17,'Dagger':2,'Tapered stake':2,'Flared axe':3,'Crescent pole axe':3,
             'Lance':4,'Knobbed mace':5,'Tapered club':5,'Bow':6,'Broad mallet':10,
             'Fork':11,'Staff':13,'Slender stick':13,'Pick':14,'Crossbow':15,
             'Brush':5,'Broad paddle':5,'Arrow':2,'Dart':2,'Mesh paddle':5,

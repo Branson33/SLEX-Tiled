@@ -1,7 +1,7 @@
 /* Input: the same 16x16 palette indices used by the map. Coordinates use
    pixel centers. Rotate about an item's grip, never its bounding-box center. */
 #include <math.h>
-enum {GRIP_EMPTY, GRIP_BLADE, GRIP_KNIFE, GRIP_AXE, GRIP_POLE, GRIP_CLUB, GRIP_BOW, GRIP_SHIELD, GRIP_BUCKLER, GRIP_TOOL, GRIP_HAMMER, GRIP_FORK, GRIP_SHORT, GRIP_STAFF, GRIP_PICK, GRIP_CROSSBOW, GRIP_LIGHT};
+enum {GRIP_EMPTY, GRIP_BLADE, GRIP_KNIFE, GRIP_AXE, GRIP_POLE, GRIP_CLUB, GRIP_BOW, GRIP_SHIELD, GRIP_BUCKLER, GRIP_TOOL, GRIP_HAMMER, GRIP_FORK, GRIP_SHORT, GRIP_STAFF, GRIP_PICK, GRIP_CROSSBOW, GRIP_LIGHT, GRIP_FLAIL};
 typedef struct {int x0,y0,x1,y1;} Extent;
 static Extent bounds(const char *p){
  int i;
@@ -18,10 +18,10 @@ static Extent bounds(const char *p){
 static int held(char *out,const char *p,int kind){
  int i,j;
  if(!kind||!p)return 0;
- /* Inventory bows have the string on the left. Mirror only the held
+ /* Face the flail head outward and the bowstring inward. Mirror the held
     copy before measuring bounds, so the string lines up with the hand. */
  char facing[256];
- if(kind==GRIP_BOW||kind==GRIP_CROSSBOW){
+ if(kind==GRIP_FLAIL||kind==GRIP_BOW||kind==GRIP_CROSSBOW){
   for(i=0;i<256;i++)facing[i]=p[i^15];
   p=facing;
  }
@@ -40,6 +40,7 @@ static int held(char *out,const char *p,int kind){
  case GRIP_POLE:len=26;u=.34;v=.66;angle=-57;break;
  case GRIP_FORK:len=24;u=.31;v=.69;angle=-50;break;
  case GRIP_STAFF:len=23;u=.33;v=.67;angle=-59;break;
+ case GRIP_FLAIL:u=.8;v=.80;angle=26;len=17;break;
  case GRIP_BOW:angle=0;u=.90;v=.5;x=8.5;y=19;len=13;break;
  case GRIP_CROSSBOW:angle=0;u=.65;v=.54;len=11;break;
  case GRIP_LIGHT:u=.50;v=.78;angle=-16;len=12;break;
