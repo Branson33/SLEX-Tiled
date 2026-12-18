@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "art.h"
+void tile_equipment(int weapon,int shield,int base){}
 static int grid[21][79][4];
 void tile_start(int w,int h){}
 void tile_menu(int d){FILE *f=fopen("panel.txt","a");fprintf(f,"mode switch %d\n",d);fclose(f);}

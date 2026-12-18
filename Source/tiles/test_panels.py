@@ -19,6 +19,8 @@ mock=r'''
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
 #define ROOM_FLOOR_ID 24
+#define HERO_TILE 25
+static const unsigned char heroGrip[32]={0};
 #include "inlay.h"
 static const char artwork[32][257]={"","OPN"};
 typedef unsigned char BYTE;
@@ -437,7 +439,24 @@ static void controls(void){
  assert(lastkeys[0].Event.KeyEvent.dwControlKeyState&ENHANCED_KEY);
  keyboard_ok=0;proc(0,WM_KEYDOWN,'Q',0);assert(errors==1&&keystrokes==3);
 }
+static void bow_check(void){
+ char bow[256],original[256],player[256],result[1024];
+ memset(player,'M',256);
+ /* Existing bow tile with a pale string and a wooden limb. */
+ memcpy(bow,"MAKKAAAMMMMMMMMMMAJJKKKAAMMMMMMMMAOAJJJKKAMMMMMMMAOAAAAJJKAMMMMMMAOAMMMAAJKAMMMMMAOAMMMMMAJKAAMMMAOAMMMMMMAJOJAMMAOAMMMMMMAJOJAMMAOAMMMMMMAJOJAMMAOAMMMMMAJJOJAMMAOAMMMMMAKAAAMMMAOAMMMAAJKAMMMMMAOAAAAJJKAMMMMMMAOAJJKKKAMMMMMMMAKKKKAAAMMMMMMMMMAAAAMMMMMMMMMM",256);
+ memcpy(original,bow,256);
+ compose(result,player,bow,GRIP_BOW,NULL,0);
+ assert(memcmp(original,bow,256)==0);
+ assert(result[20*32+8]=='L');
+ int string_pixel=0,wood_pixel=0;
+ for(int x=1;x<12;x++){
+  if(result[17*32+x]=='O'&&x>=7&&x<=9)string_pixel++;
+  if(result[17*32+x]=='J'&&x<7)wood_pixel++;
+ }
+ assert(string_pixel&&wood_pixel);
+}
 int main(void){
+ bow_check();
  set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
@@ -446,5 +465,5 @@ with tempfile.TemporaryDirectory() as d:
  f=Path(d)/'test.c'
  f.write_text(mock+v[v.index('#define W 79'):v.index('static void window_failure')]+test)
  extra=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-g'] if '--sanitize' in sys.argv else []
- subprocess.run(['gcc','-std=c11','-O1',*extra,'-I'+str(here),str(f),'-o',d+'/test'],check=True)
+ subprocess.run(['gcc','-std=c11','-O1',*extra,'-I'+str(here),str(f),'-lm','-o',d+'/test'],check=True)
  subprocess.run([d+'/test'],check=True)

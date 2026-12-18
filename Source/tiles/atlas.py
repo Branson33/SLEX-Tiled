@@ -223,7 +223,9 @@ def emit(root,tsv,dest,base,edits,registry=None):
   (dest/'preservation.json').write_text(json.dumps(dict(saved=registry.preserved,events=registry.events,stored_images=len(registry.data['images'])),indent=2))
   (dest/'decisions.json').write_text(json.dumps(edits,sort_keys=True))
  require(art[665][0]=='human' and art[1168][0]=='corpse','Special tile index changed')
+ import grip
  with open('classic.h','w') as f:
+  grip.emit(f,index,len(art))
   for name,values in arrays.items():
    print('static const int '+name+'[]={',file=f)
    for i in range(0,len(values),128):print(','.join(map(str,values[i:i+128]))+',',file=f)
