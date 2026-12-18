@@ -31,7 +31,7 @@ GDI = r"""
 #define FillRect(dc,r,b) rect('F',r)
 #define FrameRect(dc,r,b) rect('E',r)
 #define CreateFontW(h,w,...) (65536+((w)<<8)-(h))
-#define StretchDIBits(dc,x,y,w,h,s,t,u,v,bits,...) tile_draw(x,y,w,h,bits)
+#define StretchDIBits(dc,x,y,w,h,s,t,u,v,bits,...) tile_draw(x,y,w,h,u,bits)
 static int brush,face=65536+16;
 static int select_asset(int id){
  int prior=face;if(id>=65536)face=id;return prior;
@@ -39,11 +39,11 @@ static int select_asset(int id){
 static void rect(int op,RECT *r){
  printf("%c %d %d %d %d %06x\n",op,r->left,r->top,r->right,r->bottom,brush);
 }
-static void tile_draw(int x,int y,int w,int h,const DWORD *p){
+static void tile_draw(int x,int y,int w,int h,int side,const DWORD *p){
  int i;
  assert(x>=0&&x+w<=bw&&y>=0&&y+h<=bh);
  printf("D %d %d %d %d ",x,y,w,h);
- for(i=0;i<256;i++)printf("%06x",p[i]);
+ for(i=0;i<side*side;i++)printf("%06x",p[i]);
  putchar('\n');
 }
 static void title(int x,int y,int advance){
@@ -132,6 +132,7 @@ static void scenario(const char *name){
  char *journal[]={"Extended Commands List","","#adjust     Adjust inventory letters.","#chat       Talk to someone.","#conduct    List voluntary challenges.","#dip        Dip an object into something.","#enhance    Advance or check weapon skills.","#jump       Jump to a location.","#loot       Loot a box or bag.","#name       Name an item or type of object.","#pray       Pray to the gods."};
  char *ground[]={"!Things that are here:","!85 gold pieces {1}","!a spear {12}","!a food ration {0}"};
  int ground_ids[]={0,GOLDPIECE,SPEAR,RATION};
+ if(!strcmp(name,"combat"))tile_equipment(QA_BOW,0,QA_BOW);
  if(strcmp(name,"creation")){dungeon();assert(sample());}
  if(!strcmp(name,"inventory"))tile_inventory(inventory_rows,inventory_ids,10,"(end)",1);
  else if(!strcmp(name,"pickup"))tile_pickup(pickup_rows,pickup_ids,9,"(end)   Count 3",1);
@@ -160,13 +161,13 @@ def build(workshop, folder):
          if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name)
          and node.targets[0].id in ('mock','test')}
     mock=src['mock'].split('static void sprite(')[0]
-    mock=mock.replace('#define ROOM_FLOOR_ID 24','#include "classic.h"')
+    mock=mock[:mock.index('#define ROOM_FLOOR_ID 24')]+'#include "classic.h"\n'+mock[mock.index('#include "inlay.h"'):]
     mock=mock.replace('static const char artwork[32][257]={"","OPN"};', '#include "art.h"')
     read=src['test'].split('static void draw(')[0]
     v=(TILES/'view.c').read_text()
     body=v[v.index('#define W 79'):v.index('static void fullscreen(')]
     init=next(s for s in v.splitlines() if 'pix[i][j]=pal[artwork[i][j]' in s)
-    names={'gold piece':'GOLDPIECE','spear':'SPEAR','dagger':'DAGGER','small shield':'SHIELD',
+    names={'bow':'QA_BOW','gold piece':'GOLDPIECE','spear':'SPEAR','dagger':'DAGGER','small shield':'SHIELD',
            'apple':'APPLE','food ration':'RATION','little dog':'DOG','modron monodrone':'MODRON',
            'newt':'NEWT','kobold':'KOBOLD','chest':'CHEST','healing':'SCROLL'}
     defines={}
@@ -182,7 +183,7 @@ def build(workshop, folder):
     script.write_text(mock+GDI+body+read+ids+FIXTURE.replace('INIT_PALETTE',init))
     include=workshop.parent/'SLASHEM-Extended-master'/'include'
     exe=folder/'paint'
-    subprocess.run(['gcc','-std=c11','-O0','-I'+str(TILES),'-I'+str(include),str(script),'-o',str(exe)],check=True)
+    subprocess.run(['gcc','-std=c11','-O0','-I'+str(TILES),'-I'+str(include),str(script),'-lm','-o',str(exe)],check=True)
     return exe
 
 def replay(commands,width,height,font_path):
@@ -195,7 +196,8 @@ def replay(commands,width,height,font_path):
         op,*args=command.split()
         if op=='D':
             x,y,w,h=map(int,args[:4])
-            tile=Image.frombytes('RGB',(16,16),bytes.fromhex(args[4]))
+            side=32 if len(args[4])==6144 else 16
+            tile=Image.frombytes('RGB',(side,side),bytes.fromhex(args[4]))
             canvas.paste(tile.resize((w,h),Image.Resampling.NEAREST),(x,y))
         elif op in ('F','E'):
             x,y,right,bottom=map(int,args[:4])
