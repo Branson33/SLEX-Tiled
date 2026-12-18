@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.4.0 desktop hub. Check for updates on opening. Play remains offline.
+/* SLEX Tiled 1.4.1 desktop hub. Check for updates on opening. Play remains offline.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -8,7 +8,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.4.0"
+#define TITLE L"SLEX Tiled 1.4.1"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -478,7 +478,7 @@ static void poll(void)
         CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         viewlog();refresh();
         if(prior==STARTCHECK && code==42)transferred=1;
-        else if(prior==STARTCHECK && code && valid)status(L"Check incomplete. Offline play available",GOLD);
+        else if(prior==STARTCHECK && code && valid && !blocked)status(L"Check incomplete. Offline play available",GOLD);
         else if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
         else if(prior==ONLINE||prior==STARTCHECK)status(L"Update check complete",MINT);
         else if(prior==RECOVER)status(L"Launch failed. Previous game restored",GOLD);
@@ -486,7 +486,9 @@ static void poll(void)
         if(last_size<1)SetWindowTextW(view,L"The updater returned no output. Check that both launcher files were extracted.");
     }else{
         ShowWindow(hub,SW_RESTORE);
-        status(code?L"Game closed with an error":L"Ready to play",code?BAD:MINT);
+        if(havecode && (code==1223 || code==0xc000013a))
+            status(L"Launch cancelled",GOLD);
+        else status(code?L"Game closed with an error":L"Ready to play",code?BAD:MINT);
         if(trial && havecode && active(current) && !wcscmp(current,playing)){
             if(!code)accepted(playing);
             else if(code!=1223 && code!=0xc000013a && pending(playing)){
@@ -537,7 +539,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.4.0   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.4.1   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
@@ -620,7 +622,15 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
             RECT area={26,217,678,249};
             InvalidateRect(win,&area,FALSE);
         }
-        poll();if(transferred)DestroyWindow(win);return 0;
+        {
+            int checking=busy==STARTCHECK;
+            poll();
+            if(transferred)DestroyWindow(win);
+            else if(checking && !busy && valid && !blocked && GetActiveWindow()==win &&
+                    (!GetFocus() || GetFocus()==win))
+                SetFocus(GetDlgItem(win,PLAY));
+        }
+        return 0;
     case WM_CLOSE:
         if(monitoring_trial()){
             MessageBoxW(win,L"Close the game first so the launcher can check its first run and restore the previous build if needed.",TITLE,MB_OK|MB_ICONINFORMATION);

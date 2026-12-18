@@ -424,6 +424,11 @@ static void controls(void){
  limit=40;scroll=2;WHEEL(-240);assert(scroll==8&&zoom==1);WHEEL(480);assert(scroll==0);
  keys[VK_CONTROL]=keys[VK_SHIFT]=128;
  for(i=0;i<50;i++)proc(0,WM_KEYDOWN,VK_RIGHT,0);
+ proc(0,WM_KEYDOWN,0x22,0);
+ keys[VK_SHIFT]=0;
+ proc(0,WM_KEYDOWN,VK_RIGHT,repeat);
+ proc(0,WM_KEYDOWN,0x22,repeat);
+ keys[VK_SHIFT]=128;
  assert(ox==W&&keystrokes==0);proc(0,WM_KEYDOWN,VK_F5,0);assert(ox==0&&zoom==0);
  proc(0,WM_KEYDOWN,VK_F2,0);proc(0,WM_KEYDOWN,VK_F2,repeat);assert(guide);proc(0,WM_KEYDOWN,VK_F2,0);assert(!guide);
  proc(0,WM_KEYDOWN,VK_F11,0);proc(0,WM_KEYDOWN,VK_F11,repeat);assert(full);

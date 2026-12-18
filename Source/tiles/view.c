@@ -41,7 +41,7 @@ static unsigned sheet_count,sheet_stamp,display_depth;
 static int guide,world;
 /* Keys consumed by the card must stay consumed through auto-repeat.
    A fresh down event clears the latch even after a lost key-up. */
-static BYTE guide_key[256];
+static BYTE consumed_key[256];
 extern void tile_close_request(HWND);
 static int scroll,limit,console_scroll=-1,wheel_rest,fit_step=1;
 static CHAR_INFO maptext[H][W],status[4][CW];
@@ -511,9 +511,9 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
  case WM_SYSKEYDOWN:case WM_KEYDOWN:
  if((wp==VK_F4||wp==32)&&(lp&(1L<<29)))return DefWindowProcW(win,msg,wp,lp);
  if(wp<256){
-  if(!(lp&(1L<<30)))guide_key[wp]=0;
-  if(guide_key[wp])return 0;
-  if(guide && wp!=VK_F11)guide_key[wp]=1;
+  if(!(lp&(1L<<30)))consumed_key[wp]=0;
+  if(consumed_key[wp])return 0;
+  if(guide && wp!=VK_F11)consumed_key[wp]=1;
  }
  if((wp==VK_F2||wp==VK_F11)&&(lp&(1L<<30)))return 0;
  if(wp==VK_F2||(guide&&wp==27)){guide=!guide;wheel_rest=0;}
@@ -523,9 +523,10 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
  else if(wp==VK_F3||wp==VK_F4)adjust_zoom(wp==VK_F4?1:-1);
  else if((GetKeyState(VK_CONTROL)&GetKeyState(VK_SHIFT)&0x8000)&&(wp==0x21||wp==0x22)){
   int *pos=console_scroll>=0?&console_scroll:&scroll;
+  consumed_key[wp]=1;
   *pos=clamp(*pos+(wp==0x21?-5:5),0,limit);
  }
- else if((GetKeyState(VK_CONTROL)&GetKeyState(VK_SHIFT)&0x8000)&&wp>=VK_LEFT&&wp<=VK_DOWN){ox=clamp(ox+4*((wp==VK_RIGHT)-(wp==VK_LEFT)),-W,W);oy=clamp(oy+3*((wp==VK_DOWN)-(wp==VK_UP)),-H,H);}
+ else if((GetKeyState(VK_CONTROL)&GetKeyState(VK_SHIFT)&0x8000)&&wp>=VK_LEFT&&wp<=VK_DOWN){consumed_key[wp]=1;ox=clamp(ox+4*((wp==VK_RIGHT)-(wp==VK_LEFT)),-W,W);oy=clamp(oy+3*((wp==VK_DOWN)-(wp==VK_UP)),-H,H);}
  else {sendkey((UINT)wp,lp);return 0;}
  InvalidateRect(win,NULL,FALSE);return 0;
  case WM_CLOSE:tile_close_request(win);return 0;

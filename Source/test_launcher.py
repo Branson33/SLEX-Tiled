@@ -1,4 +1,4 @@
-"""Test the 1.4.0 hub without running downloaded software or a Windows VM.
+"""Test the 1.4.1 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -58,7 +58,8 @@ enum { GENERIC_READ=1,GENERIC_WRITE=2, FILE_SHARE_READ=1,FILE_SHARE_WRITE=2,
 #define AllowSetForegroundWindow(...)
 #define ShowWindow(...)
 #define GetCommandLineW() L"\"C:\\Game & Ω\\SLEX Tiled.exe\" -u \"Player One\""
-static int files[20],deny,reply,consents,alerts,online,starts,collision,problem,wait,result;
+static int files[20],deny,reply,consents,alerts,online,starts,collision,problem,wait;
+static DWORD result;
 #define ID "20261217-080749-b7a8d895-bd1aba"
 static char *pointer,*trialfile,*withdrawals,*baseid,*chan,*basechan,*instchan,sha[64],output[32768];
 static int corrupt,invalidquery;
@@ -299,7 +300,8 @@ int main(void){
  trialfile=NULL;play();assert(!monitoring_trial());poll();assert(!busy);
  trialfile=ID;play();trialfile=ID2;poll();assert(!busy&&trialfile);
  trialfile=ID;play();pointer=ID2;poll();assert(!busy&&trialfile);
- pointer=ID;trialfile=ID;result=1223;play();poll();assert(!busy&&trialfile);
+ pointer=ID;trialfile=ID;result=1223;play();poll();assert(!busy&&trialfile&&accent==GOLD);
+ result=0xc000013a;play();poll();assert(!busy&&trialfile&&accent==GOLD);
  result=1;invalidquery=1;play();poll();assert(!busy&&trialfile);invalidquery=0;
  result=0;play();assert(monitoring_trial());poll();assert(!busy&&!trialfile&&!monitoring_trial());
  result=5;play();poll();assert(!busy);
@@ -325,7 +327,7 @@ def verify(path,client):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.4.0','Update.exe ',
+    for term in ['SLEX Tiled 1.4.1','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
                  'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
