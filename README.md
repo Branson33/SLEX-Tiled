@@ -13,11 +13,13 @@ Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHE
 
 **Open SLEX Tiled.exe** to check for launcher and game updates. Wait for the check to finish, then choose Play. If a check fails, your installed copy remains available offline. Set the environment variable `SLEX_OFFLINE=1` to skip startup checks.
 
+On builds with the close fix, confirming a window close without saving returns a loaded character to the last save. Use Shift+S to keep your latest progress. A new unsaved character will be lost.
+
 Rollback and automatic first-launch recovery pause automatic game changes. Press **Update** to resume. See [START-HERE.txt](START-HERE.txt) for save locations and recovery.
 
 | Channel | Game source | When a build is selected |
 | --- | --- | --- |
-| [Stable](https://github.com/Branson33/SLEX-Tiled/releases/latest) | An official release tag from Amy | After automated tests, complete artwork and maintainer approval |
+| [Stable](https://github.com/Branson33/SLEX-Tiled/releases/latest) | An official release tag from Amy | Automatically after Windows and gameplay tests, artwork checks and asset verification |
 | Experimental | A specific commit on Amy's master branch | After automated tests pass |
 
 Use the channel button to change your preference, then **Update** to install. **Play** works offline. A switch never transfers a character. Each installation keeps its own saves, settings and scores. Keep all earlier folders, especially if you have a game in progress. Back up the entire folder before changing versions.
@@ -26,7 +28,7 @@ Use the channel button to change your preference, then **Update** to install. **
 
 The build compares actual compiled records with a preserved catalog. It binds by family, appearance, name and definition checks. A changed slot alone never determines the picture. Entries missing from a release stay out of its active game tables. The reference artwork remains in the project.
 
-For new ordinary monsters the builder reads anatomy, attacks, names, size, behavior and color. It compares candidate silhouettes with the existing gallery, including mirrored and translated shapes. Named, unique and boss candidates or uncertain matches can require original artwork. Items are drawn from the visible description until identified. A missing visible map tile gets a provisional icon from its displayed symbol and tint. Hidden identities remain hidden.
+For new ordinary monsters the builder reads anatomy, attacks, names, size, behavior and color. It compares candidate silhouettes with the existing gallery, including mirrored and translated shapes. New bosses and unusual monsters get deterministic portraits with the same palette and silhouette checks. Items are drawn from the visible description until identified. A missing visible map tile gets a provisional icon from its displayed symbol and tint. Hidden identities remain hidden.
 
 The game folder includes **Update-report.html**, **Artwork.json** and **Art-review.json**. The report compares against the bundled artwork baseline. A missing tile or pending review prevents Stable approval. A source or layout incompatibility can stop a build until someone updates the port.
 
@@ -37,7 +39,7 @@ Use [SLEX Tiled releases](https://github.com/Branson33/SLEX-Tiled/actions/workfl
 1. **check** looks for changes to the selected sources. The public project requests checks at minutes 17 and 47 of each hour UTC. GitHub may delay or skip runs. Set the repository Actions variable `SLEX_AUTOBUILD` to `false` to pause scheduled checks. Manual runs remain available. Changes to the port, client, CI or release workflow on main also request builds.
 2. **rebuild** always gives a build a fresh ID. Choose **official** to pin an optional published release tag, or leave the tag blank for the latest official release. **experimental** follows master and checks ancestry independently. A changed tag or rewritten master history requires investigation.
 3. Linux builds the game and checks its mappings and gameplay. Windows tests the real launcher, update payload, channel and game window. Separate jobs publish successful builds. A failure in one track leaves the other independent. Keep third-party code in disposable, read-only runners.
-4. **promote** selects a tested official candidate by build ID after checking the tag, review counts and all three asset digests. Copy the exact ID following `tiled-` in its release tag. The project owner authorized the first 2.99 approval on the 1.3 migration push only, contingent on both tracks passing. Future candidates require manual approval.
+4. **promote** selects a tested official candidate by build ID after checking the tag, review counts and all three asset digests. Copy the exact ID following `tiled-` in its release tag. Shared game and renderer changes build on both channels. The latest tested official candidate advances automatically when the artwork checks pass and all three downloads match their checksums. Scheduled checks retry interrupted promotions. Explicitly pinned older releases still require manual promotion.
 5. **withdraw** revokes a known ID in the catalog before attempting to remove its release. Affected clients learn of the change on their next update check. If deletion fails, review the release page. Keep repository permissions configured for the publisher to update the catalog branch and release assets.
 
 The launcher verifies Client/Update.exe against a digest compiled into the executable. The client checks TLS, package size and SHA-256 against the selected repository catalog. Publisher account integrity remains part of the trust model. Game updates go into separate folders. The original launcher checks [launcher.json](https://github.com/Branson33/SLEX-Tiled/blob/launcher-feed/launcher.json) at startup. It verifies the patch and both executables, installs newer launcher pairs under Client, and starts the selected launcher. Keep the original top-level executable and Client folder together.

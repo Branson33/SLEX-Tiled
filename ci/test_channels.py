@@ -32,21 +32,28 @@ class Policy(unittest.TestCase):
         self.third=c.change(self.second,'publish',C,record('3','slex-3'))
         self.fourth=c.change(self.third,'publish',D,record('4'))
 
-    def test_initial_approval(self):
-        revision='38f00bd54ca0430f66db76891b8ad61960282806'
-        k=A.replace('11111111',revision[:8])
-        candidate=c.change(c.blank(),'publish',k,record('1',TAG,revision=revision))
-        both=c.change(candidate,'publish',B,record('2'))
-        c.first_approval(both,k,B,'a'*40)
-        for model,exp,port in [(candidate,B,'a'*40),(both,C,'a'*40),(both,B,'f'*40),
-                               (c.change(both,'promote',k),B,'a'*40)]:
-            self.assertRaises(ValueError,c.first_approval,model,k,exp,port)
-        for side in (k,B):
-            both['builds'][side]['review']=1
-            self.assertRaises(ValueError,c.first_approval,both,k,B,'a'*40)
-            both['builds'][side]['review']=0
-        both['builds'][k]['revision']='f'*40
-        self.assertRaises(ValueError,c.first_approval,both,k,B,'a'*40)
+    def test_automatic_promotion(self):
+        with patch.object(c,'official',return_value=('slex-3','3'*40)),patch.dict(os.environ,ENV),patch.object(c,'output') as emit:
+            c.automatic(self.fourth,C)
+            c.plan(self.fourth,track='official')
+            emit.assert_called_once_with(build='no',id=C)
+            for key in (A,B,D):
+                self.assertRaises(ValueError,c.automatic,self.fourth,key)
+            for op in ('promote','withdraw'):
+                done=c.change(self.fourth,op,C)
+                self.assertRaises(ValueError,c.automatic,done,C)
+                emit.reset_mock()
+                c.plan(done,track='official')
+                emit.assert_called_once_with(build='no')
+            for field in ('missing','review'):
+                bad=c.copy.deepcopy(self.fourth)
+                bad['builds'][C][field]=1
+                self.assertRaises(ValueError,c.automatic,bad,C)
+                emit.reset_mock()
+                c.plan(bad,track='official')
+                emit.assert_called_once_with(build='no')
+        with patch.object(c,'official',return_value=('slex-4','4'*40)):
+            self.assertRaises(ValueError,c.automatic,self.fourth,C)
 
     def test_isolated(self):
         self.assertEqual((self.first['candidate'],self.first['stable'],self.first['experimental']),(A,None,None))

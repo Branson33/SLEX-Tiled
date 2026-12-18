@@ -182,7 +182,10 @@ def plan(index,force=False,track='experimental',tag=''):
         prior=sha==prev and not force and same_game(last.get('port'),port)
     if prior and not force:
         print('Already processed',track,tag,sha)
-        output(build='no')
+        if track=='official' and previous==index.get('candidate') and eligible(index['builds'][previous]):
+            output(build='no',id=previous)
+        else:
+            output(build='no')
         return
     salt=':'.join((port,track,tag,os.environ['GITHUB_RUN_ID'],os.environ['GITHUB_RUN_ATTEMPT']))
     key=datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-')+sha[:8]+'-'+hashlib.sha256(salt.encode()).hexdigest()[:6]
@@ -238,14 +241,12 @@ def verify_release(key,index):
         ensure(field in v and assets[name].get('digest')=='sha256:'+v[field],'GitHub asset verification failed')
     return release['id']
 
-def first_approval(index, key, experiment, port):
-    ensure(not index['promotions'] and not index['stable'] and index.get('candidate')==key
-           and index['experimental']==experiment and key and experiment,'Expected the first two tested builds')
-    a,b=(index['builds'][k] for k in (key,experiment))
-    ensure(a['port']==b['port']==port and a['upstream_tag']=='slex-2.9.9' and
-           a['revision']=='38f00bd54ca0430f66db76891b8ad61960282806' and eligible(a) and
-           b['track']=='experimental' and b['missing']==b['review']==0,
-           'First Stable approval requires a clean matching pair and the pinned official tag')
+def automatic(index,key):
+    ensure(key and index.get('candidate')==key and key not in index['withdrawn'],
+           'Expected the current tested official candidate')
+    v=index['builds'][key]
+    ensure(eligible(v),'Automatic Stable publication needs complete, reviewed artwork')
+    ensure(official('')==(v['upstream_tag'],v['revision']),'Only the latest official release can advance automatically')
 
 def main():
     a=argparse.ArgumentParser()
@@ -253,7 +254,7 @@ def main():
     a.add_argument('--key',default='')
     a.add_argument('--revision',default='')
     a.add_argument('--mode',default='check')
-    a.add_argument('--initial-pair',default=None)
+    a.add_argument('--automatic',action='store_true')
     args=a.parse_args()
     if os.environ.get('GITHUB_ACTIONS')=='true':
         upstream.CI_API_TOKEN=os.environ.get('GH_TOKEN')
@@ -262,10 +263,9 @@ def main():
     tag=os.environ.get('SLEX_TAG','')
     if args.op=='plan':return plan(index,args.mode=='rebuild',track,tag)
     if args.op=='publish':return publish(index,old,args.key,args.revision,track,tag)
-    if args.initial_pair is not None:
-        ensure(args.op=='promote','Use the paired check only with initial approval')
-        first_approval(index,args.key,args.initial_pair,os.environ['GITHUB_SHA'])
-        verify_release(args.initial_pair,index)
+    if args.automatic:
+        ensure(args.op=='promote','Automatic mode requires promotion')
+        automatic(index,args.key)
     new=change(index,args.op,args.key)
     if args.op=='promote':
         v=index['builds'][args.key]
