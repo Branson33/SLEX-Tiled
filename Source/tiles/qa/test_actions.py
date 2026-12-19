@@ -29,14 +29,30 @@ def start(step):
     step(' ')
 
 
-def target_and_history(step,legacy,v299):
-    # Table changes alter deterministic starting pets and tools.
-    pet='tame little dog' if v299 else 'tame kitten'
+def starting_state(run):
+    pets=[]
+    items={}
+    for row in (run/'start.tsv').read_text('latin1').splitlines():
+        kind,*fields=row.split('\t')
+        if kind=='pet':
+            x,y,name=fields
+            pets.append((int(x),int(y),name))
+        else:
+            key,count,buc,name=fields
+            items.setdefault(name,(key,count,{'0':'uncursed','1':'blessed','-1':'cursed'}[buc]))
+    return pets,items
+
+
+def target_and_history(step,state,v299):
+    pets,_=state
+    x,y,name=min(pets,key=lambda p:max(abs(p[0]),abs(p[1])))
+    movement=('l' if x>0 else 'h')*abs(x)+('j' if y>0 else 'k')*abs(y)
+    pet='tame '+name
     step(':','There is a staircase up here.')
     step(';','Pick an object with the cursor')
     step('?','Use [hjkl] to move the cursor',MORE)
     step(' ')
-    step('h.' if legacy else 'l.',pet,'Base statistics of this monster type:',MORE)
+    step(movement+'.',pet,'Base statistics of this monster type:',MORE)
     step(ESC,'Exp1 T1')
     step('\x10',pet,MORE)
     step('\x10','Pick an object with the cursor')
@@ -68,8 +84,10 @@ def target_and_history(step,legacy,v299):
     step(ESC,'Exp1 T1')
 
 
-def carried_items(step,legacy,v299):
-    stack='5 blessed +0 daggers' if legacy else '5 uncursed +0 daggers'
+def carried_items(step,state,v299):
+    _,items=state
+    dagger,count,buc=items['dagger']
+    stack=f'{count} {buc} +0 daggers'
     step('i','Weapons',stack,'food ration',END)
     step(ESC)
     step('a',"don't have anything to use or apply",MORE)
@@ -81,50 +99,51 @@ def carried_items(step,legacy,v299):
         step('?',item,MORE if key in ('e','Q') else END)
         step(ESC,'Never mind.')
     step('d','What do you want to drop?')
-    step('1b','You drop a','+0 dagger')
+    step('1'+dagger,'You drop a','+0 dagger')
     step(':','You see here a','+0 dagger')
-    step(',','b - a','+0 dagger')
+    step(',',dagger+' - a','+0 dagger')
     step('w','What do you want to wield?')
-    step('b',stack+' (wielded)',MORE)
+    step(dagger,stack+' (wielded)',MORE)
     step(' ','Exp1 T2')
     step(')','+0 daggers (wielded)')
     step('e','What do you want to eat?')
-    step('d','You finish eating the food ration.')
+    step(items['food ration'][0],'You finish eating the food ration.')
     step(None)  # Wait for any item dropped by the pet.
     step('i','+0 daggers (wielded)',END)
     step(ESC)
 
 
-def tools_and_sack(step,legacy,v299):
-    torch=legacy or v299
+def tools_and_sack(step,state,v299):
+    _,items=state
+    torch='torch' in items
     light='torch' if torch else 'oil lamp'
     step('i','3 uncursed food rations',light,END)
     step(ESC)
     step('a','What do you want to use or apply?')
     step('?','Tools','pick-axe',light,END)
     if torch:
-        step('n','You now wield','torch',MORE)
+        step(items[light][0],'You now wield','torch',MORE)
         step(' ','Exp1 T2')
     else:
-        step('m','Your lamp is now on.')
+        step(items[light][0],'Your lamp is now on.')
     step('i',light,'(lit)',END)
     step(ESC)
-    step('ak','Your sack is empty.', 'Put something into the sack',END)
+    step('a'+items['sack'][0],'Your sack is empty.', 'Put something into the sack',END)
     step('i','Put in what type of objects?',END)
     step('a\r','Put in what?','food rations','(1 of 2)')
     step('>','(2 of 2)')
     step('<','(1 of 2)')
     step('1d\r','You put an uncursed food ration','into the sack.')
-    step('ak','Take something out of the sack',END)
+    step('a'+items['sack'][0],'Take something out of the sack',END)
     step('o','Take out what?','food ration',END)
     step('a\r','d - an uncursed food ration')
     step(None)  # A pet may pick up gold and create a second message.
     step('i','3 uncursed food rations',light,'(lit)',END)
     step(ESC)
     if torch:
-        step('an','You snuff out your torch')
+        step('a'+items[light][0],'You snuff out your torch')
     else:
-        step('am','Your lamp is now off.')
+        step('a'+items[light][0],'Your lamp is now off.')
 
 
 def finish(step, reports):
@@ -148,7 +167,7 @@ def finish(step, reports):
         step('q',pexpect.EOF)
 
 
-def verify(run,scenario,v299):
+def verify(run,scenario,state):
     assert 'Unknown command' not in (run/'tty.log').read_text('latin1')
     assert 'ActionQA,quit' in (run/'logfile').read_text('latin1')
     assert not list((run/'save').iterdir())
@@ -166,7 +185,7 @@ def verify(run,scenario,v299):
         for marker in ('Use [hjkl]', 'Select message history display type:',
                        'Message History','Where do you want to travel to?', 'What do you want to adjust?'):
             assert any(marker in line for line in rows),marker
-        assert ('tame little dog' if v299 else 'tame kitten') in (run/'messages.txt').read_text('latin1')
+        assert any('tame '+name in (run/'messages.txt').read_text('latin1') for _,_,name in state[0])
     elif scenario is carried_items:
         assert any('food ration' in label for _,label in initial)
         assert not any('food ration' in label for _,label in final)
@@ -192,7 +211,7 @@ def verify(run,scenario,v299):
           f'inventory windows={len(inventories)}, clean quit',flush=True)
 
 
-def exercise(root,scenario,legacy,v299):
+def exercise(root,scenario,v299):
     run=root/scenario.__name__
     run.mkdir()
     for name in ('nhdat','license'):
@@ -201,7 +220,7 @@ def exercise(root,scenario,legacy,v299):
         (run/name).touch()
     (run/'save').mkdir()
     env=dict(TERM='xterm',HOME=str(run),NETHACKDIR=str(run),
-             PATH=os.environ['PATH'],TILE_QA_SHEETS='1')
+             PATH=os.environ['PATH'],TILE_QA_SHEETS='1',TILE_QA_ACTIONS='1')
     role=DIGGER if scenario is tools_and_sack else HERO
     with (run/'tty.log').open('w',encoding='latin1') as log:
         p=pexpect.spawn(str(root/'live'),['-u','ActionQA',*role.split()],
@@ -229,12 +248,14 @@ def exercise(root,scenario,legacy,v299):
                     raise AssertionError((scenario.__name__,keys,marker))
         try:
             start(step)
-            scenario(step,legacy,v299)
+            state=starting_state(run)
+            print(scenario.__name__,state,flush=True)
+            scenario(step,state,v299)
             finish(step,scenario is carried_items)
         finally:
             p.close()
     assert p.exitstatus==0
-    verify(run,scenario,v299)
+    verify(run,scenario,state)
 
 
 def main():
@@ -247,10 +268,8 @@ def main():
     print('Isolated action checks',root,flush=True)
     for name in ('live','nhdat','license'):
         shutil.copy2(lab/name,root/name)
-    # The old object-table layout changes the seeded pet placement and gear.
-    legacy='#if 0\nSCROLL("mail",' in (lab/'objects.c').read_text('latin1')
     for scenario in (target_and_history,carried_items,tools_and_sack):
-        exercise(root,scenario,legacy,release299(lab))
+        exercise(root,scenario,release299(lab))
 
 
 if __name__=='__main__':

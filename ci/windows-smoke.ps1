@@ -21,7 +21,7 @@ using System.Threading;
 
 public static class SlexSmoke {
     const string LauncherClass = "SlexTiledLauncher13";
-    const string LauncherTitle = "SLEX Tiled 1.4.1";
+    const string LauncherTitle = "SLEX Tiled 1.4.2";
     const string GameTitle = "SLEX Tiled 1.3";
     const int Play = 101, Update = 102, Channel = 103, Log = 110;
     const uint Command = 0x0111;

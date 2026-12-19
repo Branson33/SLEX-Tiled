@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 	"unicode"
 )
 
@@ -98,7 +99,7 @@ func (s *install) restore() error {
 	return errors.New("no earlier usable build is available")
 }
 
-func (s *install) update() error {
+func (s *install) update(protect bool) error {
 	original, err := gamePath(s.games, "original")
 	if err != nil {
 		return err
@@ -196,10 +197,18 @@ func (s *install) update() error {
 		fmt.Printf("Already up to date on %s.\n", channel)
 		return nil
 	}
+	if protect {
+		if err = s.guard(s.current,channel);err!=nil{return err}
+	}
 	dest := filepath.Join(s.games, target)
 	if err = folder(dest); err == nil {
 		if err = testInstalled(s.games, target, &build); err != nil {
 			return err
+		}
+		if protect {
+			if err = s.guard(s.current, channel); err != nil {
+				return err
+			}
 		}
 		return s.switchTo(target, false)
 	} else if !errors.Is(err, os.ErrNotExist) || !validID(target) {
@@ -223,11 +232,16 @@ func (s *install) update() error {
 	if err = testInstalled(s.games, target, &build); err != nil {
 		return err
 	}
+	if protect {
+		if err = s.guard(s.current, channel); err != nil {
+			return err
+		}
+	}
 	return s.switchTo(target, true)
 }
 
 func run(root string, args []string, fetch func(string, string, int64) error) error {
-	if len(args) == 0 || !(len(args) == 1 && (args[0] == "Startup" || args[0] == "Update" || args[0] == "Rollback") ||
+	if len(args) == 0 || !(len(args) == 1 && (args[0] == "Startup" || args[0] == "Child" || args[0] == "Request" || args[0] == "Update" || args[0] == "Rollback") ||
 		len(args) == 2 && args[0] == "Recover" && validID(args[1])) {
 		return errors.New("open SLEX Tiled.exe and choose Update or Rollback")
 	}
@@ -249,6 +263,11 @@ func run(root string, args []string, fetch func(string, string, int64) error) er
 		return err
 	}
 	lock, err := lockFile(path)
+	// The old launcher starts its successor just before releasing the lock.
+	for i := 0; args[0] == "Child" && err != nil && i < 60; i++ {
+		time.Sleep(50 * time.Millisecond)
+		lock, err = lockFile(path)
+	}
 	if err != nil {
 		return fmt.Errorf("another update may be active or the folder may be read-only: %w", err)
 	}
@@ -277,28 +296,26 @@ func run(root string, args []string, fetch func(string, string, int64) error) er
 			return err
 		}
 		return writeState(s.state, "HOLD", "rollback")
-	case "Startup":
+	case "Startup", "Child":
 		if os.Getenv("SLEX_OFFLINE") == "1" {
 			fmt.Println("Offline mode. Startup checks skipped.")
 			return nil
 		}
-		next := startupHub(root)
-		hold, e := optional(filepath.Join(s.state, "HOLD"), "", 64)
-		if e == nil && hold == "" {
-			e = s.update()
-		} else {
-			fmt.Println("Rollback retained. Press Update to resume automatic game updates.")
+		if args[0] == "Startup" {
+			if next := startupHub(root); next != "" && launchHub(root, next) {
+				return handedOff
+			}
 		}
-		if e != nil {
-			fmt.Println("Game check unavailable. Keeping installed game.", e)
-		}
-		if next != "" && launchHub(root, next) {
-			return handedOff
-		}
-		return e
+		return s.startupGame(root, args[0] == "Child")
 	default:
-		if err := s.update(); err != nil {
+		if err := s.update(args[0] == "Request"); err != nil {
 			return err
+		}
+		if exe, e := os.Executable(); e == nil && strings.HasPrefix(filepath.Base(filepath.Dir(filepath.Dir(exe))), "Hub-") {
+			return writeState(s.state, "HOLD", delegated)
+		}
+		if hold, e := optional(filepath.Join(s.state, "HOLD"), "", 64); e == nil && hold == delegated {
+			return nil
 		}
 		if err := os.Remove(filepath.Join(s.state, "HOLD")); err != nil && !errors.Is(err, os.ErrNotExist) {
 			return err
@@ -317,6 +334,10 @@ func main() {
 			root = filepath.Dir(filepath.Dir(root))
 		}
 		err = run(root, os.Args[1:], download)
+		if err == protectedSave {
+			fmt.Println("Game in progress. Press Play to continue this build. Update can switch builds after confirmation. Saves stay with their original build.")
+			os.Exit(43)
+		}
 		if err == handedOff {
 			os.Exit(42)
 		}

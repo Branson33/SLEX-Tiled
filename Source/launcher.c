@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.4.1 desktop hub. Check for updates on opening. Play remains offline.
+/* SLEX Tiled 1.4.2 desktop hub. Check for updates on opening. Play remains offline.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -8,12 +8,12 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.4.1"
+#define TITLE L"SLEX Tiled 1.4.2"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
 #define HEIGHT 484
-#define LOG L"Update.log"
+static WCHAR LOG[]=L"Update.log";
 #define CURRENT L"Releases\\CURRENT"
 #define PENDING L"Releases\\PENDING"
 #define CHANNELFILE L"Releases\\CHANNEL"
@@ -35,7 +35,7 @@
 #define GOLD RGB(248,201,119)
 #define BAD RGB(255,158,146)
 
-enum { PLAY=101, ONLINE, CHANNEL, ROLLBACK, VIEWLOG, RECOVER, STARTCHECK };
+enum { PLAY=101, ONLINE, CHANNEL, ROLLBACK, VIEWLOG, RECOVER, STARTCHECK, CONFIRMED };
 static const char client_hash[]=CLIENT_SHA256;
 typedef char check_hash_len[(sizeof client_hash==65)?1:-1];
 static WCHAR root[ROOT_CAP], application[ROOT_CAP], command[ROOT_CAP], cwd[ROOT_CAP];
@@ -387,9 +387,9 @@ static void running(int kind,HANDLE process)
         status(L"Game running",MINT);ShowWindow(hub,SW_MINIMIZE);
     }else if(kind){
         EnableWindow(GetDlgItem(hub,VIEWLOG),TRUE);
-        status((kind==ONLINE||kind==STARTCHECK)?L"Checking for updates":
+        status((kind==ONLINE||kind==CONFIRMED||kind==STARTCHECK)?L"Checking for updates":
                kind==ROLLBACK?L"Restoring prior installation":L"Restoring after a failed launch",GOLD);
-        SetWindowTextW(view,(kind==ONLINE||kind==STARTCHECK)?L"Checking published SLEX Tiled builds ...":
+        SetWindowTextW(view,(kind==ONLINE||kind==CONFIRMED||kind==STARTCHECK)?L"Checking published SLEX Tiled builds ...":
                             kind==RECOVER?L"The new build closed with an error. Trying the previous game ...":
                             L"Checking local releases ...");
     }
@@ -430,8 +430,9 @@ static void action(int kind)
     wcscpy(application,bin);wcscat(application,CLIENT);
     wcscpy(command,COMMAND);
     switch(kind){
-    case STARTCHECK:wcscat(command,L"Startup");break;
-    case ONLINE:wcscat(command,L"Update");break;
+    case STARTCHECK:wcscat(command,hubdir[0]&&wcscmp(hubdir,root)?L"Child":L"Startup");break;
+    case ONLINE:wcscat(command,L"Request");break;
+    case CONFIRMED:wcscat(command,L"Update");break;
     case ROLLBACK:wcscat(command,L"Rollback");break;
     case RECOVER:wcscat(command,L"Recover ");wcscat(command,playing);break;
     default:return;
@@ -444,7 +445,7 @@ static void action(int kind)
     writer=CreateFileW(LOG,GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if(writer==INVALID_HANDLE_VALUE){
         e=GetLastError();CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
-        failed(L"Cannot write Update.log. Check for a second update window or extract the game to a writable folder.",e);return;
+        failed(L"Cannot write the update log. Check for a second update window or extract the game to a writable folder.",e);return;
     }
     last_size=-1;
     si.cb=sizeof si;si.dwFlags=STARTF_USESTDHANDLES;
@@ -472,15 +473,23 @@ static void poll(void)
     if(WaitForSingleObject(worker,0)==WAIT_TIMEOUT)return;
     havecode=GetExitCodeProcess(worker,&code);
     if(!havecode)code=1;
-    CloseHandle(worker);
+    CloseHandle(worker);worker=NULL;
     if(prior!=PLAY){
         CloseHandle(writer);writer=INVALID_HANDLE_VALUE;
         CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         viewlog();refresh();
         if(prior==STARTCHECK && code==42)transferred=1;
+        else if((prior==STARTCHECK||prior==ONLINE) && code==43){
+            status(L"Game in progress. Keeping this build",GOLD);
+            if(prior==ONLINE && MessageBoxW(hub,
+                L"Switch builds while a game is in progress?\n\nYour character stays in the current build. Use Rollback to return to it. Choose No to keep playing here.",
+                TITLE,MB_YESNO|MB_ICONWARNING|MB_DEFBUTTON2)==IDYES){
+                running(0,NULL);action(CONFIRMED);return;
+            }
+        }
         else if(prior==STARTCHECK && code && valid && !blocked)status(L"Check incomplete. Offline play available",GOLD);
         else if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
-        else if(prior==ONLINE||prior==STARTCHECK)status(L"Update check complete",MINT);
+        else if(prior==ONLINE||prior==CONFIRMED||prior==STARTCHECK)status(L"Update check complete",MINT);
         else if(prior==RECOVER)status(L"Launch failed. Previous game restored",GOLD);
         else status(L"Previous game restored",MINT);
         if(last_size<1)SetWindowTextW(view,L"The updater returned no output. Check that both launcher files were extracted.");
@@ -539,7 +548,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.4.1   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.4.2   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
@@ -677,8 +686,8 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
           r.right-r.left,r.bottom-r.top,NULL,NULL,app,NULL);
     if(!hub)goto start_failed;
     ShowWindow(hub,show);UpdateWindow(hub);
-    if(!wcscmp(hubdir,root))action(STARTCHECK);
-    else { viewlog();status(L"Updated launcher ready",MINT); }
+    if(wcscmp(hubdir,root))wcscpy(LOG,L"Client.log");
+    action(STARTCHECK);
     while(GetMessageW(&msg,NULL,0,0)>0){
         if(msg.message==WM_KEYDOWN && msg.wParam==VK_RETURN){
             HWND f=GetFocus();
