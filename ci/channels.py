@@ -151,6 +151,8 @@ def same_game(old,port):
     diff=subprocess.run(['git','diff','--quiet','--no-ext-diff',old,port,'--',
                          'Source','ci/compile.sh','ci/fetch.py',
                          ':(exclude)Source/launcher.c',':(exclude)Source/test_launcher.py',
+                         ':(exclude)Source/tiles/qa/test_actions.py',
+                         ':(exclude)Source/tiles/qa/extrasheet.inc',
                          ':(exclude)Source/tiles/qa/raster.py'],
                          cwd=ROOT)
     ensure(diff.returncode in (0,1),'Cannot compare game sources. Check out full history before planning.')

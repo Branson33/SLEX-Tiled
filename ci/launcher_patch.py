@@ -5,7 +5,7 @@ from build_launcher import ROOT, compile_pair
 from channels import digest, ensure
 
 REPO='Branson33/SLEX-Tiled'
-VERSIONS={'Stable':('20261218-013340-38f00bd5-391ceb','4bd6607d0a455bf6576fae1b6a11341b9534e7bc5e1a6d67422b8236395f03a0')}
+VERSIONS={'Stable':('20261218-015727-38f00bd5-d22372','135beaf343459b8907ccf025fe2d52d30744f105ed13dbe304651bcc8aaeadd6')}
 def main(work,local):
     work=work.resolve()
     work.mkdir(parents=True,exist_ok=True)
@@ -15,7 +15,7 @@ def main(work,local):
     subprocess.run([os.environ.get('ZIG','zig'),'rc','/fo','hero.res','hero.rc'],cwd=work,check=True)
     hub,helper=compile_pair(work,work/'hero.res',REPO)
     pair={'SLEX Tiled.exe':hub,'Client/Update.exe':helper,'Client/GO-LICENSE.txt':ROOT/'Client/GO-LICENSE.txt'}
-    patch=out/'SLEX-Tiled-1.4.1-Launcher-Patch.zip'
+    patch=out/'SLEX-Tiled-1.4.2-Launcher-Patch.zip'
     with zipfile.ZipFile(patch,'w',zipfile.ZIP_DEFLATED) as z:
         for name,file in pair.items():z.write(file,name)
     products=[patch]
@@ -30,7 +30,7 @@ def main(work,local):
             subprocess.run(['curl','--fail','--location','--silent','--show-error','--proto','=https',
                          '--max-time','180','--retry','3',url,'-o',source],check=True)
         ensure(digest(source)==expected,'Published game archive hash failed')
-        archive=out/('SLEX-Tiled-1.4.1-'+track+'-Windows-x64.zip')
+        archive=out/('SLEX-Tiled-1.4.2-'+track+'-Windows-x64.zip')
         prefix='SLEX-Tiled/'
         with zipfile.ZipFile(source) as g,zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
             ensure(g.read('SLEX/BuildId.txt').decode().strip()==key and

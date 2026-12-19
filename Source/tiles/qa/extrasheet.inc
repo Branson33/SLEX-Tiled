@@ -34,6 +34,22 @@ static void qa_sheets(void){
         display_nhwindow(win,FALSE);
         destroy_nhwindow(win);
     }
+    /* Record actual starting conditions without consuming any RNG. */
+    if(getenv("TILE_QA_ACTIONS")){
+        struct monst *qa_pet;
+        struct obj *qa_item;
+        FILE *qa_out=fopen("start.tsv","w");
+        if(!qa_out)abort();
+        for(qa_pet=fmon;qa_pet;qa_pet=qa_pet->nmon)
+            if(qa_pet->mtame && isok(qa_pet->mx,qa_pet->my))
+                fprintf(qa_out,"pet\t%d\t%d\t%s\n",
+                        qa_pet->mx-u.ux,qa_pet->my-u.uy,qa_pet->data->mname);
+        for(qa_item=invent;qa_item;qa_item=qa_item->nobj)
+            fprintf(qa_out,"item\t%c\t%ld\t%d\t%s\n",qa_item->invlet,
+                    (long)qa_item->quan,qa_item->blessed?1:qa_item->cursed?-1:0,
+                    OBJ_NAME(objects[qa_item->otyp]));
+        if(fclose(qa_out))abort();
+    }
     pline(qa_restored?"QA-SHEETS-RESTORED":"QA-SHEETS-READY");
     display_nhwindow(WIN_MESSAGE,TRUE);
 }
