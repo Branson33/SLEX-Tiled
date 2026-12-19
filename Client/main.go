@@ -198,7 +198,9 @@ func (s *install) update(protect bool) error {
 		return nil
 	}
 	if protect {
-		if err = s.guard(s.current,channel);err!=nil{return err}
+		if err = s.guard(s.current); err != nil {
+			return err
+		}
 	}
 	dest := filepath.Join(s.games, target)
 	if err = folder(dest); err == nil {
@@ -206,7 +208,7 @@ func (s *install) update(protect bool) error {
 			return err
 		}
 		if protect {
-			if err = s.guard(s.current, channel); err != nil {
+			if err = s.guard(s.current); err != nil {
 				return err
 			}
 		}
@@ -233,7 +235,7 @@ func (s *install) update(protect bool) error {
 		return err
 	}
 	if protect {
-		if err = s.guard(s.current, channel); err != nil {
+		if err = s.guard(s.current); err != nil {
 			return err
 		}
 	}

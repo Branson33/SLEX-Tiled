@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.4.2 desktop hub. Check for updates on opening. Play remains offline.
+/* SLEX Tiled 1.4.3 desktop hub. Check for updates on opening. Play remains offline.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -8,7 +8,7 @@
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.4.2"
+#define TITLE L"SLEX Tiled 1.4.3"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
 #define WIDTH 704
@@ -548,7 +548,7 @@ static void paint(HWND win)
     box(dc,0,89,WIDTH,1,LINE);
     if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
     label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.4.2   /   WINDOWS x64",DT_LEFT);
+    label(dc,91,53,275,22,mono,GOLD,L"1.4.3   /   WINDOWS x64",DT_LEFT);
     label(dc,336,17,341,20,mono,SOFT,
           active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
           active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);

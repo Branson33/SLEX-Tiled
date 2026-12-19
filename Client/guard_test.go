@@ -78,11 +78,52 @@ func TestSaveDuringDownload(t *testing.T) {
 	f.active(masterID)
 }
 
-func TestStableStillUpdates(t *testing.T) {
+func stableUpgrade(t *testing.T) *installFixture {
+	t.Helper()
+	t.Setenv("SLEX_OFFLINE", "0")
 	f := newInstall(t)
 	f.add(nextID, "official", "stable")
 	f.manifest.Stable = nextID
 	f.manifest.Promotions = append(f.manifest.Promotions, nextID)
-	f.action(true, "Request")
+	return f
+}
+
+func TestStablePauseAndResume(t *testing.T) {
+	for _, name := range []string{"save/Hero", "user-Hero.SLEX9579-saved-game", "hero.resume", "user+9579+Hero.0"} {
+		t.Run(name, func(t *testing.T) {
+			f := stableUpgrade(t)
+			save := f.file("original", name)
+			if err := os.Rename(f.file("original", "save/Hero"), save); err != nil && name != "save/Hero" {
+				t.Fatal(err)
+			}
+			for _, mode := range []string{"Child", "Request"} {
+				if err := run(f.root, []string{mode}, f.fetch); err != protectedSave {
+					t.Fatalf("%s returned %v", mode, err)
+				}
+				f.active("original")
+				f.expectFile(save, "stable save")
+			}
+			if len(f.downloads) != 0 {
+				t.Fatal("downloaded a Stable game while paused")
+			}
+			if err := os.Remove(save); err != nil {
+				t.Fatal(err)
+			}
+			f.action(true, "Child")
+			f.active(nextID)
+		})
+	}
+}
+
+func TestStableLegacyHandoff(t *testing.T) {
+	f := stableUpgrade(t)
+	f.action(true, "Update")
+	f.write(filepath.Join(f.root, "Update.log"), "Selected "+nextID+". Each build keeps its own saves.\r\n")
+	if err := run(f.root, []string{"Child"}, f.fetch); err != protectedSave {
+		t.Fatal(err)
+	}
+	f.active("original")
+	f.action(true, "Update")
 	f.active(nextID)
+	f.expectFile(f.file("original", "save/Hero"), "stable save")
 }
