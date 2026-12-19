@@ -1,0 +1,113 @@
+name: Dungeon gallery
+on:
+  push:
+    branches: ['preview/depths-*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare disposable gallery build
+        run: |
+          python3 ci/restore.py
+          python3 -m pip install --only-binary=:all: --no-deps --require-hashes --target "$RUNNER_TEMP/tools" -r Source/compiler.txt
+          export ZIG="$RUNNER_TEMP/tools/ziglang/zig"
+          export SLEX_STAGE="$RUNNER_TEMP/stage"
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("Source/rebuild.sh")
+          s=p.read_text().split('cp "$here"/Play.cmd')[0]
+          p.write_text(s.replace("bash build/game",'python3 "$here/../gallery.py"\nbash build/game'))
+          p=Path("Source/tiles/view.c")
+          s=p.read_text().replace("static void paint(HWND","static int printing;\nstatic void paint(HWND")
+          s=s.replace("w=max(704,r.right);","if( printing ){ r.right=1920; r.bottom=1080; }\n w=max(704,r.right);")
+          s=s.replace("case WM_PAINT:", "case WM_APP+29: { HDC ref=GetDC(win),out=CreateCompatibleDC(ref); BITMAPINFO bi={0}; void *ptr=NULL; bi.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);bi.bmiHeader.biWidth=1920;bi.bmiHeader.biHeight=-1080;bi.bmiHeader.biPlanes=1;bi.bmiHeader.biBitCount=32;HBITMAP shot=CreateDIBSection(ref,&bi,DIB_RGB_COLORS,&ptr,NULL,0);if(shot){HGDIOBJ prev=SelectObject(out,shot);printing=1;sample();paint(win,out);printing=0;GdiFlush();FILE *fp=fopen(\"capture.bin\",\"wb\");if(fp){fwrite(ptr,4,1920*1080,fp);fclose(fp);}SelectObject(out,prev);DeleteObject(shot);}DeleteDC(out);ReleaseDC(win,ref);return 0;}\n case WM_PAINT:")
+          p.write_text(s)
+          PY
+          bash Source/rebuild.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: disposable
+          path: ${{ runner.temp }}/stage/SLEX/
+          retention-days: 1
+  capture:
+    needs: build
+    timeout-minutes: 9
+    runs-on: windows-2025
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: disposable
+          path: game
+      - name: Photograph the revealed levels
+        shell: powershell
+        run: |
+          mkdir shots
+          Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+          using System;
+          using System.Drawing;
+          using System.Drawing.Imaging;
+          using System.Runtime.InteropServices;
+          using System.Threading;
+          public class Shot {
+            [DllImport("user32.dll",EntryPoint="SendMessageW")] static extern IntPtr Print(IntPtr h,int msg,IntPtr dc,IntPtr lp);
+            [DllImport("user32.dll")] static extern IntPtr FindWindow(string c,string t);
+            [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+            [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h,IntPtr dc);
+            [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h,out Rectangle rect);
+            [DllImport("gdi32.dll")] static extern bool BitBlt(IntPtr a,int x,int y,int w,int h,IntPtr b,int i,int j,int op);
+            [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h,int msg,int key,int lp);
+            static IntPtr win;
+            public static void Open(){
+              for(int i=0;i<100;i++){
+                win=FindWindow("SlexTiled10",null);
+                if(win!=IntPtr.Zero)return;
+                Thread.Sleep(200);
+              }
+              throw new Exception("No game window");
+            }
+            public static void Key(int k){SendMessage(win,256,k,1);Thread.Sleep(120);}
+            public static void Save(string name,string keys) {
+              foreach(char c in keys) {SendMessage(win,256,231,(c<<16)|1); Thread.Sleep(85);}
+              Thread.Sleep(250);
+              SendMessage(win,0x801d,0,0);
+              string dir="room"+System.Text.RegularExpressions.Regex.Match(name,"[0-9]+").Value;
+              byte[] bytes=System.IO.File.ReadAllBytes(dir+"/capture.bin");
+              using(var b=new Bitmap(1920,1080,PixelFormat.Format32bppRgb)){
+                var data=b.LockBits(new Rectangle(0,0,1920,1080),ImageLockMode.WriteOnly,PixelFormat.Format32bppRgb);
+                Marshal.Copy(bytes,0,data.Scan0,bytes.Length);
+                b.UnlockBits(data);
+                b.Save("shots/"+name+".png",ImageFormat.Png);
+              }
+            }
+          }
+          '@
+          foreach ($d in @(6,9,11,14,16,18,20,22,24,26,28,30)) {
+            $env:PHOTO_LEVEL="$d"
+            $dir="room$d"
+            Copy-Item game $dir -Recurse
+            New-Item -ItemType Directory -Force "$dir/save" | Out-Null
+            $p=Start-Process ".\$dir\SLEX Tiled.exe" -WorkingDirectory $dir -ArgumentList "-u Freya -p Valkyrie -r human -g female -a neutral" -PassThru
+            [Shot]::Open()
+            Start-Sleep -Milliseconds 1100
+            for ($i=0; $i -lt 60 -and !(Test-Path "$dir/photo.txt") -and !$p.HasExited; $i++) { [Shot]::Key(32) }
+            if (Test-Path "$dir/photo.txt") {Get-Content "$dir/photo.txt"} else {Write-Host "Blocked $d"}
+            [Shot]::Save("Floor$d","")
+            [Shot]::Key(115)
+            [Shot]::Save("Detail$d","")
+            [Shot]::Key(115)
+            [Shot]::Save("Close$d","")
+            Get-Process SLEX -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep -Milliseconds 450
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: scenes
+          path: shots/*.png
+          retention-days: 1
