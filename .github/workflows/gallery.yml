@@ -1,0 +1,91 @@
+name: Stable game screenshots
+on:
+  push:
+    branches: [preview/stable-gallery]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - name: Capture the released game window
+        shell: powershell
+        run: |
+          curl.exe -fsSL --retry 3 -o game.zip https://github.com/Branson33/SLEX-Tiled/releases/download/tiled-20261218-015727-38f00bd5-d22372/SLEX-Game.zip
+          if ((Get-FileHash game.zip).Hash -ne '135beaf343459b8907ccf025fe2d52d30744f105ed13dbe304651bcc8aaeadd6') {throw 'Unexpected hash'}
+          Expand-Archive game.zip -DestinationPath game
+          mkdir shots
+          Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+          using System;
+          using System.Drawing;
+          using System.Drawing.Imaging;
+          using System.Runtime.InteropServices;
+          using System.Threading;
+          public class Shot {
+            [DllImport("user32.dll")] static extern IntPtr FindWindow(string c,string t);
+            [DllImport("user32.dll")] static extern IntPtr GetDC(IntPtr h);
+            [DllImport("user32.dll")] static extern int ReleaseDC(IntPtr h,IntPtr dc);
+            [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h,out Rectangle rect);
+            [DllImport("gdi32.dll")] static extern bool BitBlt(IntPtr a,int x,int y,int w,int h,IntPtr b,int i,int j,int op);
+            [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h,int msg,int key,int lp);
+            static IntPtr win;
+            public static void Open(){
+              for(int i=0;i<100;i++){
+                win=FindWindow("SlexTiled10",null);
+                if(win!=IntPtr.Zero)return;
+                Thread.Sleep(200);
+              }
+              throw new Exception("No game window");
+            }
+            public static void Key(int k){SendMessage(win,256,k,1);Thread.Sleep(120);}
+            public static void Save(string name,string keys) {
+              foreach(char c in keys) {SendMessage(win,256,231,(c<<16)|1); Thread.Sleep(85);}
+              Thread.Sleep(450);
+              Rectangle r;
+              GetClientRect(win,out r);
+              using(var b=new Bitmap(r.Width,r.Height,PixelFormat.Format24bppRgb)){
+                using(var g=Graphics.FromImage(b)){
+                  var dest=g.GetHdc();var src=GetDC(win);
+                  BitBlt(dest,0,0,r.Width,r.Height,src,0,0,0xCC0020);
+                  ReleaseDC(win,src);g.ReleaseHdc(dest);
+                }
+                b.Save("shots/"+name+".png",ImageFormat.Png);
+              }
+            }
+          }
+          '@
+          $p=Start-Process '.\game\SLEX\SLEX Tiled.exe' -WorkingDirectory '.\game\SLEX' -ArgumentList '-u Astrid -p Valkyrie -r human -g female -a neutral' -PassThru
+          [Shot]::Open()
+          Start-Sleep 3
+          [Shot]::Save("start","")
+          1..6 | ForEach-Object { [Shot]::Save("arrival$_"," ") }
+          [Shot]::Key(115)
+          [Shot]::Key(115)
+          [Shot]::Save("close","")
+          [Shot]::Save("inventory","i")
+          [Shot]::Key(27)
+          [Shot]::Save("look",":")
+          [Shot]::Save("gear"," ")
+          [Shot]::Save("spells","Z")
+          [Shot]::Key(27)
+          [Shot]::Save("skills","#enhance" + [char]13)
+          [Shot]::Key(27)
+          [Shot]::Save("drop","d?")
+          [Shot]::Key(27)
+          [Shot]::Save("help","?")
+          [Shot]::Key(27)
+          [Shot]::Key(113)
+          [Shot]::Save("guide","")
+          [Shot]::Key(113)
+          [Shot]::Save("items","1bd")
+          [Shot]::Key(27)
+          [Shot]::Save("explore","lllljjjjhhhhkkkk")
+          [Shot]::Save("dungeon"," ")
+          Get-ChildItem shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: screenshots
+          path: shots/*.png
+          retention-days: 1
