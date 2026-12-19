@@ -43,7 +43,7 @@ func hasProgress(dir string) (bool, error) {
 	return false, nil
 }
 
-func (s *install) guard(id, channel string) error {
+func (s *install) guard(id string) error {
 	dir, err := gamePath(s.games, id)
 	if err != nil {
 		return err
@@ -51,9 +51,6 @@ func (s *install) guard(id, channel string) error {
 	active, err := readSmall(filepath.Join(dir, "Channel.txt"), 32)
 	if err != nil || (active != "experimental" && active != "stable") {
 		return errors.New("cannot verify the active game channel")
-	}
-	if active != "experimental" && channel != "experimental" {
-		return nil
 	}
 	found, err := hasProgress(dir)
 	if err != nil {
@@ -84,15 +81,7 @@ func (s *install) adopt(root string) error {
 	if err != nil || len(h) == 0 || slices.Contains(s.blocked, h[0]) {
 		return err
 	}
-	current, err := gamePath(s.games, s.current)
-	if err != nil {
-		return err
-	}
-	channel, err := readSmall(filepath.Join(current, "Channel.txt"), 32)
-	if err != nil {
-		return err
-	}
-	if err = s.guard(h[0], channel); err != protectedSave {
+	if err = s.guard(h[0]); err != protectedSave {
 		return err
 	}
 	if err = testInstalled(s.games, h[0], nil); err != nil {

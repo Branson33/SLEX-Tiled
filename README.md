@@ -1,17 +1,17 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## 1.4.2 launcher for Windows x64
+## 1.4.3 launcher for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher saves your channel preference offline. A bundled native helper handles updates, rollback and recovery.
 
 ### Play
 
-When the active or selected channel is Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.
+On both Stable and Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.
 
-**New installation** — Download [SLEX-Tiled-1.4.2-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.2/SLEX-Tiled-1.4.2-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 with the high-zoom targeting and keyboard fixes.
+**New installation** — Download [SLEX-Tiled-1.4.3-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.3/SLEX-Tiled-1.4.3-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 with the high-zoom targeting and keyboard fixes.
 
-**Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.4.2 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.2/SLEX-Tiled-1.4.2-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
+**Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.4.3 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.3/SLEX-Tiled-1.4.3-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
 
 **Open SLEX Tiled.exe** to check for launcher and game updates. Wait for the check to finish, then choose Play. If a check fails, your installed copy remains available offline. Set the environment variable `SLEX_OFFLINE=1` to skip startup checks.
 

@@ -15,7 +15,7 @@ import (
 	"strings"
 )
 
-const generation = 10402
+const generation = 10403
 const maxPatch = 24 << 20
 
 type hubRelease struct {

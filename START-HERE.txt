@@ -1,4 +1,4 @@
-SLEX Tiled 1.4.2 launcher   /   Windows x64
+SLEX Tiled 1.4.3 launcher   /   Windows x64
 
 Extract the whole ZIP into a new, writable folder. Keep earlier installs.
 Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
@@ -39,4 +39,4 @@ Look in the active game folder for SLEX-Controls.html, SLEX-Monster-Guide.html,
 SLEX-Item-Atlas.html, SLEX-Dungeon-Atlas.html and SLEX-Hazards.html.
 The game includes mature material. See NOTICE.md and LICENSE.
 
-When the active or selected channel is Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.
+On both Stable and Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.

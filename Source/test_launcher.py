@@ -1,4 +1,4 @@
-"""Test the 1.4.2 hub without running downloaded software or a Windows VM.
+"""Test the 1.4.3 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -333,7 +333,7 @@ def verify(path,client):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.4.2','Update.exe ',
+    for term in ['SLEX Tiled 1.4.3','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
                  'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
