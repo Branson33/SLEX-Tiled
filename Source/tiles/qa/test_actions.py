@@ -130,9 +130,11 @@ def tools_and_sack(step,state,v299):
     step(ESC)
     step('a'+items['sack'][0],'Your sack is empty.', 'Put something into the sack',END)
     step('i','Put in what type of objects?',END)
-    step('a\r','Put in what?','food rations','(1 of 2)')
-    step('>','(2 of 2)')
-    step('<','(1 of 2)')
+    # Some starting inventories fit on one page. Exercise both page
+    # directions whenever the menu actually offers another page.
+    if step('a\r','Put in what?','food rations',[END,'(1 of ']):
+        step('>','(2 of ')
+        step('<','(1 of ')
     step('1d\r','You put an uncursed food ration','into the sack.')
     step('a'+items['sack'][0],'Take something out of the sack',END)
     step('o','Take out what?','food ration',END)
@@ -238,6 +240,8 @@ def exercise(root,scenario,v299):
             if keys:
                 p.send(keys)
             for marker in markers:
+                if isinstance(marker,list):
+                    return p.expect_exact(marker)
                 # Some turns generate extra messages from companions.
                 for _ in range(32):
                     choices=[marker] if marker==MORE else [marker,MORE]
