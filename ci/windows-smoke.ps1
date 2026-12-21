@@ -21,8 +21,8 @@ using System.Threading;
 
 public static class SlexSmoke {
     const string LauncherClass = "SlexTiledLauncher13";
-    const string LauncherTitle = "SLEX Tiled 1.4.3";
-    const string GameTitle = "SLEX Tiled 1.3";
+    const string LauncherTitle = "SLEX Tiled 1.5.0";
+    const string GameTitle = "SLEX Tiled 1.5";
     const int Play = 101, Update = 102, Channel = 103, Log = 110;
     const uint Command = 0x0111;
     delegate bool Enumerate(IntPtr hwnd, IntPtr param);
@@ -355,3 +355,4 @@ try {
         catch { if ($n -eq 9) { throw }; Start-Sleep -Milliseconds 300 }
     }
 }
+

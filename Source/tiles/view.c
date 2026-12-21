@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.3. Only the game thread looks at game data. Published
+/* SLEX Tiled 1.5. Only the game thread looks at game data. Published
    map cells stay separate from the private text and input buffer. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -16,13 +16,31 @@ extern void slex_trace(const char *);
 #define CH 255
 #define GOLD RGB(240,194,110)
 #define MINT RGB(127,212,190)
-#define INK RGB(8,13,16)
+#define INK RGB(8,11,23)
 typedef struct {int id,ch,hero;unsigned flags;} Cell;
 static Cell cells[H][W],frame[H][W];
 static SRWLOCK gate=SRWLOCK_INIT;
 /* Everything shared with the game thread is protected by gate. The GUI
    never holds the lock across console I/O or while painting. */
 static unsigned revision,map_generation,menu_depth;
+#include <stddef.h>
+#include "oracle.h"
+static OracleState pending_oracle,oracle;
+static size_t oracle_size(int count){
+ return offsetof(OracleState,monsters)+(size_t)count*sizeof(OracleMonster);
+}
+void tile_oracle(const OracleState *s){
+ size_t len;
+ if(!s||s->count<0||s->count>ORACLE_MAX)return;
+ len=oracle_size(s->count);
+ AcquireSRWLockExclusive(&gate);
+ if(memcmp(&pending_oracle,s,len)){
+  memcpy(&pending_oracle,s,len);
+  revision++;
+ }
+ ReleaseSRWLockExclusive(&gate);
+}
+static void reset_orbit(void);
 static int menus;
 static int inlays[W*H];
 void tile_ground(const int *next){
@@ -136,7 +154,7 @@ void tile_cell(int x,int y,int ch,int id,int hero,unsigned flags){
 }
 void tile_reset(void){
  AcquireSRWLockExclusive(&gate);
- memset(cells,0,sizeof cells);map_generation++;revision++;
+ memset(&pending_oracle,0,offsetof(OracleState,monsters));memset(cells,0,sizeof cells);map_generation++;revision++;
  ReleaseSRWLockExclusive(&gate);
 }
 void tile_menu(int delta){
@@ -197,9 +215,10 @@ static int sample(void){
  AcquireSRWLockShared(&gate);
  if(stamp!=revision){ReleaseSRWLockShared(&gate);return 0;}
  if(generation!=map_generation){
-  generation=map_generation;px=W/2;py=H/2;
+  generation=map_generation;reset_orbit();px=W/2;py=H/2;
   memset(maptext,0,sizeof maptext);memset(status,0,sizeof status);
  }
+ memcpy(&oracle,&pending_oracle,oracle_size(pending_oracle.count));
  memcpy(frame,cells,sizeof frame);frame_gear=pending_gear;
  for(y=0;y<H;y++)for(x=0;x<W;x++){
   Cell *dest=&frame[y][x];
@@ -262,22 +281,23 @@ static void runtext(HDC dc,int x,int y,const char *s,Span part,COLORREF color,in
  SetTextColor(dc,color);
  ExtTextOutW(dc,x,y,0,NULL,chars,part.len,dx);
 }
+#include "arcana.h"
 static void controls_card(HDC dc,int w,int h){
- static const char *keys[]={"Arrows / keypad","i    ,    :","?    #    O","Shift + S","Esc / Space","Wheel","F3 / F4 / F5","Ctrl Shift arrows","F11","F2 / Esc"};
- static const char *action[]={"Move. Keypad corners move diagonally.","Inventory, pick up, look here","Help, extended commands, options","Save at a normal turn","Cancel or continue a page","Scroll long text or zoom the map","Smaller, larger or fit and recenter","Pan the map","Toggle fullscreen","Return from this card"};
+ static const char *keys[]={"Arrows / keypad","i    ,    :","?    #    O","Shift + S","Esc / Space","Wheel","F3 / F4 / F5","Ctrl Shift arrows","F11","F2 / Esc","Click"};
+ static const char *action[]={"Move. Keypad corners move diagonally.","Inventory, pick up, look here","Help, extended commands, options","Save at a normal turn","Cancel or continue a page","Scroll long text or zoom the map","Smaller, larger or fit and recenter","Pan the map","Toggle fullscreen","Return from this card","Inspect HUD, creature row or map tile"};
  int row,x=(w-606)/2,y=(h-362)/2;
- fill(dc,x-2,y-2,610,366,RGB(71,125,118));
- fill(dc,x,y,606,362,RGB(14,24,28));
+ fill(dc,x-2,y-2,610,366,RGB(133,108,168));
+ veil(dc,x,y,606,362,RGB(32,29,60),NIGHT);corners(dc,x,y,606,362,14,MOON);
  label(dc,x+24,y+21,GOLD,"S L E X   /   CONTROLS");
  fill(dc,x+24,y+54,558,1,RGB(53,84,86));
- for(row=0;row<10;row++){
-  label(dc,x+24,y+72+row*28,MINT,keys[row]);
-  label(dc,x+202,y+72+row*28,RGB(228,235,229),action[row]);
+ for(row=0;row<11;row++){
+  label(dc,x+24,y+66+row*26,MINT,keys[row]);
+  label(dc,x+202,y+66+row*26,RGB(228,235,229),action[row]);
  }
 }
 static void paint(HWND win,HDC target){
  static Span messages[TEXTCAP],items[PILECAP];
- int hero_visible=0,panel=shown.open,mapw,offset=0,pane=0;
+ int hero_visible=0,panel=shown.open,mapw,offset=0,pane=0,focus=-1,hud=0,rail=0;
  RECT r;int w,h,x,y,i,j,n,sx,sy,mw,mh,tw,th,welcome,count=0,tail=25,used=80,top=39,bottom=31;
  HDC dc;HBITMAP bmp,oldbmp;HFONT bar,base,body;char caption[128];
  limit=0;
@@ -290,7 +310,9 @@ static void paint(HWND win,HDC target){
  if(!bmp){DeleteDC(dc);return;}
  oldbmp=SelectObject(dc,bmp);
  if(!oldbmp){DeleteObject(bmp);DeleteDC(dc);return;}
- fill(dc,0,0,w,h,INK);SetBkMode(dc,TRANSPARENT);SetStretchBltMode(dc,COLORONCOLOR);
+ skytime=quiet_motion?0:moon_time();
+ best_width=best_count=hud_w=0;
+ fill(dc,0,0,w,h,INK);night_sky(dc,w,h);SetBkMode(dc,TRANSPARENT);SetStretchBltMode(dc,COLORONCOLOR);
  bar=font(0,16);base=SelectObject(dc,bar);
  for(j=0;j<H;j++)for(i=0;i<W;i++){
   Cell a=frame[j][i];if(a.id>0||a.ch>32)count++;
@@ -303,8 +325,13 @@ static void paint(HWND win,HDC target){
  for(j=0;j<nr;j++)for(i=0;i<nc;i++)if(screen[j*nc+i].Char.UnicodeChar>32){
   used=max(used,i+1);tail=max(tail,j+1);
  }
- fill(dc,0,0,w,top,RGB(19,30,34));fill(dc,0,top-1,w,1,RGB(52,74,78));
- label(dc,16,10,GOLD,"S L E X");label(dc,106,10,MINT,"TILED  1.3");
+ crown(dc,w);
+ astral_font(dc,16,0,90,38,21,2,MOON,"S L E X",0);
+ label(dc,106,10,MINT,"TILED  1.5");
+ if(oracle.valid&&world){
+  snprintf(caption,sizeof caption,"DEPTH  %d",oracle.depth);
+  astral_font(dc,207,0,93,38,13,1,AMETHYST,caption,0);
+ }
  if(!nr)label(dc,20,66,GOLD,"Preparing the dungeon...");
  else if(welcome){
   int available,first;
@@ -319,9 +346,9 @@ static void paint(HWND win,HDC target){
   first=console_scroll=clamp(console_scroll,0,limit);
   if(limit){
    snprintf(caption,sizeof caption,"Wheel: rows %d-%d / %d",first+1,first+available,tail);
-   label(dc,260,10,GOLD,caption);
+   fill(dc,w-202,2,197,34,DUSK);astral_font(dc,w-202,0,188,38,13,1,GOLD,caption,2);
   }
-  fill(dc,max(0,(w-used*tw)/2-14),top,used*tw+28,h-top-bottom,RGB(15,24,27));
+  fill(dc,max(0,(w-used*tw)/2-14),top,used*tw+28,h-top-bottom,RGB(15,19,36));
   body=font(tw,min(th-1,tw*2));SelectObject(dc,body);
   for(j=0;j<available;j++)textrow(dc,first+j,(w-used*tw)/2,top+5+j*th,tw,th,used,1);
   SelectObject(dc,bar);DeleteObject(body);
@@ -336,6 +363,8 @@ static void paint(HWND win,HDC target){
    for(i=0;i<shown.used;i++)if(display_char[(unsigned char)shown.top[i]]!=screen[i].Char.UnicodeChar)break;
    if(i==shown.used)useBuffer=0;
   }
+  hud=oracle.valid&&world?(h<570?82:96):0;
+  if(hud&&!panel)rail=clamp(w/5,186,300);
   if(panel){
    int panel_bottom=bottom,pw,ph,amount,available,row=0;
    Span prompt[256];
@@ -345,11 +374,17 @@ static void paint(HWND win,HDC target){
    if(!world)pane=min(w-24,924);
    /* Keep 80 columns readable beside a panel. In a narrow window
       place the status below both surfaces instead of shrinking the font. */
-   if(world){
+   if(hud){
+    panel_bottom+=hud;
+    /* Keep the roster beside the inventory whenever there is still
+       room for a usable dungeon viewport. */
+    if(w-pane>=580)rail=clamp(w/5,186,300);
+   }
+   else if(world){
     if(w-pane>=584)statusw=w-pane;
     else panel_bottom+=12+lines*clamp(min((w-24)*2/80,(h-115)/(lines+6)),10,22);
    }
-   offset=world?w-pane:(w-pane)/2;
+   offset=world?w-pane-rail:(w-pane)/2;
    pw=clamp((pane-32)/52,7,10);ph=pw*2+2;
    amount=wrap(shown.items,(pane-56)/pw,items,PILECAP);
    if(shown.inventory)prompt_rows=wrap(shown.prompt,(pane-30)/pw,prompt,256);
@@ -357,8 +392,11 @@ static void paint(HWND win,HDC target){
    prompt_space=(max(1,prompt_rows)+(shown.inventory==ITEMS_PICKUP))*ph+22;
    available=max(1,(h-top-panel_bottom-44-prompt_space)/ph);
    limit=max(0,amount-available);scroll=clamp(scroll,0,limit);
-   fill(dc,offset,top,pane,h-top-panel_bottom,RGB(21,33,37));
-   fill(dc,offset,top,1,h-top-panel_bottom,RGB(65,103,101));
+   fill(dc,offset,top,pane,h-top-panel_bottom,RGB(18,22,43));
+   fill(dc,offset,top,1,h-top-panel_bottom,RGB(85,85,130));
+   veil(dc,offset+1,top,pane-2,35,RGB(36,35,65),DUSK);
+   fill(dc,offset+10,top+35,pane-20,1,AURORA);
+   if(!limit)wing(dc,offset+pane-50,top+17,24,AMETHYST);
    label(dc,offset+15,top+11,GOLD,shown.inventory==TEXT_PAGE?"JOURNAL":shown.inventory==MENU_PAGE?"MENU":shown.inventory==ITEMS_PICKUP?"PICK UP":shown.inventory?"INVENTORY":"GROUND");
    if(limit){
     char range[64];
@@ -375,7 +413,7 @@ static void paint(HWND win,HDC target){
     if(shown.inventory&&shown.inventory!=TEXT_PAGE){
      const char *s=shown.items+at;
      if(*s&&*s!='\n'&&s[1]==' '&&(s[2]=='+'||s[2]=='#')){
-      fill(dc,offset+6,yy-1,pane-12,ph,RGB(35,65,60));
+      fill(dc,offset+6,yy-1,pane-12,ph,RGB(34,65,77));
       ink=MINT;
      }else if(!id&&!(*s&&*s!='\n'&&s[1]==' '&&s[2]=='-'))ink=GOLD;
     }
@@ -384,7 +422,7 @@ static void paint(HWND win,HDC target){
     runtext(dc,offset+38,yy,shown.items,items[j+scroll],ink,pw);
    }
    if(shown.inventory){
-    fill(dc,offset+14,h-panel_bottom-prompt_space,pane-28,1,RGB(65,103,101));
+    fill(dc,offset+14,h-panel_bottom-prompt_space,pane-28,1,RGB(85,85,130));
     for(j=0;j<prompt_rows;j++)
      runtext(dc,offset+15,h-panel_bottom-prompt_space+10+j*ph,shown.prompt,prompt[j],GOLD,pw);
     if(shown.inventory==ITEMS_PICKUP)
@@ -394,20 +432,20 @@ static void paint(HWND win,HDC target){
    if(!shown.inventory)label(dc,offset+15,h-panel_bottom-31,GOLD,shown.prompt);
   }
   if(panel&&!world)goto footer;
-  mapw=w-pane;
+  mapw=w-pane-rail;
   th=clamp(min((statusw-24)*2/80,(h-115)/(lines+6)),10,22);
   tw=max(1,min((statusw-24)/80,th/2));
-  end=h-bottom-12-lines*th;
+  end=h-bottom-(hud?hud:12+lines*th);
   start=top+36;
   if(panel)start=top+4;
   else if(useBuffer){
    /* Retain space for the largest manual zoom even on a full page. */
-   visible=min(msgcount,max(1,(end-top-14-100)/msgheight));
+   visible=min(msgcount,max(1,(end-top-14-(rail?128:100))/msgheight));
    limit=max(0,msgcount-visible);scroll=clamp(scroll,0,limit);
    start=top+14+visible*msgheight;
    if(limit){
-    char hint[96];snprintf(hint,sizeof hint,"Wheel: lines %d-%d / %d",scroll+1,scroll+visible,msgcount);
-    label(dc,245,10,GOLD,hint);
+    char hint[96];snprintf(hint,sizeof hint,"%d-%d / %d",scroll+1,scroll+visible,msgcount);
+    label(dc,w-130,10,GOLD,hint);
    }
    body=font(msgw,msgheight-2);SelectObject(dc,body);
    for(j=0;j<visible;j++)runtext(dc,14,top+6+j*msgheight,shown.top,messages[scroll+j],RGB(230,237,237),msgw);
@@ -418,10 +456,15 @@ static void paint(HWND win,HDC target){
    textrow(dc,0,14,top+7,step,22,used,1);
    SelectObject(dc,bar);DeleteObject(body);
   }
+  if(hud){
+   hud_y=end;hud_w=w;hud_h=hud;
+   vitals(dc,w,end,hud);
+  }else{
   body=font(tw,min(th-1,tw*2));SelectObject(dc,body);
   for(j=0;j<lines;j++)textrow(dc,j+22,12,end+7+th*j,tw,th,80,0);
   SelectObject(dc,bar);DeleteObject(body);
   fill(dc,12,end,statusw-24,1,RGB(48,70,75));
+  }
   /* Fit after reserving space for status, messages and ground items.
      F5 can shrink below native size on a narrow display. */
   n=clamp(min((mapw-12)/W,(end-start-4)/H),1,96);
@@ -429,7 +472,7 @@ static void paint(HWND win,HDC target){
   if(zoom)n=16*zoom;
   else if(fit_step)n=16*fit_step;
   snprintf(caption,sizeof caption,"%d x %d    %s",n,n,zoom?"MANUAL":"AUTO");
-  label(dc,w-210,10,RGB(186,199,198),caption);
+  if(!limit)label(dc,w-184,10,HAZE,caption);
   mw=clamp((mapw-12)/n,1,W);mh=clamp((end-start-4)/n,1,H);
   sx=clamp(px+ox-mw/2,0,W-mw);sy=clamp(py+oy-mh/2,0,H-mh);
   /* Keep a distant look/target cursor visible at manual zoom. Only
@@ -439,6 +482,14 @@ static void paint(HWND win,HDC target){
    sx=clamp(sx,cur.X-mw+1,cur.X);
    sy=clamp(sy,cur.Y-mh,cur.Y-1);
   }
+  if(rail){
+   lens_x=(mapw-mw*n)/2;lens_y=start+(end-start-mh*n)/2;
+   lens_n=n;lens_sx=sx;lens_sy=sy;lens_mw=mw;lens_mh=mh;
+   best_x=w-rail+2;best_width=rail-10;
+   focus=match_view(sx,sy,mw,mh);
+   linebox(dc,5,start,mapw-10,end-start-2,AURORA);
+   corners(dc,5,start,mapw-10,end-start-2,11,MOON);
+  }else {selected_uid=0;if(!hud)hero_open=0;}
   body=font(0,max(n-2,1));SelectObject(dc,body);
   for(j=sy;j<sy+mh;j++)for(i=sx;i<sx+mw;i++){
    Cell a=frame[j][i];int covered=menus||panel||j<shown.last;
@@ -455,16 +506,22 @@ static void paint(HWND win,HDC target){
     if(!covered&&cur.X==i&&cur.Y==j+1&&n>2)edge(dc,x+1,y+1,n-2,MINT);
     continue;
    }
-   if(a.hero)edge(dc,x,y,n,GOLD);
+   if(a.hero){
+    edge(dc,x,y,n,GOLD);
+    if(n>=16)corners(dc,x,y,n,n,min(10,n/3),blend_star(MOON,PEARL,abs((int)((skytime/5)%510)-255)));
+   }
    else if(bg)edge(dc,x,y,n,ansi[bg]);
    else if(a.flags&8)edge(dc,x,y,n,MINT);
    if(!covered&&cur.X==i&&cur.Y==j+1&&!a.hero&&n>2)edge(dc,x+1,y+1,n-2,RGB(255,255,255));
   }
   SelectObject(dc,bar);DeleteObject(body);
+  if(rail)compendium(dc,w,start,end-2,focus);
+  if(hud&&(focus>=0||hero_open))creature_card(dc,top+6,end-6,focus,w-rail);
  }
 footer:
- fill(dc,0,h-bottom,w,bottom,RGB(19,30,34));
- label(dc,14,h-24,MINT,guide?"F2 or Esc   Return to game":w<950?"F2 Help    F3 -    F4 +    F5 Fit    F11 Fullscreen    Wheel Scroll":"F2 Controls     F3 -    F4 +    F5 Fit     F11 Fullscreen     Ctrl Shift Arrows Pan     Wheel Scroll");
+ fill(dc,0,h-bottom,w,bottom,RGB(13,17,34));
+ fill(dc,0,h-bottom,w,1,AURORA);
+ astral_font(dc,10,h-bottom,w-20,bottom,w<920?12:14,1,HAZE,guide?"F2 or Esc   Return to game":w<950?"F2 Help    F3 / F4 Zoom    F5 Fit    F11 Fullscreen    Wheel Scroll    Click to inspect":"F2 Controls      F3 / F4 Zoom      F5 Fit      F11 Fullscreen      Ctrl Shift Arrows Pan      Wheel Scroll      Click hero or creature to inspect",1);
  if(guide)controls_card(dc,w,h);
  SelectObject(dc,base);DeleteObject(bar);
  if(w==r.right&&h==r.bottom)BitBlt(target,0,0,w,h,dc,0,0,SRCCOPY);
@@ -488,11 +545,55 @@ static void adjust_zoom(int delta){
  if(!start&&delta<0)return;
  zoom=clamp(start+delta,1,6);
 }
+#ifdef _WIN32
+static POINT ui_point(HWND win,LPARAM lp,int wheel){
+ RECT r={0};POINT pt={(short)LOWORD(lp),(short)HIWORD(lp)};
+ if(wheel)ScreenToClient(win,&pt);
+ if(GetClientRect(win,&r)&&r.right>0&&r.bottom>0){
+  pt.x=MulDiv(pt.x,max(704,r.right),r.right);
+  pt.y=MulDiv(pt.y,max(461,r.bottom),r.bottom);
+ }
+ return pt;
+}
+static void motion_preference(void){
+ BOOL animations=TRUE;
+ quiet_motion=SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&animations,0)&&!animations;
+}
+#endif
 static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
  switch(msg){
  case WM_ERASEBKGND:return 1;
  case WM_SIZE:InvalidateRect(win,NULL,FALSE);return 0;
- case WM_TIMER:if(!IsIconic(win)&&sample())InvalidateRect(win,NULL,FALSE);return 0;
+#ifdef _WIN32
+ case WM_CREATE:case WM_SETTINGCHANGE:motion_preference();break;
+ case WM_LBUTTONDOWN:{
+  POINT pt=ui_point(win,lp,0);
+  astral_click(pt.x,pt.y);InvalidateRect(win,NULL,FALSE);return 0;
+ }
+ case WM_MOUSELEAVE:best_hover=-1;InvalidateRect(win,NULL,FALSE);return 0;
+ case WM_MOUSEMOVE:{
+  POINT pt=ui_point(win,lp,0);
+  int next=(guide||on_card(pt.x,pt.y))?-1:row_target(pt.x,pt.y);
+  if(next!=best_hover){
+   TRACKMOUSEEVENT tr={sizeof tr,TME_LEAVE,win,0};
+   TrackMouseEvent(&tr);best_hover=next;InvalidateRect(win,NULL,FALSE);
+  }
+  if(!guide&&(next>=0||on_card(pt.x,pt.y)||hero_target(pt.x,pt.y)))
+   SetCursor(LoadCursorW(NULL,MAKEINTRESOURCEW(32649)));
+  return 0;
+ }
+#endif
+ case WM_TIMER:
+ if(!IsIconic(win)){
+  int redraw=sample();
+#ifdef _WIN32
+  static DWORD last;
+  DWORD now=GetTickCount();
+  if(!quiet_motion&&GetForegroundWindow()==win&&now-last>=100){redraw=1;last=now;}
+#endif
+  if(redraw)InvalidateRect(win,NULL,FALSE);
+ }
+ return 0;
  case WM_PAINT:{PAINTSTRUCT ps;HDC dc=BeginPaint(win,&ps);if(dc)paint(win,dc);EndPaint(win,&ps);return 0;}
  case WM_GETMINMAXINFO:((MINMAXINFO*)lp)->ptMinTrackSize=(POINT){720,500};return 0;
  case WM_KILLFOCUS:wheel_rest=0;break;
@@ -502,6 +603,12 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
   wheel_rest+=GET_WHEEL_DELTA_WPARAM(wp);
   steps=wheel_rest/WHEEL_DELTA;wheel_rest%=WHEEL_DELTA;
   if(!steps)return 0;
+#ifdef _WIN32
+  {
+   POINT pt=ui_point(win,lp,1);
+   if(astral_wheel(pt.x,pt.y,steps)){InvalidateRect(win,NULL,FALSE);return 0;}
+  }
+#endif
   if(limit){
    int *pos=console_scroll>=0?&console_scroll:&scroll;
    *pos=clamp(*pos-steps*3,0,limit);
@@ -516,7 +623,10 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
   if(guide && wp!=VK_F11)consumed_key[wp]=1;
  }
  if((wp==VK_F2||wp==VK_F11)&&(lp&(1L<<30)))return 0;
- if(wp==VK_F2||(guide&&wp==27)){guide=!guide;wheel_rest=0;}
+ if(!guide&&(hero_open||selected_uid)&&wp==27){
+  consumed_key[27]=1;hero_open=selected_uid=0;InvalidateRect(win,NULL,FALSE);return 0;
+ }
+ if(wp==VK_F2||(guide&&wp==27)){guide=!guide;best_hover=-1;wheel_rest=0;}
  else if(guide&&wp!=VK_F11)return 0;
  else if(wp==VK_F11)fullscreen(win);
  else if(wp==VK_F5){ox=oy=zoom=wheel_rest=0;}
@@ -527,7 +637,12 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
   *pos=clamp(*pos+(wp==0x21?-5:5),0,limit);
  }
  else if((GetKeyState(VK_CONTROL)&GetKeyState(VK_SHIFT)&0x8000)&&wp>=VK_LEFT&&wp<=VK_DOWN){consumed_key[wp]=1;ox=clamp(ox+4*((wp==VK_RIGHT)-(wp==VK_LEFT)),-W,W);oy=clamp(oy+3*((wp==VK_DOWN)-(wp==VK_UP)),-H,H);}
- else {sendkey((UINT)wp,lp);return 0;}
+ else {
+  if((hero_open||selected_uid)&&wp!=VK_CONTROL&&wp!=VK_SHIFT&&wp!=VK_MENU){
+   hero_open=selected_uid=0;InvalidateRect(win,NULL,FALSE);
+  }
+  sendkey((UINT)wp,lp);return 0;
+ }
  InvalidateRect(win,NULL,FALSE);return 0;
  case WM_CLOSE:tile_close_request(win);return 0;
  case WM_DESTROY:PostQuitMessage(0);return 0;
@@ -536,7 +651,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
 }
 static void window_failure(const char *reason){
  slex_trace(reason);
- MessageBoxA(NULL,reason,"SLEX Tiled 1.3",MB_ICONERROR|MB_OK);
+ MessageBoxA(NULL,reason,"SLEX Tiled 1.5",MB_ICONERROR|MB_OK);
  ExitProcess(2);
 }
 static unsigned __stdcall run(void *unused){
@@ -547,9 +662,9 @@ static unsigned __stdcall run(void *unused){
  wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.hIcon=LoadIconW(wc.hInstance,MAKEINTRESOURCEW(101));wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.lpszClassName=L"SlexTiled10";
  if(!RegisterClassW(&wc)){window_failure("tile window registration failed");return 1;}
 #ifdef SLEX_V50
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.3   /   5.0 save compatibility"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.5   /   5.0 save compatibility"
 #else
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.3"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.5"
 #endif
  win=CreateWindowW(wc.lpszClassName,SLEX_WINDOW_TITLE,WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1320,780,NULL,NULL,wc.hInstance,NULL);
  if(!win){window_failure("tile window creation failed");return 1;}
@@ -566,3 +681,4 @@ void tile_start(int width,int height){
  SetProcessDPIAware();t=_beginthreadex(NULL,0,run,NULL,0,NULL);
  if(t)CloseHandle((HANDLE)t);else window_failure("tile thread unavailable");
 }
+
