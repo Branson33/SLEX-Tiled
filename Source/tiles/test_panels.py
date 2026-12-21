@@ -21,6 +21,7 @@ mock=r'''
 #define ROOM_FLOOR_ID 24
 #define HERO_TILE 25
 static const unsigned char heroGrip[32]={0};
+#define SLEX_HELD(t) artwork[(t)]
 #include "inlay.h"
 static const char artwork[32][257]={"","OPN"};
 typedef unsigned char BYTE;

@@ -99,7 +99,8 @@ class PortTests(unittest.TestCase):
 
     def test_hooks_and_lock(self):
         self.extract('sys/share/pcmain.c', 'sys/share/pcunix.c', 'include/ntconf.h',
-                     'src/files.c', 'sys/winnt/nttty.c','sys/winnt/nhdefkey.c','sys/winnt/nh340key.c','sys/winnt/nhraykey.c')
+                     'src/files.c', 'src/restore.c', 'src/save.c',
+                     'sys/winnt/nttty.c','sys/winnt/nhdefkey.c','sys/winnt/nh340key.c','sys/winnt/nhraykey.c')
         for script in ('hooks.py','locks.py','desktop.py'):
             runpy.run_path(str(TOOLS/script))
             with self.assertRaises(ValueError):

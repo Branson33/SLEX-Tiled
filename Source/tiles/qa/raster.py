@@ -132,7 +132,7 @@ static void scenario(const char *name){
  char *journal[]={"Extended Commands List","","#adjust     Adjust inventory letters.","#chat       Talk to someone.","#conduct    List voluntary challenges.","#dip        Dip an object into something.","#enhance    Advance or check weapon skills.","#jump       Jump to a location.","#loot       Loot a box or bag.","#name       Name an item or type of object.","#pray       Pray to the gods."};
  char *ground[]={"!Things that are here:","!85 gold pieces {1}","!a spear {12}","!a food ration {0}"};
  int ground_ids[]={0,GOLDPIECE,SPEAR,RATION};
- if(!strcmp(name,"combat"))tile_equipment(QA_BOW,0,QA_BOW);
+ if(!strcmp(name,"combat"))tile_equipment(QA_BOW,0,QA_BOW,0);
  if(strcmp(name,"creation")){dungeon();assert(sample());}
  if(!strcmp(name,"inventory"))tile_inventory(inventory_rows,inventory_ids,10,"(end)",1);
  else if(!strcmp(name,"pickup"))tile_pickup(pickup_rows,pickup_ids,9,"(end)   Count 3",1);
@@ -161,7 +161,7 @@ def build(workshop, folder):
          if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name)
          and node.targets[0].id in ('mock','test')}
     mock=src['mock'].split('static void sprite(')[0]
-    mock=mock[:mock.index('#define ROOM_FLOOR_ID 24')]+'#include "classic.h"\n'+mock[mock.index('#include "inlay.h"'):]
+    mock=mock[:mock.index('#define ROOM_FLOOR_ID 24')]+'#define SLEX_HELD_IMAGES\n#include "classic.h"\n'+mock[mock.index('#include "inlay.h"'):]
     mock=mock.replace('static const char artwork[32][257]={"","OPN"};', '#include "art.h"')
     read=src['test'].split('static void draw(')[0]
     v=(TILES/'view.c').read_text()

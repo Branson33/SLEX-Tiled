@@ -24,6 +24,12 @@ def collect(workshop):
     originals = trapart.drawings()
     originals.update(effects.drawings())
     sprites, records, field = {}, [], {}
+    illustrated = (workshop / 'mural-summary.json').is_file()
+    if illustrated:
+        from mural_scene import hazard, effect
+        for symbol, original in originals.items():
+            paint = hazard if symbol in traps else effect
+            originals[symbol] = paint(symbol.removeprefix('S_'), original)
 
     def add(category, name, note, ids, symbols=''):
         for t in ids:
@@ -50,7 +56,7 @@ def collect(workshop):
         if row['kind'] == 'trap':
             note = traps.get(symbol, '') if match else ''
             if row['status'] == 'Legacy':
-                note = 'Original artwork from the classic tile set'
+                note = ('Redrawn classic trap' if illustrated else 'Original artwork from the classic tile set')
             add('Traps',labels.get(symbol, default),note,[t],symbol)
         else:
             add('Effects',notes.get(symbol,default) if match else default,

@@ -52,13 +52,13 @@ ORACLE_CAPTURE
 #else
 #define oracle_sync() ((void)0)
 #endif
-extern void tile_equipment(int,int,int);
+extern void tile_equipment(int,int,int,int);
 static int held_icon(struct obj *o,int shield,int *fallback){
     int t,row,visible;
     if(!o||o->where!=OBJ_INVENT||!o->dknown||o->oinvis||o->oinvisreal)return 0;
     t=o->otyp;
     if(t<0||t>=NUM_OBJECTS)return 0;
-    if(shield ? !is_shield(o) : (o->oclass!=WEAPON_CLASS&&!is_weptool(o)))return 0;
+    if(shield && !is_shield(o))return 0;
     row=tile_object_row(objects[t].oc_descr_idx);
     if(row<0)return 0;
     visible=tileObj[row];
@@ -72,7 +72,7 @@ static void publish_gear(void){
         w=held_icon(uwep,0,&base);
         s=held_icon(uarms,1,&unused);
     }
-    tile_equipment(w,s,base);
+    tile_equipment(w,s,base,w && !s && bimanual(uwep));
 }
 static int pile_window = -1;
 static int tile_pending_clear;

@@ -27,7 +27,7 @@ def new_state():
     return dict(schema=1,primary={},images={},details={},rooms={},members={},pending={})
 
 class Registry:
-    def __init__(self,folder=None):
+    def __init__(self,folder=None,master=False):
         self.data=new_state()
         self.prior={}
         self.events=[]
@@ -36,6 +36,11 @@ class Registry:
         self.parent=Path(folder) if folder else None
         if folder:
             p=self.parent/'registry.json.gz'
+            plates=self.parent/'underpainting.json.gz'
+            if master:
+                if (self.parent/'mural-summary.json').exists() and not plates.exists():
+                    raise ValueError('Missing source plates for previously illustrated atlas')
+                if plates.exists():p=plates
             if p.exists():
                 with gzip.open(p,'rt',encoding='ascii') as f:self.data=json.load(f)
                 check(self.data['schema']==1,'Unsupported registry version')

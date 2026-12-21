@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "art.h"
+#define SLEX_HELD_IMAGES
 #include "classic.h"
 #include "inlay.h"
 extern void slex_trace(const char *);
@@ -118,28 +119,30 @@ static const DWORD pal[]={0x000000,0x00b6ff,0xff6c00,0xff0000,0x0000ff,0x009100,
 static const COLORREF ansi[]={RGB(0,0,0),RGB(82,117,221),RGB(38,170,91),RGB(31,173,173),RGB(212,65,61),RGB(175,91,190),RGB(200,151,66),RGB(204,211,213),RGB(122,137,148),RGB(112,151,255),RGB(81,235,133),RGB(105,238,249),RGB(255,100,88),RGB(243,123,255),RGB(255,221,89),RGB(255,255,255)};
 #include "rescue.h"
 #include "held.h"
-typedef struct {int weapon,shield,base;} HeldPair;
+typedef struct {int weapon,shield,base,both;} HeldPair;
 static HeldPair pending_gear,frame_gear;
-void tile_equipment(int w,int s,int base){
+void tile_equipment(int w,int s,int base,int both){
  int count=(int)(sizeof artwork/sizeof artwork[0]);
  if(w<0||w>=count)w=0;
  if(s<0||s>=count)s=0;
  if(base<0||base>=count)base=0;
  AcquireSRWLockExclusive(&gate);
- if(pending_gear.weapon!=w||pending_gear.shield!=s||pending_gear.base!=base){
-  pending_gear=(HeldPair){w,s,base};revision++;
+ if(pending_gear.weapon!=w||pending_gear.shield!=s||pending_gear.base!=base||pending_gear.both!=both){
+  pending_gear=(HeldPair){w,s,base,both};revision++;
  }
  ReleaseSRWLockExclusive(&gate);
 }
 static const DWORD *equipped(void){
  static DWORD result[1024];
- static HeldPair cache={-1,-1,-1};
+ static HeldPair cache={-1,-1,-1,-1};
  int w=frame_gear.weapon,s=frame_gear.shield,b=frame_gear.base;
- if(cache.weapon!=w||cache.shield!=s||cache.base!=b){
+ if(cache.weapon!=w||cache.shield!=s||cache.base!=b||cache.both!=frame_gear.both){
   char layer[1024];int i;
   int kind=heroGrip[w]?heroGrip[w]:heroGrip[b];
-  compose(layer,artwork[HERO_TILE],w?artwork[w]:NULL,w?(kind?kind:GRIP_TOOL):0,
-          s?artwork[s]:NULL,s?(heroGrip[s]==GRIP_BUCKLER?GRIP_BUCKLER:GRIP_SHIELD):0);
+  if(!kind)kind=GRIP_TOOL;
+  if(frame_gear.both && !s)kind|=GRIP_TWO;
+  compose(layer,artwork[HERO_TILE],w?SLEX_HELD(w):NULL,w?kind:0,
+          s?SLEX_HELD(s):NULL,s?(heroGrip[s]==GRIP_BUCKLER?GRIP_BUCKLER:GRIP_SHIELD):0);
   for(i=0;i<1024;i++)result[i]=pal[layer[i]-'A'];
   cache=frame_gear;
  }

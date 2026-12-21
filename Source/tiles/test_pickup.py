@@ -36,7 +36,11 @@ def test(workshop):
     with (workshop/'catalog.tsv').open(encoding='utf8',newline='') as f:
         rows=list(csv.DictReader(f,delimiter='\t'))
     linked=[r['name'] for r in rows if r['tile']=='35']
-    check(linked==['S_ice'] and art[35]==['ice',ice()],'Unexpected default ice assignment')
+    expected=ice()
+    if (workshop/'mural.json.gz').exists():
+        from mural_scene import ground
+        expected=ground('ice')
+    check(linked==['S_ice'] and art[35]==['ice',expected],'Unexpected default ice assignment')
     check(any(r['name']=='S_room' and r['tile']=='20' for r in rows) and art[20][1].count('M')==252,'Room drawing changed')
     print('PASS distinct ice and room tiles, exact legacy migration, custom overrides, blocked or changed bindings and unknown sheet rejection.')
 
