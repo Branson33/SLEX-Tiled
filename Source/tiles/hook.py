@@ -47,6 +47,11 @@ def install():
 #include "zone.h"
 #include "itemgate.h"
 #include "inventory.h"
+#ifdef WIN32CON
+ORACLE_CAPTURE
+#else
+#define oracle_sync() ((void)0)
+#endif
 extern void tile_equipment(int,int,int);
 static int held_icon(struct obj *o,int shield,int *fallback){
     int t,row,visible;
@@ -84,13 +89,14 @@ void tile_before_flush(void){
         tile_reset();
     }
 }
+void tile_after_flush(void){oracle_sync();}
 void tile_pile_id(int id){
     pile_window=id;
     tile_page(NULL,id>=0?-1:0,NULL);
 }
 
 void
-tty_init_nhwindows(argcp,argv)''')
+tty_init_nhwindows(argcp,argv)'''.replace('ORACLE_CAPTURE',Path(__file__).with_name('oracle.inc').read_text('ascii')))
     tty.edit('tty_init_nhwindows','tty_display_nhwindow(BASE_WINDOW, FALSE);\n}',
              'tty_display_nhwindow(BASE_WINDOW, FALSE);\n    tile_start(ttyDisplay->cols,ttyDisplay->rows);\n}')
     tty.edit('tty_clear_nhwindow','switch(cw->type)', '''if(cw->type==NHW_MAP){
@@ -212,7 +218,7 @@ extern void tile_pickup_id(int);
         tile_publish(x,y,glyph,ch,hero,tile_tone(glyph,color,special));
     }''')
     for fn in ('tty_nhgetch','tty_nh_poskey'):
-        tty.edit(fn,'(void) fflush(stdout);','zone_sync();\n    (void) fflush(stdout);')
+        tty.edit(fn,'(void) fflush(stdout);','zone_sync(); oracle_sync();\n    (void) fflush(stdout);')
     tty.edit('docorner','for (y = 0; y < ymax; y++) {',
              'if(xmin<=1 && ymax>0) tile_letter(-1,0,0);\n    for (y = 0; y < ymax; y++) {')
 
@@ -279,6 +285,7 @@ extern void zone_enter(int,int,unsigned long);
 extern void tile_forget_objects(void);
 extern void tile_refresh_objects(void);
 extern void tile_before_flush(void);
+extern void tile_after_flush(void);
 static int tile_accepted_object, tile_memory_object;
 '''+display.s
     for fn in ('show_glyph','show_glyphX'):
@@ -307,8 +314,9 @@ static int tile_accepted_object, tile_memory_object;
     display.edit('flush_screen','for (y = 0; y < ROWNO; y++) {',
                  'tile_before_flush();\n    for (y = 0; y < ROWNO; y++) {')
     display.edit('flush_screen','display_nhwindow(WIN_MAP, FALSE);',
-                 'tile_refresh_objects();\n    display_nhwindow(WIN_MAP, FALSE);')
+                 'tile_refresh_objects();\n    tile_after_flush();\n    display_nhwindow(WIN_MAP, FALSE);')
     for part in (tty,topl,invent,pickup,hack,display):
         part.write()
 
 if __name__=='__main__':install()
+
