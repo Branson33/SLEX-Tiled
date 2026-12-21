@@ -129,7 +129,7 @@ static void TextOutA(int dc,int x,int y,const char*s,int len){
  if(!strcmp(s,"MENU")||!strcmp(s,"JOURNAL"))generic_title++;
  if(!strcmp(s,"INVENTORY"))inv_title++;
  if(!strcmp(s,"PICK UP")){inv_title++;pick_title++;}
- if(!strcmp(s,"TILED  1.3"))tiled++;
+ if(!strcmp(s,"TILED  1.5"))tiled++;
  assert(strcmp(s,"CONSOLE")&&strcmp(s,"ASCII")); if(!strcmp(s,"ADVENTURER"))mode_text++;
 }
 static void TextOutW(int dc,int x,int y,WCHAR *s,int len){
@@ -472,3 +472,4 @@ with tempfile.TemporaryDirectory() as d:
  extra=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-g'] if '--sanitize' in sys.argv else []
  subprocess.run(['gcc','-std=c11','-O1',*extra,'-I'+str(here),str(f),'-lm','-o',d+'/test'],check=True)
  subprocess.run([d+'/test'],check=True)
+
