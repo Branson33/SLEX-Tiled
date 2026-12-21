@@ -1,17 +1,27 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## 1.4.3 launcher for Windows x64
+## Arcana 1.5.0 for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher saves your channel preference offline. A bundled native helper handles updates, rollback and recovery.
 
+### Explore the dungeon
+
+The new health and mana bars show your current and maximum values. Health pulses at or below 25% when Windows animations are enabled. Click your hero or the bar for attributes and full status.
+
+The creature list follows the visible part of the map. Hover over a row to highlight the creature, then click the row or its tile to inspect without spending a turn. HP and conditions belong to the individual. Base armor, speed, attacks and innate resistances come from the species. Scroll over a card or list to read more. Press **Esc** to close the card.
+
+Press **F2** for controls, **F3/F4** to zoom, **F5** to fit the level and **F11** for fullscreen.
+
 ### Play
+
+**Already using a 1.4.x launcher?** Open your current top-level **SLEX Tiled.exe** and let the startup check finish. Keep your existing game folders in place.
 
 On both Stable and Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.
 
-**New installation** — Download [SLEX-Tiled-1.4.3-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.3/SLEX-Tiled-1.4.3-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 with the high-zoom targeting and keyboard fixes.
+**New installation** — Download [SLEX-Tiled-1.5.0-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.5.0/SLEX-Tiled-1.5.0-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 and the 1.5 renderer. Choose Experimental in the same launcher.
 
-**Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.4.3 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.4.3/SLEX-Tiled-1.4.3-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
+**Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.5.0 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.5.0/SLEX-Tiled-1.5.0-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
 
 **Open SLEX Tiled.exe** to check for launcher and game updates. Wait for the check to finish, then choose Play. If a check fails, your installed copy remains available offline. Set the environment variable `SLEX_OFFLINE=1` to skip startup checks.
 
