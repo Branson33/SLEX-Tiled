@@ -32,82 +32,115 @@ HERO=plate("""
 ....AAAA..AAAA..
 """)
 
-# True joins, including the T-junctions. Through-stones reach the edge,
-# with joints set at an eight-pixel pitch so seams repeat over whole rooms.
+# Full-cell stone. M is the room-floor color, and the renderer also maps
+# O to the floor color on black walls. P is the room-tinted highlight.
 WALLS={'vwall':'ns','hwall':'ew','tlcorn':'es','trcorn':'ws',
        'blcorn':'ne','brcorn':'nw','crwall':'nesw',
        'tuwall':'new','tdwall':'sew','tlwall':'nsw','trwall':'nse'}
+
+COURSES=plate("""
+AAAAAAAAAAAAAAAA
+RRRRRRRRRRRRRRRR
+PPPPPPPPPPPPPPPP
+RRAAAARRRRAAAARR
+QQQRAQQQQQQRAQQQ
+RRRRAQRRRRRRAQRR
+RRRRAQRRRRRRAQRR
+AAAAAAAAAAAAAAAA
+QRAQQQQQQRAQQQQQ
+RRAQRRRRRRAQRRRR
+RRARRRRRRRARRRRR
+AAAAAAAAAAAAAAAA
+PPPPPPPPPPPPPPPP
+RRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRR
+AAAAAAAAAAAAAAAA
+""")
+PILLAR=plate("""
+AAAAAAAAAAAAAAAA
+ARRRRRRRRRRRRRRA
+ARQQQQQQQQQQQQRA
+ARQAAAAAAAAAARRA
+ARQARPPPPPPRARRA
+ARQAPQRRRRPRARRA
+ARQAPRRAARPRARRA
+ARQAPRAZWAPRARRA
+ARQAPRAWVAPRARRA
+ARQAPRRAARPRARRA
+ARQARPPPPPRAARRA
+ARQAAAAAAAAAARRA
+ARRRRRRRRRRRRRRA
+ARRAAAAAAAAAARRA
+ARRRRRRRRRRRRRRA
+AAAAAAAAAAAAAAAA
+""")
+
+def transpose(p):
+    return ''.join(p[16*x+y] for y in range(16) for x in range(16))
+
 def wall(exits):
-    if exits=='ns':
-        p=wall('ew')
-        return ''.join(p[16*x+y] for y in range(16) for x in range(16))
-    a=Canvas()
-    def contains(x,y):
-        h,v=3<=x<=12,3<=y<=12
-        return ((h and v) or (v and (x<3 and 'w' in exits or x>12 and 'e' in exits))
-                or (h and (y<3 and 'n' in exits or y>12 and 's' in exits)))
+    if exits=='ew':return COURSES
+    if exits=='ns':return transpose(COURSES)
+    # Continue the masonry into the post only on connected sides.
+    # At a corner choose the nearer face along the diagonal.
+    pixels=list(PILLAR)
     for y in range(16):
         for x in range(16):
-            if not contains(x,y):continue
-            mort=(x+(y//4%2)*5)%10
-            c='A' if y%4==3 or not mort else 'R' if y%4==2 or mort==9 else 'P' if y%4==0 else 'M'
-            if c=='P' and mort in (1,2):c='Q'
-            if not all(contains(x+i,y+j) for i,j in ((0,-1),(-1,0),(1,0),(0,1))):c='A'
-            elif not contains(x,y+2) or not contains(x+2,y):c='R'
-            elif not contains(x,y-2) or not contains(x-2,y):c='P'
-            a.dot(x,y,c)
-    if len(exits)>2 or exits not in ('ns','ew'):
-        a.stamp(4,4,'AARRRRAA/APQQQQRA/AQPPPPRA/AQPWWPRA/ARPWVPRR/ARPPPMRA/ARRRRRRA/AAAAAAAA')
-    return a.tile()
+            dx,dy=min(x,15-x),min(y,15-y)
+            if dx<=dy and dx<3 and ('w' if x<8 else 'e') in exits:
+                pixels[y*16+x]=COURSES[y*16+x]
+            elif dy<=dx and dy<3 and ('n' if y<8 else 's') in exits:
+                pixels[y*16+x]=COURSES[x*16+y]
+    return ''.join(pixels)
 
 def door(s):
     # Two bare jambs, a folded oak leaf or a closed arch with an off-center
     # latch. Keep an open walking lane on both open orientations.
     if s=='ndoor':
         return plate("""
-AAA..........AAA
-APA..........APA
-AQA..........AQA
-ARA..........ARA
-AA............AA
+AAAA........AAAA
+APQA........AQPA
+AQRA........ARQA
+ARRA........ARRA
+AAAA........AAAA
 ................
 ................
 ................
 ................
 ................
 ................
-AA............AA
-APA..........APA
-AQA..........AQA
-ARA..........ARA
-AAA..........AAA
+AAAA........AAAA
+APQA........AQPA
+AQRA........ARQA
+ARRA........ARRA
+AAAA........AAAA
 """)
     if s[1]=='o':
         p=plate("""
 AAAA........AAAA
-APQA........APQA
-AQRA........AQRA
-AAAA........AAAA
-AXKAA...........
-AKJXKA..........
-AKAKJA..........
-AKJAHA..........
-AKJAJA..........
-AKAAXA..........
-AKJKA...........
-AXKA............
-AAAA........AAAA
-APQA........APQA
-AQRA........AQRA
+RRQA........AQRR
+PPQA........AQPP
+RAAA........ARRR
+QXKAA.......ARQQ
+RKKXKA......AQRR
+RKAKJA......ARRR
+AKJAHA......AAAA
+QKJAJA......ARQQ
+RKAAXA......AQRR
+RKJKA.......ARRR
+AXKA........AAAA
+PPQA........AQPP
+RRQA........AQRR
+RRRA........ARRR
 AAAA........AAAA
 """)
-        return p if s[0]=='h' else ''.join(p[x*16+y] for y in range(16) for x in range(16))
+        return p if s[0]=='h' else transpose(p)
     p=plate("""
-.....AAAAAA.....
-...AAPOPOOPAA...
-..AOPRAAAARPOA..
-.APRAAXKXKAARPA.
-.APAXKJKXJKKAPA.
+AAAAAAAAAAAAAAAA
+AQQAAPQPQQPAAQQA
+ARAQPRAAAARPQARA
+AAPRAAXKXKAARPAA
+ARPAXKJKXJKKAPRA
 AQRAKKJKKJKKARQA
 APAAXKJKKJKJAAPA
 APAAPPPAKJKJAAPA
@@ -118,7 +151,7 @@ AQAAPPPAKJKJAAQA
 AQAAXKJKKJKJAAQA
 ARAAXJJKJJJJAARA
 AAARJJJJJJJJRAAA
-..AAAAAAAAAAAA..
+AAAAAAAAAAAAAAAA
 """)
     if s[0]=='v':p=''.join(p[i^15] for i in range(256))
     return p
