@@ -34,7 +34,7 @@ python3 "$here/hooks.py"
 python3 "$here/locks.py"
 python3 "$here/desktop.py"
 build/cc -c "$here/trace.c" -o build/trace.o
-cp "$here/tiles/bridge.h" "$here/tiles/zone.h" "$here/tiles/itemgate.h" "$here/tiles/inventory.h" include/
+cp "$here/tiles/oracle.h" "$here/tiles/bridge.h" "$here/tiles/zone.h" "$here/tiles/itemgate.h" "$here/tiles/inventory.h" include/
 gcc -w -I../native/include "$here/tiles/list.c" ../native/src/{monst,objects}.o -o build/extract
 build/extract > build/entities.tsv
 gcc -std=gnu89 -w -I../native/include "$here/tiles/relic_list.c" -o build/extract_relics
@@ -120,3 +120,4 @@ stage "Classifying monsters and checking silhouettes"
 python3 "$here/tiles/monster/guide.py" "$work"
 python3 "$here/tiles/monster/validate.py" "$work"
 stage "Build verified"
+

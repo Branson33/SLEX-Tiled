@@ -1,18 +1,20 @@
-/* SLEX Tiled 1.4.3 desktop hub. Check for updates on opening. Play remains offline.
+/* SLEX Tiled 1.5.0 desktop hub. Check for updates on opening. Play remains offline.
  * Link with crypt32, shell32, user32 and gdi32. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <shellapi.h>
 #include <wincrypt.h>
 #include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
 
-#define TITLE L"SLEX Tiled 1.4.3"
+#define TITLE L"SLEX Tiled 1.5.0"
 #define COUNT(a) (sizeof(a)/sizeof((a)[0]))
 #define ROOT_CAP 32768
-#define WIDTH 704
-#define HEIGHT 484
+#define WIDTH 780
+#define HEIGHT 534
 static WCHAR LOG[]=L"Update.log";
 #define CURRENT L"Releases\\CURRENT"
 #define PENDING L"Releases\\PENDING"
@@ -26,12 +28,12 @@ static WCHAR LOG[]=L"Update.log";
 #ifndef CLIENT_SHA256
 #error Define CLIENT_SHA256 as the 64-character lowercase SHA-256 string of Client/Update.exe
 #endif
-#define BG RGB(10,18,22)
-#define SLAB RGB(20,33,38)
-#define LINE RGB(52,76,82)
+#define BG RGB(11,13,32)
+#define SLAB RGB(20,21,44)
+#define LINE RGB(65,62,97)
 #define INK RGB(235,242,237)
-#define SOFT RGB(173,194,197)
-#define MINT RGB(134,223,194)
+#define SOFT RGB(181,185,218)
+#define MINT RGB(136,230,213)
 #define GOLD RGB(248,201,119)
 #define BAD RGB(255,158,146)
 
@@ -40,7 +42,7 @@ static const char client_hash[]=CLIENT_SHA256;
 typedef char check_hash_len[(sizeof client_hash==65)?1:-1];
 static WCHAR root[ROOT_CAP], application[ROOT_CAP], command[ROOT_CAP], cwd[ROOT_CAP];
 static WCHAR hubdir[ROOT_CAP];
-static int transferred;
+static int transferred,skipped_startup;
 static HWND hub, view;
 static HFONT small, normal, titlefont, mono, keyfont;
 static HBRUSH paper;
@@ -374,6 +376,7 @@ static void viewlog(void)
     }
     while(pos && (lines[pos-1]=='\r'||lines[pos-1]=='\n'))--pos;
     lines[pos]=0;
+    skipped_startup=!wcscmp(lines,L"Offline mode. Startup checks skipped.");
     SetWindowTextW(view,lines);SendMessageW(view,EM_SETSEL,pos,pos);
     SendMessageW(view,EM_SCROLLCARET,0,0);
 done:
@@ -447,7 +450,7 @@ static void action(int kind)
         e=GetLastError();CloseHandle(pinned);pinned=INVALID_HANDLE_VALUE;
         failed(L"Cannot write the update log. Check for a second update window or extract the game to a writable folder.",e);return;
     }
-    last_size=-1;
+    last_size=-1;skipped_startup=0;
     si.cb=sizeof si;si.dwFlags=STARTF_USESTDHANDLES;
     si.hStdOutput=si.hStdError=writer;
     si.hStdInput=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,NULL);
@@ -489,6 +492,7 @@ static void poll(void)
         }
         else if(prior==STARTCHECK && code && valid && !blocked)status(L"Check incomplete. Offline play available",GOLD);
         else if(code || !valid)status(L"Action stopped. Check the log below.",BAD);
+        else if(prior==STARTCHECK && skipped_startup)status(L"Ready to play offline",MINT);
         else if(prior==ONLINE||prior==CONFIRMED||prior==STARTCHECK)status(L"Update check complete",MINT);
         else if(prior==RECOVER)status(L"Launch failed. Previous game restored",GOLD);
         else status(L"Previous game restored",MINT);
@@ -523,6 +527,131 @@ static void show_log(void)
     if(result<=32)failed(L"Cannot open the update log.",(DWORD)result);
 }
 
+/* A small top-down RGB DIB. The landscape is drawn once. Only the stars
+ * and window lights are refreshed on subsequent frames. */
+#define SKY_H 144
+static unsigned int sky[SKY_H][WIDTH],night[SKY_H][WIDTH];
+
+static int sat(int k){return k<0?0:k>255?255:k;}
+static unsigned int colour(int r,int g,int b)
+{
+    return ((unsigned)sat(r)<<16)|((unsigned)sat(g)<<8)|(unsigned)sat(b);
+}
+static unsigned int blend(unsigned int a,unsigned int b,int t)
+{
+    int c=sat(t),d=255-c;
+    return colour(((a>>16)*d+(b>>16)*c)/255,
+                  (((a>>8)&255)*d+((b>>8)&255)*c)/255,
+                  ((a&255)*d+(b&255)*c)/255);
+}
+static unsigned int dust(unsigned int a)
+{
+    a^=a>>16;a*=0x7feb352dU;a^=a>>15;a*=0x846ca68bU;return a^(a>>16);
+}
+static void point(int x,int y,unsigned int c,int opacity)
+{
+    if((unsigned)x<WIDTH && (unsigned)y<SKY_H)
+        sky[y][x]=blend(sky[y][x],c,opacity);
+}
+static void glow(int x,int y,int r,unsigned int c,int opacity)
+{
+    int i,j;
+    for(j=-r;j<=r;++j)for(i=-r;i<=r;++i){
+        int a=r*r-i*i-j*j;
+        if(a>0)point(x+i,y+j,c,opacity*a/(r*r));
+    }
+}
+static void tower(int x,int y,int r,int roof)
+{
+    int i,j;
+    for(j=y-roof;j<SKY_H;++j){
+        int k=j<y?(j-y+roof)*(r+3)/roof:r;
+        for(i=-k;i<=k;i++)
+            point(x+i,j,i==-k?0x6b668d:i<0?0x282447:0x12132b,255);
+        if(j==y||j==y+3)
+            for(i=-r-2;i<=r+2;i++)point(x+i,j,0x090d1b,255);
+    }
+    for(j=y-roof-6;j<=y-roof;++j)point(x,j,0xf6d791,255);
+    for(j=y+8;j<y+23;j+=9)
+        for(i=-r+3;i<=r-3;i+=5){
+            glow(x+i,j,4,0xf19952,72);
+            point(x+i,j-1,0xffd698,245);point(x+i,j,0xffb356,255);
+            point(x+i,j+1,0xff9037,240);
+        }
+}
+static void landscape(void)
+{
+    int x,y,i,j,cx=WIDTH/2;
+    for(x=0;x<WIDTH;++x){
+        double wave=sin(x*.025)+.54*sin(x*.049+.6);
+        double curtain=.8+.14*sin(.22*x)+.06*sin(.69*x);
+        int mountain=101+(int)(12*sin(x*.027)+6*sin(x*.089)+3*sin(.25*x))+(int)(dust(x)%5);
+        int peak=118+(int)(7*sin(.056*x)+3*sin(.13*x))+(int)(dust(x*19)%4);
+        int v1=80+(int)(21*wave),v2=57+(int)(17*sin(.032*x+1.8));
+        for(y=0;y<SKY_H;++y){
+            int dx=x-cx,dy=y-48,dist=dx*dx+dy*dy;
+            int d1=y-v1,d2=y-v2;
+            unsigned int col=blend(0x0a0a20,0x6551ae,y*y/60);
+            col=blend(col,0x39edcf,(int)((d1>0?149-d1*11:149+d1*2)*curtain));
+            col=blend(col,0xb794fc,(int)((d2>0?123-d2*5:123+d2*3)*curtain));
+            col=blend(col,0xc99af5,175-dist/44);
+            if(dist>=43*43-35 && dist<=43*43+35)col=blend(col,0xffe4bb,182);
+            if(dist<=33*33)col=blend(0xfff2c6,0xf7ab9e,(dy+34)*3);
+            if(y>=mountain)col=0x333158;
+            if(y>=peak)col=0x201e41;
+            col=blend(col,0x0c0c20,(abs(dx)-59)*2);
+            sky[y][x]=col;
+        }
+    }
+    tower(cx,71,9,30);tower(cx-19,87,6,22);tower(cx+17,90,6,26);
+    tower(cx+30,107,4,18);tower(cx-32,109,5,14);
+    for(x=0;x<WIDTH;x++){
+        int ridge=95+abs(x-cx)/2+(int)(dust(x)%5);
+        int front=132+(int)(5*sin(x*.049)+4*sin(x*.081));
+        if(front<ridge)ridge=front;
+        for(y=ridge;y<SKY_H;++y)point(x,y,0x0b0d20,255);
+        if(dust(x+903)%9==0 && abs(x-cx)>51){
+            int h=7+(int)(dust(x+57)%18);
+            for(j=0;j<=h;j++){
+                int radius=(j+j%5)/5;
+                for(i=-radius;i<=radius;i++)
+                    point(x+i,ridge-h+j,0x0b0d20,255);
+            }
+        }
+    }
+    memcpy(night,sky,sizeof sky);
+}
+static void starlight(unsigned int ms)
+{
+    int i,k;
+    memcpy(sky,night,sizeof sky);
+    for(i=0;i<152;++i){
+        unsigned int s=dust(i+8);
+        int x=(int)(s%WIDTH),y=(int)((s>>12)%108);
+        int pulse=(int)((ms/(12+s%15)+s)%360);
+        if(pulse>180)pulse=360-pulse;
+        if((y>24&&y<112&&(x<296||x>456))||(abs(x-WIDTH/2)<42&&y>12))continue;
+        if(i%10==0){
+            glow(x,y,5,0x97e6ff,pulse/2);
+            for(k=-3;k<=3;k++){
+                point(x,y+k,0xffdeb5,pulse-abs(k)*38);
+                point(x+k,y,0xb8f6ff,pulse-abs(k)*50);
+            }
+        }
+        point(x,y,0xfff8dc,pulse+35);
+    }
+    for(i=0;i<22;++i){
+        unsigned int seed=dust(80+i);
+        int age=(int)((ms/(47+i)+seed)%88);
+        int x=WIDTH/2-111+(int)(seed%223)+(int)(6*sin(age*.075+i));
+        int y=134-age;
+        int brightness=age<44?age*5:(88-age)*5;
+        glow(x,y,4,0xff9740,brightness/3);
+        point(x,y,0xffe5a1,brightness);
+    }
+}
+
+static BOOL animate;
 static HFONT face(const WCHAR *name,int size,int weight)
 {
     return CreateFontW(-size,0,0,0,weight,FALSE,FALSE,FALSE,DEFAULT_CHARSET,
@@ -540,50 +669,98 @@ static void label(HDC dc,int x,int y,int w,int h,HFONT f,COLORREF color,const WC
     DrawTextW(dc,text,-1,&r,DT_NOPREFIX|DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS|align);
     SelectObject(dc,old);
 }
+static void lozenge(HDC dc,int x,int y,int radius,COLORREF col)
+{
+    int k;
+    for(k=-radius;k<=radius;k++)
+        box(dc,x-radius+abs(k),y+k,1+2*(radius-abs(k)),1,col);
+}
+static void rule(HDC dc,int x,int y,int w,COLORREF c)
+{
+    box(dc,x,y,w,1,c);
+    lozenge(dc,x,y,2,c);lozenge(dc,x+w,y,2,c);
+}
 static void paint(HWND win)
 {
-    PAINTSTRUCT ps;
+    PAINTSTRUCT ps;BITMAPINFO bitmap={0};
     HDC dc=BeginPaint(win,&ps);
-    box(dc,0,0,WIDTH,HEIGHT,BG);box(dc,0,0,WIDTH,90,SLAB);
-    box(dc,0,89,WIDTH,1,LINE);
-    if(hero)DrawIconEx(dc,26,21,hero,48,48,0,NULL,DI_NORMAL);
-    label(dc,89,14,260,39,titlefont,INK,L"SLEX Tiled",DT_LEFT);
-    label(dc,91,53,275,22,mono,GOLD,L"1.4.3   /   WINDOWS x64",DT_LEFT);
-    label(dc,336,17,341,20,mono,SOFT,
-          active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
-          active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
-    label(dc,327,40,350,28,mono,valid?MINT:BAD,build_label,DT_RIGHT);
-    label(dc,26,164,350,25,small,SOFT,L"Play the selected build offline",DT_LEFT);
-    label(dc,381,164,297,25,small,SOFT,L"Check the selected release channel",DT_RIGHT);
-    box(dc,26,206,652,1,LINE);
-    label(dc,26,217,510,32,normal,valid&&!blocked?accent:BAD,
-          !valid?L"Invalid selection. Check Releases / CURRENT.":
-          blocked>0?L"Build withdrawn. Choose Update or Rollback.":
-          blocked<0?L"Cannot read withdrawals. Check for updates.":state,DT_LEFT);
-    if(busy && busy!=PLAY){
-        int travel=(int)((GetTickCount64()/16)%200);
-        if(travel>100)travel=200-travel;
-        box(dc,542,231,136,3,LINE);box(dc,542+travel,231,36,3,GOLD);
+    if(ps.rcPaint.top<SKY_H){
+        HDC frame=CreateCompatibleDC(dc);
+        HBITMAP surface=frame?CreateCompatibleBitmap(dc,WIDTH,SKY_H):NULL;
+        HGDIOBJ prior=surface?SelectObject(frame,surface):NULL;
+        HDC dst=prior?frame:dc;
+        bitmap.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);
+        bitmap.bmiHeader.biWidth=WIDTH;bitmap.bmiHeader.biHeight=-SKY_H;
+        bitmap.bmiHeader.biPlanes=1;bitmap.bmiHeader.biBitCount=32;
+        starlight(animate?(unsigned int)GetTickCount64():1000);
+        SetDIBitsToDevice(dst,0,0,WIDTH,SKY_H,0,0,0,SKY_H,sky,&bitmap,DIB_RGB_COLORS);
+        lozenge(dst,63,68,39,RGB(103,92,91));lozenge(dst,63,68,38,BG);
+        lozenge(dst,63,68,33,RGB(72,71,105));
+        lozenge(dst,63,68,32,RGB(35,37,67));
+        if(hero)DrawIconEx(dst,42,47,hero,42,42,0,NULL,DI_NORMAL);
+        label(dst,117,33,208,48,titlefont,RGB(255,238,195),L"SLEX Tiled",DT_LEFT);
+        label(dst,119,82,201,24,mono,MINT,L"1.5.0   /   WINDOWS x64",DT_LEFT);
+        label(dst,467,45,283,20,mono,GOLD,
+              active_source==0?L"ACTIVE BUILD   /   OFFICIAL TAG":
+              active_source==1?L"ACTIVE BUILD   /   EXPERIMENTAL":L"ACTIVE BUILD",DT_RIGHT);
+        label(dst,452,69,298,28,mono,valid?INK:BAD,build_label,DT_RIGHT);
+        if(prior){
+            BitBlt(dc,0,0,WIDTH,SKY_H,frame,0,0,SRCCOPY);
+            SelectObject(frame,prior);
+        }
+        if(surface)DeleteObject(surface);
+        if(frame)DeleteDC(frame);
     }
-    box(dc,26,257,652,115,LINE);box(dc,27,258,650,113,SLAB);
-    label(dc,26,439,652,31,small,SOFT,
-      experimental==1?L"Experimental follows development commits. Each build has its own saves.":
-      experimental==0?L"Stable receives approved releases from official tags. Each build has its own saves.":
-      L"Check the channel files before updating. You can still play offline.",DT_LEFT);
+    if(ps.rcPaint.bottom>SKY_H){
+        box(dc,0,SKY_H,WIDTH,HEIGHT-SKY_H,BG);
+        rule(dc,30,151,342,LINE);rule(dc,408,151,342,LINE);
+        lozenge(dc,390,151,6,GOLD);lozenge(dc,390,151,4,BG);lozenge(dc,390,151,1,MINT);
+        label(dc,30,221,351,23,small,SOFT,L"Launch the active build offline",DT_CENTER);
+        label(dc,399,221,351,23,small,SOFT,L"Check the selected release channel",DT_CENTER);
+        COLORREF statusink=valid&&!blocked?accent:BAD;
+        lozenge(dc,36,270,5,statusink);
+        label(dc,51,253,605,32,normal,statusink,
+              !valid?L"Invalid selection. Check Releases / CURRENT.":
+              blocked>0?L"Build withdrawn. Choose Update or Rollback.":
+              blocked<0?L"Cannot read withdrawals. Check for updates.":state,DT_LEFT);
+        if(busy && busy!=PLAY){
+            int travel=(int)((GetTickCount64()/16)%200);
+            if(travel>100)travel=200-travel;
+            rule(dc,620,270,130,LINE);box(dc,620+travel,269,30,3,GOLD);
+        }
+        box(dc,30,293,720,119,LINE);box(dc,31,294,718,117,SLAB);
+        box(dc,30,293,18,1,GOLD);box(dc,30,293,1,12,GOLD);
+        box(dc,732,411,18,1,GOLD);box(dc,749,400,1,12,GOLD);
+        label(dc,26,486,728,30,small,SOFT,
+            experimental==1?L"Experimental follows development commits. Each build has its own saves.":
+            experimental==0?L"Stable receives approved releases from official tags. Each build has its own saves.":
+            L"Check the channel files before updating. You can still play offline.",DT_CENTER);
+    }
     EndPaint(win,&ps);
 }
 static void button(DRAWITEMSTRUCT *item)
 {
-    WCHAR caption[64];HDC dc=item->hDC;
-    RECT r=item->rcItem;
+    WCHAR caption[64];HDC dc=item->hDC;RECT r=item->rcItem;
     int w=r.right,h=r.bottom,primary=item->CtlID==PLAY,updatebtn=item->CtlID==ONLINE;
     int disabled=item->itemState&ODS_DISABLED,pressed=item->itemState&ODS_SELECTED;
-    COLORREF field=disabled?SLAB:pressed?LINE:primary?MINT:updatebtn?GOLD:SLAB;
-    COLORREF text=disabled?RGB(104,126,127):pressed?INK:primary||updatebtn?BG:INK;
+    int focus=item->itemState&ODS_FOCUS,k;
+    COLORREF edge=disabled?LINE:primary?MINT:updatebtn?RGB(189,167,251):focus?GOLD:RGB(86,80,124);
+    COLORREF text=disabled?RGB(145,144,170):primary&&!pressed?RGB(11,32,43):INK;
     GetWindowTextW(item->hwndItem,caption,COUNT(caption));
-    box(dc,0,0,w,h,LINE);box(dc,1,1,w-2,h-2,field);
+    box(dc,0,0,w,h,edge);
+    for(k=1;k<h-1;k++){
+        int shade=(h-k)*28/h;
+        COLORREF c=disabled?SLAB:pressed?LINE:primary?RGB(94+shade,206+shade,190+shade):
+            updatebtn?RGB(60+shade,44+shade,103+shade):RGB(26+shade/3,25+shade/3,50+shade/3);
+        box(dc,1,k,w-2,1,c);
+    }
+    if(primary||updatebtn){
+        COLORREF mark=disabled?LINE:primary&&!pressed?RGB(51,141,143):edge;
+        rule(dc,21,h/2,43,mark);rule(dc,w-64,h/2,43,mark);
+        lozenge(dc,72,h/2,3,mark);lozenge(dc,w-72,h/2,3,mark);
+    }
     label(dc,0,pressed?1:0,w,h,primary||updatebtn?keyfont:normal,text,caption,DT_CENTER);
-    if(item->itemState&ODS_FOCUS){
+    if(focus){
         InflateRect(&r,-4,-4);DrawFocusRect(dc,&r);
     }
 }
@@ -597,20 +774,23 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
     switch(msg){
     case WM_CREATE:
         hub=win;
-        addbutton(PLAY,26,111,318,49,L"Play");
-        addbutton(ONLINE,360,111,318,49,L"Update");
-        addbutton(CHANNEL,26,390,264,42,L"Channel: Stable");
-        addbutton(ROLLBACK,302,390,187,42,L"Rollback");
-        addbutton(VIEWLOG,501,390,177,42,L"View log");
+        addbutton(PLAY,30,168,351,50,L"Play");
+        addbutton(ONLINE,399,168,351,50,L"Update");
+        addbutton(CHANNEL,30,432,284,44,L"Channel: Stable");
+        addbutton(ROLLBACK,330,432,202,44,L"Rollback");
+        addbutton(VIEWLOG,548,432,202,44,L"View log");
         view=CreateWindowExW(0,L"EDIT",L"Play opens the active build. Pick a channel below and press Update to install its latest release.\r\n\r\nRollback returns to the previous game and its saves.",
                  WS_CHILD|WS_VISIBLE|WS_VSCROLL|ES_MULTILINE|ES_READONLY|ES_AUTOVSCROLL,
-                 37,269,630,95,win,(HMENU)(INT_PTR)110,GetModuleHandleW(NULL),NULL);
+                 43,305,694,95,win,(HMENU)(INT_PTR)110,GetModuleHandleW(NULL),NULL);
         if(!view || !GetDlgItem(win,PLAY) || !GetDlgItem(win,ONLINE) ||
            !GetDlgItem(win,CHANNEL) || !GetDlgItem(win,ROLLBACK) || !GetDlgItem(win,VIEWLOG))return -1;
         SendMessageW(view,WM_SETFONT,(WPARAM)mono,TRUE);
         EnableWindow(GetDlgItem(win,VIEWLOG),GetFileAttributesW(LOG)!=INVALID_FILE_ATTRIBUTES);
         refresh();
         if(!SetTimer(win,1,400,NULL))return -1;
+        landscape();
+        if(!SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION,0,&animate,0))animate=TRUE;
+        if(animate&&!SetTimer(win,2,50,NULL))animate=FALSE;
         return 0;
     case WM_SETFOCUS:SetFocus(GetDlgItem(win,busy?VIEWLOG:valid&&!blocked?PLAY:ROLLBACK));return 0;
     case WM_ERASEBKGND:return 1;
@@ -627,8 +807,15 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
         }
         return 0;
     case WM_TIMER:
+        if(wp==2){
+            if(!IsIconic(win) && busy!=PLAY && GetActiveWindow()==win){
+                RECT banner={0,0,WIDTH,SKY_H};
+                InvalidateRect(win,&banner,FALSE);
+            }
+            return 0;
+        }
         if(busy && busy!=PLAY){
-            RECT area={26,217,678,249};
+            RECT area={613,259,756,278};
             InvalidateRect(win,&area,FALSE);
         }
         {
@@ -650,7 +837,7 @@ static LRESULT CALLBACK window(HWND win,UINT msg,WPARAM wp,LPARAM lp)
             return 0;
         }
         DestroyWindow(win);return 0;
-    case WM_DESTROY:PostQuitMessage(0);return 0;
+    case WM_DESTROY:KillTimer(win,1);KillTimer(win,2);PostQuitMessage(0);return 0;
     }
     return DefWindowProcW(win,msg,wp,lp);
 }
@@ -677,7 +864,7 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
     if(!SetCurrentDirectoryW(root))goto start_failed;
     hero=LoadIconW(app,MAKEINTRESOURCEW(101));
     small=face(L"Segoe UI",15,FW_NORMAL);normal=face(L"Segoe UI",17,FW_SEMIBOLD);
-    titlefont=face(L"Segoe UI",30,FW_BOLD);keyfont=face(L"Segoe UI",21,FW_BOLD);
+    titlefont=face(L"Palatino Linotype",38,FW_BOLD);keyfont=face(L"Segoe UI",21,FW_BOLD);
     mono=face(L"Consolas",15,FW_NORMAL);paper=CreateSolidBrush(SLAB);
     wc.hInstance=app;wc.lpfnWndProc=window;wc.lpszClassName=L"SlexTiledLauncher13";
     wc.hCursor=LoadCursorW(NULL,MAKEINTRESOURCEW(32512));wc.hIcon=hero;
@@ -708,3 +895,4 @@ int WINAPI WinMain(HINSTANCE app,HINSTANCE previous,LPSTR args,int show)
 start_failed:
     MessageBoxW(NULL,L"Cannot open the launcher. Extract the entire ZIP to a short local folder.",TITLE,MB_ICONERROR|MB_OK);return 1;
 }
+

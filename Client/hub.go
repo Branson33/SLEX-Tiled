@@ -15,7 +15,7 @@ import (
 	"strings"
 )
 
-const generation = 10403
+const generation = 10500
 const maxPatch = 24 << 20
 
 type hubRelease struct {
@@ -186,3 +186,4 @@ func launchHub(root, exe string) bool {
 	cmd.Process.Release()
 	return true
 }
+

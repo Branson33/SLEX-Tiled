@@ -39,7 +39,7 @@ def build():
     assert main.count('moveloop();') == 1 and 'extern int recover_main' in main
     main = main.replace('extern int recover_main', '#include "fixture.c"\n#include "inventory.inc"\n#include "pickup.inc"\n#include "extrasheet.inc"\nextern int recover_main')
     main = main.replace('goto not_recovered;', 'goto not_recovered;\n        qa_restored=1;')
-    main = main.replace('moveloop();', 'if (getenv("TILE_QA_SHEETS")) qa_sheets(); else if (getenv("TILE_QA_PICKUP")) qa_pickup(); else if (qa_restored) { qa_verify(); look_here(0,FALSE); } else if (getenv("TILE_QA_INVENTORY")) qa_inventory(); else qa_run();\n    moveloop();')
+    main = main.replace('moveloop();', 'if (getenv("TILE_QA_SHEETS")) qa_sheets(); else if (getenv("TILE_QA_PICKUP")) qa_pickup(); else if (qa_restored) { qa_verify(); look_here(0,FALSE); } else if (getenv("TILE_QA_INVENTORY")) qa_inventory(); else qa_run();\n    if (getenv("TILE_QA_TURN")) { (void) fflush(stdout); fprintf(stderr,"[QA:after pile]"); (void) fflush(stderr); }\n    moveloop();')
     main = main.replace('newgame();', 'srandom(2023); srand(2023); newgame();')
     (work/'unixmain.c').write_text(main, encoding='latin1')
     probe = (tiles/'probe.c').read_text().replace('void tile_page_icons(', 'void unused_page_icons(')
@@ -96,30 +96,37 @@ def read(name):
 
 def play(restore=False):
     options = '-u TileQA -p Valkyrie -r human -g female -a neutral'.split()
-    env = dict(TERM='xterm', HOME=str(work), NETHACKDIR=str(work), PATH=os.environ['PATH'])
+    env = dict(TERM='xterm', TILE_QA_TURN='1', HOME=str(work), NETHACKDIR=str(work), PATH=os.environ['PATH'])
     if restore:
         for name in ('panel.txt','pile-icons.txt','qa.tsv'):
             (work/name).rename(work/('new-'+name))
     with (work/('restore.log' if restore else 'tty.log')).open('w', encoding='latin1') as log:
         p = pexpect.spawn(str(work/'live'), options, cwd=str(work), env=env,
-                          dimensions=(30,160), encoding='latin1', timeout=120, searchwindowsize=8192, maxread=8192)
+                          dimensions=(30,160), encoding='latin1', timeout=30, maxread=8192)
         p.logfile_read = log
         try:
-            ration_count=0
+            # Synchronize on the fixture returning from look_here, not the
+            # wording or repetition of item names in a terminal redraw.
             for _ in range(36):
-                p.expect_exact('--More--')
-                # Each observed page contributes its own lines. A file can
-                # already contain a later page while the PTY is draining.
-                ration_count+=p.before.count('food ration')
-                complete=ration_count>=18
-                p.send(' ')
-                if complete:
+                if p.expect_exact(['--More--','[QA:after pile]']) == 1:
                     break
+                p.send(' ')
             else:
-                raise AssertionError('The item pile never opened')
-            # Wait for the first real turn. An early S can be consumed by
-            # the TTY while it clears the final pile popup after long runs.
-            p.expect_exact('Exp1 T1')
+                raise AssertionError('The item pile never closed')
+            # Count the icons actually published by the hook on BOTH runs.
+            rows = [line.split()[1:] for line in read('pile-icons.txt').splitlines()]
+            icons = [int(v) for row in rows for v in row if int(v)]
+            ration = next(int(row['actual']) for row in csv.DictReader(
+                read('qa.tsv').splitlines(), delimiter='\t') if row['test']=='ration')
+            assert ration and icons.count(ration) == 18, (restore, ration, icons)
+            # A new message can still page after the pile closes. Wait for
+            # the first real turn before sending S, never bypass a prompt.
+            for _ in range(16):
+                if p.expect_exact(['Exp1 T1', '--More--']) == 0:
+                    break
+                p.send(' ')
+            else:
+                raise AssertionError('First turn did not start')
             p.delaybeforesend=0.2
             p.send('S')
             for _ in range(16):
@@ -129,6 +136,11 @@ def play(restore=False):
                 p.send(' ' if choice==0 else 'y')
             else:
                 raise AssertionError('The game failed to save')
+        except Exception:
+            log.flush()
+            print('Restore' if restore else 'New game', 'terminal tail:',
+                  repr(read('restore.log' if restore else 'tty.log')[-2500:]))
+            raise
         finally:
             p.close()
     assert p.exitstatus == 0 and any((work/'save').iterdir())
@@ -197,3 +209,4 @@ play(restore=True)
 test_inventory(work)
 test_pickup(work)
 test_sheets(work)
+

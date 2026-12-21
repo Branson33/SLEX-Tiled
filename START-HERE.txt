@@ -1,9 +1,16 @@
-SLEX Tiled 1.4.3 launcher   /   Windows x64
+SLEX Tiled 1.5.0 launcher   /   Windows x64
 
 Extract the whole ZIP into a new, writable folder. Keep earlier installs.
 Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
 needed. F2 opens controls, F5 fits the map, and F11 toggles fullscreen.
 Use Shift+S at a normal turn and confirm before switching versions.
+
+Click a visible creature or its row to inspect it without spending a turn.
+Scroll over the list or an open card to see more. HP and conditions reflect
+the individual. Armor, speed and innate resistances describe its species.
+Click your character or the bottom bar for attributes and full status.
+Esc closes the card. At a quarter of maximum HP or less, the health bar
+pulses when Windows animations are enabled.
 
 Opening the launcher checks for launcher and game updates. Wait for the
 check to finish before playing. If offline, play your installed game.

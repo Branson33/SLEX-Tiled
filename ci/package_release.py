@@ -60,10 +60,10 @@ def package(stage,source,out,key,revision,port,repo):
         f"{quality['monster']:,} monster slots, {quality['object']:,} object slots, "
         f"{quality['artifacts']:,} artifact variants and {quality['trap']:,} traps."),encoding='utf8')
     shutil.copyfile(stage/'comparison'/'Report.html',game/'Update-report.html')
-    (game/'Checks.txt').write_text('SLEX Tiled 1.3  /  Linux companion with production game hooks\n'+'\n'.join(logs)+'\n')
+    (game/'Checks.txt').write_text('SLEX Tiled 1.5  /  Linux companion with production game hooks\n'+'\n'.join(logs)+'\n')
     (game/'BuildId.txt').write_text(key+'\n')
     (game/'Revision.txt').write_text(revision+'\n')
-    (game/'Release.txt').write_text('SLEX Tiled 1.3\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
+    (game/'Release.txt').write_text('SLEX Tiled 1.5\n'+'\n'.join(k+'  '+v for k,v in details.items() if k not in ('files','tests'))+'\n')
     out.mkdir(parents=True,exist_ok=True)
     from build_launcher import compile_pair
     hub,client=compile_pair(stage,stage/'SLASHEM-Extended-master/build/hero.res',repo)
