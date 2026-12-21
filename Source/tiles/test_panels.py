@@ -129,7 +129,7 @@ static void TextOutA(int dc,int x,int y,const char*s,int len){
  if(!strcmp(s,"MENU")||!strcmp(s,"JOURNAL"))generic_title++;
  if(!strcmp(s,"INVENTORY"))inv_title++;
  if(!strcmp(s,"PICK UP")){inv_title++;pick_title++;}
- if(!strcmp(s,"TILED  1.3"))tiled++;
+ if(!strcmp(s,"TILED  1.5"))tiled++;
  assert(strcmp(s,"CONSOLE")&&strcmp(s,"ASCII")); if(!strcmp(s,"ADVENTURER"))mode_text++;
 }
 static void TextOutW(int dc,int x,int y,WCHAR *s,int len){
@@ -460,9 +460,132 @@ static void bow_check(void){
  }
  assert(string_pixel&&wood_pixel);
 }
+/* Use production publication, sampling and drawing. All creatures share a
+   name so that a card which tracks a row, name or cell cannot pass as an ID. */
+static void arcana_checks(void){
+ static OracleState state;
+ int i,x,y,k,seen[ORACLE_MAX]={0};
+ int sizes[][2]={{704,461},{800,600},{1280,720},{1920,1080},{3440,1440},{400,270}};
+ int last;
+ unsigned long focus;
+ assert(fraction(121,-1,5)==0&&fraction(121,0,0)==0&&fraction(121,7,0)==0);
+ assert(fraction(121,INT_MAX-1,INT_MAX)==120&&fraction(121,INT_MAX,2)==121);
+ assert(fraction(121,1,INT_MAX)==1&&fraction(120,19,30)==76);
+ memset(tty,0,sizeof tty);memset(keys,0,sizeof keys);memset(consumed_key,0,sizeof consumed_key);
+ keyboard_ok=1;keystrokes=guide=pending=ox=oy=zoom=0;
+ width=1920;height=1080;world=1;cols=80;rows=25;
+ info.dwSize=(COORD){80,25};info.dwCursorPosition=(COORD){0,0};
+ tile_reset();tile_joined("");tile_cell(W/2,H/2,'@',HERO_TILE,1,0);
+ state.valid=1;state.hp=37;state.maxhp=83;state.mp=9;state.maxmp=51;
+ state.turn=257;state.level=7;state.ac=-4;state.depth=14;state.gold=500L;
+ strcpy(state.name,"Athena");
+ for(y=0;y<H;y++)for(x=0;x<W;x++)if(x!=W/2||y!=H/2){
+  i=state.count++;
+  OracleMonster *m=&state.monsters[i];
+  m->x=x;m->y=y;m->uid=10000UL+i;m->tile=1+i%20;m->hp=14;m->maxhp=29;
+  m->level=6;m->ac=3;m->speed=12;m->mr=10;m->attitude=i%3;
+  strcpy(m->name,"hound");strcpy(m->species,"hell hound");
+  strcpy(m->traits,"Fast, warm-blooded");strcpy(m->defenses,"Fire");
+  m->attack_count=2;strcpy(m->attacks[0],"Bite  3d6");strcpy(m->attacks[1],"Breath  3d6");
+  tile_cell(x,y,'d',m->tile,0,0);tty[(y+1)*80+x].Char.UnicodeChar='d';
+ }
+ tile_oracle(&state);
+ /* A game-side buffer may be changed immediately on return. */
+ state.hp=1;state.mp=0;state.monsters[0].hp=1;
+ assert(sample());draw();
+ assert(!gate&&oracle.hp==37&&oracle.mp==9&&oracle.monsters[0].hp==14);
+ assert(best_count==W*H-1&&best_count==state.count&&best_rows>0&&best_start==0);
+ for(i=0;i<best_count;i++){
+  k=best_ids[i];assert(k>=0&&k<state.count&&!seen[k]++);
+ }
+ /* Malformed publication sizes never overwrite the previous frame. */
+ tile_oracle(NULL);state.count=-1;tile_oracle(&state);
+ state.count=ORACLE_MAX+1;tile_oracle(&state);state.count=W*H-1;
+ assert(!sample()&&oracle.hp==37&&oracle.count==state.count);
+ x=best_x+32;y=best_y+best_row/2;
+ assert(x>0&&x<width&&y>0&&y<height&&best_rows<best_count);
+ /* Wheel input over the roster scrolls only that surface. */
+ astral_wheel(x,y,-1);draw();assert(best_start>0&&!zoom&&!scroll);
+ astral_wheel(x,y,-4096);draw();assert(best_start+best_rows==best_count);
+ last=best_ids[best_count-1];focus=oracle.monsters[last].uid;
+ astral_click(x,y+(best_rows-1)*best_row);draw();
+ assert(selected_uid==focus&&!keystrokes);
+ proc(0,WM_KEYDOWN,27,0);proc(0,WM_KEYDOWN,27,1L<<30);draw();
+ assert(!selected_uid&&!keystrokes);
+ astral_wheel(x,y,4096);draw();assert(best_start==0);
+ /* Selecting a tile opens its own ID, even if its row was off screen.
+    Closing the card, or showing the hero, consumes no gameplay input. */
+ assert(astral_click(lens_x+lens_n/2,lens_y+lens_n/2));draw();
+ assert(selected_uid==oracle.monsters[0].uid);
+ assert(astral_click(card_x+card_w-20,card_y+18));draw();assert(!selected_uid);
+ assert(!astral_click(30,hud_y+hud_h)&&!hero_open);
+ assert(astral_click(32,hud_y+23));draw();assert(hero_open&&!selected_uid);
+ proc(0,WM_KEYDOWN,27,0);draw();assert(!hero_open&&!keystrokes);
+ /* Nearby targets remain visible at high zoom. Panning must change
+    membership and remove the old selection, without touching the hero. */
+ zoom=6;draw();assert(best_count>0&&best_count<state.count);
+ for(i=0;i<best_count;i++)assert(oracle.monsters[best_ids[i]].x>0);
+ focus=oracle.monsters[best_ids[best_start]].uid;
+ astral_click(best_x+32,best_y+best_row/2);draw();assert(selected_uid==focus);
+ keys[VK_SHIFT]=keys[VK_CONTROL]=128;
+ for(i=0;i<22;i++)proc(0,WM_KEYDOWN,VK_LEFT,0);
+ keys[VK_SHIFT]=keys[VK_CONTROL]=0;
+ draw();assert(!selected_uid&&best_count>0&&!keystrokes);
+ for(i=0;i<best_count;i++)assert(oracle.monsters[best_ids[i]].x<W/2);
+ proc(0,WM_KEYDOWN,VK_F5,0);draw();assert(!ox&&!oy&&!zoom&&best_count==state.count);
+ /* Delete one target, leave stale data for a different tile and keep a
+    third target with the same name. No stale card or previous row survives. */
+ state.count=3;
+ state.monsters[1].hp=0;
+ tile_cell(2,0,'.',ROOM_FLOOR_ID,0,0);
+ tile_oracle(&state);assert(sample());draw();
+ assert(best_count==1&&best_ids[0]==0&&!best_start&&oracle.hp==1&&!oracle.mp);
+ astral_click(best_x+32,best_y+best_row/2);draw();
+ assert(selected_uid==state.monsters[0].uid);
+ state.monsters[0].uid+=50000;state.monsters[0].hp=27;
+ tile_oracle(&state);assert(sample());draw();assert(best_count==1&&!selected_uid);
+ /* Exercise long names, full attack lists, extreme values, unusual HP
+    and energy capacities, polymorph, snapping and high DPI layouts. */
+ state.count=1;state.polymorphed=1;state.maxmp=0;state.maxhp=INT_MAX;state.hp=INT_MAX-1;
+ state.monsters[0].attack_count=8;
+ memset(state.monsters[0].name,'N',sizeof(state.monsters[0].name)-1);
+ for(i=0;i<8;i++)memset(state.monsters[0].attacks[i],'A',sizeof(state.monsters[0].attacks[i])-1);
+ tile_oracle(&state);assert(sample());
+ for(i=0;i<(int)(sizeof sizes/sizeof *sizes);i++){
+  width=sizes[i][0];height=sizes[i][1];draw();
+  assert(best_count==1&&best_rows>0&&best_row>0);
+  astral_click(best_x+32,best_y+best_row/2);draw();
+  assert(selected_uid==state.monsters[0].uid);
+  if(width<=800){
+   assert(card_max>0&&card_skip==0);
+   assert(astral_wheel(card_x+24,card_y+52,-4096));draw();
+   assert(card_skip==card_max&&!best_start&&!zoom);
+   assert(astral_wheel(card_x+24,card_y+52,4096));draw();assert(!card_skip);
+  }
+  proc(0,WM_KEYDOWN,27,0);draw();assert(!selected_uid&&!keystrokes);
+ }
+ /* Conditions occupy the 2nd and occasionally later rows of WinTTY. */
+ {
+  const char *line="Dlvl:14 $500 HP37(83) Pw9(51) AC-4 Exp7 T257 Blind";
+  char effects[256];
+  memset(status,0,sizeof status);
+  for(i=0;line[i];i++)status[1][i].Char.UnicodeChar=line[i];
+  for(i=0;i<6;i++)status[2][i].Char.UnicodeChar="Hungry"[i];
+  oracle_effects(effects,sizeof effects);
+  assert(strstr(effects,"Blind")&&strstr(effects,"Hungry")&&!strstr(effects,"T257"));
+ }
+ /* Even a legal full-length snapshot can contain off-map sentinels. */
+ state.monsters[0].x=-1;state.monsters[1].x=W;state.monsters[2].y=H;
+ state.monsters[1].hp=5;state.count=3;
+ tile_oracle(&state);assert(sample());draw();assert(!best_count&&!selected_uid);
+ state.valid=0;state.count=0;tile_oracle(&state);tile_reset();
+ assert(sample());draw();assert(!oracle.valid&&!best_count&&!selected_uid&&!gate);
+ puts("PASS creature visibility, full-map list, scroll, click, Escape, stale identity, pan, six HUD sizes and player snapshots");
+}
+
 int main(void){
  bow_check();
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();arcana_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''
@@ -472,3 +595,4 @@ with tempfile.TemporaryDirectory() as d:
  extra=['-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-g'] if '--sanitize' in sys.argv else []
  subprocess.run(['gcc','-std=c11','-O1',*extra,'-I'+str(here),str(f),'-lm','-o',d+'/test'],check=True)
  subprocess.run([d+'/test'],check=True)
+

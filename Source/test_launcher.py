@@ -1,4 +1,4 @@
-"""Test the 1.4.3 hub without running downloaded software or a Windows VM.
+"""Test the 1.5.0 hub without running downloaded software or a Windows VM.
 
 python3 Source/test_launcher.py 'SLEX Tiled.exe' [--client Client/Update.exe] [--sanitize]
 GCC executes the production path, channel, withdrawal, process, progress and refresh
@@ -14,6 +14,8 @@ HERE=Path(__file__).resolve().parent
 
 HEADER=r'''
 #include <stdio.h>
+#include <math.h>
+typedef int BOOL;
 #include <stdint.h>
 #include <wchar.h>
 #include <string.h>
@@ -208,6 +210,15 @@ static int GetExitCodeProcess(HANDLE f,DWORD *code){assert(f==files+5);*code=res
 
 CASES=r'''
 int main(void){
+ landscape();
+ assert(sky[30][WIDTH/2]!=sky[30][0]);
+ starlight(0);assert(memcmp(sky,night,sizeof sky));
+ static unsigned int first[SKY_H][WIDTH];
+ memcpy(first,sky,sizeof first);
+ starlight(5000);assert(memcmp(first,sky,sizeof sky));
+ starlight(0xffffffffU);starlight(0);
+ assert(!memcmp(first,sky,sizeof sky));
+ printf("PASS launcher landscape, motion, tick wrap and repeatability.\n");
  WCHAR id[42];
  char damaged[]=ID;
  wcscpy(root,L"C:\\Game & Ω\\");
@@ -324,7 +335,7 @@ def mock(sanitize):
         c=Path(tmp)/'mock.c'; exe=Path(tmp)/'hub'
         c.write_text(HEADER+source[source.index('#define TITLE'):source.index('static HFONT face(')]+CASES)
         extra=['-no-pie','-fsanitize=address,undefined','-fno-sanitize-recover=all'] if sanitize else []
-        subprocess.run(['gcc','-std=c11','-O1',*extra,str(c),'-o',str(exe)],check=True)
+        subprocess.run(['gcc','-std=c11','-O1',*extra,str(c),'-lm','-o',str(exe)],check=True)
         subprocess.run([str(exe)],check=True)
 
 def verify(path,client):
@@ -333,7 +344,7 @@ def verify(path,client):
     assert data[pos:pos+4]==b'PE\0\0'
     assert struct.unpack_from('<H',data,pos+4)[0]==0x8664
     assert struct.unpack_from('<H',data,pos+24+68)[0]==2
-    for term in ['SLEX Tiled 1.4.3','Update.exe ',
+    for term in ['SLEX Tiled 1.5.0','Update.exe ',
                  'Play','Update','Rollback','Update.log','Releases\\CURRENT','Channel: Stable',
                  'Channel: Experimental','Client\\Update.exe','SLEX Tiled.exe','Revision.txt',
                  'Recover ','Releases\\WITHDRAWN','BuildId.txt','Channel.txt',
@@ -358,3 +369,4 @@ if __name__=='__main__':
     args=parser.parse_args()
     mock(args.sanitize)
     if args.hub:verify(args.hub,args.client)
+
