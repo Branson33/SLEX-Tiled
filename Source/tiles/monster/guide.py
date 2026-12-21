@@ -99,7 +99,21 @@ def lore(native):
                 out.setdefault(line.strip().casefold(),n)
     return out
 
-def enrich(m,kit,refs,drawings,art):
+def enrich(m,kit,refs,drawings,art,plates=None):
+    # Check the frozen source against its artist archive and the finished
+    # drawing against both its source and the game's final pixel digest.
+    t=m['tile']
+    original=art[t][1]
+    if plates and t:
+        master,trail=plates
+        from registry import sha
+        bound=master.appearance(m['key'],m['signature'])
+        require(bound and bound[0]==m['status'],'Master binding mismatch for '+m['name'])
+        original=bound[1]
+        kind,label,before,after=trail[t-1]
+        require(kind in ('monster','workshop') and sha(original)==before and sha(art[t][1])==after,
+                'Unverified illustration for '+m['name'])
+        if before!=after:m['illustration']=label
     m['gear']=kit.get(m['slot'],[])
     if m['name'].casefold() in refs:m['encyclopedia_line']=refs[m['name'].casefold()]
     shape=form.classify(m)
@@ -123,7 +137,7 @@ def enrich(m,kit,refs,drawings,art):
     if design.get('warnings'):tags.append('warning')
     if m['status']=='Study':
         p,desc=drawings[(m['family'],m['name'])]
-        require(p==art[m['tile']][1] and ANSI[m['color']] in p,'Study palette or binding mismatch for '+m['name'])
+        require(p==original and ANSI[m['color']] in p and ANSI[m['color']] in art[t][1],'Study palette or binding mismatch for '+m['name'])
         m['artist']=desc
         m['plate']=CURATED.get(m['name'],m['name'])
         if m['name'] in CURATED:tags.append('interpretation')
@@ -133,7 +147,7 @@ def enrich(m,kit,refs,drawings,art):
         require(m['phase']==src.get('phase',1)=={'Fauna':1,'People':2,'Undead':3,'Myth':4,'Element':5,'Oddity':6,'Portrait':m['phase'],'Heritage':m['phase'],'Special':8}[m['status']] and all(m[k]==src[k] for k in ('family','name','signature')) and
                 (src['traits_hash']==m['traits_hash'] or sound_only(m)),
                 'Review changed monster definition for '+m['name'])
-        require(p==art[m['tile']][1] and all(c in p for c in design['inks']+[ANSI[m['color']]]),
+        require(p==original and all(c in p and c in art[t][1] for c in design['inks']+[ANSI[m['color']]]),
                 'Monster palette or binding mismatch for '+m['name'])
         m['artist']=src['note']
         if 'review68' in src:
@@ -145,7 +159,7 @@ def enrich(m,kit,refs,drawings,art):
         src=drawings[m['key']]
         pixels=art[m['tile']][1]
         require(all(m[k]==src[k] for k in ('family','name','signature','traits_hash','phase'))
-                and src['digest']==code(pixels) and src['note'] and not src['reason']
+                and src['digest']==code(original) and src['note'] and not src['reason']
                 and all(c in pixels for c in design['inks']+[ANSI[m['color']]]),
                 'Generated design or palette mismatch for '+m['name'])
         m['artist']=src['note']
@@ -157,6 +171,8 @@ def enrich(m,kit,refs,drawings,art):
         if 'M5_JONADAB' in m['flags']:tags.append('invented')
         if 'M2_DEMON' in m['flags']:tags.append('demonic')
         if 'M2_UNDEAD' in m['flags']:tags.append('undead')
+    if m.get('illustration'):
+        m['artist']=m['illustration']
     if m['status']=='Candidate':tags.append('legacy')
     m['tags']=list(dict.fromkeys(tags))
     # Compare structure BEFORE accents. Names, hues, raw stats, slot and lore
@@ -268,10 +284,12 @@ def main(stage):
     pictures.update(collection.upgrades())
     arrivals=load(root/'arrival-art.json')
     pictures.update({k:v for k,v in arrivals.items() if v.get('digest')})
+    from registry import Registry
+    plates=(Registry(root,master=True),json.loads(gzip.decompress((root/'mural.json.gz').read_bytes())))
     rows=[]
     for m in facts.load(native,windows,root/'catalog.tsv'):
         require(m['slot']==len(rows),'Duplicate monster slot')
-        enrich(m,kit,refs,pictures,art)
+        enrich(m,kit,refs,pictures,art,plates)
         if m['key'] in arrivals and arrivals[m['key']]['reason']:
             m['review_reason']=arrivals[m['key']]['reason']
             m['tags'].append('review')

@@ -198,7 +198,7 @@ def emit(root,tsv,dest,base,edits,registry=None):
   by_symbol[sym]=t
  fx=effects.runtime(art,by_symbol)
  (dest/'effects.json').write_text(json.dumps(fx))
- dup=duplicates(art);summary=collections.defaultdict(collections.Counter)
+ summary=collections.defaultdict(collections.Counter)
  output=[];arrays=dict(tileTerrain=[],tileMon=[],tileObj=[],tileNamed=[],tileRelic=[a["tile"] for a in relics] or [0],relicType=[a["slot"] for a in relics] or [0],relicHue=[int(a.get("explicit",False)) for a in relics] or [0])
  arrays.update(fx)
  for r in rows:
@@ -214,18 +214,31 @@ def emit(root,tsv,dest,base,edits,registry=None):
  with (dest/'catalog.tsv').open('w',encoding='utf-8',newline='') as f:
   w=csv.writer(f,delimiter='\t');w.writerow(header);w.writerows(output)
  (dest/'items.json').write_text(json.dumps(index))
+ # Capture the unmodified source before painting. This keeps all prior
+ # protection checks in force for edits, source changes and frozen art.
+ if registry:
+  (dest/'art.json').write_text(json.dumps(art))
+  registry.capture(dest,edits=edits)
+  registry.save(dest/'underpainting.json.gz')
+ from mural import Edition
+ edition=Edition(art)
+ edition.apply(rows,mapping,key,index,relics,rooms,fx)
+ edition.save(dest)
+ (dest/'items.json').write_text(json.dumps(index))
+ (dest/'artifacts.json').write_text(json.dumps(relics))
+ dup=duplicates(art)
  result=dict(items=itemdata['stats'],artifacts=sum(1 for a in relics if a["tile"]),slots=len(rows),keys=len(mapping),sprites=len(art)-1,distinct=len(set(p for n,p in art[1:])),summary=summary,duplicate_groups={k:len(v) for k,v in dup.items()},changes={k:len(v) for k,v in delta.items()})
  for file,value in [('snapshot',snapshot),('changes',delta),('duplicates',dup),('summary',result),('art',art)]:
   (dest/(file+'.json')).write_text(json.dumps(value,sort_keys=True,indent=2 if file=='summary' else None))
  if registry:
-  registry.capture(dest,edits=edits)
-  registry.save(dest/'registry.json.gz')
-  (dest/'preservation.json').write_text(json.dumps(dict(saved=registry.preserved,events=registry.events,stored_images=len(registry.data['images'])),indent=2))
+  display=Registry().capture(dest,seed=True,edits=edits)
+  display.save(dest/'registry.json.gz')
+  (dest/'preservation.json').write_text(json.dumps(dict(saved=registry.preserved,events=registry.events,stored_images=len(display.data['images']),layer='source'),indent=2))
   (dest/'decisions.json').write_text(json.dumps(edits,sort_keys=True))
  require(art[665][0]=='human' and art[1168][0]=='corpse','Special tile index changed')
  import grip
  with open('classic.h','w') as f:
-  grip.emit(f,index,len(art))
+  grip.emit(f,index,len(art),relics,edition.equipped)
   for name,values in arrays.items():
    print('static const int '+name+'[]={',file=f)
    for i in range(0,len(values),128):print(','.join(map(str,values[i:i+128]))+',',file=f)
@@ -252,7 +265,7 @@ def emit(root,tsv,dest,base,edits,registry=None):
 if __name__=='__main__':
  root=Path(sys.argv[1]);tsv=Path(sys.argv[2]) if len(sys.argv)>2 else here/'entities.tsv'
  prior=Path(os.environ.get('SLEX_PRIOR',here.parent/'Audit'))
- registry=Registry(prior)
+ registry=Registry(prior,master=True)
  decisions=read(here/'decisions.json')
  if os.environ.get('SLEX_EDITS'):
   incoming=read(Path(os.environ['SLEX_EDITS']))
