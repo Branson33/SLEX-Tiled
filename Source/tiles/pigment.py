@@ -41,6 +41,7 @@ def color_words(family,label):
  if family=='scroll':return []
  low=re.sub('[-_/]+',' ',label.casefold())
  low=re.sub(r"\s+",' ',low).strip()
+ if family=='artifact':low=re.sub(r'\btinfoil\b','silver',low)
  if family=='food' and low in {'orange','peach','lemon','pear','melon'}:return {'orange':['C'],'peach':['L'],'lemon':['H'],'pear':['G'],'melon':['F']}[low]
  if family=='potion' and low in ('blueberry','light red','dark','milky','chocolate','berry','clear','yoghurt','tannin','black lily','pearl grey'):
   return list({'blueberry':'E','light red':'U','dark':'R','milky':'N','chocolate':'J','berry':'Y','clear':'Z','yoghurt':'O','tannin':'J','black lily':'A','pearl grey':'QN'}[low])
