@@ -74,7 +74,7 @@ try {
   [Shot]::Launcher("Launcher2")
 } finally { if(!$hub.HasExited){$hub.Kill()} }
 $inspected=0
-foreach ($d in @(16,24,18,11,14,20,26,9)) {
+foreach ($d in @(16,24,18,11,14,20,26,9,1)) {
   $env:PHOTO_LEVEL="$d"
   $dir="room$d"
   Copy-Item game $dir -Recurse
@@ -85,6 +85,16 @@ foreach ($d in @(16,24,18,11,14,20,26,9)) {
     Start-Sleep -Milliseconds 1000
     for ($i=0; $i -lt 60 -and !(Test-Path "$dir/photo.txt") -and !$p.HasExited; $i++) { [Shot]::Key(32) }
     if (Test-Path "$dir/photo.txt") {Get-Content "$dir/photo.txt"} else {Write-Warning "Blocked $d"; continue}
+    if ($d -eq 1) {
+      Start-Sleep -Milliseconds 600
+      [void][Shot]::Save($dir,"Opening",1280,960,$false)
+      [Shot]::Key(115)
+      [void][Shot]::Save($dir,"FirstRoom",1280,960,$false)
+      [Shot]::Key(73)
+      [void][Shot]::Save($dir,"FirstInventory",1280,960,$false)
+      [Shot]::Key(27)
+      continue
+    }
     [void][Shot]::Save($dir,"Floor$d",1920,1080,$false)
     [Shot]::Key(115)
     [void][Shot]::Save($dir,"Detail$d",1920,1080,$false)

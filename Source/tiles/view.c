@@ -484,7 +484,7 @@ static void paint(HWND win,HDC target){
   }
   if(rail){
    lens_x=(mapw-mw*n)/2;lens_y=start+(end-start-mh*n)/2;
-   lens_n=n;lens_sx=sx;lens_sy=sy;
+   lens_n=n;lens_sx=sx;lens_sy=sy;lens_mw=mw;lens_mh=mh;
    best_x=w-rail+2;best_width=rail-10;
    focus=match_view(sx,sy,mw,mh);
    linebox(dc,5,start,mapw-10,end-start-2,AURORA);
@@ -578,7 +578,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
    TRACKMOUSEEVENT tr={sizeof tr,TME_LEAVE,win,0};
    TrackMouseEvent(&tr);best_hover=next;InvalidateRect(win,NULL,FALSE);
   }
-  if(next>=0||on_card(pt.x,pt.y)||(hud_w&&pt.y>=hud_y&&pt.y<hud_y+hud_h))
+  if(!guide&&(next>=0||on_card(pt.x,pt.y)||hero_target(pt.x,pt.y)))
    SetCursor(LoadCursorW(NULL,MAKEINTRESOURCEW(32649)));
   return 0;
  }

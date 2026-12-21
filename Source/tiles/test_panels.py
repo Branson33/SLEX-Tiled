@@ -468,6 +468,15 @@ static void arcana_checks(void){
  int sizes[][2]={{704,461},{800,600},{1280,720},{1920,1080},{3440,1440},{400,270}};
  int last;
  unsigned long focus;
+ {
+  char b[24];
+  strength_text(b,sizeof b,18);assert(!strcmp(b,"18"));
+  strength_text(b,sizeof b,19);assert(!strcmp(b,"18/01"));
+  strength_text(b,sizeof b,117);assert(!strcmp(b,"18/99"));
+  strength_text(b,sizeof b,118);assert(!strcmp(b,"18/**"));
+  strength_text(b,sizeof b,119);assert(!strcmp(b,"19"));
+  strength_text(b,sizeof b,125);assert(!strcmp(b,"25"));
+ }
  assert(fraction(121,-1,5)==0&&fraction(121,0,0)==0&&fraction(121,7,0)==0);
  assert(fraction(121,INT_MAX-1,INT_MAX)==120&&fraction(121,INT_MAX,2)==121);
  assert(fraction(121,1,INT_MAX)==1&&fraction(120,19,30)==76);
@@ -518,6 +527,9 @@ static void arcana_checks(void){
  assert(astral_click(lens_x+lens_n/2,lens_y+lens_n/2));draw();
  assert(selected_uid==oracle.monsters[0].uid);
  assert(astral_click(card_x+card_w-20,card_y+18));draw();assert(!selected_uid);
+ assert(astral_click(lens_x+W/2*lens_n,lens_y+H/2*lens_n));draw();
+ assert(hero_open&&!selected_uid&&!keystrokes);
+ proc(0,WM_KEYDOWN,27,0);draw();assert(!hero_open&&!keystrokes);
  assert(!astral_click(30,hud_y+hud_h)&&!hero_open);
  assert(astral_click(32,hud_y+23));draw();assert(hero_open&&!selected_uid);
  proc(0,WM_KEYDOWN,27,0);draw();assert(!hero_open&&!keystrokes);

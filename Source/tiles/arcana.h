@@ -11,7 +11,7 @@
 #define ROSE RGB(255,131,142)
 static int best_count,best_start,best_rows,best_x,best_y,best_row,best_ids[ORACLE_MAX];
 static int best_right,best_bottom,best_width,best_hover=-1;
-static int lens_x,lens_y,lens_n,lens_sx,lens_sy;
+static int lens_x,lens_y,lens_n,lens_sx,lens_sy,lens_mw,lens_mh;
 static int card_x,card_y,card_w,card_h,card_skip,card_max;
 static int hud_y,hud_w,hud_h,hero_open,quiet_motion;
 static unsigned long selected_uid;
@@ -203,6 +203,12 @@ static void oracle_effects(char *text,size_t cap){
  if(*p=='T'&&p[1]>='0'&&p[1]<='9'){while(*p&&*p!=' ')p++;while(*p==' ')p++;}
  snprintf(text,cap,"%s",p);
 }
+/* NetHack uses 19..118 for exceptional strength, then offsets by 100. */
+static void strength_text(char *out,size_t cap,int value){
+ if(value==118)snprintf(out,cap,"18/**");
+ else if(value>18&&value<118)snprintf(out,cap,"18/%02d",value-18);
+ else snprintf(out,cap,"%d",value>118?value-100:value);
+}
 static void vitals(HDC d,int w,int y,int h){
  int tight=w<1050,face=tight?38:48,base=tight?155:clamp(w/5,210,325);
  int side=tight?154:clamp(w/4,260,460),slot=(w-side-base)/2,yy=y+(h-26-44)/2;
@@ -231,8 +237,8 @@ static void vitals(HDC d,int w,int y,int h){
   int span=min(156,w/6);
   for(i=0;i<6;i++){
    int tx=w/2+(i-3)*span;
-   if(i==0&&stats[i]==118)strcpy(buf,"18/**");else if(i==0&&stats[i]>18&&stats[i]<118)snprintf(buf,sizeof buf,"18/%02d",stats[i]-18);
-   else snprintf(buf,sizeof buf,"%d",i==0&&stats[i]>118?stats[i]-100:stats[i]);
+   if(!i)strength_text(buf,sizeof buf,stats[0]);
+   else snprintf(buf,sizeof buf,"%d",stats[i]);
    astral_font(d,tx,y+h-25,span/2-4,23,12,1,HAZE,name[i],2);
    astral_font(d,tx+span/2+4,y+h-25,span/2-4,23,14,1,PEARL,buf,0);
   }
@@ -257,6 +263,14 @@ static int match_view(int sx,int sy,int mw,int mh){
  qsort(best_ids,best_count,sizeof(int),compare_creatures);
  if(found<0)selected_uid=0;
  return found;
+}
+static int hero_target(int x,int y){
+ int dx=px-lens_sx,dy=py-lens_sy;
+ if(!hud_w)return 0;
+ if(y>=hud_y&&y<hud_y+hud_h&&x>=0&&x<hud_w)return 1;
+ if(!best_width||dx<0||dy<0||dx>=lens_mw||dy>=lens_mh||!frame[py][px].hero)return 0;
+ x-=lens_x+dx*lens_n;y-=lens_y+dy*lens_n;
+ return x>=0&&x<lens_n&&y>=0&&y<lens_n;
 }
 static int row_target(int x,int y){
  int i;
@@ -294,7 +308,7 @@ static int astral_click(int x,int y){
   else if(y>=card_y+card_h-35)astral_wheel(x,y,x<card_x+card_w/2?1:-1);
   return 1;
  }
- if(hud_w&&y>=hud_y&&y<hud_y+hud_h&&x>=0&&x<hud_w){
+ if(hero_target(x,y)){
   hero_open=!hero_open;selected_uid=0;card_skip=0;return 1;
  }
  if(best_width&&x>=best_x&&x<best_right&&y>=best_bottom-30&&y<best_bottom){
@@ -353,7 +367,8 @@ static void compendium(HDC d,int w,int top,int end,int index){
   astral_font(d,tx,y+2,space,best_row*2/5,small?14:16,1,selected?MOON:PEARL,m->name,0);
   if(small)snprintf(buf,sizeof buf,"%s",disposition(m));
   else snprintf(buf,sizeof buf,"%s    Lv %d",disposition(m),m->level);
-  astral_font(d,tx,y+best_row*2/5,space,best_row/3,small?11:13,0,color,buf,0);
+  /* Leave the right column clear even for high levels and long HP values. */
+  astral_font(d,tx,y+best_row*2/5,small?space:space*3/5-2,best_row/3,small||space<170?11:13,0,color,buf,0);
   if(!small){
    snprintf(buf,sizeof buf,"%d/%d",m->hp,m->maxhp);
    astral_font(d,tx+space*3/5,y+best_row*2/5,space-space*3/5,best_row/3,12,1,HAZE,buf,2);
@@ -407,7 +422,11 @@ static void creature_card(HDC d,int top,int end,int index,int map_width){
   snprintf(buf,sizeof buf,"Mana   %d / %d      Armor class   %d",oracle.mp,oracle.maxmp,oracle.ac);ENTRY(buf,JADE,0);
   snprintf(buf,sizeof buf,"Depth   %d      Gold   %ld      Turn   %d",oracle.depth,oracle.gold,oracle.turn);ENTRY(buf,PEARL,0);
   ENTRY("ATTRIBUTES",MOON,1);
-  snprintf(buf,sizeof buf,"STR %d   DEX %d   CON %d",oracle.str,oracle.dex,oracle.con);ENTRY(buf,PEARL,0);
+  {
+   char strength[24];
+   strength_text(strength,sizeof strength,oracle.str);
+   snprintf(buf,sizeof buf,"STR %s   DEX %d   CON %d",strength,oracle.dex,oracle.con);ENTRY(buf,PEARL,0);
+  }
   snprintf(buf,sizeof buf,"INT %d   WIS %d   CHA %d",oracle.intel,oracle.wis,oracle.cha);ENTRY(buf,PEARL,0);
   ENTRY("GAME STATUS",MOON,1);
   for(i=0;i<4;i++){

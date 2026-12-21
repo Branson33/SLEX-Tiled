@@ -57,7 +57,11 @@ p=Path('sys/share/pcmain.c')
 s=p.read_text('latin1')
 assert 'moveloop();' in s
 p.write_text(s.replace('moveloop();',r'''
-     {
+     if (getenv("PHOTO_LEVEL") && atoi(getenv("PHOTO_LEVEL"))==1) {
+       FILE *note=fopen("photo.txt","w");
+       if(note){fprintf(note,"Ordinary starting game, no additions\n");fclose(note);}
+       moveloop();
+     } else {
        d_level photo_level;
        int ix,iy,ii,nfloor=0,nbeast=0,nloot=0;
        int fx[COLNO*ROWNO],fy[COLNO*ROWNO];
