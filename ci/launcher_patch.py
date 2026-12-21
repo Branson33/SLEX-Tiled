@@ -1,11 +1,11 @@
-"""Repackage verified 1.3 games. Never update their IDs, bytes or channel pointers."""
+"""Repackage the verified 1.5 Stable game. Never update their IDs, bytes or channel pointers."""
 import argparse, hashlib, os, subprocess, sys, zipfile
 from pathlib import Path
 from build_launcher import ROOT, compile_pair
 from channels import digest, ensure
 
 REPO='Branson33/SLEX-Tiled'
-VERSIONS={'Stable':('20261218-015727-38f00bd5-d22372','135beaf343459b8907ccf025fe2d52d30744f105ed13dbe304651bcc8aaeadd6')}
+VERSIONS={'Stable':('20261221-190107-38f00bd5-b17c10','b4056eb31e74d74fdb1351bad6b2563261c438eb047e8df25e3289806eb29585')}
 def main(work,local):
     work=work.resolve()
     work.mkdir(parents=True,exist_ok=True)
@@ -15,7 +15,7 @@ def main(work,local):
     subprocess.run([os.environ.get('ZIG','zig'),'rc','/fo','hero.res','hero.rc'],cwd=work,check=True)
     hub,helper=compile_pair(work,work/'hero.res',REPO)
     pair={'SLEX Tiled.exe':hub,'Client/Update.exe':helper,'Client/GO-LICENSE.txt':ROOT/'Client/GO-LICENSE.txt'}
-    patch=out/'SLEX-Tiled-1.4.3-Launcher-Patch.zip'
+    patch=out/'SLEX-Tiled-1.5.0-Launcher-Patch.zip'
     with zipfile.ZipFile(patch,'w',zipfile.ZIP_DEFLATED) as z:
         for name,file in pair.items():z.write(file,name)
     products=[patch]
@@ -30,7 +30,7 @@ def main(work,local):
             subprocess.run(['curl','--fail','--location','--silent','--show-error','--proto','=https',
                          '--max-time','180','--retry','3',url,'-o',source],check=True)
         ensure(digest(source)==expected,'Published game archive hash failed')
-        archive=out/('SLEX-Tiled-1.4.3-'+track+'-Windows-x64.zip')
+        archive=out/('SLEX-Tiled-1.5.0-'+track+'-Windows-x64.zip')
         prefix='SLEX-Tiled/'
         with zipfile.ZipFile(source) as g,zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
             ensure(g.read('SLEX/BuildId.txt').decode().strip()==key and
