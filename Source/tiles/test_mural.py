@@ -9,11 +9,28 @@ from registry import check, read, sha, table
 
 
 def test_joins():
+    # The end of a course must meet the same stones on every rotation.
+    joint = scene.ground("hwall")[::16]
+    check(len(set(joint)) > 1, "Missing wall connector")
     for symbol, exits in scene.WALLS.items():
         p = scene.ground(symbol)
+        check(not set(p).intersection("MO"), f"{symbol} shows floor under masonry")
         edges = (p[:16], p[15::16], p[-16:], p[::16])
         for side, edge in zip("nesw", edges):
-            check(bool(edge.strip("M")) == (side in exits), f"{symbol} broken edge {side}")
+            check(edge == (joint if side in exits else "A"*16), f"{symbol} broken edge {side}")
+    for symbol in ("hcdoor", "vcdoor"):
+        check(not set(scene.ground(symbol)).intersection("MO"), f"{symbol} has gaps")
+    for symbol in ("hodoor", "vodoor", "ndoor"):
+        p = scene.ground(symbol)
+        rows = [p[i:i+16] for i in range(0, 256, 16)]
+        if symbol != "hodoor":
+            check(all(row == "M"*16 for row in rows[6:10]), f"{symbol} blocks east-west travel")
+        if symbol != "vodoor":
+            check(all(row[6:10] == "MMMM" for row in rows), f"{symbol} blocks north-south travel")
+        if symbol == "hodoor":
+            check(p[::16] == p[15::16] == joint, "Broken horizontal door jamb")
+        if symbol == "vodoor":
+            check(rows[0] == rows[-1] == joint, "Broken vertical door jamb")
     check(len(set(scene.TRAP_PLATES.values())) == len(scene.TRAP_PLATES),
           "Duplicate named trap plates")
 
