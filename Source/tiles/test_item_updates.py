@@ -72,6 +72,26 @@ def main():
     assert a[r[1]['tile']][1]==art[relics[1]['tile']][1]
     _,i,r=build([row(17,'armor','gauntlets',gloves[3],4)],[(17,title)],old,changed=[17])
     assert not i[17]['visible']['tile'] and not r[1]['tile']
+    # Wizard hats must follow the base type, even when a new artifact
+    # has no hat in its name or the upstream object number changes.
+    hats=['Time for the tinfoil hat...', 'Everyone can be a wizard!', 'The Large Azure Comet']
+    def headdress(slot,names):
+        rows=[row(slot,'armor','cornuthaum','conical hat',12),
+              row(slot+1,'armor','dunce cap','conical hat',12)]
+        art,index,relics=build(rows,[(slot,n) for n in names],{})
+        assert index[slot]['visible']==index[slot+1]['visible']
+        assert not index[slot]['known'] and not index[slot+1]['known']
+        designs={}
+        for rec in relics[1:]:
+            assert rec['tile'] and 'review' not in rec and rec['form'].startswith('Conical hat / '),rec
+            designs[rec['label']]=art[rec['tile']][1]
+        assert len({signature(p) for p in designs.values()})==len(names)
+        return designs
+    pix=headdress(1252,hats)
+    assert pix==headdress(73,hats[::-1])
+    assert min(pix[hats[0]].count(c) for c in 'QN')>=2 and pix[hats[1]].count('B')>=10
+    _,_,unknown=build([row(1,'armor','unrecognized contraption')],[(1,'Other')],{})
+    assert unknown[1]['review']=='Estimated shape from item family'
     # A future item class and exotic supplies are visibly distinct even
     # after normalizing the palette. No use of hidden identity or slot ID.
     group=[row(n+1,'tool','secret '+str(n),'grey and red whatsit '+str(n)) for n in range(48)]
@@ -88,6 +108,6 @@ def main():
                       ('Royal Jewel','crown'),('AntiShockRock','thunder'),
                       ('Watchdog',''),('Temporal Shard','hourglass'),('Mirrorshard','mirror')):
         assert (emblem(name) or '')==sign,(name,emblem(name))
-    print('PASS item and artifact slot shifts, concealed appearances, stale definitions, 2.99 rename, color and motif rules, and 96 distinct provisional objects and artifacts.')
+    print('PASS item and artifact slot shifts, concealed appearances, stale definitions, 2.99 rename, cornuthaums, color and motif rules, and 96 distinct provisional objects and artifacts.')
 
 if __name__=='__main__':main()

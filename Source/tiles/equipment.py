@@ -19,7 +19,7 @@ def draw(family,label,colors,seed):
  # Functional suffixes after a known equipment name don't change its outline.
  if ' of ' in s:
   head=s.split(' of ',1)[0].split()[-1]
-  if head in ('boots','helmet','helm','gauntlets','cloak','robe','shoes','shield','gloves','hat','armor','mail','cap','stilettos','heels','sandals','jacket','coat','suit','dress','shirt'):w=head
+  if head in ('boots','helmet','helm','gauntlets','cloak','robe','shoes','shield','gloves','hat','cornuthaum','armor','mail','cap','stilettos','heels','sandals','jacket','coat','suit','dress','shirt'):w=head
  if w=='wheels':w='disks'
  def has(*words):return any(x in s for x in words)
  c=colors[0]
@@ -161,6 +161,19 @@ def draw(family,label,colors,seed):
     if v%3 or has('nasal','steel'):st(7,y+5,'th/bb/bl/bb/ll')
     if u%4==0:stripe(12,4,11)
    if has('broken','ruined','dented'):st(6,y,'MMM/.M/.MM/..M')
+ elif w=='cornuthaum':
+  # Identified wizard hats. A plain "conical hat" keeps the shared
+  # unidentified design below, regardless of what it really is.
+  shape='Conical hat'
+  if c in 'QP' and 'N' in colors:
+   # A peaked metal hat with alternating light and dark folds.
+   st(2,1,'......N/.....NZ/.....NZP/....NZbP/....ZNbPP/...NZbPbP/...ZbNPbPR/..NZbZPbPR/..ZbZPPbPPR/.NZbZPNPbPR/.ZbZPNPPbPPR/NZZNbZZNPPbP/.PPbZPPbZPR')
+  else:
+   # A bent tip, narrow band, gold buckle and broad upturned brim.
+   st(3,1,'......hhh/....hhbbbl/...hbbll.l/...hbbbl/..hbNbbb/..hNbNbb/..hbNbbbl/.hbbbbbbbl',bool(v&1))
+   st(3,9,'hllHHHHlll/hXXHAAHXXl/hllHXXHlll')
+   st(1,12,'.hhbbbbbbbbbl./hhbbbbbbbbbbbl/.llllllllllll')
+   D(5 if v&1 else 10,8,accent)
  elif w in ('hat','fedora','toque','cap','crown','hood','bandana','shemagh'):
   shape='Hat'
   if w=='crown' or has('pope'):
