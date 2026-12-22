@@ -72,8 +72,16 @@ enum {SHIFT_PRESSED=1,RIGHT_CTRL_PRESSED=2,LEFT_CTRL_PRESSED=4,RIGHT_ALT_PRESSED
 #define DeleteDC(...)
 #define BitBlt(...)
 #define StretchBlt(...) scaled++
-#define SetDCBrushColor(...)
-#define FillRect(...)
+static int probe_bar,blocks,brush,block_ink[6];
+static RECT block_rect[6];
+#define SetDCBrushColor(dc,c) (brush=(c))
+static void record_fill(RECT *r){
+ if(probe_bar&&r->top==7){
+  assert(blocks<6);
+  block_rect[blocks]=*r;block_ink[blocks++]=brush;
+ }
+}
+#define FillRect(dc,r,b) record_fill(r)
 static int edges;
 #define FrameRect(...) edges++
 #define CreateFontW(...) 1
@@ -463,6 +471,25 @@ static void bow_check(void){
 }
 /* Use production publication, sampling and drawing. All creatures share a
    name so that a card which tracks a row, name or cell cannot pass as an ID. */
+static void wound_checks(void){
+ int widths[]={68,121,211,384};
+ probe_bar=1;
+ for(int i=0;i<4;i++)for(int h=5;h<=12;h+=7)for(int band=-1;band<=7;band++){
+  int w=widths[i],end=11;
+  blocks=0;wound_bar(0,11,7,w,h,band,ROSE);
+  if(band<1||band>6){assert(!blocks);continue;}
+  assert(blocks==6);
+  for(int j=0;j<6;j++){
+   RECT r=block_rect[j];
+   assert(r.left==(j?end+(h>6?4:2):11)&&r.right>r.left&&r.bottom==7+h);
+   assert((block_ink[j]==ROSE)==(j<band));
+   end=r.right;
+  }
+  assert(end==11+w);
+ }
+ probe_bar=0;
+ puts("PASS hidden bars and six discrete wound sections on rows and cards");
+}
 static void arcana_checks(void){
  static OracleState state;
  int i,x,y,k,seen[ORACLE_MAX]={0};
@@ -492,7 +519,7 @@ static void arcana_checks(void){
  for(y=0;y<H;y++)for(x=0;x<W;x++)if(x!=W/2||y!=H/2){
   i=state.count++;
   OracleMonster *m=&state.monsters[i];
-  m->x=x;m->y=y;m->uid=10000UL+i;m->tile=1+i%20;m->hp=14;m->maxhp=29;
+  m->x=x;m->y=y;m->uid=10000UL+i;m->tile=1+i%20;m->wounds=(i+4)%7;
   m->level=6;m->ac=3;m->speed=12;m->mr=10;m->attitude=i%3;
   strcpy(m->name,"hound");strcpy(m->species,"hell hound");
   strcpy(m->traits,"Fast, warm-blooded");strcpy(m->defenses,"Fire");
@@ -501,9 +528,9 @@ static void arcana_checks(void){
  }
  tile_oracle(&state);
  /* A game-side buffer may be changed immediately on return. */
- state.hp=1;state.mp=0;state.monsters[0].hp=1;
+ state.hp=1;state.mp=0;state.monsters[0].wounds=1;
  assert(sample());draw();
- assert(!gate&&oracle.hp==37&&oracle.mp==9&&oracle.monsters[0].hp==14);
+ assert(!gate&&oracle.hp==37&&oracle.mp==9&&oracle.monsters[0].wounds==4);
  assert(best_count==W*H-1&&best_count==state.count&&best_rows>0&&best_start==0);
  for(i=0;i<best_count;i++){
   k=best_ids[i];assert(k>=0&&k<state.count&&!seen[k]++);
@@ -549,13 +576,13 @@ static void arcana_checks(void){
  /* Delete one target, leave stale data for a different tile and keep a
     third target with the same name. No stale card or previous row survives. */
  state.count=3;
- state.monsters[1].hp=0;
+ state.monsters[1].uid=0;
  tile_cell(2,0,'.',ROOM_FLOOR_ID,0,0);
  tile_oracle(&state);assert(sample());draw();
  assert(best_count==1&&best_ids[0]==0&&!best_start&&oracle.hp==1&&!oracle.mp);
  astral_click(best_x+32,best_y+best_row/2);draw();
  assert(selected_uid==state.monsters[0].uid);
- state.monsters[0].uid+=50000;state.monsters[0].hp=27;
+ state.monsters[0].uid+=50000;state.monsters[0].wounds=0;
  tile_oracle(&state);assert(sample());draw();assert(best_count==1&&!selected_uid);
  /* Exercise long names, full attack lists, extreme values, unusual HP
     and energy capacities, polymorph, snapping and high DPI layouts. */
@@ -589,7 +616,7 @@ static void arcana_checks(void){
  }
  /* Even a legal full-length snapshot can contain off-map sentinels. */
  state.monsters[0].x=-1;state.monsters[1].x=W;state.monsters[2].y=H;
- state.monsters[1].hp=5;state.count=3;
+ state.monsters[1].uid=10001;state.count=3;
  tile_oracle(&state);assert(sample());draw();assert(!best_count&&!selected_uid);
  state.valid=0;state.count=0;tile_oracle(&state);tile_reset();
  assert(sample());draw();assert(!oracle.valid&&!best_count&&!selected_uid&&!gate);
@@ -598,7 +625,7 @@ static void arcana_checks(void){
 
 int main(void){
  bow_check();
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();arcana_checks();
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''

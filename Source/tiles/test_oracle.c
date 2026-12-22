@@ -1,5 +1,6 @@
 /* Compile with cc -std=c11 -Wall -Wextra -Werror test_oracle.c -o test_oracle */
 #include <assert.h>
+#include <limits.h>
 #include <stdio.h>
 #include <string.h>
 #include "oracle.h"
@@ -34,6 +35,13 @@
 #define M2_MAGIC (1UL << 22)
 #define NUMMONS 3
 #define DEADMONSTER(m) ((m)->mhp < 1)
+enum { PM_HERBALIST=1, PM_ALCHEMIST, PM_HEALER, PM_SCIENTIST, PM_EMPATH,
+       PM_NECROMANCER, PM_UNDERTAKER, MS_PAIN };
+static int role,race,sound,Hallucination,Blind;
+#define Role_if(id) (role==(id))
+#define Race_if(id) (race==(id))
+#define monstersoundtype(m) sound
+#define canseemon(m) (!Blind && cansee((m)->mx,(m)->my) && mon_visible(m))
 #define cansee(x,y) (vision[y][x])
 #define mon_visible(m) (!(m)->invisible)
 #define glyph_is_pet(g) ((g)>=20&&(g)<23)
@@ -60,7 +68,7 @@ struct monst {
         mtrapped,mstun,mconf,mcansee,mspeed,mx,my,mundetected,m_ap_type,invisible;
     char nickname[122];
 } *fmon,youmonst,population[ORACLE_MAX];
-struct {int ux,uy,ulevel,mh,mhmax,uhp,uhpmax,uen,uenmax,uac,ugold,uburied;} u;
+struct {int ux,uy,ulevel,mh,mhmax,uhp,uhpmax,uen,uenmax,uac,ugold,uburied,uswallow;struct monst *ustuck;} u;
 struct {int gameover;} program_state;
 static int viz_array=1,vision[21][80],glyphs[21][80],dark,restoring,PlayerUninformation,
            UninformationXtra,MonsterGlyphHallu,Upolyd,moves;
@@ -87,7 +95,26 @@ int main(void){
     oracle_sync();
     assert(last->valid && last->count==1 && last->hp==42 && last->mp==11);
     assert(last->monsters[0].x==78 && last->monsters[0].y==20);
-    assert(last->monsters[0].hp==4 && last->monsters[0].attitude==2);
+    assert(!last->monsters[0].wounds && last->monsters[0].attitude==2);
+    {
+        OracleMonster previous=last->monsters[0];
+        /* Neither a hidden HP change nor a change within a band can be
+           recovered from the snapshot, even for a named companion. */
+        m->mhp=m->mhpmax=120;oracle_sync();
+        assert(!memcmp(&previous,last->monsters,sizeof previous));
+        role=PM_HEALER;oracle_sync();assert(last->monsters[0].wounds==6);
+        m->mhp=90;oracle_sync();assert(last->monsters[0].wounds==4);
+        previous=last->monsters[0];
+        m->mhp=41;oracle_sync();assert(!memcmp(&previous,last->monsters,sizeof previous));
+        role=0;oracle_sync();assert(!last->monsters[0].wounds);
+        sound=MS_PAIN;oracle_sync();assert(last->monsters[0].wounds==4);
+        Hallucination=1;oracle_sync();assert(!last->monsters[0].wounds);
+        Hallucination=0;sound=0;race=PM_HERBALIST;
+        m->mhpmax=INT_MAX;m->mhp=INT_MAX/4*3+2;oracle_sync();assert(last->monsters[0].wounds==4);
+        m->mhp++;oracle_sync();assert(last->monsters[0].wounds==5);
+        m->mhpmax=0;oracle_sync();assert(!last->monsters[0].wounds);
+        race=0;m->mhp=4;m->mhpmax=56;oracle_sync();
+    }
     assert(!strcmp(last->monsters[0].name,"Basil"));
     assert(!strcmp(last->monsters[0].species,"red dragon"));
     assert(!strcmp(last->monsters[0].traits,"flies"));

@@ -9,7 +9,9 @@ Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHE
 
 The new health and mana bars show your current and maximum values. Health pulses at or below 25% when Windows animations are enabled. Click your hero or the bar for attributes and full status.
 
-The creature list follows the visible part of the map. Hover over a row to highlight the creature, then click the row or its tile to inspect without spending a turn. HP and conditions belong to the individual. Base armor, speed, attacks and innate resistances come from the species. Scroll over a card or list to read more. Press **Esc** to close the card.
+The creature list follows the visible part of the map. Hover over a row to highlight the creature, then click the row or its tile to inspect without spending a turn. Conditions belong to the individual. Base armor, speed, attacks and innate resistances come from the species. Scroll over a card or list to read more. Press **Esc** to close the card.
+
+Monster health follows the game's wound descriptions. Healers, Scientists, Empaths, Necromancers, Undertakers, Herbalists and Alchemists see a six-section bar. Other characters see it only for creatures that signal pain. Six lit sections mean healthy. The remaining five follow the game's uneven wound thresholds. The list and card never show exact monster HP. A stethoscope still gives its normal reading.
 
 Press **F2** for controls, **F3/F4** to zoom, **F5** to fit the level and **F11** for fullscreen.
 
