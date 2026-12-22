@@ -20,10 +20,15 @@ mock=r'''
 #define max(a,b) ((a)>(b)?(a):(b))
 #define ROOM_FLOOR_ID 24
 #define HERO_TILE 25
+#define TILED_S_corr 26
+#define TILED_S_litcorr 27
+static const int tileTerrain[28]={[TILED_S_corr]=28,[TILED_S_litcorr]=29};
+static const char artwork[32][257]={[1]="OPN",
+ [28]={[0]='P',[16*6+10]='P',[255]='P'},
+ [29]={[0]='P',[16*6+10]='O',[255]='P'}};
 static const unsigned char heroGrip[32]={0};
 #define SLEX_HELD(t) artwork[(t)]
 #include "inlay.h"
-static const char artwork[32][257]={"","OPN"};
 typedef unsigned char BYTE;
 typedef unsigned short WORD,WCHAR;
 typedef unsigned int UINT,DWORD;
@@ -623,10 +628,54 @@ static void arcana_checks(void){
  puts("PASS creature visibility, full-map list, scroll, click, Escape, stale identity, pan, six HUD sizes and player snapshots");
 }
 
+static void corridor_checks(void){
+ const int dot=16*6+10;
+ int t,i,s,changed,rose;
+ DWORD first[256];
+ const DWORD *src,*pixels;
+ Cell *a=&frame[0][0];
+ memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
+ oracle.valid=1;light_mode=LIGHT_FULL;quiet_motion=0;
+ frame[0][1]=(Cell){ROOM_FLOOR_ID,'.',0,0};
+ oracle.light[0][1]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};
+ for(s=TILED_S_corr;s<=TILED_S_litcorr;s++){
+  int tile=tileTerrain[s];
+  *a=(Cell){tile,'#',0,2u<<16};
+  oracle.light[0][0]=(OracleLight){tile,FX_FLOOR};
+  for(i=0;i<256;i++)pix[tile][i]=pal['M'-'A'];
+  src=shaded(*a);assert(src[dot]==0xff0000);
+  prepare_light(16,0);memcpy(first,lit_tile(0,0,src),sizeof first);
+  changed=rose=0;
+  for(t=0;t<128;t++){
+   prepare_light(16,t*50u);pixels=lit_tile(0,0,src);
+   assert((pixels[dot]>>16)==255&&pixels[dot]!=src[dot]);
+   assert((pixels[dot-1]>>16)>(src[dot-1]>>16));
+   if(s==TILED_S_litcorr)assert(pixels[0]==src[0]&&pixels[255]==src[255]);
+   else assert(pixels[0]!=src[0]&&pixels[255]!=src[255]);
+   if(pixels[dot]!=first[dot])changed=1;
+   if(pixels[dot-48]!=src[dot-48])rose=1;
+   assert(lit_tile(1,0,src)==src);
+  }
+  assert(changed&&rose);
+  prepare_light(16,6400);assert(!memcmp(first,lit_tile(0,0,src),sizeof first));
+  a->flags=15u<<16;src=shaded(*a);
+  assert((lit_tile(0,0,src)[dot]&255)==255);
+  light_mode=LIGHT_STILL;prepare_light(32,0);memcpy(first,lit_tile(0,0,src),sizeof first);
+  prepare_light(32,1750);assert(!memcmp(first,lit_tile(0,0,src),sizeof first));
+  assert(first[dot]!=src[dot]&&first[dot-48]==src[dot-48]);
+  light_mode=LIGHT_OFF;prepare_light(32,0);assert(lit_tile(0,0,src)==src);
+  light_mode=LIGHT_FULL;prepare_light(15,0);assert(lit_tile(0,0,src)==src);
+  a->flags=1u<<16;prepare_light(32,0);assert(!light_active);
+  a->flags=0;oracle.light[0][0].kind=FX_NONE;prepare_light(32,0);assert(!light_active);
+  oracle.light[0][0]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};prepare_light(32,0);assert(!light_active);
+ }
+ puts("PASS corridor flecks, per-cell tint, tile edges, visibility, zoom and lighting modes");
+}
+
 static void lighting_checks(void){
  static OracleState s;
  DWORD ground[256],first[256],gear[1024],hero_before[1024];
- int i,x,y,k,r,t,changed;
+ int i,x,y,k,t,changed;
  const DWORD *pixels;
  const int sizes[]={1,8,15,16,32,48,64,80,96};
  light_mode=LIGHT_FULL;quiet_motion=guide=keystrokes=0;
@@ -678,8 +727,16 @@ static void lighting_checks(void){
   assert(pixels[0]!=gear[0]&&!memcmp(gear,hero_before,sizeof gear));
  }
  oracle.light[3][4].kind=FX_FLOOR;
- prepare_light(32,0);r=field[4][3].node[1][1].r;
- oracle.lit_tool=1;prepare_light(32,0);assert(field[4][3].node[1][1].r>r);
+ /* No ambient hero glow. Extinguishing a tool removes its light even
+    if an adjacent passage keeps the animation timer running. */
+ prepare_light(32,0);assert(!light_active&&lit_equipment(px,py,gear)==gear);
+ frame[4][3].id=oracle.light[4][3].tile=tileTerrain[TILED_S_corr];
+ oracle.lit_tool=1;prepare_light(32,50);
+ assert(field[4][3].fleck&&field[4][3].node[1][1].r>0&&field[py][px].lit);
+ oracle.lit_tool=0;prepare_light(32,100);
+ assert(light_active&&field[4][3].fleck&&!field[4][3].lit&&!field[py][px].lit);
+ assert(lit_equipment(px,py,gear)==gear);
+ puts("PASS hero glow requires a lit tool and clears on extinguishing");
  memset(&oracle,0,sizeof oracle);oracle.valid=1;
  prepare_light(32,0);assert(!light_active&&lit_equipment(px,py,gear)==gear);
  memset(frame,0,sizeof frame);
@@ -718,7 +775,7 @@ static void lighting_checks(void){
 
 int main(void){
  bow_check();
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''

@@ -13,7 +13,7 @@ typedef struct {int r,g,b;} Radiance;
 typedef struct {unsigned char pixel,alpha;DWORD ink;} Mote;
 typedef struct {
  Radiance node[3][3];
- int kind,lit,count;
+ int kind,lit,count,fleck;
  Mote dots[80];
 } LightPatch;
 static LightPatch field[H][W];
@@ -218,6 +218,14 @@ static void prepare_light(int n,unsigned ms){
  if(frame[py][px].hero&&frame[py][px].id==HERO_TILE)field[py][px].kind=FX_BACKDROP;
  for(y=0;y<H;y++)for(x=0;x<W;x++){
   kind=field[y][x].kind;
+  /* A black corridor tint (1 + CLR_BLACK) emits no light. */
+  if(kind==FX_FLOOR&&n>=16&&(frame[y][x].flags>>16)!=1){
+   int tile=frame[y][x].id;
+   /* Lit passages use P for the background and O for the flecks. */
+   if(tile==tileTerrain[TILED_S_corr])field[y][x].fleck='P';
+   else if(tile==tileTerrain[TILED_S_litcorr])field[y][x].fleck='O';
+   if(field[y][x].fleck)light_active=1;
+  }
   if(kind<FX_LAVA||kind==FX_BACKDROP)continue;
   seed=light_seed(x,y);
   t=light_tick+seed;
@@ -233,12 +241,9 @@ static void prepare_light(int n,unsigned ms){
   if(animated&&n>=16)particles(x,y,kind,light_tick,seed);
   light_active=1;
  }
- /* A soft accent marks the visible hero. A burning torch or lamp
-    warms the nearby surfaces without extending sight by one pixel. */
- if(frame[py][px].hero&&frame[py][px].id==HERO_TILE){
-  if(oracle.lit_tool)
-   illuminate(px,py,66,0xff893b,181+wave(light_tick*3)/4+wave(light_tick*7)/6);
-  else illuminate(px,py,49,0xffcf83,99+wave(light_tick)/8);
+ /* Only a carried light that SLEX marks as lit casts light from the hero. */
+ if(oracle.lit_tool&&frame[py][px].hero&&frame[py][px].id==HERO_TILE){
+  illuminate(px,py,66,0xff893b,181+wave(light_tick*3)/4+wave(light_tick*7)/6);
   light_active=1;
  }
  /* Sparse drifting dust inside the brightest pools of light. */
@@ -257,6 +262,39 @@ static DWORD ink_mix(DWORD a,DWORD b,int t){
  int f=256-t;
  return ((((a&0xff00ff)*f+(b&0xff00ff)*t)>>8)&0xff00ff)|
         ((((a&0x00ff00)*f+(b&0x00ff00)*t)>>8)&0x00ff00);
+}
+/* Screen blend keeps even a deep blue halo from darkening the floor. */
+static DWORD fleck_light(DWORD base,DWORD color,int power){
+ int r=(base>>16)&255,g=(base>>8)&255,b=base&255;
+ r+=(255-r)*((color>>16)&255)*power/65536;
+ g+=(255-g)*((color>>8)&255)*power/65536;
+ b+=(255-b)*(color&255)*power/65536;
+ return (r<<16)|(g<<8)|b;
+}
+/* A tiny pool of color around each fleck. Sample the actual shaded
+   pixel, including level-specific tints. Clip even the leftmost halo
+   to the tile, so it can never paint a neighbor or a hidden cell. */
+static void corridor_glow(DWORD *out,const DWORD *src,const char *art,int fleck,int seed){
+ int i,k=0,moving=light_setting()==LIGHT_FULL;
+ for(i=0;i<256;i++)if(art[i]==fleck){
+  int u=i%16,v=i/16,a,b;
+  int phase=(light_tick+seed+19*k++)&127;
+  int pulse=moving?64+wave(phase/2):64;
+  DWORD hue=src[i],core=ink_mix(hue,0xffffff,32+pulse*7/8);
+  for(b=max(0,v-2);b<=min(15,v+2);b++)
+  for(a=max(0,u-2);a<=min(15,u+2);a++){
+   int d=(a-u)*(a-u)+(b-v)*(b-v),j=b*16+a;
+   if(d&&d<=5)out[j]=fleck_light(out[j],core,(16+pulse*5/4)/(d+1));
+  }
+  out[i]=ink_mix(out[i],core,208);
+  /* Occasional single-pixel spores rise a few pixels, then fade. */
+  if(moving&&v>=5&&((u+v+seed)&3)==0&&phase>=24&&phase<60){
+   int age=phase-24,j=i-16*(1+age/9);
+   int alpha=14*min(age,36-age),rise=alpha*(age%9)/9;
+   out[j]=ink_mix(out[j],core,alpha-rise);
+   out[j-16]=ink_mix(out[j-16],core,rise);
+  }
+ }
 }
 /* Bilinear interpolation on each 8x8 quadrant, sampled at pixel centers. */
 static DWORD reflected(const LightPatch *p,int x,int y,DWORD base){
@@ -291,7 +329,7 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
  static DWORD out[256];
  const LightPatch *p=&field[y][x];
  int i,seed=light_seed(x,y),t=light_tick,kind=p->kind;
- if(!light_active||!kind||(!p->lit&&!p->count&&(kind<=FX_WALL||kind==FX_BACKDROP)))return src;
+ if(!light_active||!kind||(!p->lit&&!p->count&&!p->fleck&&(kind<=FX_WALL||kind==FX_BACKDROP)))return src;
  for(i=0;i<256;i++){
   DWORD base=src[i],c=base;
   int u=i%16,v=i/16;
@@ -336,6 +374,7 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
   }
   out[i]=c;
  }
+ if(p->fleck)corridor_glow(out,src,artwork[frame[y][x].id],p->fleck,seed);
  for(i=0;i<p->count;i++){
   Mote d=p->dots[i];
   out[d.pixel]=ink_mix(out[d.pixel],d.ink,d.alpha);

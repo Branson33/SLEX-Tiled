@@ -161,8 +161,7 @@ def build(workshop, folder):
          if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name)
          and node.targets[0].id in ('mock','test')}
     mock=src['mock'].split('static void sprite(')[0]
-    mock=mock[:mock.index('#define ROOM_FLOOR_ID 24')]+'#define SLEX_HELD_IMAGES\n#include "classic.h"\n'+mock[mock.index('#include "inlay.h"'):]
-    mock=mock.replace('static const char artwork[32][257]={"","OPN"};', '#include "art.h"')
+    mock=mock[:mock.index('#define ROOM_FLOOR_ID 24')]+'#include "art.h"\n#define SLEX_HELD_IMAGES\n#include "classic.h"\n'+mock[mock.index('#include "inlay.h"'):]
     read=src['test'].split('static void draw(')[0]
     v=(TILES/'view.c').read_text()
     body=v[v.index('#define W 79'):v.index('static void fullscreen(')]
