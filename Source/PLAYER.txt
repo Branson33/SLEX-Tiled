@@ -19,10 +19,12 @@ Press F2 or Esc to dismiss the card. The game does not receive these keys
 while the card is open.
 
 Click a visible creature or its row to inspect it without spending a turn.
-Scroll over the list or an open card to see more. HP and conditions reflect
-the individual. Armor, speed and innate resistances describe its species.
+Scroll over the list or an open card to see more. Conditions reflect the
+individual. Armor, speed and innate resistances describe its species.
+Only creatures whose wounds you can detect show a six-section bar.
+Six lit sections mean healthy. Use a stethoscope for a precise reading.
 Click your character or the bottom bar for attributes and full status.
-Esc closes the card. At a quarter of maximum HP or less, the health bar
+Esc closes the card. At a quarter of maximum HP or less, your health bar
 pulses when Windows animations are enabled.
 
 Saving and quitting

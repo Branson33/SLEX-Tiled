@@ -255,7 +255,7 @@ static int match_view(int sx,int sy,int mw,int mh){
  best_count=0;
  for(i=0;i<oracle.count;i++){
   OracleMonster *m=oracle.monsters+i;
-  if(!m->uid||m->hp<=0||m->x<sx||m->y<sy||m->x>=sx+mw||m->y>=sy+mh||
+  if(!m->uid||m->x<sx||m->y<sy||m->x>=sx+mw||m->y>=sy+mh||
       m->tile<=0||m->tile!=frame[m->y][m->x].id||frame[m->y][m->x].hero)continue;
   best_ids[best_count++]=i;
   if(m->uid==selected_uid)found=i;
@@ -333,6 +333,21 @@ static const char *disposition(OracleMonster *m){
 static COLORREF mood(OracleMonster *m){
  return m->attitude==2?JADE:m->attitude==1?AMETHYST:ROSE;
 }
+/* Each block corresponds to one wound description, not an HP fraction. */
+static int show_wounds(int band){return band>=1 && band<=6;}
+static void wound_bar(HDC d,int x,int y,int w,int h,int band,COLORREF color){
+ int i,gap=h>6?4:2,span=w-5*gap;
+ if(!show_wounds(band)||span<6||h<1)return;
+ for(i=0;i<6;i++){
+  int left=span*i/6,wide=span*(i+1)/6-left,tx=x+left+i*gap;
+  COLORREF ink=i<band?color:RGB(65,70,99);
+  fill(d,tx,y,wide,h,ink);
+  if(h>6){
+   fill(d,tx,y+1,wide,1,blend_star(ink,PEARL,i<band?104:36));
+   fill(d,tx,y+h-2,wide,2,blend_star(ink,NIGHT,80));
+  }
+ }
+}
 static void compendium(HDC d,int w,int top,int end,int index){
  int x=best_x,bw=best_width,i,small=bw<218,yy=top+42;
  char buf[96];
@@ -357,24 +372,18 @@ static void compendium(HDC d,int w,int top,int end,int index){
   int id=best_ids[i+best_start],y=yy+best_row*i;
   int n=best_row>=54?32:26,tx=x+n+22,space=bw-n-35;
   OracleMonster *m=oracle.monsters+id;
-  int selected=index==id,hover=id==best_hover;
+  int selected=index==id,hover=id==best_hover,offset=show_wounds(m->wounds)?0:best_row/12;
   COLORREF color=mood(m);
   if(selected||hover)fill(d,x+2,y,bw-4,best_row-1,selected?RGB(49,43,78):RGB(28,41,64));
   else if(i%2)fill(d,x+2,y,bw-4,best_row-1,RGB(19,24,45));
   if(selected||hover)fill(d,x+2,y+4,2,best_row-9,selected?MOON:JADE);
   linebox(d,x+9,y+(best_row-n)/2-2,n+4,n+4,selected?MOON:AURORA);
   portrait(d,x+11,y+(best_row-n)/2,n,m->tile,0);
-  astral_font(d,tx,y+2,space,best_row*2/5,small?14:16,1,selected?MOON:PEARL,m->name,0);
+  astral_font(d,tx,y+2+offset,space,best_row*2/5,small?14:16,1,selected?MOON:PEARL,m->name,0);
   if(small)snprintf(buf,sizeof buf,"%s",disposition(m));
   else snprintf(buf,sizeof buf,"%s    Lv %d",disposition(m),m->level);
-  /* Leave the right column clear even for high levels and long HP values. */
-  astral_font(d,tx,y+best_row*2/5,small?space:space*3/5-2,best_row/3,small||space<170?11:13,0,color,buf,0);
-  if(!small){
-   snprintf(buf,sizeof buf,"%d/%d",m->hp,m->maxhp);
-   astral_font(d,tx+space*3/5,y+best_row*2/5,space-space*3/5,best_row/3,12,1,HAZE,buf,2);
-  }
-  fill(d,tx,y+best_row-9,space,3,RGB(48,55,82));
-  fill(d,tx,y+best_row-9,fraction(space,m->hp,m->maxhp),3,color);
+  astral_font(d,tx,y+offset+best_row*2/5,space,best_row/3,small||space<170?11:13,0,color,buf,0);
+  wound_bar(d,tx,y+best_row-10,space,5,m->wounds,color);
   if(hover||selected){
    int lx=lens_x+(m->x-lens_sx)*lens_n,ly=lens_y+(m->y-lens_sy)*lens_n;
    linebox(d,lx,ly,lens_n,lens_n,MOON);
@@ -398,10 +407,12 @@ static void detail_lines(RuneLine *rows,int *count,const char *s,int size,COLORR
  }
 }
 static void creature_card(HDC d,int top,int end,int index,int map_width){
- int i,x,y,w=min(424,map_width-22),maxlines=max(1,(end-top-146)/22),lines=0;
+ int i,x,y,w=min(424,map_width-22),lines=0;
  int wrapcols=(w-42)/9,first;
  char buf[260];RuneLine rows[120];
  OracleMonster *m=index>=0?oracle.monsters+index:NULL;
+ int body_y=m&&!show_wounds(m->wounds)?84:106;
+ int maxlines=max(1,(end-top-body_y-40)/22);
  if(!m&&!hero_open)return;
 #define ENTRY(t,c,b) detail_lines(rows,&lines,t,wrapcols,c,b)
  if(m){
@@ -437,7 +448,7 @@ static void creature_card(HDC d,int top,int end,int index,int map_width){
   }
  }
 #undef ENTRY
- card_w=w;card_h=min(end-top,146+22*lines);
+ card_w=w;card_h=min(end-top,body_y+40+22*lines);
  card_x=x=map_width-w-10;card_y=y=top+(end-top-card_h)/2;
  if(m&&lens_x+(m->x-lens_sx)*lens_n>=x-lens_n&&map_width>2*w+24)card_x=x=10;
  veil(d,x,y,w,card_h,RGB(34,32,62),NIGHT);
@@ -446,17 +457,22 @@ static void creature_card(HDC d,int top,int end,int index,int map_width){
  astral_font(d,x+w-44,y+8,34,32,20,1,MOON,"x",1);
  portrait(d,x+18,y+18,52,m?m->tile:HERO_TILE,!m);
  astral_font(d,x+82,y+13,w-123,30,22,2,PEARL,m?m->name:oracle.name,0);
- snprintf(buf,sizeof buf,"%s    %d / %d HP",m?disposition(m):"Adventurer",m?m->hp:oracle.hp,m?m->maxhp:oracle.maxhp);
- astral_font(d,x+83,y+45,w-100,21,15,1,m?mood(m):JADE,buf,0);
- aether(d,x+20,y+81,w-40,14,m?m->hp:oracle.hp,m?m->maxhp:oracle.maxhp,0);
+ if(m){
+  astral_font(d,x+83,y+45,w-100,21,15,1,mood(m),disposition(m),0);
+  wound_bar(d,x+20,y+82,w-40,12,m->wounds,mood(m));
+ }else{
+  snprintf(buf,sizeof buf,"Adventurer    %d / %d HP",oracle.hp,oracle.maxhp);
+  astral_font(d,x+83,y+45,w-100,21,15,1,JADE,buf,0);
+  aether(d,x+20,y+81,w-40,14,oracle.hp,oracle.maxhp,0);
+ }
  card_max=max(0,lines-maxlines);first=card_skip=clamp(card_skip,0,card_max);
  for(i=0;i<maxlines&&i+first<lines;i++){
   RuneLine *r=rows+i+first;
   if(r->title){
-   fill(d,x+18,y+107+i*22,w-36,20,RGB(42,39,65));
-   gem(d,x+28,y+117+i*22,3,MOON);
+   fill(d,x+18,y+body_y+1+i*22,w-36,20,RGB(42,39,65));
+   gem(d,x+28,y+body_y+11+i*22,3,MOON);
   }
-  astral_font(d,x+(r->title?40:22),y+106+i*22,w-(r->title?52:44),22,r->title?13:15,r->title,r->ink,r->s,0);
+  astral_font(d,x+(r->title?40:22),y+body_y+i*22,w-(r->title?52:44),22,r->title?13:15,r->title,r->ink,r->s,0);
  }
  if(card_max)snprintf(buf,sizeof buf,"<  Scroll    %d / %d  >         Esc to close",first+maxlines,lines);
  else strcpy(buf,"Esc to close");

@@ -603,12 +603,30 @@ static void oracle_add(char *out,size_t cap,const char *word){
     if(n)strcat(out,", ");
     strcat(out,word);
 }
+/* Mirror hack.c:mon_wounds without asking for the randomized hallucination
+   text or touching the game RNG. Healthy is the sixth band for observers
+   who could detect a wound. test_wounds.py checks the upstream boundaries. */
+static int oracle_wounds(struct monst *m){
+    int hp=m->mhp, maxhp=m->mhpmax;
+    if(hp<1 || maxhp<1 || Hallucination)return 0;
+    if(!(canseemon(m) || (u.ustuck==m && u.uswallow && !Blind)))return 0;
+    if(!Race_if(PM_HERBALIST) && !Race_if(PM_ALCHEMIST) &&
+       !Role_if(PM_HEALER) && !Role_if(PM_SCIENTIST) && !Role_if(PM_EMPATH) &&
+       !Role_if(PM_NECROMANCER) && !Role_if(PM_UNDERTAKER) &&
+       monstersoundtype(m)!=MS_PAIN)return 0;
+    if(hp==maxhp)return 6;
+    if(hp<=maxhp/6)return 1;
+    if(hp<=maxhp/4)return 2;
+    if(hp<=maxhp/3)return 3;
+    if(hp<=3LL*maxhp/4)return 4;
+    return 5;
+}
 static void oracle_profile(OracleMonster *r,struct monst *m){
     int i;
     const struct permonst *p=m->data;
     const char *species=p->mname?p->mname:"Creature";
     r->uid=m->m_id;
-    r->hp=m->mhp;r->maxhp=m->mhpmax;
+    r->wounds=oracle_wounds(m);
     r->level=m->m_lev;
     r->ac=p->ac;r->speed=p->mmove;r->mr=p->mr;
     r->alignment=p->maligntyp;

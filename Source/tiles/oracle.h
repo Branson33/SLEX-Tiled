@@ -4,7 +4,8 @@
    Coordinates are zero-based, as in the renderer. No pointers cross threads. */
 #define ORACLE_MAX (79*21)
 typedef struct {
-    int x,y,tile,hp,maxhp,level,ac,speed,mr,alignment,attitude;
+    int x,y,tile,level,ac,speed,mr,alignment,attitude;
+    int wounds; /* 0 hides the bar. Only a coarse 1..6 rating reaches the UI. */
     unsigned long uid;
     char name[96],species[96],traits[192],defenses[128],attacks[8][96];
     int attack_count;

@@ -112,6 +112,9 @@ launchers=("$work/SLEX/SLEX Tiled.exe")
 if [[ -n "${legacyflag[*]}" ]];then launchers+=("$work/Compatibility/Continue Tiled.exe");fi
 python3 "$here/test_desktop.py" "${launchers[@]}"
 python3 "$here/tiles/test_keyrelay.py" "$work/native"
+gcc -std=c11 -Wall -Wextra -Werror "$here/tiles/test_oracle.c" -o build/test_oracle
+build/test_oracle
+python3 "$here/tiles/test_wounds.py" src/hack.c
 python3 "$here/tiles/test_panels.py"
 cp build/{entities,artifacts}.tsv "$work/Workshop/"
 cp include/{date,onames,pm}.h "$work/Workshop/"
