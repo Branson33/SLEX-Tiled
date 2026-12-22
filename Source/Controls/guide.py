@@ -24,6 +24,7 @@ desktop=[
  ('F2','Open or dismiss the controls card. Esc also closes the card.'),
  ('F3 / F4','Zoom out or in. The starting view uses 32-pixel tiles.'),
  ('F5','Fit the entire dungeon and recenter.'),
+ ('F6','Cycle dungeon lighting for this session. Choose animated, still or off. Windows reduced motion skips animated lighting.'),
  ('F11','Toggle borderless fullscreen.'),
  ('Ctrl + Shift + arrows','Pan the map. Use F5 to reset.'),
  ('Wheel','Scroll long panels and messages, or zoom the map.'),

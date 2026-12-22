@@ -27,6 +27,16 @@ Click your character or the bottom bar for attributes and full status.
 Esc closes the card. At a quarter of maximum HP or less, your health bar
 pulses when Windows animations are enabled.
 
+Dungeon lighting
+Press F6 during play to change the lighting for this session. The footer
+shows the current mode. Still lighting keeps the colors without movement.
+Off restores the original tiles. When Windows animations are disabled,
+only Still and Off are available. Particles disappear below 16-pixel zoom.
+
+The glow around your character grows warmer with a lit torch or lamp.
+Lighting only decorates what the game shows. It cannot reveal a hidden
+trap, extend your sight or consume a turn.
+
 Saving and quitting
 At a normal turn, press Shift+S and confirm the save. Return to the same
 folder and use the same name to continue. The X button and Alt+F4 ask
@@ -117,6 +127,7 @@ Controls
 F2                    Controls card
 F3 / F4               Zoom out / in
 F5                    Fit the level and reset pan
+F6                    Cycle dungeon lighting (animated / still / off)
 F11                   Borderless fullscreen
 Ctrl+Shift+arrows     Pan without consuming regular movement keys
 Wheel                 Scroll long pages or zoom when the map has focus

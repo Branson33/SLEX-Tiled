@@ -677,6 +677,74 @@ static void oracle_profile(OracleMonster *r,struct monst *m){
         snprintf(r->attacks[r->attack_count++],sizeof r->attacks[0],"%s%s  %s",method,dice,effect);
     }
 }
+/* Only classify the symbol in the display buffer. A disguised wall stays
+   a wall, and a trap can only glow if its own symbol is on the screen. */
+static int oracle_light_kind(int symbol){
+    switch(symbol){
+    case S_room: case S_corr: case S_litcorr:
+    case S_ndoor: case S_vodoor: case S_hodoor:
+    case S_vodbridge: case S_hodbridge:
+    case S_upstair: case S_dnstair: case S_upladder: case S_dnladder:
+    case S_snow: case S_ash: case S_sand: case S_pavedfloor:
+    case S_highway: case S_grassland: case S_cryptfloor:
+        return FX_FLOOR;
+    case S_vwall: case S_hwall: case S_tlcorn: case S_trcorn:
+    case S_blcorn: case S_brcorn: case S_crwall:
+    case S_tuwall: case S_tdwall: case S_tlwall: case S_trwall:
+    case S_rockwall: case S_gravewall: case S_tunnelwall: case S_dungwall:
+    case S_vcdoor: case S_hcdoor: case S_vcdbridge: case S_hcdbridge:
+        return FX_WALL;
+    case S_lava: return FX_LAVA;
+    case S_burningwagon: case S_fire_trap: return FX_FLAME;
+    case S_magic_portal: case S_pentagram: return FX_PORTAL;
+    case S_fountain: return FX_FOUNTAIN;
+    case S_pool: case S_water: case S_crystalwater: return FX_WATER;
+    case S_ice: return FX_ICE;
+    case S_altar: return FX_ALTAR;
+    case S_nethermist: return FX_MIST;
+    default: return FX_NONE;
+    }
+}
+static void oracle_lights(OracleState *s){
+    int x,y,g,kind,t;
+    struct obj *o;
+    if(u.currentweather==WEATHER_FOG)return;
+    /* Match the visible "(lit)" inventory state. Do not infer a light
+       source from an item's hidden identity, power or remaining fuel. */
+    for(o=invent;o;o=o->nobj){
+        if(!o->lamplit || o->where!=OBJ_INVENT || !o->dknown ||
+           o->oinvis || o->oinvisreal || o->oclass!=TOOL_CLASS)continue;
+        if(ignitable(o) || o->otyp==MAGIC_LAMP
+#ifdef FEANORIAN_LAMP
+           || o->otyp==FEANORIAN_LAMP
+#endif
+        ){
+            s->lit_tool=1;
+            break;
+        }
+    }
+    for(y=0;y<21;y++)for(x=1;x<=79;x++){
+        if((x==u.ux && y==u.uy) || !cansee(x,y))continue;
+        g=glyph_at(x,y);
+        /* A visible item can reflect light around its silhouette. No
+           underlying terrain is queried or allowed to emit light. */
+        if(glyph_is_normal_object(g) && tile_frames[y][x].glyph==g &&
+           tile_frames[y][x].tile>0){
+            s->backdrop[y][x-1]=tile_frames[y][x].tile;
+            continue;
+        }
+        /* The final cmap slots overlap explosions. Match bridge.h. */
+        if(g<GLYPH_CMAP_OFF || g>=GLYPH_EXPLODE_OFF)continue;
+        kind=oracle_light_kind(g-GLYPH_CMAP_OFF);
+        if(kind==FX_NONE)continue;
+        t=tile_choice(g,0);
+        /* The buffer can lead the tty during redraws. Only accept the
+           tile that itemgate.h already published, never a blank cell. */
+        if(t<=0 || tile_frames[y][x].tile!=t)continue;
+        s->light[y][x-1].tile=t;
+        s->light[y][x-1].kind=(unsigned char)kind;
+    }
+}
 static void oracle_sync(void){
     static OracleState frame0;
     struct monst *m;
@@ -700,6 +768,7 @@ static void oracle_sync(void){
 #endif
     snprintf(s->name,sizeof s->name,"%s",plname);
     if(!zone_obscured() && !MonsterGlyphHallu && !u.uburied){
+        oracle_lights(s);
         for(m=fmon;m && s->count<ORACLE_MAX;m=m->nmon){
             int x=m->mx,y=m->my,g,k,t;
             OracleMonster *r;

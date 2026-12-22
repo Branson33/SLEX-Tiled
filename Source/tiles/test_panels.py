@@ -46,7 +46,7 @@ typedef struct {int EventType;struct {KEY_EVENT_RECORD KeyEvent;} Event;} INPUT_
 enum {WM_ERASEBKGND=1,WM_TIMER,WM_SIZE,WM_PAINT,WM_GETMINMAXINFO,WM_MOUSEWHEEL,WM_SYSKEYDOWN,WM_KEYDOWN,WM_DESTROY,WM_CLOSE,WM_KILLFOCUS};
 static int closes;void tile_close_request(HWND w){closes++;}
 enum {VK_SHIFT=16,VK_CONTROL,VK_MENU,VK_CAPITAL,VK_NUMLOCK,VK_SCROLL,VK_LWIN,VK_RWIN,
- VK_LCONTROL,VK_RCONTROL,VK_LMENU,VK_RMENU,VK_LEFT=37,VK_UP,VK_RIGHT,VK_DOWN,VK_F2=113,VK_F3,VK_F4,VK_F5,VK_F11=122};
+ VK_LCONTROL,VK_RCONTROL,VK_LMENU,VK_RMENU,VK_LEFT=37,VK_UP,VK_RIGHT,VK_DOWN,VK_F2=113,VK_F3,VK_F4,VK_F5,VK_F6,VK_F11=122};
 enum {SHIFT_PRESSED=1,RIGHT_CTRL_PRESSED=2,LEFT_CTRL_PRESSED=4,RIGHT_ALT_PRESSED=8,LEFT_ALT_PRESSED=16,
  CAPSLOCK_ON=32,NUMLOCK_ON=64,SCROLLLOCK_ON=128,ENHANCED_KEY=256};
 #define KEY_EVENT 1
@@ -623,9 +623,102 @@ static void arcana_checks(void){
  puts("PASS creature visibility, full-map list, scroll, click, Escape, stale identity, pan, six HUD sizes and player snapshots");
 }
 
+static void lighting_checks(void){
+ static OracleState s;
+ DWORD ground[256],first[256],gear[1024],hero_before[1024];
+ int i,x,y,k,r,t,changed;
+ const DWORD *pixels;
+ const int sizes[]={1,8,15,16,32,48,64,80,96};
+ light_mode=LIGHT_FULL;quiet_motion=guide=keystrokes=0;
+ proc(0,WM_KEYDOWN,VK_F6,0);proc(0,WM_KEYDOWN,VK_F6,1L<<30);
+ assert(light_setting()==LIGHT_STILL&&!keystrokes);
+ proc(0,WM_KEYDOWN,VK_F6,0);assert(light_setting()==LIGHT_OFF);
+ proc(0,WM_KEYDOWN,VK_F6,0);assert(light_setting()==LIGHT_FULL);
+ proc(0,WM_KEYDOWN,VK_F2,0);proc(0,WM_KEYDOWN,VK_F6,0);
+ assert(guide&&light_setting()==LIGHT_FULL);proc(0,WM_KEYDOWN,27,0);
+ quiet_motion=1;assert(light_setting()==LIGHT_STILL);
+ proc(0,WM_KEYDOWN,VK_F6,0);assert(light_setting()==LIGHT_OFF);
+ proc(0,WM_KEYDOWN,VK_F6,0);assert(light_setting()==LIGHT_STILL&&!keystrokes);
+ quiet_motion=0;
+ /* Publish, sample and validate the generated terrain ID before any inlay. */
+ tile_reset();s.valid=1;
+ tile_cell(0,0,'~',1,0,0);s.light[0][0]=(OracleLight){1,FX_LAVA};
+ tile_cell(1,0,'.',2,0,0);s.light[0][1]=(OracleLight){2,FX_FLOOR};
+ tile_oracle(&s);assert(sample());prepare_light(32,100);assert(field[0][1].lit);
+ tile_cell(0,0,'?',3,0,0);assert(sample());prepare_light(32,150);assert(!light_active);
+ tile_reset();assert(sample());prepare_light(32,200);assert(!light_active&&!oracle.valid);
+ for(i=0;i<256;i++)ground[i]=pal['M'-'A'];
+ for(i=0;i<1024;i++)gear[i]=(i%2)?0xd4c7ba:ground[0];
+ memcpy(hero_before,gear,sizeof gear);
+ oracle.valid=1;
+ for(y=0;y<H;y++)for(x=0;x<W;x++){
+  frame[y][x]=(Cell){1,'.',0,0};oracle.light[y][x]=(OracleLight){1,FX_FLOOR};
+ }
+ oracle.light[3][4].kind=FX_PORTAL;
+ for(y=0;y<H;y++)oracle.light[y][5].kind=FX_WALL;
+ prepare_light(32,0);
+ assert(field[3][5].lit&&!field[3][6].lit);
+ assert(lit_tile(6,3,ground)==ground);
+ oracle.light[2][4].kind=FX_NONE;prepare_light(32,0);
+ assert(!clear_ray(4,3,3,2)&&!field[2][4].lit);
+ mote(4,3,7,-5,0xffffff,255);assert(!field[2][4].count);
+ assert(lit_tile(4,2,ground)==ground);
+ /* Preserve actors and equipped artwork, including during a flame burst. */
+ px=4;py=4;frame[py][px]=(Cell){HERO_TILE,'@',1,0};
+ oracle.light[py][px]=(OracleLight){0,0};
+ oracle.light[3][4].kind=FX_FLAME;
+ oracle.light[3][3]=(OracleLight){0,0};oracle.backdrop[3][3]=1;
+ ground[2]=0x91c6de;
+ for(t=0;t<64;t++){
+  prepare_light(32,t*50u);
+  assert(!field[py][px].count&&!field[3][3].count);
+  assert(lit_tile(3,3,ground)[2]==0x91c6de);
+  pixels=lit_equipment(px,py,gear);
+  for(i=1;i<1024;i+=2)assert(pixels[i]==gear[i]);
+  assert(pixels[0]!=gear[0]&&!memcmp(gear,hero_before,sizeof gear));
+ }
+ oracle.light[3][4].kind=FX_FLOOR;
+ prepare_light(32,0);r=field[4][3].node[1][1].r;
+ oracle.lit_tool=1;prepare_light(32,0);assert(field[4][3].node[1][1].r>r);
+ memset(&oracle,0,sizeof oracle);oracle.valid=1;
+ prepare_light(32,0);assert(!light_active&&lit_equipment(px,py,gear)==gear);
+ memset(frame,0,sizeof frame);
+ for(y=0;y<H;y++)for(x=0;x<W;x++){
+  frame[y][x].id=1;oracle.light[y][x]=(OracleLight){1,FX_FLOOR};
+ }
+ for(k=FX_LAVA;k<FX_COUNT;k++){
+  oracle.light[0][0].kind=oracle.light[H-1][W-1].kind=k;
+  oracle.light[0][W-1].kind=oracle.light[H-1][0].kind=k;
+  prepare_light(32,0);memcpy(first,lit_tile(0,0,ground),sizeof first);
+  changed=0;
+  for(t=0;t<128;t++){
+   prepare_light(32,50u*t);
+   pixels=lit_tile(0,0,ground);
+   if(memcmp(first,pixels,sizeof first))changed=1;
+   for(i=0;i<256;i++)assert(pixels[i]<=0xffffff);
+  }
+  assert(changed);
+  prepare_light(32,6400);assert(!memcmp(first,lit_tile(0,0,ground),sizeof first));
+  quiet_motion=1;prepare_light(32,1);memcpy(first,lit_tile(0,0,ground),sizeof first);
+  prepare_light(32,UINT_MAX);assert(!field[0][0].count&&!memcmp(first,lit_tile(0,0,ground),sizeof first));
+  quiet_motion=0;
+  light_mode=LIGHT_OFF;prepare_light(32,999);assert(lit_tile(0,0,ground)==ground);
+  light_mode=LIGHT_FULL;
+ }
+ for(y=0;y<H;y++)for(x=0;x<W;x++)oracle.light[y][x].kind=FX_LAVA+(x+y)%(FX_COUNT-FX_LAVA);
+ for(i=0;i<(int)(sizeof sizes/sizeof *sizes);i++){
+  prepare_light(sizes[i],UINT_MAX-i);
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+   assert(sizes[i]>=16||!field[y][x].count);
+   assert(lit_tile(x,y,ground)[0]<=0xffffff);
+  }
+ }
+ puts("PASS lighting, all materials, motion, occlusion, stale and hidden sources, 32px equipment, F6 and crowded maps");
+}
+
 int main(void){
  bow_check();
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''
