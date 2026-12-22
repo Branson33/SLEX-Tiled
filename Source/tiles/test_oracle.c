@@ -45,6 +45,12 @@ static int role,race,sound,Hallucination,Blind;
 #define cansee(x,y) (vision[y][x])
 #define mon_visible(m) (!(m)->invisible)
 #define glyph_is_normal_object(g) ((g)>=400&&(g)<800)
+#define DISPLAY_LAYERS
+#define GLYPH_OBJ_OFF 400
+#define GLYPH_BODY_OFF 800
+#define glyph_is_body(g) ((g)>=800&&(g)<803)
+static struct {struct {int hero_memory;} flags;} level;
+static struct {int seenv,mem_bg,mem_obj,mem_corpse,mem_invis,mem_trap;} levl[80][21];
 #define glyph_is_pet(g) ((g)>=20&&(g)<23)
 #define glyph_is_normal_monster(g) ((g)>=10&&(g)<13)
 #define glyph_to_mon(g) ((g)%10)
@@ -93,7 +99,8 @@ static const char *plname="Sage";
 static const OracleState *last;
 void tile_oracle(const OracleState *s){last=s;}
 static int glyph_at(int x,int y){
-    assert(isok(x,y) && cansee(x,y) && (x!=u.ux || y!=u.uy));
+    assert(isok(x,y) && (x!=u.ux || y!=u.uy));
+    assert(cansee(x,y) || (level.flags.hero_memory && levl[x][y].seenv));
     return glyphs[y][x];
 }
 static int unavailable;
@@ -101,6 +108,7 @@ static struct { int tile,glyph; } tile_frames[21][80];
 static int tile_choice(int g,int hero){
     assert(!hero);
     if(glyph_is_pet(g) || glyph_is_normal_monster(g))return g%10+100;
+    if(glyph_is_body(g))return 77;
     assert(g>=GLYPH_CMAP_OFF && g<GLYPH_EXPLODE_OFF);
     return unavailable?1-unavailable:5000+g;
 }
@@ -127,8 +135,8 @@ static void test_light(void){
         {S_vodoor,FX_FLOOR},{S_hodoor,FX_FLOOR},{S_vodbridge,FX_FLOOR},
         {S_vwall,FX_WALL},{S_tlcorn,FX_WALL},{S_trwall,FX_WALL},{S_dungwall,FX_WALL},
         {S_vcdoor,FX_WALL},{S_hcdoor,FX_WALL},{S_vcdbridge,FX_WALL},
-        {S_stone,FX_NONE},{S_darkroom,FX_NONE},{S_grayglyph,FX_NONE},
-        {S_cloud,FX_NONE},{S_bubbles,FX_NONE},{S_raincloud,FX_NONE},
+        {S_stone,FX_NONE},{S_darkroom,FX_FLOOR},{S_grayglyph,FX_NONE},
+        {S_cloud,FX_FLOOR},{S_bubbles,FX_NONE},{S_raincloud,FX_NONE},
         {S_watertunnel,FX_NONE},{S_arrow_trap,FX_NONE},{S_vbeam,FX_NONE},
         {S_rain_particle,FX_NONE},{S_sw_tl,FX_NONE}
     };
@@ -164,7 +172,7 @@ static void test_light(void){
         if(x==u.ux && y==u.uy)assert(c.kind==FX_NONE && !c.tile);
         else assert(c.kind==FX_LAVA && c.tile==5000+glyphs[y][x]);
     }
-    /* Losing sight must immediately clear even an unchanged map glyph. */
+    /* Without map memory even an unchanged glyph must go dark. */
     memset(vision,0,sizeof vision);oracle_sync();assert_no_light();
     /* Buffered portal, still displaying lava. */
     vision[20][79]=1;
@@ -193,6 +201,45 @@ static void test_light(void){
     assert(last->backdrop[20][78]==18 && last->light[20][78].kind==FX_NONE);
     vision[20][79]=0;oracle_sync();assert_no_light();
     vision[20][79]=1;tile_frames[20][79].tile=0;oracle_sync();assert_no_light();
+    glyphs[20][79]=801;tile_frames[20][79].tile=77;
+    oracle_sync();assert(last->backdrop[20][78]==77);
+    tile_frames[20][79].tile=80;oracle_sync();assert_no_light();
+}
+static void test_memory(void){
+    int i,x=79,y=20;
+    const int terrain[]={S_room,S_darkroom,S_corr,S_litcorr,S_fountain,S_cloud,S_vwall};
+    level.flags.hero_memory=1;
+    levl[x][y].seenv=1;
+    for(i=0;i<(int)(sizeof terrain/sizeof *terrain);i++){
+        int bg=terrain[i];
+        publish_terrain(x,y,bg);vision[y][x]=0;
+        levl[x][y].mem_bg=bg;oracle_sync();
+        assert(last->light[y][x-1].kind==oracle_light_kind(bg));
+        assert(last->light[y][x-1].tile==tile_frames[y][x].tile);
+        assert(!last->count&&!last->backdrop[y][x-1]);
+        levl[x][y].mem_bg=S_stone;oracle_sync();assert_no_light();
+    }
+    publish_terrain(x,y,S_corr);vision[y][x]=0;
+    levl[x][y].mem_bg=S_corr;
+#define DARK_IF(f,v) do {int old=(f);(f)=(v);oracle_sync();assert_no_light();(f)=old;}while(0)
+    DARK_IF(levl[x][y].seenv,0);DARK_IF(level.flags.hero_memory,0);
+    DARK_IF(levl[x][y].mem_invis,1);DARK_IF(levl[x][y].mem_trap,1);
+    DARK_IF(levl[x][y].mem_obj,1);DARK_IF(glyphs[y][x],10);
+    DARK_IF(tile_frames[y][x].tile,77);DARK_IF(Blind,1);
+    DARK_IF(Hallucination,1);DARK_IF(u.currentweather,WEATHER_FOG);
+#undef DARK_IF
+    glyphs[y][x]=tile_frames[y][x].glyph=500;tile_frames[y][x].tile=18;
+    levl[x][y].mem_obj=101;oracle_sync();
+    assert(!last->backdrop[y][x-1]&&last->remembered_item[y][x-1]==18);
+    assert(last->light[y][x-1].tile==5000+GLYPH_CMAP_OFF+S_corr);
+    levl[x][y].mem_bg=S_fountain;oracle_sync();assert_no_light();
+    assert(last->remembered_item[y][x-1]==18);
+    levl[x][y].mem_corpse=1;levl[x][y].mem_obj=2;levl[x][y].mem_bg=S_room;
+    glyphs[y][x]=801;tile_frames[y][x].tile=77;oracle_sync();
+    assert(last->remembered_item[y][x-1]==77&&last->light[y][x-1].kind==FX_FLOOR);
+    memset(levl,0,sizeof levl);level.flags.hero_memory=0;
+    oracle_sync();assert_no_light();assert(!last->remembered_item[y][x-1]);
+    puts("PASS mapped terrain, remembered items, cloud, corpse, lost sight and forgotten map");
 }
 int main(void){
     int n;
@@ -201,7 +248,7 @@ int main(void){
     u.ulevel=14;u.ux=1;u.uy=2;u.uhp=42;u.uhpmax=70;u.mh=12;u.mhmax=17;
     u.uen=11;u.uenmax=28;
     youmonst.data=&mons[0];
-    test_light();
+    test_light();test_memory();
     mons[1].mname="red dragon";
     mons[1].mflags1=M1_FLY;mons[1].mresists=MR_FIRE;
     mons[1].mattk[0]=(struct attack){AT_BITE,AD_FIRE,2,6};

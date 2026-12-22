@@ -681,7 +681,7 @@ static void oracle_profile(OracleMonster *r,struct monst *m){
    a wall, and a trap can only glow if its own symbol is on the screen. */
 static int oracle_light_kind(int symbol){
     switch(symbol){
-    case S_room: case S_corr: case S_litcorr:
+    case S_room: case S_darkroom: case S_corr: case S_litcorr: case S_cloud:
     case S_ndoor: case S_vodoor: case S_hodoor:
     case S_vodbridge: case S_hodbridge:
     case S_upstair: case S_dnstair: case S_upladder: case S_dnladder:
@@ -705,6 +705,36 @@ static int oracle_light_kind(int symbol){
     default: return FX_NONE;
     }
 }
+/* Outside sight, use only an explored map square, the tty's existing
+   glyph and the hero's remembered layers. memory_glyph() itself can
+   roll random effects, so never call it from the renderer. */
+static void oracle_memory(OracleState *s,int x,int y){
+#ifdef DISPLAY_LAYERS
+    int g,bg,t,kind,shown=tile_frames[y][x].tile;
+    if(!level.flags.hero_memory || !levl[x][y].seenv ||
+       levl[x][y].mem_invis || shown<=0)return;
+    g=glyph_at(x,y);
+    bg=levl[x][y].mem_bg;
+    if(levl[x][y].mem_obj){
+        int id=levl[x][y].mem_obj-1;
+        if(levl[x][y].mem_corpse){
+            if(!glyph_is_body(g) || g!=GLYPH_BODY_OFF+id || tile_choice(g,0)!=shown)return;
+        }else if(!glyph_is_normal_object(g) || g!=GLYPH_OBJ_OFF+id ||
+                 tile_frames[y][x].glyph!=g)return;
+        /* Do not expose a trap or special feature under an old item. */
+        s->remembered_item[y][x-1]=shown;
+        if(bg!=S_room && bg!=S_darkroom && bg!=S_corr && bg!=S_litcorr)return;
+    }else if(levl[x][y].mem_trap || g!=GLYPH_CMAP_OFF+bg)return;
+    kind=oracle_light_kind(bg);
+    if(!kind)return;
+    t=tile_choice(GLYPH_CMAP_OFF+bg,0);
+    if(t<=0 || (!s->remembered_item[y][x-1] && t!=shown))return;
+    s->light[y][x-1].tile=t;
+    s->light[y][x-1].kind=(unsigned char)kind;
+#else
+    (void)s;(void)x;(void)y;
+#endif
+}
 static void oracle_lights(OracleState *s){
     int x,y,g,kind,t;
     struct obj *o;
@@ -724,12 +754,14 @@ static void oracle_lights(OracleState *s){
         }
     }
     for(y=0;y<21;y++)for(x=1;x<=79;x++){
-        if((x==u.ux && y==u.uy) || !cansee(x,y))continue;
+        if(x==u.ux && y==u.uy)continue;
+        if(!cansee(x,y)){oracle_memory(s,x,y);continue;}
         g=glyph_at(x,y);
         /* A visible item can reflect light around its silhouette. No
            underlying terrain is queried or allowed to emit light. */
-        if(glyph_is_normal_object(g) && tile_frames[y][x].glyph==g &&
-           tile_frames[y][x].tile>0){
+        if(tile_frames[y][x].tile>0 &&
+           ((glyph_is_normal_object(g) && tile_frames[y][x].glyph==g) ||
+            (glyph_is_body(g) && tile_choice(g,0)==tile_frames[y][x].tile))){
             s->backdrop[y][x-1]=tile_frames[y][x].tile;
             continue;
         }

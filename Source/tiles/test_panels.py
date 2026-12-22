@@ -20,10 +20,12 @@ mock=r'''
 #define max(a,b) ((a)>(b)?(a):(b))
 #define ROOM_FLOOR_ID 24
 #define HERO_TILE 25
+#define TILED_S_darkroom 25
 #define TILED_S_corr 26
 #define TILED_S_litcorr 27
-static const int tileTerrain[28]={[TILED_S_corr]=28,[TILED_S_litcorr]=29};
+static const int tileTerrain[28]={[TILED_S_darkroom]=27,[TILED_S_corr]=28,[TILED_S_litcorr]=29};
 static const char artwork[32][257]={[1]="OPN",
+ [24]={[119]='P',[134]='P',[135]='P'},[27]={[119]='M',[134]='M',[135]='M'},
  [28]={[0]='P',[16*6+10]='P',[255]='P'},
  [29]={[0]='P',[16*6+10]='O',[255]='P'}};
 static const unsigned char heroGrip[32]={0};
@@ -636,8 +638,8 @@ static void corridor_checks(void){
  Cell *a=&frame[0][0];
  memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
  oracle.valid=1;light_mode=LIGHT_FULL;quiet_motion=0;
- frame[0][1]=(Cell){ROOM_FLOOR_ID,'.',0,0};
- oracle.light[0][1]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};
+ frame[0][1]=(Cell){3,'.',0,0};
+ oracle.light[0][1]=(OracleLight){3,FX_FLOOR};
  for(s=TILED_S_corr;s<=TILED_S_litcorr;s++){
   int tile=tileTerrain[s];
   *a=(Cell){tile,'#',0,2u<<16};
@@ -653,7 +655,7 @@ static void corridor_checks(void){
    if(s==TILED_S_litcorr)assert(pixels[0]==src[0]&&pixels[255]==src[255]);
    else assert(pixels[0]!=src[0]&&pixels[255]!=src[255]);
    if(pixels[dot]!=first[dot])changed=1;
-   if(pixels[dot-48]!=src[dot-48])rose=1;
+   if(pixels[dot-64]!=src[dot-64])rose=1;
    assert(lit_tile(1,0,src)==src);
   }
   assert(changed&&rose);
@@ -662,7 +664,7 @@ static void corridor_checks(void){
   assert((lit_tile(0,0,src)[dot]&255)==255);
   light_mode=LIGHT_STILL;prepare_light(32,0);memcpy(first,lit_tile(0,0,src),sizeof first);
   prepare_light(32,1750);assert(!memcmp(first,lit_tile(0,0,src),sizeof first));
-  assert(first[dot]!=src[dot]&&first[dot-48]==src[dot-48]);
+  assert(first[dot]!=src[dot]&&first[dot-64]==src[dot-64]);
   light_mode=LIGHT_OFF;prepare_light(32,0);assert(lit_tile(0,0,src)==src);
   light_mode=LIGHT_FULL;prepare_light(15,0);assert(lit_tile(0,0,src)==src);
   a->flags=1u<<16;prepare_light(32,0);assert(!light_active);
@@ -670,6 +672,57 @@ static void corridor_checks(void){
   oracle.light[0][0]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};prepare_light(32,0);assert(!light_active);
  }
  puts("PASS corridor flecks, per-cell tint, tile edges, visibility, zoom and lighting modes");
+}
+
+static void floor_checks(void){
+ static OracleState s;
+ int i,t,id,drift;
+ DWORD plain[256],first[256];
+ const DWORD *p;
+ memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
+ oracle.valid=1;light_mode=LIGHT_FULL;quiet_motion=0;
+ for(i=0;i<256;i++)plain[i]=pal[12];
+ for(id=24;id<=27;id+=3){
+  frame[0][0].id=id;oracle.light[0][0]=(OracleLight){id,FX_FLOOR};
+  prepare_light(32,0);memcpy(first,lit_tile(0,0,plain),sizeof first);
+  assert(first[135]!=plain[135]&&first[134]!=plain[134]&&first[0]==plain[0]);
+  drift=0;
+  for(t=0;t<128;t++){
+   prepare_light(32,t*50u);p=lit_tile(0,0,plain);
+   if(p[135]!=first[135]&&p[135-6*16]!=plain[135-6*16])drift++;
+  }
+  assert(drift);
+  quiet_motion=1;prepare_light(32,80);memcpy(first,lit_tile(0,0,plain),sizeof first);
+  prepare_light(32,1234);assert(!memcmp(first,lit_tile(0,0,plain),sizeof first));
+  quiet_motion=0;
+ }
+ /* Fountain with floor north and northeast. First place a cloud to
+    the east, then a visible object, then a wall and an unknown cell. */
+ memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);oracle.valid=1;
+ for(i=1;i<=3;i++)for(t=0;t<=1;t++){
+  frame[t][i].id=3;oracle.light[t][i]=(OracleLight){3,FX_FLOOR};
+ }
+ oracle.light[1][1].kind=FX_FOUNTAIN;
+ prepare_light(32,0);assert(field[0][2].node[1][1].b>0&&field[1][3].lit);
+ oracle.light[1][2].kind=FX_NONE;oracle.backdrop[1][2]=3;
+ prepare_light(32,0);assert(field[0][2].node[1][1].b>0&&field[1][3].lit);
+ plain[1]=0xbb6f51;plain[2]=0;
+ p=lit_tile(2,1,plain);assert(p[0]!=plain[0]&&p[1]!=plain[1]&&p[2]==0);
+ oracle.backdrop[1][2]=4;prepare_light(32,0);
+ assert(!field[0][2].lit&&!field[1][3].lit);
+ oracle.light[1][2].kind=FX_WALL;prepare_light(32,0);
+ assert(!field[0][2].lit&&!field[1][3].lit);
+ /* A remembered item leaves neither its silhouette nor its marker.
+    A new object in the same square must defeat the stale snapshot. */
+ tile_reset();s.valid=1;
+ tile_cell(0,0,'$',3,0,8);s.remembered_item[0][0]=3;
+ s.light[0][0]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};tile_oracle(&s);
+ assert(sample()&&frame[0][0].id==ROOM_FLOOR_ID&&!frame[0][0].flags&&frame[0][0].ch==' ');
+ prepare_light(32,0);assert(field[0][0].fleck);
+ tile_cell(0,0,'?',4,0,0);assert(sample()&&frame[0][0].id==4);
+ prepare_light(32,0);assert(!light_active);
+ tile_reset();assert(sample()&&!oracle.remembered_item[0][0]);
+ puts("PASS room and dark floor flicker, motes, fountain diagonals, item reflections and map memory");
 }
 
 static void lighting_checks(void){
@@ -721,7 +774,7 @@ static void lighting_checks(void){
  for(t=0;t<64;t++){
   prepare_light(32,t*50u);
   assert(!field[py][px].count&&!field[3][3].count);
-  assert(lit_tile(3,3,ground)[2]==0x91c6de);
+  assert(lit_tile(3,3,ground)[2]!=0x91c6de&&ground[2]==0x91c6de);
   pixels=lit_equipment(px,py,gear);
   for(i=1;i<1024;i+=2)assert(pixels[i]==gear[i]);
   assert(pixels[0]!=gear[0]&&!memcmp(gear,hero_before,sizeof gear));
@@ -775,7 +828,7 @@ static void lighting_checks(void){
 
 int main(void){
  bow_check();
- set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();
+ set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();floor_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''

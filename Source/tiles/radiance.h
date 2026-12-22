@@ -1,7 +1,7 @@
 /* Map lighting lives entirely on the paint thread. All units below are
    native sprite pixels, even at 6x zoom. Colors are top-down DIB 0xRRGGBB. */
 enum { LIGHT_FULL, LIGHT_STILL, LIGHT_OFF };
-enum { FX_BACKDROP=FX_COUNT };
+enum { FX_BACKDROP=FX_COUNT, FX_ITEM };
 static int light_mode,light_active;
 static int light_setting(void){
  return quiet_motion && light_mode==LIGHT_FULL ? LIGHT_STILL : light_mode;
@@ -31,7 +31,7 @@ static int light_seed(int x,int y){
 }
 static int transmits(int x,int y){
  int kind=field[y][x].kind;
- return kind==FX_FLOOR||kind==FX_ICE||kind==FX_LAVA||kind==FX_BACKDROP;
+ return kind==FX_FLOOR||kind==FX_ICE||kind==FX_LAVA||kind==FX_BACKDROP||kind==FX_ITEM;
 }
 /* Grid traversal between cell centers. Check both edges at a diagonal
    crossing, so a closed corner cannot pass a beam. A wall can receive
@@ -193,8 +193,8 @@ static void particles(int x,int y,int kind,int time,int seed){
   break;
  }
 }
-/* Rebuild from one immutable snapshot. Nothing survives a level change,
-   lost sight or a change of glyph. No time or randomness enters the game. */
+/* Rebuild from the current view and SLEX's own map memory. No effects
+   survive a cleared map or a change of glyph. */
 static void prepare_light(int n,unsigned ms){
  int x,y,t,seed,kind,i,terrain=0,mode=light_setting(),animated=mode==LIGHT_FULL;
  light_active=0;
@@ -207,7 +207,7 @@ static void prepare_light(int n,unsigned ms){
    field[y][x].kind=a.kind;terrain++;
   }
   else if(oracle.backdrop[y][x]>0&&oracle.backdrop[y][x]==frame[y][x].id)
-   field[y][x].kind=FX_BACKDROP;
+   field[y][x].kind=FX_ITEM;
  }
  if(!terrain)return;
  for(i=0;i<oracle.count;i++){
@@ -224,9 +224,11 @@ static void prepare_light(int n,unsigned ms){
    /* Lit passages use P for the background and O for the flecks. */
    if(tile==tileTerrain[TILED_S_corr])field[y][x].fleck='P';
    else if(tile==tileTerrain[TILED_S_litcorr])field[y][x].fleck='O';
+   else if(tile==ROOM_FLOOR_ID)field[y][x].fleck='P';
+   else if(tile==tileTerrain[TILED_S_darkroom])field[y][x].fleck='M';
    if(field[y][x].fleck)light_active=1;
   }
-  if(kind<FX_LAVA||kind==FX_BACKDROP)continue;
+  if(kind<FX_LAVA||kind>=FX_COUNT)continue;
   seed=light_seed(x,y);
   t=light_tick+seed;
   switch(kind){
@@ -271,28 +273,47 @@ static DWORD fleck_light(DWORD base,DWORD color,int power){
  b+=(255-b)*(color&255)*power/65536;
  return (r<<16)|(g<<8)|b;
 }
-/* A tiny pool of color around each fleck. Sample the actual shaded
-   pixel, including level-specific tints. Clip even the leftmost halo
-   to the tile, so it can never paint a neighbor or a hidden cell. */
-static void corridor_glow(DWORD *out,const DWORD *src,const char *art,int fleck,int seed){
+/* Soft local emission, clipped so a fleck never paints a neighboring
+   object or spills across the edge of the explored map. */
+static void bloom(DWORD *out,int u,int v,int radius,DWORD hue,int power){
+ int a,b,r2=radius*radius;
+ for(b=max(0,v-radius+1);b<=min(15,v+radius-1);b++)
+ for(a=max(0,u-radius+1);a<=min(15,u+radius-1);a++){
+  int f=r2-(a-u)*(a-u)-(b-v)*(b-v),j=b*16+a;
+  if(f>0)out[j]=fleck_light(out[j],hue,power*f*f/(r2*r2));
+ }
+}
+static void floor_glow(DWORD *out,const DWORD *src,int tile,int fleck,int x0,int y0){
+ int room=tile==ROOM_FLOOR_ID||tile==tileTerrain[TILED_S_darkroom];
  int i,k=0,moving=light_setting()==LIGHT_FULL;
- for(i=0;i<256;i++)if(art[i]==fleck){
-  int u=i%16,v=i/16,a,b;
-  int phase=(light_tick+seed+19*k++)&127;
-  int pulse=moving?64+wave(phase/2):64;
-  DWORD hue=src[i],core=ink_mix(hue,0xffffff,32+pulse*7/8);
-  for(b=max(0,v-2);b<=min(15,v+2);b++)
-  for(a=max(0,u-2);a<=min(15,u+2);a++){
-   int d=(a-u)*(a-u)+(b-v)*(b-v),j=b*16+a;
-   if(d&&d<=5)out[j]=fleck_light(out[j],core,(16+pulse*5/4)/(d+1));
-  }
-  out[i]=ink_mix(out[i],core,208);
-  /* Occasional single-pixel spores rise a few pixels, then fade. */
-  if(moving&&v>=5&&((u+v+seed)&3)==0&&phase>=24&&phase<60){
-   int age=phase-24,j=i-16*(1+age/9);
-   int alpha=14*min(age,36-age),rise=alpha*(age%9)/9;
-   out[j]=ink_mix(out[j],core,alpha-rise);
-   out[j-16]=ink_mix(out[j-16],core,rise);
+ /* Scramble adjacent phases so long floors do not flash in stripes. */
+ unsigned h=(unsigned)(y0*W+x0)*2654435761u;
+ int seed=(int)((h^(h>>16))&127);
+ int first=room?8*16+7:0,end=room?first+1:256;
+ for(i=first;i<end;i++)if(artwork[tile][i]==fleck){
+  int u=i%16,v=i/16,phase,pulse,power;
+  DWORD hue,core;
+  /* The three adjacent room pixels form one light. Corridor flecks
+     are separate and take their hue from SLEX's shaded tile. */
+  phase=(light_tick+seed+19*k++)&127;
+  pulse=moving?64+wave(phase)/2+wave(phase*3+seed)/4+wave(phase*7)/6:64;
+  hue=room?0x51caff:src[i];
+  power=22+pulse*pulse/96;
+  if(fleck=='M')power/=2;
+  core=ink_mix(hue,0xffffff,42+pulse);
+  bloom(out,u,v,room?6:4,hue,power);
+  out[i]=ink_mix(out[i],core,room?96+pulse:216);
+  /* A mote eases away from the floor, brightens, then fades. Split
+     its light between two rows for subpixel travel at normal zoom. */
+  if(moving&&v>=6&&(room||((u+v+seed)&1)==0)&&phase<32){
+   int h=phase*5/2,alpha=15*min(phase,32-phase);
+   int x=u+wave(phase+seed)*phase/900,y=v-1-h/16;
+   int rise=alpha*(h%16)/16;
+   bloom(out,x,y,3,core,alpha/3);
+   if((unsigned)x<16){
+    out[y*16+x]=fleck_light(out[y*16+x],core,alpha-rise);
+    out[(y-1)*16+x]=fleck_light(out[(y-1)*16+x],core,rise);
+   }
   }
  }
 }
@@ -329,12 +350,13 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
  static DWORD out[256];
  const LightPatch *p=&field[y][x];
  int i,seed=light_seed(x,y),t=light_tick,kind=p->kind;
- if(!light_active||!kind||(!p->lit&&!p->count&&!p->fleck&&(kind<=FX_WALL||kind==FX_BACKDROP)))return src;
+ if(!light_active||!kind||(!p->lit&&!p->count&&!p->fleck&&(kind<=FX_WALL||kind>=FX_COUNT)))return src;
  for(i=0;i<256;i++){
   DWORD base=src[i],c=base;
   int u=i%16,v=i/16;
   if(kind==FX_BACKDROP&&base!=pal['M'-'A']){out[i]=base;continue;}
   if(p->lit)c=reflected(p,u,v,base);
+  if(kind==FX_ITEM&&base!=pal['M'-'A'])c=ink_mix(base,c,112);
   switch(kind){
   case FX_LAVA:{
    int heat=wave(t*2+seed+u*4+v*3)+wave(t*3+v*7-u*2);
@@ -374,7 +396,7 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
   }
   out[i]=c;
  }
- if(p->fleck)corridor_glow(out,src,artwork[frame[y][x].id],p->fleck,seed);
+ if(p->fleck)floor_glow(out,src,frame[y][x].id,p->fleck,x,y);
  for(i=0;i<p->count;i++){
   Mote d=p->dots[i];
   out[d.pixel]=ink_mix(out[d.pixel],d.ink,d.alpha);
