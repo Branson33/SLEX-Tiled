@@ -227,6 +227,14 @@ static int sample(void){
   Cell *dest=&frame[y][x];
   /* Check the published base terrain before adding a room-floor pattern. */
   OracleLight *lit=&oracle.light[y][x];
+  int old=oracle.remembered_item[y][x];
+  if(old>0){
+   /* Only substitute the covered floor in this sampled frame. Discard
+      stale flags and the item's fallback character along with its art. */
+   if(oracle.valid&&!dest->hero&&old==dest->id)
+    *dest=(Cell){lit->kind==FX_FLOOR?lit->tile:0,' ',0,0};
+   else lit->kind=FX_NONE;
+  }
   if(lit->tile!=dest->id||dest->hero)lit->kind=FX_NONE;
   dest->id=apply_inlay(dest->id,inlays[y*W+x]);
   if(lit->kind==FX_FLOOR)lit->tile=dest->id;
@@ -502,7 +510,7 @@ static void paint(HWND win,HDC target){
   prepare_light(n,skytime);
   for(j=sy;j<sy+mh;j++)for(i=sx;i<sx+mw;i++){
    Cell a=frame[j][i];int covered=menus||panel||j<shown.last;
-   int bg=(maptext[j][i].Attributes>>4)&15;
+   int bg=oracle.remembered_item[j][i]?0:(maptext[j][i].Attributes>>4)&15;
    x=(mapw-mw*n)/2+(i-sx)*n;y=start+(end-start-mh*n)/2+(j-sy)*n;
    if(a.id>0&&a.id<(int)(sizeof pix/sizeof pix[0])){
     if(a.hero&&a.id==HERO_TILE&&(frame_gear.weapon||frame_gear.shield)){

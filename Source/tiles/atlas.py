@@ -250,7 +250,7 @@ def emit(root,tsv,dest,base,edits,registry=None):
   print('#define TILED_ROOM_MAX',len(rb)-1,file=f)
   print('#define TILED_ROOM_COUNT',sum(bool(t) for t in rb),file=f)
   print('#define TILED_DUNGEON_COUNT',sum(1 for r in rows if r[0]=='dungeon'),file=f)
-  for symbol in ['S_vwall','S_trwall','S_corr','S_litcorr','S_upstair','S_dnstair']:
+  for symbol in ['S_vwall','S_trwall','S_darkroom','S_corr','S_litcorr','S_upstair','S_dnstair']:
    print('#define TILED_'+symbol,next(i for kind,i,n,*_ in rows if kind=='dungeon' and n==symbol),file=f)
   print('#define HERO_TILE 665\n#define BODY_TILE (tileObj[CORPSE])',file=f)
  with open('art.h','w') as f:
