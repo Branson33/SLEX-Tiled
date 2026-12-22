@@ -36,10 +36,12 @@ only Still and Off are available. Particles disappear below 16-pixel zoom.
 Your character casts light only while carrying a lit torch, lamp or
 similar light source. The glow disappears when the light goes out.
 Room floors flicker blue. Corridor sparks match the passage color.
-Explored floors keep glowing on your map after you leave. Loose items
-fade from view when you lose sight of them. Light reaches across clouds
-and visible items. It cannot reveal a hidden trap, extend your sight
-or consume a turn.
+Explored floors keep glowing on your map after you leave. Remembered
+terrain looks 30% darker and slightly less colorful. It fades in and out
+of full brightness over 200 milliseconds. Still mode changes the shade
+immediately. Loose items disappear as soon as you lose sight of them.
+Light reaches across clouds and visible items. It cannot reveal a hidden
+trap, extend your sight or consume a turn.
 
 Saving and quitting
 At a normal turn, press Shift+S and confirm the save. Return to the same

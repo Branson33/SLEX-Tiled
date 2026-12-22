@@ -18,6 +18,37 @@ typedef struct {
 } LightPatch;
 static LightPatch field[H][W];
 static int light_tick;
+/* Store only brightness at map coordinates. A change of sprite takes
+   effect immediately, including when a creature leaves a square. */
+enum { SIGHT_MS=200 };
+typedef struct {unsigned last; int amount,direction;} SightFade;
+static SightFade sight[H][W];
+static int sight_fading;
+static void reset_sight(void){
+ memset(sight,0,sizeof sight);
+ sight_fading=0;
+}
+static void update_sight(int x,int y,unsigned ms,int animated){
+ SightFade *f=&sight[y][x];
+ int tag=oracle.terrain_sight[y][x],id=frame[y][x].id;
+ int kind=field[y][x].kind;
+ int target=tag<0?SIGHT_MS:0;
+ if(frame[y][x].hero||kind==FX_ITEM||kind==FX_BACKDROP){
+  /* A visible foreground is always clear. Its replacement floor may fade. */
+  *f=(SightFade){ms,0,-1};
+ }else if(id<=0||(tag!=id&&tag!=-id)){
+  *f=(SightFade){0,0,0};
+ }else{
+  /* Advance the previous transition first, so a quick return reverses
+     smoothly. Unsigned subtraction handles a wrapping Windows clock. */
+  unsigned elapsed=ms-f->last;
+  if(!animated||!f->direction)f->amount=target;
+  else if(elapsed>=SIGHT_MS)f->amount=f->direction>0?SIGHT_MS:0;
+  else f->amount=clamp(f->amount+f->direction*(int)elapsed,0,SIGHT_MS);
+  f->last=ms;f->direction=target?1:-1;
+  if(f->amount!=target)sight_fading=1;
+ }
+}
 static int wave(int phase){
  static const int table[]={
   0,6,12,19,24,30,36,41,45,49,53,56,59,61,63,64,
@@ -197,8 +228,8 @@ static void particles(int x,int y,int kind,int time,int seed){
    survive a cleared map or a change of glyph. */
 static void prepare_light(int n,unsigned ms){
  int x,y,t,seed,kind,i,terrain=0,mode=light_setting(),animated=mode==LIGHT_FULL;
- light_active=0;
- if(mode==LIGHT_OFF||!oracle.valid)return;
+ light_active=sight_fading=0;
+ if(mode==LIGHT_OFF||!oracle.valid){reset_sight();return;}
  memset(field,0,sizeof field);
  light_tick=animated?(int)((ms/50u)&127):0;
  for(y=0;y<H;y++)for(x=0;x<W;x++){
@@ -209,13 +240,14 @@ static void prepare_light(int n,unsigned ms){
   else if(oracle.backdrop[y][x]>0&&oracle.backdrop[y][x]==frame[y][x].id)
    field[y][x].kind=FX_ITEM;
  }
- if(!terrain)return;
  for(i=0;i<oracle.count;i++){
   const OracleMonster *m=oracle.monsters+i;
   if((unsigned)m->x<W&&(unsigned)m->y<H&&m->uid&&m->tile>0&&
      frame[m->y][m->x].id==m->tile)field[m->y][m->x].kind=FX_BACKDROP;
  }
  if(frame[py][px].hero&&frame[py][px].id==HERO_TILE)field[py][px].kind=FX_BACKDROP;
+ for(y=0;y<H;y++)for(x=0;x<W;x++)update_sight(x,y,ms,animated);
+ if(!terrain)return;
  for(y=0;y<H;y++)for(x=0;x<W;x++){
   kind=field[y][x].kind;
   /* A black corridor tint (1 + CLR_BLACK) emits no light. */
@@ -346,7 +378,7 @@ static const DWORD *lit_equipment(int x,int y,const DWORD *src){
   out[i]=src[i]==pal['M'-'A']?reflected(p,(i%32)/2,i/64,src[i]):src[i];
  return out;
 }
-static const DWORD *lit_tile(int x,int y,const DWORD *src){
+static const DWORD *light_surface(int x,int y,const DWORD *src){
  static DWORD out[256];
  const LightPatch *p=&field[y][x];
  int i,seed=light_seed(x,y),t=light_tick,kind=p->kind;
@@ -400,6 +432,24 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
  for(i=0;i<p->count;i++){
   Mote d=p->dots[i];
   out[d.pixel]=ink_mix(out[d.pixel],d.ink,d.alpha);
+ }
+ return out;
+}
+/* Grade the completed terrain, including its reflections and particles.
+   Keep 70% of luminance with a small shift towards neutral gray. */
+static const DWORD *lit_tile(int x,int y,const DWORD *src){
+ static DWORD out[256];
+ const DWORD *lit=light_surface(x,y,src);
+ int amount=sight[y][x].amount,i,weight;
+ if(!amount)return lit;
+ weight=amount*256/SIGHT_MS;
+ for(i=0;i<256;i++){
+  DWORD c=lit[i];
+  int r=(c>>16)&255,g=(c>>8)&255,b=c&255;
+  int gray=(54*r+183*g+19*b+128)>>8;
+  int neutral=13*gray+50;
+  r=(57*r+neutral)/100;g=(57*g+neutral)/100;b=(57*b+neutral)/100;
+  out[i]=ink_mix(c,(r<<16)|(g<<8)|b,weight);
  }
  return out;
 }

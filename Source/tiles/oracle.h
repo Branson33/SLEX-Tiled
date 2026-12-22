@@ -26,6 +26,9 @@ typedef struct {
     OracleLight light[21][79];
     int backdrop[21][79]; /* Exact published object ID, never the ground beneath it. */
     int remembered_item[21][79]; /* Replace only this stale display tile with remembered floor. */
+    /* Exact displayed terrain ID. Positive in sight, negative in map
+       memory, zero for unverified, obscured or non-terrain cells. */
+    int terrain_sight[21][79];
     OracleMonster monsters[ORACLE_MAX];
 } OracleState;
 extern void tile_oracle(const OracleState *);

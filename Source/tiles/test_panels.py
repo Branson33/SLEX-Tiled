@@ -725,6 +725,77 @@ static void floor_checks(void){
  puts("PASS room and dark floor flicker, motes, fountain diagonals, item reflections and map memory");
 }
 
+static void sight_checks(void){
+ static OracleState s;
+ int overlay[W*H]={0},i;
+ DWORD src[256]={0xc8c8c8,0xff0000,0},first[256];
+ const DWORD *p;
+ unsigned start=UINT_MAX-99u;
+ tile_reset();light_mode=LIGHT_FULL;quiet_motion=0;s.valid=1;
+ /* A plain feature, even without an active light. Keep the same glyph
+    across the visibility change and roll over the millisecond clock. */
+ tile_cell(1,0,'#',3,0,0);s.terrain_sight[0][1]=3;
+ tile_oracle(&s);assert(sample());prepare_light(8,start-100);
+ assert(!light_active&&!sight_fading&&lit_tile(1,0,src)==src);
+ s.terrain_sight[0][1]=-3;tile_oracle(&s);assert(sample());
+ for(i=0;i<=4;i++){
+  prepare_light(8,start+50u*i);p=lit_tile(1,0,src);
+  assert(p[0]==(DWORD)(200-15*i)*0x010101u&&p[2]==0);
+  assert(sight_fading==(i<4));
+ }
+ assert((p[1]>>16)<179 && (p[1]&255)>0 && (p[1]&255)==((p[1]>>8)&255));
+ s.terrain_sight[0][1]=3;tile_oracle(&s);assert(sample());
+ prepare_light(16,200);prepare_light(48,300);assert(lit_tile(1,0,src)[0]==0xaaaaaa);
+ s.terrain_sight[0][1]=-3;tile_oracle(&s);assert(sample());
+ prepare_light(48,300);assert(lit_tile(1,0,src)[0]==0xaaaaaa);
+ prepare_light(48,400);assert(!sight_fading&&lit_tile(1,0,src)[0]==0x8c8c8c);
+ s.terrain_sight[0][1]=3;tile_oracle(&s);assert(sample());
+ prepare_light(32,400);prepare_light(32,600);assert(!sight_fading&&lit_tile(1,0,src)==src);
+ /* Another map, same coordinates. Start dim and grade the inlay. */
+ tile_reset();overlay[1]=4;tile_ground(overlay);
+ tile_cell(1,0,'.',ROOM_FLOOR_ID,0,0);s.terrain_sight[0][1]=-ROOM_FLOOR_ID;
+ s.light[0][1]=(OracleLight){ROOM_FLOOR_ID,FX_FLOOR};
+ tile_oracle(&s);assert(sample()&&frame[0][1].id==4);
+ prepare_light(32,601);assert(!sight_fading&&lit_tile(1,0,src)[0]==0x8c8c8c);
+ overlay[1]=0;tile_ground(overlay);assert(sample());
+ prepare_light(32,650);memcpy(first,lit_tile(1,0,src),sizeof first);
+ assert(first[0]==0x8c8c8c&&first[135]>0);
+ for(i=1;i<128;i++){
+  prepare_light(32,650u+50u*i);
+  if(first[135]!=lit_tile(1,0,src)[135])break;
+ }
+ assert(i<128);
+ /* Neither an invalid snapshot nor a newly published sprite inherits
+    the previous shade. Re-enabling lighting starts at the current state. */
+ tile_cell(1,0,'?',5,0,0);assert(sample());prepare_light(32,7000);
+ assert(!oracle.terrain_sight[0][1]&&lit_tile(1,0,src)==src);
+ tile_cell(1,0,'$',5,0,8);s.terrain_sight[0][1]=0;s.backdrop[0][1]=5;
+ tile_oracle(&s);assert(sample());prepare_light(32,7020);
+ s.backdrop[0][1]=0;s.remembered_item[0][1]=5;s.terrain_sight[0][1]=-ROOM_FLOOR_ID;
+ tile_oracle(&s);assert(sample());prepare_light(32,7040);
+ assert(frame[0][1].id==ROOM_FLOOR_ID&&frame[0][1].ch==' '&&!frame[0][1].flags);
+ assert(sight_fading&&lit_tile(1,0,src)[0]==src[0]);
+ quiet_motion=1;prepare_light(32,0);assert(!sight_fading&&lit_tile(1,0,src)[0]==0x8c8c8c);
+ quiet_motion=0;light_mode=LIGHT_OFF;prepare_light(32,7050);assert(lit_tile(1,0,src)==src);
+ light_mode=LIGHT_STILL;prepare_light(32,7060);assert(lit_tile(1,0,src)[0]==0x8c8c8c);
+ light_mode=LIGHT_FULL;
+ /* No ghosted monster, even when it comes back during a fade. */
+ s.remembered_item[0][1]=0;s.count=1;s.monsters[0].uid=12;
+ s.monsters[0].x=1;s.monsters[0].tile=5;s.terrain_sight[0][1]=0;
+ tile_cell(1,0,'d',5,0,8);tile_oracle(&s);assert(sample());prepare_light(32,7070);
+ assert(!sight_fading&&lit_tile(1,0,src)==src);
+ s.count=0;s.terrain_sight[0][1]=-ROOM_FLOOR_ID;
+ tile_cell(1,0,'.',ROOM_FLOOR_ID,0,0);tile_oracle(&s);assert(sample());prepare_light(32,7080);
+ assert(!oracle.count&&sight_fading&&frame[0][1].id==ROOM_FLOOR_ID);
+ prepare_light(32,7180);assert(lit_tile(1,0,src)[0]==0xaaaaaa);
+ s.count=1;s.terrain_sight[0][1]=0;tile_cell(1,0,'d',5,0,8);
+ tile_oracle(&s);assert(sample());prepare_light(32,7190);assert(!sight_fading&&lit_tile(1,0,src)==src);
+ s.valid=0;s.count=0;tile_oracle(&s);assert(sample());
+ prepare_light(32,7200);assert(!sight_fading&&lit_tile(1,0,src)==src);
+ tile_reset();assert(sample());
+ puts("PASS explored terrain, 200 ms fade, clock wrap, reversal, map reset, inlays, motes and immediate item removal");
+}
+
 static void lighting_checks(void){
  static OracleState s;
  DWORD ground[256],first[256],gear[1024],hero_before[1024];
@@ -829,6 +900,7 @@ static void lighting_checks(void){
 int main(void){
  bow_check();
  set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();floor_checks();
+ sight_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''
