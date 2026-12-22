@@ -117,6 +117,7 @@ static void qa_monsters(int x,int y){
     gold=objnum_to_glyph(coin->otyp);
     if(glyph_at(x,y)!=gold)abort();
     while((a=fscanf(list,"%d",&slot))==1){
+        long saved_suppression=MessageSuppression;
         if(slot<0||slot>=NUMMONS||(QA_SHIFT&&slot==PM_MAIL_DAEMON))abort();
         k=slot-((QA_SHIFT&&slot>PM_MAIL_DAEMON)?1:0);
         m=newmonst(sizeof(struct edog));
@@ -129,6 +130,11 @@ static void qa_monsters(int x,int y){
         glyph_at(x,y),(int)(request),qa_read(x,y),qa_hero_at(x,y)); \
     fflush(log); \
 } while(0)
+        /* Drawing ultrayousee can call badeffect() in mapglyph and
+         * reroll the display during this very frame. Use SLEX's own
+         * guard only for this encounter in the disposable test child.
+         * All glyph, sprite and restoration checks still run. */
+        if(k==PM_ULTRAYOUSEE)MessageSuppression=1L;
         place_monster(m,x,y);
         if(m_at(x,y)!=m)abort();
         qa_mon_view(m,x,y,monnum_to_glyph(k),trace);QA_FRAME("seen",monnum_to_glyph(k));
@@ -142,6 +148,10 @@ static void qa_monsters(int x,int y){
         show_glyph(x,y,GLYPH_INVISIBLE);QA_FRAME("unseen",GLYPH_INVISIBLE);
         qa_mon_view(m,x,y,monnum_to_glyph(k),trace);QA_FRAME("revealed",monnum_to_glyph(k));
         remove_monster(x,y);
+        if(k==PM_ULTRAYOUSEE){
+            if(MessageSuppression!=1L)abort();
+            MessageSuppression=saved_suppression;
+        }
         free((void *)m);
         if(m_at(x,y))abort();
         show_glyph(x,y,body_to_glyph(k));QA_FRAME("corpse",body_to_glyph(k));
