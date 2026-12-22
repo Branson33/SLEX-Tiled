@@ -60,6 +60,7 @@ enum { TORCH=1, MAGIC_LAMP, TOOL_CLASS, OBJ_INVENT };
 struct obj {struct obj *nobj;int lamplit,where,dknown,oinvis,oinvisreal,oclass,otyp;} *invent;
 #define ignitable(o) ((o)->otyp==TORCH)
 #define GLYPH_CMAP_OFF 1000
+#define MAXDCHARS 75
 #define GLYPH_EXPLODE_OFF (GLYPH_CMAP_OFF+885)
 enum {
     S_stone,S_vwall,S_hwall,S_tlcorn,S_trcorn,S_blcorn,S_brcorn,S_crwall,
@@ -123,6 +124,7 @@ static void assert_no_light(void){
     int x,y;
     for(y=0;y<21;y++)for(x=0;x<79;x++){
         assert(last->light[y][x].kind==FX_NONE && !last->light[y][x].tile && !last->backdrop[y][x]);
+        assert(!last->terrain_sight[y][x]);
     }
 }
 static void test_light(void){
@@ -163,6 +165,9 @@ static void test_light(void){
         OracleLight c=last->light[0][i];
         assert(c.kind==samples[i].kind);
         assert(c.tile==(c.kind==FX_NONE?0:5000+glyphs[0][i+1]));
+        assert(last->terrain_sight[0][i]==
+               (samples[i].symbol>S_stone && samples[i].symbol!=S_grayglyph &&
+                samples[i].symbol<S_vbeam?tile_frames[0][i+1].tile:0));
     }
     /* Include both map edges and the invisible hero on a terrain glyph. */
     for(y=0;y<21;y++)for(x=1;x<=79;x++)publish_terrain(x,y,S_lava);
@@ -216,9 +221,23 @@ static void test_memory(void){
         levl[x][y].mem_bg=bg;oracle_sync();
         assert(last->light[y][x-1].kind==oracle_light_kind(bg));
         assert(last->light[y][x-1].tile==tile_frames[y][x].tile);
+        assert(last->terrain_sight[y][x-1]==-tile_frames[y][x].tile);
         assert(!last->count&&!last->backdrop[y][x-1]);
         levl[x][y].mem_bg=S_stone;oracle_sync();assert_no_light();
     }
+    /* A remembered feature without light and a known trap both dim.
+       Neither grants passage to light nor reveals the terrain below. */
+    publish_terrain(x,y,S_watertunnel);vision[y][x]=0;
+    levl[x][y].mem_bg=S_watertunnel;oracle_sync();
+    assert(!last->light[y][x-1].kind && last->terrain_sight[y][x-1]==-tile_frames[y][x].tile);
+    publish_terrain(x,y,S_fire_trap);vision[y][x]=0;
+    levl[x][y].mem_bg=S_fountain;levl[x][y].mem_trap=S_fire_trap-MAXDCHARS+1;
+    oracle_sync();
+    assert(!last->light[y][x-1].kind && last->terrain_sight[y][x-1]==-tile_frames[y][x].tile);
+    levl[x][y].mem_trap++;oracle_sync();assert_no_light();
+    levl[x][y].mem_trap=0;
+    publish_terrain(x,y,S_grayglyph);vision[y][x]=0;
+    levl[x][y].mem_bg=S_grayglyph;oracle_sync();assert_no_light();
     publish_terrain(x,y,S_corr);vision[y][x]=0;
     levl[x][y].mem_bg=S_corr;
 #define DARK_IF(f,v) do {int old=(f);(f)=(v);oracle_sync();assert_no_light();(f)=old;}while(0)
@@ -232,6 +251,7 @@ static void test_memory(void){
     levl[x][y].mem_obj=101;oracle_sync();
     assert(!last->backdrop[y][x-1]&&last->remembered_item[y][x-1]==18);
     assert(last->light[y][x-1].tile==5000+GLYPH_CMAP_OFF+S_corr);
+    assert(last->terrain_sight[y][x-1]==-last->light[y][x-1].tile);
     levl[x][y].mem_bg=S_fountain;oracle_sync();assert_no_light();
     assert(last->remembered_item[y][x-1]==18);
     levl[x][y].mem_corpse=1;levl[x][y].mem_obj=2;levl[x][y].mem_bg=S_room;

@@ -724,11 +724,20 @@ static void oracle_memory(OracleState *s,int x,int y){
         /* Do not expose a trap or special feature under an old item. */
         s->remembered_item[y][x-1]=shown;
         if(bg!=S_room && bg!=S_darkroom && bg!=S_corr && bg!=S_litcorr)return;
-    }else if(levl[x][y].mem_trap || g!=GLYPH_CMAP_OFF+bg)return;
-    kind=oracle_light_kind(bg);
-    if(!kind)return;
+    }else if(levl[x][y].mem_trap){
+        /* Dim only the already displayed trap. Do not light it or
+           consult the terrain underneath it. */
+        if(g==GLYPH_CMAP_OFF+MAXDCHARS+levl[x][y].mem_trap-1 &&
+           g<GLYPH_CMAP_OFF+S_vbeam && tile_choice(g,0)==shown)
+            s->terrain_sight[y][x-1]=-shown;
+        return;
+    }else if(g!=GLYPH_CMAP_OFF+bg)return;
+    if(bg<=S_stone || bg>=MAXDCHARS || bg==S_grayglyph)return;
     t=tile_choice(GLYPH_CMAP_OFF+bg,0);
     if(t<=0 || (!s->remembered_item[y][x-1] && t!=shown))return;
+    s->terrain_sight[y][x-1]=-t;
+    kind=oracle_light_kind(bg);
+    if(!kind)return;
     s->light[y][x-1].tile=t;
     s->light[y][x-1].kind=(unsigned char)kind;
 #else
@@ -766,13 +775,15 @@ static void oracle_lights(OracleState *s){
             continue;
         }
         /* The final cmap slots overlap explosions. Match bridge.h. */
-        if(g<GLYPH_CMAP_OFF || g>=GLYPH_EXPLODE_OFF)continue;
-        kind=oracle_light_kind(g-GLYPH_CMAP_OFF);
-        if(kind==FX_NONE)continue;
+        if(g<=GLYPH_CMAP_OFF+S_stone || g>=GLYPH_EXPLODE_OFF ||
+           g==GLYPH_CMAP_OFF+S_grayglyph || g>=GLYPH_CMAP_OFF+S_vbeam)continue;
         t=tile_choice(g,0);
         /* The buffer can lead the tty during redraws. Only accept the
            tile that itemgate.h already published, never a blank cell. */
         if(t<=0 || tile_frames[y][x].tile!=t)continue;
+        s->terrain_sight[y][x-1]=t;
+        kind=oracle_light_kind(g-GLYPH_CMAP_OFF);
+        if(kind==FX_NONE)continue;
         s->light[y][x-1].tile=t;
         s->light[y][x-1].kind=(unsigned char)kind;
     }

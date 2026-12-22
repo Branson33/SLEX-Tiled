@@ -19,7 +19,9 @@ Press **F2** for controls, **F3/F4** to zoom, **F5** to fit the level and **F11*
 
 Press **F6** to cycle through animated lighting, still lighting and the original tiles. The footer shows the current mode. This setting lasts for the current session. If Windows animations are disabled, F6 switches between still lighting and the original tiles.
 
-Room floors flicker blue and corridor sparks follow the colors SLEX draws. Explored terrain keeps animating while it remains on your map. Remembered items give way to the floor as you leave sight. The renderer never looks up unseen creatures or items to light a square.
+Room floors flicker blue and corridor sparks follow the colors SLEX draws. When terrain leaves sight, it fades over 200 milliseconds to a slightly less colorful view at 70% brightness. Explored floors keep their softer glow while they remain on your map. The terrain brightens again when you look back. Still mode changes the shading immediately.
+
+Only terrain fades. Remembered loose items disappear immediately when you lose sight of them. The renderer uses SLEX's own map memory and never looks up unseen creatures or items to light a square.
 
 Fountains cast light through clouds and across visible items. Solid walls and closed doors stop the light. Your character casts light only while carrying a lit source such as a torch, candle or lamp. Lighting never extends sight, reveals a covered trap or spends a turn. At tile sizes below 16 pixels the renderer skips particles for readability.
 

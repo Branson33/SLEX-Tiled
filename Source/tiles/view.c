@@ -42,6 +42,7 @@ void tile_oracle(const OracleState *s){
  ReleaseSRWLockExclusive(&gate);
 }
 static void reset_orbit(void);
+static void reset_sight(void);
 static int menus;
 static int inlays[W*H];
 void tile_ground(const int *next){
@@ -218,7 +219,7 @@ static int sample(void){
  AcquireSRWLockShared(&gate);
  if(stamp!=revision){ReleaseSRWLockShared(&gate);return 0;}
  if(generation!=map_generation){
-  generation=map_generation;reset_orbit();px=W/2;py=H/2;
+  generation=map_generation;reset_orbit();reset_sight();px=W/2;py=H/2;
   memset(maptext,0,sizeof maptext);memset(status,0,sizeof status);
  }
  memcpy(&oracle,&pending_oracle,oracle_size(pending_oracle.count));
@@ -228,15 +229,18 @@ static int sample(void){
   /* Check the published base terrain before adding a room-floor pattern. */
   OracleLight *lit=&oracle.light[y][x];
   int old=oracle.remembered_item[y][x];
+  int *sight=&oracle.terrain_sight[y][x];
   if(old>0){
    /* Only substitute the covered floor in this sampled frame. Discard
       stale flags and the item's fallback character along with its art. */
    if(oracle.valid&&!dest->hero&&old==dest->id)
     *dest=(Cell){lit->kind==FX_FLOOR?lit->tile:0,' ',0,0};
-   else lit->kind=FX_NONE;
+   else {lit->kind=FX_NONE;*sight=0;}
   }
   if(lit->tile!=dest->id||dest->hero)lit->kind=FX_NONE;
+  if(dest->hero||dest->id<=0||(*sight!=dest->id&&*sight!=-dest->id))*sight=0;
   dest->id=apply_inlay(dest->id,inlays[y*W+x]);
+  if(*sight)*sight=dest->id<=0?0:(*sight<0?-dest->id:dest->id);
   if(lit->kind==FX_FLOOR)lit->tile=dest->id;
  }
  depth=min(sheet_count,SHEET_MAX);
@@ -327,6 +331,7 @@ static void paint(HWND win,HDC target){
  oldbmp=SelectObject(dc,bmp);
  if(!oldbmp){DeleteObject(bmp);DeleteDC(dc);return;}
  skytime=quiet_motion?0:moon_time();
+ sight_fading=0;
  best_width=best_count=hud_w=0;
  fill(dc,0,0,w,h,INK);night_sky(dc,w,h);SetBkMode(dc,TRANSPARENT);SetStretchBltMode(dc,COLORONCOLOR);
  bar=font(0,16);base=SelectObject(dc,bar);
@@ -611,7 +616,10 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
 #ifdef _WIN32
   static DWORD last;
   DWORD now=GetTickCount();
-  if(!quiet_motion&&GetForegroundWindow()==win&&now-last>=(light_active&&light_setting()==LIGHT_FULL?50u:100u)){redraw=1;last=now;}
+  if(!quiet_motion&&(sight_fading||
+     (GetForegroundWindow()==win&&now-last>=(light_active&&light_setting()==LIGHT_FULL?50u:100u)))){
+   redraw=1;last=now;
+  }
 #endif
   if(redraw)InvalidateRect(win,NULL,FALSE);
  }
