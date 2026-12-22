@@ -143,8 +143,9 @@ static void particles(int x,int y,int kind,int time,int seed){
     }
    }
   }
-  for(i=0;i<(kind==FX_FLAME?5:3);i++){
+  for(i=0;i<(kind==FX_FLAME?5:1+(seed%4==0));i++){
    t=(time+seed+i*11)&31;
+   if(kind==FX_LAVA&&((time+seed)&32))continue;
    a=2+(seed+i*7)%12+wave(t*2+seed+i*23)/19;
    b=(kind==FX_FLAME?7:13)-t*(16+(seed+i*3)%13)/32;
    s=min(245,min(t*63,(32-t)*15));
@@ -161,15 +162,18 @@ static void particles(int x,int y,int kind,int time,int seed){
   }
   break;
  case FX_FOUNTAIN:
+  /* Paired streams meet the bowl on slightly different beats. */
   for(i=0;i<6;i++){
    t=(time+seed+5*i)&15;
-   a=(i&1)?8+t*7/16:7-t*7/16;
-   b=3+(t*t*40-480*t)/256;
-   mote(x,y,a,b-1,0x7dfaff,115);
-   mote(x,y,a,b,0xe1ffff,235);
-   if(t>=12)mote(x,y,(i&1)?13:2,11,0xc0fffe,200);
+   a=(i&1)?8+t*6/16:7-t*6/16;
+   b=3+(t*t*24-218*t)/256;
+   if(b>11)continue;
+   mote(x,y,a,b-1,0x72f6ff,118);
+   mote(x,y,a,b,0xe1ffff,224);
+   if(t>=11)mote(x,y,(i&1)?13:2,10,0xc0fffe,186);
   }
-  spark(x,y,3+(seed/3)%10,10,0xffffff,0x6affff,150+wave(time*3));
+  t=(time+seed)&31;
+  if(t<14)spark(x,y,4+t/2,11,0xffffff,0x6affff,24*min(t,14-t));
   break;
  case FX_PORTAL:
   /* A second, tilted orbit around the portal. */
@@ -208,12 +212,27 @@ static void particles(int x,int y,int kind,int time,int seed){
    spark(x,y,a,b,0xfffac2,0xffc953,4*min(2*t,126-2*t));
   }
   break;
- case FX_WATER:case FX_ICE:
+ case FX_WATER:
+  /* A tiny elliptical ring expands and disappears between swells. */
+  t=(time+seed)&127;
+  if(t<20){
+   int r=1+t/5;
+   a=6+seed%5;b=5+(seed/5)%6;s=18*min(t,20-t);
+   mote(x,y,a-r,b,0xbfffff,s);mote(x,y,a+r,b,0xbfffff,s);
+   for(i=1-r;i<r;i++){
+    int h=1+(r>2&&abs(i)<2);
+    mote(x,y,a+i,b-h,0x96efff,s/2);
+    mote(x,y,a+i,b+h,0xcfffff,s*3/4);
+   }
+  }
+  break;
+ case FX_ICE:
   t=(time+seed)&63;
-  if(t<24){
-   a=3+seed%8+(kind==FX_WATER?t/6:0);b=2+(seed*7)%12;
-   if(kind==FX_WATER)mote(x,y,a-2,b,0xafffff,14*min(t,24-t));
-   spark(x,y,a,b,0xffffff,0xa2f7ff,20*min(t,24-t));
+  if(t<16){
+   a=3+seed%10;b=2+(seed*7)%12;
+   s=30*min(t,16-t);
+   spark(x,y,a,b,0xffffff,0xc0f9ff,s);
+   if(s>160){mote(x,y,a,b-2,0xffffff,s-130);mote(x,y,a,b+2,0xffffff,s-130);}
   }
   break;
  case FX_MIST:
@@ -280,16 +299,31 @@ static void prepare_light(int n,unsigned ms){
   illuminate(px,py,66,0xff893b,181+wave(light_tick*3)/4+wave(light_tick*7)/6);
   light_active=1;
  }
- /* Sparse drifting dust inside the brightest pools of light. */
+ /* Slow dust follows the color of the light that catches it.
+    Keep its whole path inside one lit floor square. */
  if(light_active&&animated&&n>=16)
   for(y=0;y<H;y++)for(x=0;x<W;x++){
    const LightPatch *p=&field[y][x];
    const Radiance *a=&p->node[1][1];
-   if(p->kind!=FX_FLOOR||!p->lit||max(a->r,max(a->g,a->b))<68)continue;
-   seed=light_seed(x,y);
-   if(seed%3)continue;
-   t=(light_tick+seed)&63;
-   mote(x,y,8+wave(t+seed)/11,15-t/4,a->b>a->r?0xb2faff:0xffedb2,min(t,64-t)*5);
+   int peak=max(a->r,max(a->g,a->b)),u,v,dx,dy,alpha;
+   unsigned hash;
+   DWORD hue;
+   if(p->kind!=FX_FLOOR||!p->lit||peak<32)continue;
+   hash=(unsigned)(y*W+x)*2654435761u;
+   seed=(int)((hash^(hash>>16))&127);
+   t=(light_tick+seed)&127;
+   if(t>=63 || seed%3==0)continue;
+   /* Sixteenth-pixel coordinates keep a single speck from blinking
+      between rows. Vary the height and the direction of the drift. */
+   u=112+wave(t+seed)*3/4+wave(2*t+seed*3)/4;
+   v=212-3*t+wave(t+seed*2)/4;
+   dx=u&15;dy=v&15;u/=16;v/=16;
+   alpha=(88+min(136,peak))*min(16,min(t,63-t))/16;
+   hue=a->r>a->b?(a->b>a->g?0xffd8ff:0xffeeac):(a->r>a->g?0xf6d6ff:0xc0feff);
+   mote(x,y,u,v,hue,alpha*(16-dx)*(16-dy)/256);
+   mote(x,y,u+1,v,hue,alpha*dx*(16-dy)/256);
+   mote(x,y,u,v+1,hue,alpha*(16-dx)*dy/256);
+   mote(x,y,u+1,v+1,hue,alpha*dx*dy/256);
   }
 }
 static DWORD ink_mix(DWORD a,DWORD b,int t){
@@ -367,21 +401,25 @@ static DWORD reflected(const LightPatch *p,int x,int y,DWORD base){
  blue=(base&255)*factor/256+blue;
  return (min(255,r)<<16)|(min(255,g)<<8)|min(255,blue);
 }
+#include "surfaces.h"
+#include "contact.h"
 /* M is the matte used by the catalog. Never relight the actual figure,
    a weapon, or a shield. Equipment is composited at twice native size. */
 static const DWORD *lit_equipment(int x,int y,const DWORD *src){
  static DWORD out[1024];
  const LightPatch *p=&field[y][x];
  int i;
- if(!light_active||!p->lit||p->kind!=FX_BACKDROP)return src;
+ if(!oracle.valid||light_setting()==LIGHT_OFF||p->kind!=FX_BACKDROP)return src;
+ if(!light_active||!p->lit)return contact_shadow(x,y,src,src,32);
  for(i=0;i<1024;i++)
   out[i]=src[i]==pal['M'-'A']?reflected(p,(i%32)/2,i/64,src[i]):src[i];
- return out;
+ return contact_shadow(x,y,src,out,32);
 }
 static const DWORD *light_surface(int x,int y,const DWORD *src){
  static DWORD out[256];
  const LightPatch *p=&field[y][x];
- int i,seed=light_seed(x,y),t=light_tick,kind=p->kind;
+ int i,seed=light_seed(x,y),t=light_tick,kind=p->kind,sides=0;
+ if(kind==FX_LAVA||kind==FX_WATER||kind==FX_ICE)sides=banks(x,y,kind);
  if(!light_active||!kind||(!p->lit&&!p->count&&!p->fleck&&(kind<=FX_WALL||kind>=FX_COUNT)))return src;
  for(i=0;i<256;i++){
   DWORD base=src[i],c=base;
@@ -390,12 +428,8 @@ static const DWORD *light_surface(int x,int y,const DWORD *src){
   if(p->lit)c=reflected(p,u,v,base);
   if(kind==FX_ITEM&&base!=pal['M'-'A'])c=ink_mix(base,c,112);
   switch(kind){
-  case FX_LAVA:{
-   int heat=wave(t*2+seed+u*4+v*3)+wave(t*3+v*7-u*2);
-   if(base==0x941b34)c=ink_mix(0x831939,0xff5c0c,122+heat*3/4);
-   else c=ink_mix(base,0xfff6a1,99+heat*3/4);
-   break;
-  }
+  case FX_LAVA:
+   c=magma_pixel(base,16*x+u,16*y+v,t,at_bank(u,v,sides));break;
   case FX_ALTAR:
    if(base!=pal['M'-'A'])c=base;
    break;
@@ -404,30 +438,23 @@ static const DWORD *light_surface(int x,int y,const DWORD *src){
    if(base==0xff0000||base==0xff6c00||base==0xffff00)
     c=ink_mix(base,0xfff785,110+wave(t*4+seed+u*3+v*4));
    break;
-  case FX_WATER:{
-   int ripples=wave(2*t+u*3+v*7+seed)+wave(t*3+v*13-u*2);
-   c=ink_mix(base,0x083565,95-ripples/2);
-   if(ripples>42)c=ink_mix(c,0x98fff8,(ripples-42)*2);
-   break;
-  }
+  case FX_WATER:
+   c=current_pixel(base,src[0],16*x+u,16*y+v,t,at_bank(u,v,sides));break;
   case FX_ICE:
-   if(wave(t+u+v+seed)>52)c=ink_mix(c,0xf5ffff,80);
-   break;
+   c=frost_pixel(base,c,16*x+u,16*y+v,t,at_bank(u,v,sides));break;
   case FX_PORTAL:
    if(base!=pal['M'-'A'])c=base;
    if(base==0x9850ee||base==0xfc79ae||base==0x542078)
     c=ink_mix(base,0xffc1ff,112+wave(seed+2*t+4*v-2*u));
    break;
   case FX_FOUNTAIN:
-   if(base!=pal['M'-'A'])c=base;
-   if(base==0x35ebca||base==0x00b6ff||base==0xbaf5ff)
-    c=ink_mix(base,0xcfffff,109+wave(4*t+seed-6*v));
-   break;
+   c=fountain_pixel(base,c,u,v,t+seed);break;
   case FX_MIST:
    c=ink_mix(c,0xb87bff,68+wave(t+v*5-u*4+seed));break;
   }
   out[i]=c;
  }
+ if(kind==FX_WALL&&p->lit)wall_light(p,src,out);
  if(p->fleck)floor_glow(out,src,frame[y][x].id,p->fleck,x,y);
  for(i=0;i<p->count;i++){
   Mote d=p->dots[i];
@@ -441,6 +468,9 @@ static const DWORD *lit_tile(int x,int y,const DWORD *src){
  static DWORD out[256];
  const DWORD *lit=light_surface(x,y,src);
  int amount=sight[y][x].amount,i,weight;
+ if(oracle.valid&&light_setting()!=LIGHT_OFF&&
+    (field[y][x].kind==FX_BACKDROP||field[y][x].kind==FX_ITEM))
+  return contact_shadow(x,y,src,lit,16);
  if(!amount)return lit;
  weight=amount*256/SIGHT_MS;
  for(i=0;i<256;i++){

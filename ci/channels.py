@@ -223,7 +223,7 @@ def publish(index,previous,key,revision,track,tag):
         sha256=hashes[ASSETS[0]],bytes=game.stat().st_size,track=track,upstream_tag=tag,
         windows_sha256=hashes[ASSETS[1]],source_sha256=hashes[ASSETS[2]],**counts))
     label='Official candidate '+tag if track=='official' else 'Experimental'
-    title='SLEX Tiled 1.5 '+label+' '+key
+    title='SLEX Tiled 1.6 '+label+' '+key
     notes=(title+'\n\nUpstream '+revision+'\nPort '+port+
            '\n\nMissing artwork '+str(counts['missing'])+'\nPending reviews '+str(counts['review'])+
            '\n\nFor a fresh install, download SLEX-Tiled-Windows-x64.zip and extract to a new folder.'+
@@ -275,7 +275,7 @@ def main():
         tag=v['upstream_tag']
         ensure(official(tag)==(tag,v['revision']),'Upstream release changed. Recheck this build.')
         rid=verify_release(args.key,index)
-        title='SLEX Tiled 1.5 Stable '+tag+' '+args.key
+        title='SLEX Tiled 1.6 Stable '+tag+' '+args.key
         call('releases/'+str(rid),dict(name=title,prerelease=False,make_latest='true'),'PATCH')
     save(new,old,args.op,args.key)
     if args.op=='withdraw':

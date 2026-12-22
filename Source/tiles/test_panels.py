@@ -20,6 +20,7 @@ mock=r'''
 #define max(a,b) ((a)>(b)?(a):(b))
 #define ROOM_FLOOR_ID 24
 #define HERO_TILE 25
+static const int tileBlast[63]={[4]=30,[4*9+4]=31};
 #define TILED_S_darkroom 25
 #define TILED_S_corr 26
 #define TILED_S_litcorr 27
@@ -145,7 +146,7 @@ static void TextOutA(int dc,int x,int y,const char*s,int len){
  if(!strcmp(s,"MENU")||!strcmp(s,"JOURNAL"))generic_title++;
  if(!strcmp(s,"INVENTORY"))inv_title++;
  if(!strcmp(s,"PICK UP")){inv_title++;pick_title++;}
- if(!strcmp(s,"TILED  1.5"))tiled++;
+ if(!strcmp(s,"TILED  1.6"))tiled++;
  assert(strcmp(s,"CONSOLE")&&strcmp(s,"ASCII")); if(!strcmp(s,"ADVENTURER"))mode_text++;
 }
 static void TextOutW(int dc,int x,int y,WCHAR *s,int len){
@@ -897,10 +898,168 @@ static void lighting_checks(void){
  puts("PASS lighting, all materials, motion, occlusion, stale and hidden sources, 32px equipment, F6 and crowded maps");
 }
 
+static void contact_checks(void){
+ DWORD matte=pal['M'-'A'],src[256],gear[1024],before[1024],actor[256];
+ const DWORD *p;
+ int i,toe=13*16+4;
+ memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
+ oracle.valid=1;light_mode=LIGHT_FULL;quiet_motion=0;
+ px=py=0;frame[0][0]=(Cell){HERO_TILE,'@',1,0};
+ frame[0][1]=(Cell){5,'d',0,0};oracle.count=1;
+ oracle.monsters[0].uid=1;oracle.monsters[0].x=1;oracle.monsters[0].tile=5;
+ frame[0][2]=(Cell){6,'$',0,0};oracle.backdrop[0][2]=6;
+ for(i=0;i<256;i++)src[i]=matte;
+ prepare_light(32,0);assert(lit_tile(0,0,src)==src);
+ src[toe]=0;src[toe-1]=0xffb692;
+ memcpy(actor,lit_tile(0,0,src),sizeof actor);
+ assert(actor[toe+16]<matte&&actor[toe+16]<actor[toe+32]);
+ for(i=0;i<256;i++)if(src[i]!=matte||i/16<12||i%16>=8)assert(actor[i]==src[i]);
+ assert(!memcmp(actor,lit_tile(1,0,src),sizeof actor));
+ p=lit_tile(2,0,src);assert(p[toe+16]<matte&&p[toe]==src[toe]);
+ for(i=0;i<1024;i++)gear[i]=src[i/64*16+i%32/2];
+ gear[9*32+17]=0xffcc42;memcpy(before,gear,sizeof gear);
+ p=lit_equipment(0,0,gear);
+ for(i=0;i<1024;i++)assert(p[i]==(gear[i]==matte?actor[i/64*16+i%32/2]:gear[i]));
+ assert(!memcmp(gear,before,sizeof gear));
+ light_mode=LIGHT_STILL;prepare_light(48,321);assert(!memcmp(actor,lit_tile(0,0,src),sizeof actor));
+ light_mode=LIGHT_OFF;prepare_light(48,321);assert(lit_tile(0,0,src)==src&&lit_equipment(0,0,gear)==gear);
+ light_mode=LIGHT_FULL;oracle.count=0;oracle.backdrop[0][2]=0;prepare_light(32,345);
+ assert(lit_tile(1,0,src)==src&&lit_tile(2,0,src)==src);
+ oracle.valid=0;prepare_light(32,367);assert(lit_tile(0,0,src)==src&&lit_equipment(0,0,gear)==gear);
+ puts("PASS contact shadows on actor, gear and item matte, still mode and immediate removal");
+}
+
+static void impact_checks(void){
+ OracleMonster *m=oracle.monsters;
+ Impact *hit=&impacts[10][40],*self=&impacts[10][39];
+ int n;
+ reset_impacts();memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
+ memset(&shown,0,sizeof shown);guide=menus=quiet_motion=0;light_mode=LIGHT_FULL;
+ px=39;py=10;frame[py][px]=(Cell){HERO_TILE,'@',1,0};
+ frame[10][40]=(Cell){1,'g',0,0};
+ oracle.valid=1;oracle.hp=15;oracle.count=1;
+ m->x=40;m->y=10;m->tile=1;m->uid=7;strcpy(m->name,"goblin");
+ prepare_impacts(UINT_MAX-60);assert(!impact_active);
+ joined(&shown,"You miss the goblin.");prepare_impacts(UINT_MAX-55);assert(!impact_active);
+ joined(&shown,"You hit the goblin!");prepare_impacts(UINT_MAX-50);
+ assert(impact_active&&hit->kind==IMPACT_STEEL&&hit->dx==1&&!hit->dy);
+ joined(&shown,"You hit the goblin!  The goblin misses.");
+ prepare_impacts(45);assert(hit->born==UINT_MAX-50);
+ for(n=1;n<=96;n++)draw_impacts(0,40,10,0,0,n);
+ prepare_impacts(IMPACT_MS);assert(!impact_active);
+ /* Never resolve an unnamed, off-screen or ambiguous target. */
+ joined(&shown,"You hit it.");prepare_impacts(300);assert(!impact_active);
+ oracle.count=2;m[1]=*m;m[1].uid=9;m[1].x=38;frame[10][38]=frame[10][40];
+ joined(&shown,"You hit the goblin!");prepare_impacts(310);assert(!impact_active);
+ oracle.count=1;frame[10][40].id=2;
+ joined(&shown,"The magic missile hits the goblin.");prepare_impacts(320);assert(!impact_active);
+ frame[10][40].id=1;prepare_impacts(330);assert(!impact_active);
+ joined(&shown,"The magic missile hits the goblin!");prepare_impacts(340);
+ assert(hit->kind==IMPACT_MAGIC&&!hit->dx&&!hit->dy);draw_impacts(0,40,10,0,0,32);
+ m->uid++;prepare_impacts(350);assert(!impact_active);
+ m->wounds=5;prepare_impacts(360);assert(!impact_active);
+ m->wounds=0;prepare_impacts(370);assert(!impact_active);
+ m->wounds=5;prepare_impacts(380);m->wounds=4;prepare_impacts(390);
+ assert(hit->kind==IMPACT_STEEL&&!hit->dx&&!hit->dy);
+ oracle.count=0;prepare_impacts(400);assert(!impact_active);
+ oracle.hp--;prepare_impacts(410);assert(self->kind==IMPACT_STEEL&&!self->dx&&!self->dy);
+ frame[10][39].hero=0;prepare_impacts(420);assert(!impact_active);
+ frame[10][40].id=tileBlast[4*9+4];prepare_impacts(430);assert(hit->kind==IMPACT_MAGIC);
+ prepare_impacts(440);assert(hit->born==430);
+ frame[10][40].id=0;prepare_impacts(450);assert(!impact_active);
+ for(n=0;n<6;n++){
+  frame[10][40].id=tileBlast[4];prepare_impacts(500);assert(impact_active);
+  switch(n){
+  case 0:quiet_motion=1;break;
+  case 1:light_mode=LIGHT_STILL;break;
+  case 2:light_mode=LIGHT_OFF;break;
+  case 3:oracle.valid=0;break;
+  case 4:shown.open=1;break;
+  default:reset_impacts();break;
+  }
+  prepare_impacts(510);assert(!impact_active);
+  quiet_motion=shown.open=0;light_mode=LIGHT_FULL;oracle.valid=1;
+  prepare_impacts(520);assert(!impact_active);
+  frame[10][40].id=0;prepare_impacts(530);
+ }
+ reset_impacts();
+ puts("PASS directional contact, spells, public injury bands, ambiguity, expiry, identity changes and reduced motion");
+}
+
+static void surface_checks(void){
+ DWORD src[256],out[256],a[256],b[256];
+ const DWORD *pixels;
+ int i,t,x,y,drift=0,kind;
+ LightPatch wall={0};
+ memset(frame,0,sizeof frame);memset(&oracle,0,sizeof oracle);
+ oracle.valid=1;quiet_motion=0;light_mode=LIGHT_FULL;
+ /* Only the shared edge between two matching displayed tiles dissolves.
+    Unknown neighbors and stale tile identities keep their own borders. */
+ for(y=0;y<2;y++)for(x=0;x<2;x++){
+  frame[y][x].id=3;oracle.light[y][x]=(OracleLight){3,FX_WATER};
+ }
+ prepare_light(32,0);
+ assert(banks(0,0,FX_WATER)==(BANK_N|BANK_W));
+ assert(banks(1,1,FX_WATER)==(BANK_S|BANK_E));
+ assert(!at_bank(15,8,banks(0,0,FX_WATER)));
+ frame[0][1].id=5;prepare_light(32,0);
+ assert(at_bank(15,8,banks(0,0,FX_WATER))&&!field[0][1].kind);
+ /* A directional light grazes only the facing edges of the brick.
+    Test both axes, reverse the light and keep the black joints. */
+ for(i=0;i<256;i++)src[i]=(i%16&&i/16&&i%16<15&&i/16<15)?0x404050:0;
+ for(i=0;i<4;i++){
+  int dx=i==0?1:i==1?-1:0,dy=i==2?1:i==3?-1:0;
+  int near=8*16+8,far=near;
+  memset(&wall,0,sizeof wall);
+  wall.node[1+dy][1+dx].b=178;
+  for(t=0;t<256;t++)out[t]=src[t]?0x6388cd:0;
+  wall_light(&wall,src,out);
+  near+=dx>0?6:dx<0?-7:dy>0?96:-112;
+  far-=dx>0?7:dx<0?-6:dy>0?112:-96;
+  assert(out[near]>out[8*16+8]&&out[far]<out[8*16+8]);
+  for(t=0;t<256;t++)if(!src[t])assert(!out[t]);
+ }
+ /* A dry fountain stone and a crystal stay solid. Liquid, ice and
+    reflected dust animate only where published. */
+ assert(fountain_pixel(0,0,3,12,8)==0);
+ assert(fountain_pixel(0x999999,0xff0000,2,13,15)==0x999999);
+ assert(current_pixel(0xffffff,0x00b6ff,5,8,4,0)==0xffffff);
+ for(i=0;i<256;i++)src[i]=pal['M'-'A'];
+ memset(&oracle,0,sizeof oracle);oracle.valid=1;
+ for(y=0;y<5;y++)for(x=0;x<5;x++){
+  frame[y][x].id=3;oracle.light[y][x]=(OracleLight){3,FX_FLOOR};
+ }
+ oracle.light[2][2].kind=FX_FOUNTAIN;
+ for(t=0;t<128;t++){
+  prepare_light(32,50u*t);
+  for(y=0;y<5;y++)for(x=0;x<5;x++)if(x!=2||y!=2){
+   LightPatch *q=&field[y][x];
+   if(q->count)assert(q->lit&&q->kind==FX_FLOOR);
+   drift+=q->count;
+  }
+ }
+ assert(drift>0);
+ for(kind=FX_LAVA;kind<=FX_ICE;kind++){
+  oracle.light[2][2].kind=kind;
+  light_mode=LIGHT_STILL;prepare_light(48,100);
+  memcpy(a,lit_tile(2,2,src),sizeof a);
+  prepare_light(48,725);assert(!memcmp(a,lit_tile(2,2,src),sizeof a));
+  for(y=0;y<5;y++)for(x=0;x<5;x++)assert(!field[y][x].count);
+  light_mode=LIGHT_FULL;prepare_light(16,0);memcpy(a,lit_tile(2,2,src),sizeof a);
+  prepare_light(96,0);memcpy(b,lit_tile(2,2,src),sizeof b);
+  assert(!memcmp(a,b,sizeof a));
+  for(t=0;t<128;t++){
+   prepare_light(32,50u*t);pixels=lit_tile(2,2,src);
+   for(i=0;i<256;i++)assert(pixels[i]<=0xffffff);
+  }
+ }
+ puts("PASS connecting banks, animated liquids, frost, fountain stone, dust, four wall directions and zoom consistency");
+}
+
 int main(void){
  bow_check();
  set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();floor_checks();
- sight_checks();
+ sight_checks();contact_checks();impact_checks();surface_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''

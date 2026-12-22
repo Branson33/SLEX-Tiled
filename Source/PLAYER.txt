@@ -1,4 +1,4 @@
-SLEX Tiled 1.5    /    Windows x64    /    21 December 2026
+SLEX Tiled 1.6    /    Windows x64    /    22 December 2026
 See Release.txt for the source revision.
 
 Getting started
@@ -32,6 +32,15 @@ Press F6 during play to change the lighting for this session. The footer
 shows the current mode. Still lighting keeps the colors without movement.
 Off restores the original tiles. When Windows animations are disabled,
 only Still and Off are available. Particles disappear below 16-pixel zoom.
+
+Water ripples across connected tiles, lava flows and ice glints. Drops
+fall into fountain bowls. Nearby light catches brick edges and floating
+dust. Visible creatures and items cast small shadows at their feet.
+
+Brief sparks accompany strikes, spells and injuries. They follow what
+the game displays, including your health and any visible wound bars.
+Some hits have no effect on screen if the target is unclear or the same
+message stays in place. You can move while the sparks fade.
 
 Your character casts light only while carrying a lit torch, lamp or
 similar light source. The glow disappears when the light goes out.
