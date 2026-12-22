@@ -44,13 +44,30 @@ static int role,race,sound,Hallucination,Blind;
 #define canseemon(m) (!Blind && cansee((m)->mx,(m)->my) && mon_visible(m))
 #define cansee(x,y) (vision[y][x])
 #define mon_visible(m) (!(m)->invisible)
+#define glyph_is_normal_object(g) ((g)>=400&&(g)<800)
 #define glyph_is_pet(g) ((g)>=20&&(g)<23)
 #define glyph_is_normal_monster(g) ((g)>=10&&(g)<13)
 #define glyph_to_mon(g) ((g)%10)
 #define isok(x,y) ((x)>0&&(x)<80&&(y)>=0&&(y)<21)
-#define tile_choice(g,h) ((g)%10+100)
-#define glyph_at(x,y) glyphs[y][x]
-#define zone_obscured() dark
+#define WEATHER_FOG 7
+enum { TORCH=1, MAGIC_LAMP, TOOL_CLASS, OBJ_INVENT };
+struct obj {struct obj *nobj;int lamplit,where,dknown,oinvis,oinvisreal,oclass,otyp;} *invent;
+#define ignitable(o) ((o)->otyp==TORCH)
+#define GLYPH_CMAP_OFF 1000
+#define GLYPH_EXPLODE_OFF (GLYPH_CMAP_OFF+885)
+enum {
+    S_stone,S_vwall,S_hwall,S_tlcorn,S_trcorn,S_blcorn,S_brcorn,S_crwall,
+    S_tuwall,S_tdwall,S_tlwall,S_trwall,S_rockwall,S_gravewall,S_tunnelwall,
+    S_ndoor,S_vodoor,S_hodoor,S_vcdoor,S_hcdoor,
+    S_room=24,S_darkroom,S_corr,S_litcorr,S_upstair,S_dnstair,S_upladder,
+    S_dnladder,S_altar,S_fountain=37,S_pool,S_ice,S_lava,S_vodbridge,
+    S_hodbridge,S_vcdbridge,S_hcdbridge,S_air,S_cloud,S_dungwall,S_water,
+    S_watertunnel,S_crystalwater,S_burningwagon=58,S_snow=61,S_ash,S_sand,
+    S_pavedfloor,S_highway,S_grassland,S_nethermist,S_cryptfloor=69,
+    S_bubbles,S_raincloud,S_pentagram,S_grayglyph=74,S_arrow_trap,
+    S_fire_trap=84,S_magic_portal=91,S_vbeam=860,S_rain_particle=865,S_sw_tl=877
+};
+#define zone_obscured() (dark || Blind || Hallucination || u.uswallow)
 #define NAME(m) ((m)->nickname)
 #define depth(lev) 12
 #define ACURR(a) 15
@@ -68,15 +85,115 @@ struct monst {
         mtrapped,mstun,mconf,mcansee,mspeed,mx,my,mundetected,m_ap_type,invisible;
     char nickname[122];
 } *fmon,youmonst,population[ORACLE_MAX];
-struct {int ux,uy,ulevel,mh,mhmax,uhp,uhpmax,uen,uenmax,uac,ugold,uburied,uswallow;struct monst *ustuck;} u;
+struct {int ux,uy,ulevel,mh,mhmax,uhp,uhpmax,uen,uenmax,uac,ugold,uburied,uswallow,currentweather;struct monst *ustuck;} u;
 struct {int gameover;} program_state;
 static int viz_array=1,vision[21][80],glyphs[21][80],dark,restoring,PlayerUninformation,
            UninformationXtra,MonsterGlyphHallu,Upolyd,moves;
 static const char *plname="Sage";
 static const OracleState *last;
 void tile_oracle(const OracleState *s){last=s;}
+static int glyph_at(int x,int y){
+    assert(isok(x,y) && cansee(x,y) && (x!=u.ux || y!=u.uy));
+    return glyphs[y][x];
+}
+static int unavailable;
+static struct { int tile,glyph; } tile_frames[21][80];
+static int tile_choice(int g,int hero){
+    assert(!hero);
+    if(glyph_is_pet(g) || glyph_is_normal_monster(g))return g%10+100;
+    assert(g>=GLYPH_CMAP_OFF && g<GLYPH_EXPLODE_OFF);
+    return unavailable?1-unavailable:5000+g;
+}
+static void publish_terrain(int x,int y,int symbol){
+    vision[y][x]=1;
+    glyphs[y][x]=GLYPH_CMAP_OFF+symbol;
+    tile_frames[y][x].tile=5000+glyphs[y][x];
+}
 #include "oracle.inc"
 #define HIDDEN(v) do {int prev=(v);(v)=1;oracle_sync();assert(last->count==0);(v)=prev;}while(0)
+static void assert_no_light(void){
+    int x,y;
+    for(y=0;y<21;y++)for(x=0;x<79;x++){
+        assert(last->light[y][x].kind==FX_NONE && !last->light[y][x].tile && !last->backdrop[y][x]);
+    }
+}
+static void test_light(void){
+    static const struct { int symbol,kind; } samples[]={
+        {S_lava,FX_LAVA},{S_burningwagon,FX_FLAME},{S_fire_trap,FX_FLAME},
+        {S_magic_portal,FX_PORTAL},{S_pentagram,FX_PORTAL},{S_fountain,FX_FOUNTAIN},
+        {S_pool,FX_WATER},{S_water,FX_WATER},{S_crystalwater,FX_WATER},
+        {S_ice,FX_ICE},{S_altar,FX_ALTAR},{S_nethermist,FX_MIST},
+        {S_room,FX_FLOOR},{S_corr,FX_FLOOR},{S_litcorr,FX_FLOOR},{S_ndoor,FX_FLOOR},
+        {S_vodoor,FX_FLOOR},{S_hodoor,FX_FLOOR},{S_vodbridge,FX_FLOOR},
+        {S_vwall,FX_WALL},{S_tlcorn,FX_WALL},{S_trwall,FX_WALL},{S_dungwall,FX_WALL},
+        {S_vcdoor,FX_WALL},{S_hcdoor,FX_WALL},{S_vcdbridge,FX_WALL},
+        {S_stone,FX_NONE},{S_darkroom,FX_NONE},{S_grayglyph,FX_NONE},
+        {S_cloud,FX_NONE},{S_bubbles,FX_NONE},{S_raincloud,FX_NONE},
+        {S_watertunnel,FX_NONE},{S_arrow_trap,FX_NONE},{S_vbeam,FX_NONE},
+        {S_rain_particle,FX_NONE},{S_sw_tl,FX_NONE}
+    };
+    static const int overlays[]={
+        INT_MIN,-1,0,11,21,31,GLYPH_CMAP_OFF-1,GLYPH_EXPLODE_OFF-1,
+        GLYPH_EXPLODE_OFF,GLYPH_EXPLODE_OFF+9,INT_MAX
+    };
+    size_t i;
+    int x,y;
+    struct obj torch={NULL,1,OBJ_INVENT,1,0,0,TOOL_CLASS,TORCH};
+    assert(!fmon);
+    invent=&torch;
+    oracle_sync();assert(last->lit_tool);
+    torch.oinvis=1;oracle_sync();assert(!last->lit_tool);
+    torch.oinvis=0;torch.lamplit=0;oracle_sync();assert(!last->lit_tool);
+    torch.lamplit=1;torch.dknown=0;oracle_sync();assert(!last->lit_tool);
+    torch.dknown=1;torch.otyp=MAGIC_LAMP;oracle_sync();assert(last->lit_tool);
+    HIDDEN(Blind);assert(!last->lit_tool);
+    invent=NULL;
+    for(i=0;i<sizeof samples/sizeof *samples;i++)
+        publish_terrain((int)i+1,0,samples[i].symbol);
+    oracle_sync();
+    for(i=0;i<sizeof samples/sizeof *samples;i++){
+        OracleLight c=last->light[0][i];
+        assert(c.kind==samples[i].kind);
+        assert(c.tile==(c.kind==FX_NONE?0:5000+glyphs[0][i+1]));
+    }
+    /* Include both map edges and the invisible hero on a terrain glyph. */
+    for(y=0;y<21;y++)for(x=1;x<=79;x++)publish_terrain(x,y,S_lava);
+    oracle_sync();
+    for(y=0;y<21;y++)for(x=1;x<=79;x++){
+        OracleLight c=last->light[y][x-1];
+        if(x==u.ux && y==u.uy)assert(c.kind==FX_NONE && !c.tile);
+        else assert(c.kind==FX_LAVA && c.tile==5000+glyphs[y][x]);
+    }
+    /* Losing sight must immediately clear even an unchanged map glyph. */
+    memset(vision,0,sizeof vision);oracle_sync();assert_no_light();
+    /* Buffered portal, still displaying lava. */
+    vision[20][79]=1;
+    glyphs[20][79]=GLYPH_CMAP_OFF+S_magic_portal;
+    oracle_sync();assert_no_light();
+    for(i=0;i<sizeof overlays/sizeof *overlays;i++){
+        publish_terrain(79,20,S_magic_portal);
+        oracle_sync();assert(last->light[20][78].kind==FX_PORTAL);
+        glyphs[20][79]=overlays[i];oracle_sync();assert_no_light();
+    }
+    publish_terrain(79,20,S_fire_trap);
+#define BLOCKED(field,value) do { \
+    int saved=(field);oracle_sync();assert(last->light[20][78].kind==FX_FLAME); \
+    (field)=(value);oracle_sync();assert_no_light();(field)=saved; \
+} while(0)
+    BLOCKED(tile_frames[20][79].tile,0);BLOCKED(tile_frames[20][79].tile,101);
+    BLOCKED(unavailable,1);BLOCKED(unavailable,2);
+    BLOCKED(viz_array,0);BLOCKED(restoring,1);BLOCKED(program_state.gameover,1);
+    BLOCKED(PlayerUninformation,1);BLOCKED(UninformationXtra,1);BLOCKED(dark,1);
+    BLOCKED(Blind,1);BLOCKED(Hallucination,1);BLOCKED(MonsterGlyphHallu,1);
+    BLOCKED(u.uswallow,1);BLOCKED(u.uburied,1);BLOCKED(u.currentweather,WEATHER_FOG);
+#undef BLOCKED
+    glyphs[20][79]=500;tile_frames[20][79].tile=18;
+    oracle_sync();assert_no_light();
+    tile_frames[20][79].glyph=500;oracle_sync();
+    assert(last->backdrop[20][78]==18 && last->light[20][78].kind==FX_NONE);
+    vision[20][79]=0;oracle_sync();assert_no_light();
+    vision[20][79]=1;tile_frames[20][79].tile=0;oracle_sync();assert_no_light();
+}
 int main(void){
     int n;
     struct monst *m=&population[0];
@@ -84,6 +201,7 @@ int main(void){
     u.ulevel=14;u.ux=1;u.uy=2;u.uhp=42;u.uhpmax=70;u.mh=12;u.mhmax=17;
     u.uen=11;u.uenmax=28;
     youmonst.data=&mons[0];
+    test_light();
     mons[1].mname="red dragon";
     mons[1].mflags1=M1_FLY;mons[1].mresists=MR_FIRE;
     mons[1].mattk[0]=(struct attack){AT_BITE,AD_FIRE,2,6};
@@ -108,7 +226,7 @@ int main(void){
         m->mhp=41;oracle_sync();assert(!memcmp(&previous,last->monsters,sizeof previous));
         role=0;oracle_sync();assert(!last->monsters[0].wounds);
         sound=MS_PAIN;oracle_sync();assert(last->monsters[0].wounds==4);
-        Hallucination=1;oracle_sync();assert(!last->monsters[0].wounds);
+        Hallucination=1;oracle_sync();assert(!last->count && !oracle_wounds(m));
         Hallucination=0;sound=0;race=PM_HERBALIST;
         m->mhpmax=INT_MAX;m->mhp=INT_MAX/4*3+2;oracle_sync();assert(last->monsters[0].wounds==4);
         m->mhp++;oracle_sync();assert(last->monsters[0].wounds==5);
@@ -136,7 +254,7 @@ int main(void){
         a->nmon=n+1<ORACLE_MAX?&population[n+1]:NULL;
         vision[a->my][a->mx]=1;glyphs[a->my][a->mx]=21;
     }
-    oracle_sync();assert(last->count==ORACLE_MAX-1);
-    puts("PASS visible creatures, hidden states, HP, polymorph, profiles and full map");
+    oracle_sync();assert(last->count==ORACLE_MAX-1);assert_no_light();
+    puts("PASS visible terrain and creatures, hidden states, overlays, HP, polymorph, profiles and full map");
     return 0;
 }

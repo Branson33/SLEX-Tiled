@@ -3,6 +3,8 @@ SLEX Tiled 1.5.0 launcher   /   Windows x64
 Extract the whole ZIP into a new, writable folder. Keep earlier installs.
 Open the top-level SLEX Tiled.exe and choose Play. No WSL or compiler is
 needed. F2 opens controls, F5 fits the map, and F11 toggles fullscreen.
+F6 cycles through animated lighting, still lighting and the original tiles.
+If Windows animations are off, F6 switches between still and off.
 Use Shift+S at a normal turn and confirm before switching versions.
 
 Click a visible creature or its row to inspect it without spending a turn.
