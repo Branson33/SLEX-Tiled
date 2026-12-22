@@ -19,7 +19,7 @@ Press **F2** for controls, **F3/F4** to zoom, **F5** to fit the level and **F11*
 
 Press **F6** to cycle through animated lighting, still lighting and the original tiles. The footer shows the current mode. This setting lasts for the current session. If Windows animations are disabled, F6 switches between still lighting and the original tiles.
 
-Lava gives off embers, fountains throw droplets and portals pulse violet. The colored dots in visible corridors glow softly and occasionally release a tiny spark in the same color. A soft glow follows the hero. A lit torch or lamp warms the surrounding surfaces. The effects follow what your character can see. They never extend sight, reveal a covered trap or spend a turn. At tile sizes below 16 pixels, the renderer skips particles for readability.
+Lava gives off embers, fountains throw droplets and portals pulse violet. The colored dots in visible corridors glow softly and occasionally release a tiny spark in the same color. Your character casts light only while carrying a lit source such as a torch, candle or lamp. The effects follow what your character can see. They never extend sight, reveal a covered trap or spend a turn. At tile sizes below 16 pixels, the renderer skips particles for readability.
 
 ### Play
 

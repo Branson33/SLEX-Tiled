@@ -241,12 +241,9 @@ static void prepare_light(int n,unsigned ms){
   if(animated&&n>=16)particles(x,y,kind,light_tick,seed);
   light_active=1;
  }
- /* A soft accent marks the visible hero. A burning torch or lamp
-    warms the nearby surfaces without extending sight by one pixel. */
- if(frame[py][px].hero&&frame[py][px].id==HERO_TILE){
-  if(oracle.lit_tool)
-   illuminate(px,py,66,0xff893b,181+wave(light_tick*3)/4+wave(light_tick*7)/6);
-  else illuminate(px,py,49,0xffcf83,99+wave(light_tick)/8);
+ /* Only a carried light that SLEX marks as lit casts light from the hero. */
+ if(oracle.lit_tool&&frame[py][px].hero&&frame[py][px].id==HERO_TILE){
+  illuminate(px,py,66,0xff893b,181+wave(light_tick*3)/4+wave(light_tick*7)/6);
   light_active=1;
  }
  /* Sparse drifting dust inside the brightest pools of light. */
@@ -283,17 +280,17 @@ static void corridor_glow(DWORD *out,const DWORD *src,const char *art,int fleck,
   int u=i%16,v=i/16,a,b;
   int phase=(light_tick+seed+19*k++)&127;
   int pulse=moving?64+wave(phase/2):64;
-  DWORD hue=src[i],core=ink_mix(hue,0xffffff,24+pulse*3/4);
+  DWORD hue=src[i],core=ink_mix(hue,0xffffff,32+pulse*7/8);
   for(b=max(0,v-2);b<=min(15,v+2);b++)
   for(a=max(0,u-2);a<=min(15,u+2);a++){
    int d=(a-u)*(a-u)+(b-v)*(b-v),j=b*16+a;
-   if(d&&d<=5)out[j]=fleck_light(out[j],core,(12+pulse)/(d+1));
+   if(d&&d<=5)out[j]=fleck_light(out[j],core,(16+pulse*5/4)/(d+1));
   }
   out[i]=ink_mix(out[i],core,208);
   /* Occasional single-pixel spores rise a few pixels, then fade. */
   if(moving&&v>=5&&((u+v+seed)&3)==0&&phase>=24&&phase<60){
    int age=phase-24,j=i-16*(1+age/9);
-   int alpha=12*min(age,36-age),rise=alpha*(age%9)/9;
+   int alpha=14*min(age,36-age),rise=alpha*(age%9)/9;
    out[j]=ink_mix(out[j],core,alpha-rise);
    out[j-16]=ink_mix(out[j-16],core,rise);
   }

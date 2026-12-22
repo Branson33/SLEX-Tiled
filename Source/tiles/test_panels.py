@@ -675,7 +675,7 @@ static void corridor_checks(void){
 static void lighting_checks(void){
  static OracleState s;
  DWORD ground[256],first[256],gear[1024],hero_before[1024];
- int i,x,y,k,r,t,changed;
+ int i,x,y,k,t,changed;
  const DWORD *pixels;
  const int sizes[]={1,8,15,16,32,48,64,80,96};
  light_mode=LIGHT_FULL;quiet_motion=guide=keystrokes=0;
@@ -727,8 +727,16 @@ static void lighting_checks(void){
   assert(pixels[0]!=gear[0]&&!memcmp(gear,hero_before,sizeof gear));
  }
  oracle.light[3][4].kind=FX_FLOOR;
- prepare_light(32,0);r=field[4][3].node[1][1].r;
- oracle.lit_tool=1;prepare_light(32,0);assert(field[4][3].node[1][1].r>r);
+ /* No ambient hero glow. Extinguishing a tool removes its light even
+    if an adjacent passage keeps the animation timer running. */
+ prepare_light(32,0);assert(!light_active&&lit_equipment(px,py,gear)==gear);
+ frame[4][3].id=oracle.light[4][3].tile=tileTerrain[TILED_S_corr];
+ oracle.lit_tool=1;prepare_light(32,50);
+ assert(field[4][3].fleck&&field[4][3].node[1][1].r>0&&field[py][px].lit);
+ oracle.lit_tool=0;prepare_light(32,100);
+ assert(light_active&&field[4][3].fleck&&!field[4][3].lit&&!field[py][px].lit);
+ assert(lit_equipment(px,py,gear)==gear);
+ puts("PASS hero glow requires a lit tool and clears on extinguishing");
  memset(&oracle,0,sizeof oracle);oracle.valid=1;
  prepare_light(32,0);assert(!light_active&&lit_equipment(px,py,gear)==gear);
  memset(frame,0,sizeof frame);

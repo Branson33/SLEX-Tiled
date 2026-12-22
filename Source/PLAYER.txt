@@ -33,7 +33,8 @@ shows the current mode. Still lighting keeps the colors without movement.
 Off restores the original tiles. When Windows animations are disabled,
 only Still and Off are available. Particles disappear below 16-pixel zoom.
 
-The glow around your character grows warmer with a lit torch or lamp.
+Your character casts light only while carrying a lit torch, lamp or
+similar light source. The glow disappears when the light goes out.
 Tiny sparks drift up from the colored dots in visible corridors.
 Lighting only decorates what the game shows. It cannot reveal a hidden
 trap, extend your sight or consume a turn.
