@@ -1,7 +1,7 @@
 # SLEX-Tiled
 SLEX with a tile for every single entity in the game. Self updating launcher and all.
 
-## Arcana 1.5.0 for Windows x64
+## The Living Dungeon · Renderer 1.6 for Windows x64
 
 Independent Windows distribution based on [Amy's SLEX](https://github.com/SLASHEM-Extended/SLASHEM-Extended). The game and update client run without Ubuntu, WSL, Python or a compiler on the player's PC. The Windows launcher saves your channel preference offline. A bundled native helper handles updates, rollback and recovery.
 
@@ -17,6 +17,10 @@ Press **F2** for controls, **F3/F4** to zoom, **F5** to fit the level and **F11*
 
 ### Dungeon lighting
 
+In 1.6, water ripples across connected pools, lava flows beneath cooling crust, ice catches passing highlights and fountains splash into their basins. Light picks out the edges of individual bricks. Dust drifts through lit patches of floor. Visible creatures, equipped heroes and loose items cast small shadows where they meet the ground.
+
+Brief sparks mark hits, spells and injuries. They follow displayed messages, explosion tiles, your own health and the wound bands SLEX already allows. A strike can pass without sparks when the target is ambiguous or the message stays unchanged. The effects never delay your next move.
+
 Press **F6** to cycle through animated lighting, still lighting and the original tiles. The footer shows the current mode. This setting lasts for the current session. If Windows animations are disabled, F6 switches between still lighting and the original tiles.
 
 Room floors flicker blue and corridor sparks follow the colors SLEX draws. When terrain leaves sight, it fades over 200 milliseconds to a slightly less colorful view at 70% brightness. Explored floors keep their softer glow while they remain on your map. The terrain brightens again when you look back. Still mode changes the shading immediately.
@@ -27,11 +31,11 @@ Fountains cast light through clouds and across visible items. Solid walls and cl
 
 ### Play
 
-**Already using a 1.4.x launcher?** Open your current top-level **SLEX Tiled.exe** and let the startup check finish. Keep your existing game folders in place.
+**Already using a 1.4.x or 1.5.0 launcher?** Open your current top-level **SLEX Tiled.exe** and let the startup check finish. Keep your existing game folders in place. The launcher and renderer have separate version numbers. Look for **TILED 1.6** in the game window.
 
 On both Stable and Experimental, a save or interrupted game in the active build pauses automatic game updates. Play continues that build. Updates resume on the next launch after the run ends. The Update button asks before switching away from a saved character. Launcher updates continue independently.
 
-**New installation** — Download [SLEX-Tiled-1.5.0-Stable-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.5.0/SLEX-Tiled-1.5.0-Stable-Windows-x64.zip) and extract it to a new writable folder. It includes Stable 2.99 and the 1.5 renderer. Choose Experimental in the same launcher.
+**New installation** — Download [SLEX-Tiled-Windows-x64.zip](https://github.com/Branson33/SLEX-Tiled/releases/latest/download/SLEX-Tiled-Windows-x64.zip) from the latest Stable release and extract it to a new writable folder. Choose Experimental in the same launcher.
 
 **Upgrading from 1.3, 1.3.1 or 1.3.2** — Close the game and launcher. Download the [1.5.0 launcher patch](https://github.com/Branson33/SLEX-Tiled/releases/download/launcher-1.5.0/SLEX-Tiled-1.5.0-Launcher-Patch.zip) once. Extract it into the folder containing **SLEX Tiled.exe**, **Games** and **Client**. Replace the launcher and merge Client. Leave Games and Releases intact.
 

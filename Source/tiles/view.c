@@ -1,4 +1,4 @@
-/* SLEX Tiled 1.5. Only the game thread looks at game data. Published
+/* SLEX Tiled 1.6. Only the game thread looks at game data. Published
    map cells stay separate from the private text and input buffer. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -43,6 +43,7 @@ void tile_oracle(const OracleState *s){
 }
 static void reset_orbit(void);
 static void reset_sight(void);
+static void reset_impacts(void);
 static int menus;
 static int inlays[W*H];
 void tile_ground(const int *next){
@@ -219,7 +220,7 @@ static int sample(void){
  AcquireSRWLockShared(&gate);
  if(stamp!=revision){ReleaseSRWLockShared(&gate);return 0;}
  if(generation!=map_generation){
-  generation=map_generation;reset_orbit();reset_sight();px=W/2;py=H/2;
+  generation=map_generation;reset_orbit();reset_sight();reset_impacts();px=W/2;py=H/2;
   memset(maptext,0,sizeof maptext);memset(status,0,sizeof status);
  }
  memcpy(&oracle,&pending_oracle,oracle_size(pending_oracle.count));
@@ -302,6 +303,7 @@ static void runtext(HDC dc,int x,int y,const char *s,Span part,COLORREF color,in
 }
 #include "arcana.h"
 #include "radiance.h"
+#include "impact.h"
 static void controls_card(HDC dc,int w,int h){
  static const char *keys[]={"Arrows / keypad","i    ,    :","?    #    O","Shift + S","Esc / Space","Wheel","F3 / F4 / F5","F6","Ctrl Shift arrows","F11","F2 / Esc","Click"};
  const char *action[]={"Move. Keypad corners move diagonally.","Inventory, pick up, look here","Help, extended commands, options","Save at a normal turn","Cancel or continue a page","Scroll long text or zoom the map","Smaller, larger or fit and recenter",quiet_motion?"Lighting (still / off)":"Lighting (animated / still / off)","Pan the map","Toggle fullscreen","Return from this card","Inspect HUD, creature row or map tile"};
@@ -331,7 +333,7 @@ static void paint(HWND win,HDC target){
  oldbmp=SelectObject(dc,bmp);
  if(!oldbmp){DeleteObject(bmp);DeleteDC(dc);return;}
  skytime=quiet_motion?0:moon_time();
- sight_fading=0;
+ sight_fading=impact_active=0;
  best_width=best_count=hud_w=0;
  fill(dc,0,0,w,h,INK);night_sky(dc,w,h);SetBkMode(dc,TRANSPARENT);SetStretchBltMode(dc,COLORONCOLOR);
  bar=font(0,16);base=SelectObject(dc,bar);
@@ -348,7 +350,7 @@ static void paint(HWND win,HDC target){
  }
  crown(dc,w);
  astral_font(dc,16,0,90,38,21,2,MOON,"S L E X",0);
- label(dc,106,10,MINT,"TILED  1.5");
+ label(dc,106,10,MINT,"TILED  1.6");
  if(oracle.valid&&world){
   snprintf(caption,sizeof caption,"DEPTH  %d",oracle.depth);
   astral_font(dc,207,0,93,38,13,1,AMETHYST,caption,0);
@@ -513,6 +515,7 @@ static void paint(HWND win,HDC target){
   }else {selected_uid=0;if(!hud)hero_open=0;}
   body=font(0,max(n-2,1));SelectObject(dc,body);
   prepare_light(n,skytime);
+  prepare_impacts(skytime);
   for(j=sy;j<sy+mh;j++)for(i=sx;i<sx+mw;i++){
    Cell a=frame[j][i];int covered=menus||panel||j<shown.last;
    int bg=oracle.remembered_item[j][i]?0:(maptext[j][i].Attributes>>4)&15;
@@ -528,6 +531,7 @@ static void paint(HWND win,HDC target){
     if(!covered&&cur.X==i&&cur.Y==j+1&&n>2)edge(dc,x+1,y+1,n-2,MINT);
     continue;
    }
+   if(impact_active)draw_impacts(dc,i,j,x,y,n);
    if(a.hero){
     edge(dc,x,y,n,GOLD);
     if(n>=16)corners(dc,x,y,n,n,min(10,n/3),blend_star(MOON,PEARL,abs((int)((skytime/5)%510)-255)));
@@ -616,7 +620,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
 #ifdef _WIN32
   static DWORD last;
   DWORD now=GetTickCount();
-  if(!quiet_motion&&(sight_fading||
+  if(!quiet_motion&&(sight_fading||impact_active||
      (GetForegroundWindow()==win&&now-last>=(light_active&&light_setting()==LIGHT_FULL?50u:100u)))){
    redraw=1;last=now;
   }
@@ -682,7 +686,7 @@ static LRESULT CALLBACK proc(HWND win,UINT msg,WPARAM wp,LPARAM lp){
 }
 static void window_failure(const char *reason){
  slex_trace(reason);
- MessageBoxA(NULL,reason,"SLEX Tiled 1.5",MB_ICONERROR|MB_OK);
+ MessageBoxA(NULL,reason,"SLEX Tiled 1.6",MB_ICONERROR|MB_OK);
  ExitProcess(2);
 }
 static unsigned __stdcall run(void *unused){
@@ -693,9 +697,9 @@ static unsigned __stdcall run(void *unused){
  wc.lpfnWndProc=proc;wc.hInstance=GetModuleHandle(NULL);wc.hIcon=LoadIconW(wc.hInstance,MAKEINTRESOURCEW(101));wc.hCursor=LoadCursor(NULL,IDC_ARROW);wc.lpszClassName=L"SlexTiled10";
  if(!RegisterClassW(&wc)){window_failure("tile window registration failed");return 1;}
 #ifdef SLEX_V50
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.5   /   5.0 save compatibility"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.6   /   5.0 save compatibility"
 #else
- #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.5"
+ #define SLEX_WINDOW_TITLE L"SLEX Tiled 1.6"
 #endif
  win=CreateWindowW(wc.lpszClassName,SLEX_WINDOW_TITLE,WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,1320,780,NULL,NULL,wc.hInstance,NULL);
  if(!win){window_failure("tile window creation failed");return 1;}

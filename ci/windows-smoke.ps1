@@ -22,7 +22,7 @@ using System.Threading;
 public static class SlexSmoke {
     const string LauncherClass = "SlexTiledLauncher13";
     const string LauncherTitle = "SLEX Tiled 1.5.0";
-    const string GameTitle = "SLEX Tiled 1.5";
+    const string GameTitle = "__GAME_TITLE__";
     const int Play = 101, Update = 102, Channel = 103, Log = 110;
     const uint Command = 0x0111;
     delegate bool Enumerate(IntPtr hwnd, IntPtr param);
@@ -334,6 +334,14 @@ try {
         Write-Output 'PASS Windows update payload and installed game parity.'
     }
     $exe = Join-Path $work 'SlexSmoke.exe'
+    # The standalone 1.5.0 launcher archive packages its pinned 1.5 game.
+    $gameTitle = if ([IO.Path]::GetFileName($zip) -eq 'SLEX-Tiled-1.5.0-Stable-Windows-x64.zip') {
+        'SLEX Tiled 1.5'
+    } else { 'SLEX Tiled 1.6' }
+    if ([IO.File]::ReadAllLines((Join-Path $bundle 'Release.txt'))[0] -cne $gameTitle) {
+        throw 'Unexpected renderer version in the game package.'
+    }
+    $probe = $probe.Replace('__GAME_TITLE__', $gameTitle)
     Add-Type -TypeDefinition $probe -OutputAssembly $exe -OutputType WindowsApplication
     $test = Start-Process -FilePath $exe -WorkingDirectory $work -PassThru
     if (!$test.WaitForExit(185000)) {
