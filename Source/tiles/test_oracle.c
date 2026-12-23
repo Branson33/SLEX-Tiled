@@ -100,7 +100,8 @@ static const char *plname="Sage";
 static const OracleState *last;
 void tile_oracle(const OracleState *s){last=s;}
 static int glyph_at(int x,int y){
-    assert(isok(x,y) && (x!=u.ux || y!=u.uy));
+    assert(isok(x,y));
+    if(x==u.ux && y==u.uy)assert(cansee(x,y) && youmonst.m_ap_type==M_AP_NOTHING);
     assert(cansee(x,y) || (level.flags.hero_memory && levl[x][y].seenv));
     return glyphs[y][x];
 }
@@ -210,6 +211,37 @@ static void test_light(void){
     oracle_sync();assert(last->backdrop[20][78]==77);
     tile_frames[20][79].tile=80;oracle_sync();assert_no_light();
 }
+static void test_cover(void){
+    int x=u.ux,y=u.uy;
+    /* Two identical objects, no glyph changes as the hero moves. */
+    vision[y][x]=vision[y][x+1]=1;
+    tile_frames[y][x].glyph=glyphs[y][x]=500;tile_frames[y][x].tile=18;
+    tile_frames[y][x+1]=tile_frames[y][x];glyphs[y][x+1]=500;
+    oracle_sync();
+    assert(last->cover_x==x-1 && last->cover_y==y && last->cover_tile==18);
+    assert(!last->backdrop[y][x-1] && last->backdrop[y][x]==18);
+    u.ux++;oracle_sync();
+    assert(last->cover_x==x && last->cover_tile==18 && last->backdrop[y][x-1]==18);
+    u.ux--;u.currentweather=WEATHER_FOG;oracle_sync();
+    assert(last->cover_tile==18);assert_no_light();u.currentweather=0;
+    glyphs[y][x]=501;oracle_sync();assert(!last->cover_tile);
+    glyphs[y][x]=801;tile_frames[y][x].tile=77;
+    oracle_sync();assert(last->cover_tile==77);
+    publish_terrain(x,y,S_fountain);oracle_sync();
+    assert(last->cover_tile==tile_frames[y][x].tile && !last->terrain_sight[y][x-1]);
+    assert(!last->light[y][x-1].kind);
+#define NO_COVER(f,v) do {int old=(f);(f)=(v);oracle_sync();assert(!last->cover_tile);(f)=old;}while(0)
+    NO_COVER(vision[y][x],0);NO_COVER(tile_frames[y][x].tile,0);
+    NO_COVER(youmonst.m_ap_type,1);NO_COVER(u.uswallow,1);NO_COVER(u.uburied,1);
+    NO_COVER(MonsterGlyphHallu,1);NO_COVER(Blind,1);NO_COVER(restoring,1);
+    NO_COVER(program_state.gameover,1);NO_COVER(PlayerUninformation,1);
+    NO_COVER(glyphs[y][x],10);NO_COVER(glyphs[y][x],21);
+#undef NO_COVER
+    publish_terrain(x,y,S_vbeam);oracle_sync();assert(!last->cover_tile);
+    publish_terrain(x,y,S_grayglyph);oracle_sync();assert(!last->cover_tile);
+    vision[y][x]=vision[y][x+1]=0;
+    puts("PASS covered hero position, unchanged objects, corpse, fountain, fog and suppressed overlays");
+}
 static void test_memory(void){
     int i,x=79,y=20;
     const int terrain[]={S_room,S_darkroom,S_corr,S_litcorr,S_fountain,S_cloud,S_vwall};
@@ -268,7 +300,7 @@ int main(void){
     u.ulevel=14;u.ux=1;u.uy=2;u.uhp=42;u.uhpmax=70;u.mh=12;u.mhmax=17;
     u.uen=11;u.uenmax=28;
     youmonst.data=&mons[0];
-    test_light();test_memory();
+    test_light();test_cover();test_memory();
     mons[1].mname="red dragon";
     mons[1].mflags1=M1_FLY;mons[1].mresists=MR_FIRE;
     mons[1].mattk[0]=(struct attack){AT_BITE,AD_FIRE,2,6};

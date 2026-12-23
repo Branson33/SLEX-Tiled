@@ -23,6 +23,9 @@ typedef struct {
     long gold;
     char name[64];
     int lit_tool; /* A visible carried tool marked lit by the game. */
+    /* The tty can leave the item or terrain glyph unchanged as the
+       hero moves across it. Zero means no separate hero layer. */
+    int cover_x,cover_y,cover_tile;
     OracleLight light[21][79];
     int backdrop[21][79]; /* Exact published object ID, never the ground beneath it. */
     int remembered_item[21][79]; /* Replace only this stale display tile with remembered floor. */
