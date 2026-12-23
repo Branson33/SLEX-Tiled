@@ -199,7 +199,7 @@ static int sample(void){
  unsigned depth;
  const Panels *next;
  unsigned stamp;
- int changed,row,x,y;
+ int changed,row,x,y,has_hero=0;
  CONSOLE_SCREEN_BUFFER_INFO b;COORD size,zero={0,0};SMALL_RECT area;
  AcquireSRWLockShared(&gate);stamp=revision;ReleaseSRWLockShared(&gate);
  if(!GetConsoleScreenBufferInfo(out,&b))return 0;
@@ -231,6 +231,7 @@ static int sample(void){
   OracleLight *lit=&oracle.light[y][x];
   int old=oracle.remembered_item[y][x];
   int *sight=&oracle.terrain_sight[y][x];
+  if(dest->hero)has_hero=1;
   if(old>0){
    /* Only substitute the covered floor in this sampled frame. Discard
       stale flags and the item's fallback character along with its art. */
@@ -244,6 +245,12 @@ static int sample(void){
   if(*sight)*sight=dest->id<=0?0:(*sight<0?-dest->id:dest->id);
   if(lit->kind==FX_FLOOR)lit->tile=dest->id;
  }
+ /* Only change the sampled copy. Walking off an item need not trigger
+    another tty write. A newer native hero or changed tile wins. */
+ x=oracle.cover_x;y=oracle.cover_y;
+ if(!has_hero&&oracle.valid&&oracle.cover_tile>0&&(unsigned)x<W&&(unsigned)y<H&&
+    cells[y][x].id==oracle.cover_tile&&!oracle.remembered_item[y][x])
+  frame[y][x]=(Cell){HERO_TILE,'@',1,0};
  depth=min(sheet_count,SHEET_MAX);
  next=depth?&sheets[depth-1]:&live;
  if(depth!=display_depth||shown.inventory!=next->inventory||shown.serial!=next->serial||

@@ -744,6 +744,27 @@ static void oracle_memory(OracleState *s,int x,int y){
     (void)s;(void)x;(void)y;
 #endif
 }
+/* Accept only the item, corpse or terrain already on the tty. Its
+   glyph buffer can run ahead during a redraw. Exclude blank cells,
+   disguises handled by the caller, beams and explosion frames. */
+static int oracle_surface(int x,int y,int g){
+    int shown=tile_frames[y][x].tile;
+    if(shown<=0)return 0;
+    if(glyph_is_normal_object(g))return tile_frames[y][x].glyph==g?shown:0;
+    if(!glyph_is_body(g) &&
+       (g<=GLYPH_CMAP_OFF+S_stone || g>=GLYPH_EXPLODE_OFF ||
+        g==GLYPH_CMAP_OFF+S_grayglyph || g>=GLYPH_CMAP_OFF+S_vbeam))return 0;
+    return tile_choice(g,0)==shown?shown:0;
+}
+/* Hiding under an object or being invisible can leave only a floor
+   glyph, even without a tty update. Track that square independently
+   of lighting and the look cursor. Never read an object under the hero. */
+static void oracle_cover(OracleState *s){
+    int x=u.ux,y=u.uy;
+    if(youmonst.m_ap_type!=M_AP_NOTHING || !cansee(x,y))return;
+    s->cover_tile=oracle_surface(x,y,glyph_at(x,y));
+    if(s->cover_tile){s->cover_x=x-1;s->cover_y=y;}
+}
 static void oracle_lights(OracleState *s){
     int x,y,g,kind,t;
     struct obj *o;
@@ -766,21 +787,13 @@ static void oracle_lights(OracleState *s){
         if(x==u.ux && y==u.uy)continue;
         if(!cansee(x,y)){oracle_memory(s,x,y);continue;}
         g=glyph_at(x,y);
-        /* A visible item can reflect light around its silhouette. No
-           underlying terrain is queried or allowed to emit light. */
-        if(tile_frames[y][x].tile>0 &&
-           ((glyph_is_normal_object(g) && tile_frames[y][x].glyph==g) ||
-            (glyph_is_body(g) && tile_choice(g,0)==tile_frames[y][x].tile))){
-            s->backdrop[y][x-1]=tile_frames[y][x].tile;
+        t=oracle_surface(x,y,g);
+        if(!t)continue;
+        /* Reflect light around a visible item without looking beneath it. */
+        if(glyph_is_normal_object(g) || glyph_is_body(g)){
+            s->backdrop[y][x-1]=t;
             continue;
         }
-        /* The final cmap slots overlap explosions. Match bridge.h. */
-        if(g<=GLYPH_CMAP_OFF+S_stone || g>=GLYPH_EXPLODE_OFF ||
-           g==GLYPH_CMAP_OFF+S_grayglyph || g>=GLYPH_CMAP_OFF+S_vbeam)continue;
-        t=tile_choice(g,0);
-        /* The buffer can lead the tty during redraws. Only accept the
-           tile that itemgate.h already published, never a blank cell. */
-        if(t<=0 || tile_frames[y][x].tile!=t)continue;
         s->terrain_sight[y][x-1]=t;
         kind=oracle_light_kind(g-GLYPH_CMAP_OFF);
         if(kind==FX_NONE)continue;
@@ -811,6 +824,7 @@ static void oracle_sync(void){
 #endif
     snprintf(s->name,sizeof s->name,"%s",plname);
     if(!zone_obscured() && !MonsterGlyphHallu && !u.uburied){
+        oracle_cover(s);
         oracle_lights(s);
         for(m=fmon;m && s->count<ORACLE_MAX;m=m->nmon){
             int x=m->mx,y=m->my,g,k,t;

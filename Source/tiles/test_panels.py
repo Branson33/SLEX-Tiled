@@ -726,6 +726,44 @@ static void floor_checks(void){
  puts("PASS room and dark floor flicker, motes, fountain diagonals, item reflections and map memory");
 }
 
+static void cover_checks(void){
+ static OracleState s;
+ int overlay[W*H]={0};
+ tile_reset();tile_joined("");s.valid=1;
+ width=1920;height=1080;ox=oy=zoom=0;
+ info.dwCursorPosition=(COORD){18,9};
+ tile_cell(0,0,'$',3,0,8);tile_cell(1,0,'$',3,0,0);
+ tile_equipment(1,2,1,0);
+ s.cover_tile=3;tile_oracle(&s);assert(sample());
+ assert(frame[0][0].hero&&frame[0][0].id==HERO_TILE&&frame[0][0].ch=='@');
+ assert(!frame[0][0].flags&&cells[0][0].flags==8&&!cells[0][0].hero);
+ assert(frame_gear.weapon==1&&frame_gear.shield==2);
+ /* The console and its distant look cursor remain completely unchanged. */
+ s.cover_x=1;tile_oracle(&s);assert(sample());
+ assert(frame[0][0].id==3&&!frame[0][0].hero&&frame[0][0].flags==8);
+ assert(frame[0][1].hero&&frame[0][1].id==HERO_TILE);
+ tile_equipment(0,0,0,0);assert(sample());draw();
+ assert(px==1&&py==0&&hero_target(lens_x+lens_n+1,lens_y+1));
+ /* A native hero arriving before its snapshot must not create a double. */
+ tile_cell(2,0,'@',HERO_TILE,1,0);assert(sample());
+ assert(!frame[0][1].hero&&frame[0][2].hero);
+ tile_cell(2,0,'.',ROOM_FLOOR_ID,0,0);
+ tile_cell(1,0,'?',4,0,0);assert(sample());
+ assert(frame[0][1].id==4&&!frame[0][1].hero);
+ s.cover_tile=4;tile_oracle(&s);assert(sample()&&frame[0][1].hero);
+ /* Pick up the item, then walk off the patterned floor. */
+ tile_cell(1,0,'.',ROOM_FLOOR_ID,0,0);overlay[1]=5;tile_ground(overlay);
+ s.cover_tile=ROOM_FLOOR_ID;tile_oracle(&s);assert(sample()&&frame[0][1].hero);
+ tile_cell(W-1,H-1,'<',6,0,0);
+ s.cover_tile=6;s.cover_x=W-1;s.cover_y=H-1;tile_oracle(&s);assert(sample());
+ assert(frame[0][1].id==5&&!frame[0][1].hero&&frame[H-1][W-1].hero);
+ s.valid=0;tile_oracle(&s);assert(sample()&&frame[H-1][W-1].id==6);
+ s.valid=1;s.cover_x=-1;tile_oracle(&s);assert(sample()&&!frame[H-1][W-1].hero);
+ s.cover_x=W-1;tile_oracle(&s);assert(sample()&&frame[H-1][W-1].hero);
+ overlay[1]=0;tile_ground(overlay);tile_reset();
+ assert(sample()&&!oracle.cover_tile&&!frame[H-1][W-1].id);
+ puts("PASS hero over unchanged items, equipment, inspection, redraws, pickup, inlays and reset");
+}
 static void sight_checks(void){
  static OracleState s;
  int overlay[W*H]={0},i;
@@ -1059,7 +1097,7 @@ static void surface_checks(void){
 int main(void){
  bow_check();
  set_codepage(437);buffers();layouts();snapshots();inventories();sheets_check();targeting();controls();wound_checks();arcana_checks();lighting_checks();corridor_checks();floor_checks();
- sight_checks();contact_checks();impact_checks();surface_checks();
+ cover_checks();sight_checks();contact_checks();impact_checks();surface_checks();
  puts("PASS: 1,659 target positions, help auto-repeat, 35 size / zoom combinations, combat lengths 79–512, prompts, ground icons, 42 inventory and 42 pickup layouts, selection, nested menus, fit, scrolling, 255-row console, partial reads, stale cells, key queue, 50,000 cursor writes");
 }
 '''
